@@ -5,6 +5,7 @@
 Conservación documental: las copias de la base caducan y los adjuntos no. El PDF se sustituye por bytes fijos
 (`frappe.get_print`): el CI no tiene Chrome y aquí no se prueba el formato, sino que el expediente se archiva.
 """
+from io import BytesIO
 from unittest.mock import patch
 
 import frappe
@@ -13,7 +14,19 @@ from frappe.tests import IntegrationTestCase
 from sgc import informe
 from sgc.tests import factories
 
-PDF = b"%PDF-1.4 informe de prueba"
+
+def _pdf_valido():
+	"""Un PDF de verdad: Frappe lee el PDF al guardar el File («EOF marker not found» con bytes que no lo son)."""
+	from pypdf import PdfWriter
+
+	escritor = PdfWriter()
+	escritor.add_blank_page(width=72, height=72)
+	salida = BytesIO()
+	escritor.write(salida)
+	return salida.getvalue()
+
+
+PDF = _pdf_valido()
 
 
 class IntegrationTestInformeCierre(IntegrationTestCase):
@@ -48,11 +61,12 @@ class IntegrationTestInformeCierre(IntegrationTestCase):
 		self.assertEqual(len(self._adjuntos()), 1)
 
 	def test_si_el_pdf_falla_queda_en_el_error_log(self):
-		antes = frappe.db.count("Error Log")
-		with patch("frappe.get_print", side_effect=RuntimeError("sin Chrome")), patch("frappe.db.commit"):
+		# log_error se simula: el real escribe y confirma fuera de la transacción del test.
+		with patch("frappe.get_print", side_effect=RuntimeError("sin Chrome")), patch("frappe.db.commit"), \
+				patch("frappe.log_error") as log_error:
 			self.assertIsNone(informe.archivar_informe_cierre(self.ae))
 		self.assertEqual(self._adjuntos(), [])
-		self.assertEqual(frappe.db.count("Error Log"), antes + 1)
+		log_error.assert_called_once()
 
 	def test_cerrada_no_se_puede_borrar_el_pdf(self):
 		self.assertEqual(frappe.get_meta("Autoevaluacion").protect_attached_files, 1)
