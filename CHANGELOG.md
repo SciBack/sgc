@@ -9,6 +9,16 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.5] - 2026-11-30
+
+**Requiere migrar:** no. Solo la imagen.
+
+### Corregido
+- **El PDF del informe de autoevaluación fallaba en producción** con «Chromium not executable»: Frappe descarga
+  Chromium la primera vez sin darle permiso de ejecución. La imagen lo trae ya descargado, ejecutable y probado
+  (`deploy/instalar_chromium.py`). Sin esto, el archivado del informe al cerrar (1.8.4) habría dejado un Error Log
+  en lugar del PDF.
+
 ## [1.8.4] - 2026-11-30
 
 **Requiere migrar:** sí (Autoevaluación protege sus adjuntos). Sin cambios de datos.
