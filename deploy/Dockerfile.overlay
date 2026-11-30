@@ -51,6 +51,10 @@ COPY --chown=frappe:frappe . /home/frappe/frappe-bench/apps/sgc
 USER frappe
 RUN cd /home/frappe/frappe-bench && ln -s ../apps/sgc/sgc/public assets/sgc && bench build --app sgc
 
+# Chromium para los PDF con motor «chrome» (informe de autoevaluación): Frappe lo baja en el primer uso sin
+# permiso de ejecución y el PDF falla en cada contenedor nuevo. Se deja listo y probado en la imagen.
+RUN cd /home/frappe/frappe-bench/sites && ../env/bin/python ../apps/sgc/deploy/instalar_chromium.py
+
 # Hay DOS `assets.json` y confundirlos cuesta un despliegue:
 #
 #   assets/assets.json        <- el de la imagen. Es el bueno: trae el mapping
