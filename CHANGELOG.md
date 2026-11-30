@@ -9,6 +9,18 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.4] - 2026-11-30
+
+**Requiere migrar:** sí (Autoevaluación protege sus adjuntos). Sin cambios de datos.
+
+### Añadido
+- **Al cerrar una autoevaluación, su informe se archiva como PDF adjunto** («Informe-Autoevaluacion-<código>-cierre.pdf»,
+  privado), en cola y sin frenar el cierre. Si el PDF falla queda un Error Log; se puede volver a generar desde la
+  autoevaluación. Conservación documental: los adjuntos van al almacenamiento de ficheros, que no caduca como las
+  copias de la base.
+- **Los adjuntos de una autoevaluación cerrada no se pueden borrar ni cambiar** (`protect_attached_files`, nativo de
+  Frappe).
+
 ## [1.8.3] - 2026-11-30
 
 **Requiere migrar:** sí (lo pide la versión nueva de Frappe). Sin cambios de datos del SGC.

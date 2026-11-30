@@ -130,6 +130,11 @@ contempla, no porque el motor la proponga.
 confirmados, criterios, evidencias vinculadas vía Trazabilidad) y genera el PDF de
 acreditación con el Print Format oficial, usando el motor Chrome de Frappe.
 
+**Al cerrar, el sistema guarda solo el informe** como adjunto de la autoevaluación
+(«Informe-Autoevaluacion-<código>-cierre.pdf», en Adjuntos, a la derecha del formulario). Tarda unos segundos
+porque se genera en segundo plano. Desde el cierre, los adjuntos de la autoevaluación **no se pueden borrar ni
+cambiar**: el expediente queda tal como se cerró.
+
 ## Ver evidencias mientras se valora
 
 Al abrir el documento de valoración de un criterio en el Desk, el comité consulta las evidencias
