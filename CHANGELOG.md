@@ -9,6 +9,19 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.3] - 2026-11-30
+
+**Requiere migrar:** sí (lo pide la versión nueva de Frappe). Sin cambios de datos del SGC.
+
+### Cambiado
+- **Frappe 16.60.2 → 16.61.0.** Lo que nota quien usa el SGC: durante una actualización se puede seguir
+  **consultando** (solo se bloquean los cambios), el mensaje de «sin conexión» ya no culpa a internet, y los PDF
+  respetan el tamaño y la orientación del formato. Seguridad: los permisos de enviar, cancelar o renombrar se
+  comprueban contra el registro guardado, un adjunto no se mueve a otro registro sin permiso de escritura sobre
+  él, los Web Form solo cargan su propio tipo de documento y las exportaciones CSV neutralizan fórmulas.
+- **Pendiente en Frappe:** los campos JSON de Flow siguen sin leerse bien en PostgreSQL; las instancias que
+  usan el asistente conservan su ajuste propio.
+
 ## [1.8.2] - 2026-11-30
 
 **Requiere migrar:** no (solo código y pantalla). Sin cambios de datos.
