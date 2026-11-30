@@ -433,7 +433,7 @@ def consolidar(autoevaluacion):
 PRINT_FORMAT = "Informe de Autoevaluacion SINEACE"
 
 
-def generar_pdf(autoevaluacion, adjuntar=False):
+def generar_pdf(autoevaluacion, adjuntar=False, nombre=None):
     """Renderiza el Print Format a PDF vía el motor Chrome de Frappe v16.
 
     - Fija `frappe.local.lang = "es"` ANTES de renderizar: evita el bug de locale de v16
@@ -455,7 +455,7 @@ def generar_pdf(autoevaluacion, adjuntar=False):
     if not adjuntar:
         return pdf_bytes
 
-    fname = "Informe-Autoevaluacion-{0}.pdf".format(autoevaluacion)
+    fname = nombre or "Informe-Autoevaluacion-{0}.pdf".format(autoevaluacion)
     filedoc = frappe.get_doc({
         "doctype": "File",
         "file_name": fname,
@@ -467,3 +467,26 @@ def generar_pdf(autoevaluacion, adjuntar=False):
     filedoc.save(ignore_permissions=True)
     frappe.db.commit()
     return {"file_name": filedoc.file_name, "file_url": filedoc.file_url}
+
+
+def nombre_informe_cierre(autoevaluacion):
+    return "Informe-Autoevaluacion-{0}-cierre.pdf".format(autoevaluacion)
+
+
+def archivar_informe_cierre(autoevaluacion):
+    """Guarda el PDF del informe como adjunto al cerrar la autoevaluación (lo llama `on_submit` en cola).
+
+    Conservación documental (30-nov-2026): el expediente cerrado tiene que sobrevivir a las copias de la base,
+    que caducan; un adjunto va al almacenamiento de ficheros, que no caduca. La autoevaluación protege sus
+    adjuntos (`protect_attached_files`): cerrada, el PDF no se puede borrar ni cambiar. Idempotente: si ya
+    existe, no lo duplica. Si el PDF falla, deja un Error Log y no deshace el cierre.
+    """
+    nombre = nombre_informe_cierre(autoevaluacion)
+    if frappe.db.exists("File", {"attached_to_doctype": "Autoevaluacion", "attached_to_name": autoevaluacion,
+                                 "file_name": nombre}):
+        return None
+    try:
+        return generar_pdf(autoevaluacion, adjuntar=True, nombre=nombre)
+    except Exception:
+        frappe.log_error(title="Informe de cierre no archivado: {0}".format(autoevaluacion))
+        return None
