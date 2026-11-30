@@ -46,10 +46,19 @@ class IntegrationTestInformeCierre(IntegrationTestCase):
 		return frappe.get_all("File", filters={"attached_to_doctype": "Autoevaluacion", "attached_to_name": self.ae},
 							  fields=["name", "file_name", "is_private"])
 
-	def test_al_cerrar_se_archiva_el_pdf(self):
-		frappe.db.set_value("Autoevaluacion", self.ae, "docstatus", 1)  # on_submit corre ya cerrada
-		with patch("frappe.get_print", return_value=PDF), patch("frappe.db.commit"):
+	def test_al_cerrar_se_encola_el_archivado(self):
+		# En cola y tras el commit: el test no confirma, así que solo se comprueba que se pide.
+		with patch("frappe.enqueue") as encolar:
 			frappe.get_doc("Autoevaluacion", self.ae).run_method("on_submit")
+		encolar.assert_called_once()
+		self.assertEqual(encolar.call_args.args[0], "sgc.informe.archivar_informe_cierre")
+		self.assertEqual(encolar.call_args.kwargs["autoevaluacion"], self.ae)
+		self.assertTrue(encolar.call_args.kwargs["enqueue_after_commit"])
+
+	def test_el_archivado_adjunta_el_pdf_a_la_cerrada(self):
+		frappe.db.set_value("Autoevaluacion", self.ae, "docstatus", 1)  # el trabajo corre ya cerrada
+		with patch("frappe.get_print", return_value=PDF), patch("frappe.db.commit"):
+			informe.archivar_informe_cierre(self.ae)
 		adjuntos = self._adjuntos()
 		self.assertEqual([a.file_name for a in adjuntos], [informe.nombre_informe_cierre(self.ae)])
 		self.assertEqual(adjuntos[0].is_private, 1)

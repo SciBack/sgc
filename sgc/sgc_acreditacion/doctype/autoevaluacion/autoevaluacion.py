@@ -138,7 +138,7 @@ class Autoevaluacion(Document):
         En cola y después del commit: generar el PDF tarda y no debe frenar ni deshacer el cierre.
         """
         frappe.enqueue("sgc.informe.archivar_informe_cierre", queue="long", autoevaluacion=self.name,
-                       enqueue_after_commit=True, now=frappe.flags.in_test)
+                       enqueue_after_commit=True)
 
     def _promover_vigencia(self):
         """Cerrar ES promover la vigencia: son el mismo acto, no dos pasos.
