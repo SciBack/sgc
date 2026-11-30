@@ -9,6 +9,20 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.2] - 2026-11-30
+
+**Requiere migrar:** no (solo código y pantalla). Sin cambios de datos.
+
+### Añadido
+- **Botón «Confirmar niveles»** en la autoevaluación consolidada (DPGC, Responsable de Calidad de Programa y
+  System Manager): un diálogo con cada estándar, el nivel que propone el sistema y el que se confirma (NL / L /
+  LP). Cambiar lo propuesto exige un comentario, que queda como justificación. Todo o nada.
+  `sgc.confirmacion.niveles_por_confirmar` y `confirmar_niveles`.
+
+### Corregido
+- **La autoevaluación no se podía cerrar desde la pantalla:** «Cerrar» exige los niveles confirmados y confirmar
+  solo existía por API («faltan 10 estándares por confirmar»). Visto al recorrer el flujo completo el 30-nov-2026.
+
 ## [1.8.1] - 2026-11-25
 
 **Requiere migrar:** no (solo informes). Sin cambios de datos.

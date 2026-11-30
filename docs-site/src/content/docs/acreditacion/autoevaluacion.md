@@ -82,17 +82,19 @@ propuesta — no basta con el cálculo automático.
 
 ## Paso 3 — El comité confirma el nivel oficial
 
-El comité usa `confirmar_nivel(autoevaluacion, estandar, nivel_sigla, comentario)`:
+Con la autoevaluación **Consolidada**, quien la cierra (DPGC o el Responsable de Calidad de Programa) pulsa
+**Confirmar niveles** en la autoevaluación. Se abre una tabla con cada estándar:
 
-- Puede **aceptar** la propuesta tal cual, o hacer un **override** justificado (el
-  sistema detecta la diferencia y registra la razón en `justificacion` si no se
-  provee una explícita).
-- Fija `nivel` (el campo oficial, protegido en permlevel 1) y marca `confirmado=1`.
-- Es idempotente: reconfirmar el mismo valor no rompe nada.
+- **Propone el sistema:** el nivel que sale de sus criterios (Paso 2).
+- **Nivel:** viene con lo propuesto. Puede aceptarlo o cambiarlo a NL, L o LP.
+- **Comentario:** obligatorio si cambia lo propuesto; queda como justificación del nivel, con quién lo confirmó.
 
-Para cerrar rápido cuando el comité acepta todas las propuestas del motor, existe
-`confirmar_todos_propuestos(autoevaluacion)`, que confirma en bloque cada estándar con
-propuesta pendiente.
+Al pulsar **Confirmar** se guardan todos a la vez (si uno falla, no se guarda ninguno). Con los estándares
+confirmados ya se puede **cerrar**: Acciones → Cerrar. Volver a abrir el diálogo muestra lo confirmado y
+permite corregirlo mientras la autoevaluación no esté cerrada.
+
+Por API: `sgc.confirmacion.confirmar_nivel(autoevaluacion, estandar, nivel_sigla, comentario)` confirma uno y
+`confirmar_todos_propuestos(autoevaluacion)` acepta en bloque todas las propuestas.
 
 ## Paso 4 — Cerrar la autoevaluación: promover la vigencia oficial
 
