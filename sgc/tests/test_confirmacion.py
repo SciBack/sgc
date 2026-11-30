@@ -288,6 +288,76 @@ class IntegrationTestConfirmacion(IntegrationTestCase):
             confirmacion.finalizar_vigencia(None)
 
 
+class IntegrationTestConfirmarDesdePantalla(IntegrationTestCase):
+    """Botón «Confirmar niveles»: lista lo propuesto y confirma de una vez (30-nov-2026).
+
+    Antes solo se confirmaba por API y la DPGC no podía cerrar una autoevaluación desde la pantalla.
+    """
+
+    PREFIJO = "TEST-CONFP"
+
+    def setUp(self):
+        factories.desactivar_workflow("Autoevaluacion")
+        self._usuario_previo = frappe.session.user
+        frappe.set_user("Administrator")
+        self.arbol = factories.crear_marco_prueba(n_estandares=3, n_criterios=3, prefijo=self.PREFIJO)
+        self.estandares = self.arbol["estandares"]
+        self.criterios = self.arbol["criterios"]
+        self.ae = factories.crear_autoevaluacion(self.arbol["marco"], prefijo=self.PREFIJO).name
+        e1, e2, e3 = self.estandares
+        factories.valorar_estandar(self.ae, self.criterios[e1], default=factories.CUMPLE)  # LP
+        factories.valorar_estandar(self.ae, self.criterios[e2], juicios={0: factories.NO_CUMPLE})  # NL
+        factories.valorar_estandar(self.ae, self.criterios[e3], juicios={0: factories.CUMPLE_PARCIAL})  # L
+        frappe.db.set_value("Autoevaluacion", self.ae, "estado", "Consolidada")
+
+    def tearDown(self):
+        frappe.set_user(self._usuario_previo)
+
+    def _sigla(self, estandar):
+        nivel = frappe.db.get_value("Valoracion Estandar", {"autoevaluacion": self.ae, "elemento_marco": estandar}, "nivel")
+        return frappe.db.get_value("Nivel Escala", nivel, "sigla") if nivel else None
+
+    def test_lista_los_estandares_con_lo_propuesto(self):
+        filas = confirmacion.niveles_por_confirmar(self.ae)
+        self.assertEqual([f["estandar"] for f in filas], self.estandares)
+        self.assertEqual([f["propuesto"] for f in filas], ["LP", "NL", "L"])
+        self.assertTrue(all(f["confirmado"] is None for f in filas))
+
+    def test_confirma_todo_y_deja_cerrar(self):
+        niveles = [{"estandar": e, "nivel": p} for e, p in zip(self.estandares, ["LP", "NL", "L"], strict=True)]
+        res = confirmacion.confirmar_niveles(self.ae, frappe.as_json(niveles))
+        self.assertEqual((res["confirmados"], res["faltan"]), (3, 0))
+        self.assertEqual([self._sigla(e) for e in self.estandares], ["LP", "NL", "L"])
+        self.assertEqual([f["confirmado"] for f in confirmacion.niveles_por_confirmar(self.ae)], ["LP", "NL", "L"])
+        self.assertTrue(confirmacion.finalizar_vigencia(self.ae)["ok"])
+
+    def test_cambiar_lo_propuesto_exige_comentario(self):
+        e1 = self.estandares[0]
+        with self.assertRaises(frappe.ValidationError):
+            confirmacion.confirmar_niveles(self.ae, [{"estandar": e1, "nivel": "L"}])
+        self.assertIsNone(self._sigla(e1))
+        confirmacion.confirmar_niveles(self.ae, [{"estandar": e1, "nivel": "L", "comentario": "Falta evidencia del E1."}])
+        self.assertEqual(self._sigla(e1), "L")
+        justificacion = frappe.db.get_value("Valoracion Estandar", {"autoevaluacion": self.ae, "elemento_marco": e1}, "justificacion")
+        self.assertEqual(justificacion, "Falta evidencia del E1.")
+
+    def test_solo_con_la_autoevaluacion_consolidada(self):
+        frappe.db.set_value("Autoevaluacion", self.ae, "estado", "En curso")
+        with self.assertRaises(frappe.ValidationError):
+            confirmacion.niveles_por_confirmar(self.ae)
+        with self.assertRaises(frappe.ValidationError):
+            confirmacion.confirmar_niveles(self.ae, [{"estandar": self.estandares[0], "nivel": "LP"}])
+
+    def test_estandar_ajeno_se_rechaza(self):
+        with self.assertRaises(frappe.ValidationError):
+            confirmacion.confirmar_niveles(self.ae, [{"estandar": "OTRO-MARCO-E1", "nivel": "L"}])
+
+    def test_sin_rol_no_entra(self):
+        frappe.set_user("Guest")
+        with self.assertRaises(frappe.PermissionError):
+            confirmacion.niveles_por_confirmar(self.ae)
+
+
 class IntegrationTestNivelSoloViaConfirmacion(IntegrationTestCase):
     """El nivel oficial se confirma; no se escribe con un save cualquiera.
 

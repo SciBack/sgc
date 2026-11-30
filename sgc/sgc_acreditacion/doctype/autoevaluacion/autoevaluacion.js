@@ -48,3 +48,63 @@ frappe.ui.form.on("Autoevaluacion", {
 		});
 	},
 });
+
+// «Confirmar niveles»: con la autoevaluación consolidada, quien la cierra confirma el nivel oficial de cada
+// estándar (NL / L / LP) partiendo del que propone el sistema. Sin esto «Cerrar» fallaba con «faltan N
+// estándares por confirmar» y solo se podía confirmar por API (recorrido del 30-nov-2026).
+frappe.ui.form.on("Autoevaluacion", {
+	refresh(frm) {
+		const puede = ["DPGC", "Responsable de Calidad de Programa", "System Manager"].some((r) => frappe.user.has_role(r));
+		if (frm.is_new() || frm.doc.docstatus !== 0 || frm.doc.estado !== "Consolidada" || !puede) return;
+		frm.add_custom_button(__("Confirmar niveles"), () => sgc_confirmar_niveles(frm));
+	},
+});
+
+function sgc_confirmar_niveles(frm) {
+	const metodo = "sgc.confirmacion.";
+	frappe.call(metodo + "niveles_por_confirmar", { autoevaluacion: frm.doc.name }).then(({ message: filas }) => {
+		const d = new frappe.ui.Dialog({
+			title: __("Confirmar el nivel de cada estándar"),
+			size: "extra-large",
+			fields: [
+				{
+					fieldtype: "HTML",
+					options: `<p class="text-muted">${__(
+						"El sistema propone un nivel por estándar a partir de sus criterios. Puede aceptarlo o cambiarlo; si lo cambia, escriba por qué. Después podrá cerrar la autoevaluación desde Acciones → Cerrar."
+					)}</p>`,
+				},
+				{
+					fieldname: "niveles",
+					fieldtype: "Table",
+					cannot_add_rows: true,
+					cannot_delete_rows: true,
+					in_place_edit: true,
+					data: filas.map((f) => ({ ...f, nivel: f.confirmado || f.propuesto || "", comentario: f.justificacion || "" })),
+					fields: [
+						{ fieldname: "estandar", fieldtype: "Data", hidden: 1 },
+						{ fieldname: "denominacion", label: __("Estándar"), fieldtype: "Data", read_only: 1, in_list_view: 1, columns: 4 },
+						{ fieldname: "propuesto", label: __("Propone el sistema"), fieldtype: "Data", read_only: 1, in_list_view: 1, columns: 1 },
+						{ fieldname: "nivel", label: __("Nivel"), fieldtype: "Select", options: "\nNL\nL\nLP", reqd: 1, in_list_view: 1, columns: 1 },
+						{ fieldname: "comentario", label: __("Comentario"), fieldtype: "Data", in_list_view: 1, columns: 4 },
+					],
+				},
+			],
+			primary_action_label: __("Confirmar"),
+			primary_action(valores) {
+				const niveles = (valores.niveles || []).map((f) => ({ estandar: f.estandar, nivel: f.nivel, comentario: f.comentario }));
+				frappe.call({ method: metodo + "confirmar_niveles", args: { autoevaluacion: frm.doc.name, niveles }, freeze: true })
+					.then(({ message: r }) => {
+						d.hide();
+						frappe.show_alert({
+							message: r.faltan
+								? __("Confirmados {0}; faltan {1} estándares.", [r.confirmados, r.faltan])
+								: __("Niveles confirmados. Ya puede cerrar: Acciones → Cerrar."),
+							indicator: r.faltan ? "orange" : "green",
+						});
+						frm.reload_doc();
+					});
+			},
+		});
+		d.show();
+	});
+}

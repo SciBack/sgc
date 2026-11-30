@@ -190,6 +190,87 @@ def confirmar_todos_propuestos(autoevaluacion):
 
 
 # ===========================================================================
+# Confirmación desde la pantalla (botón «Confirmar niveles» de la autoevaluación)
+# ===========================================================================
+
+def _autoevaluacion_para_confirmar(autoevaluacion):
+    """La autoevaluación consolidada y abierta que el usuario puede leer; si no, corta."""
+    frappe.only_for(ROLES_CONFIRMACION)
+    if not autoevaluacion:
+        frappe.throw(_("Se requiere `autoevaluacion`."))
+    ae = frappe.get_doc("Autoevaluacion", autoevaluacion)
+    ae.check_permission("read")
+    if ae.docstatus != 0 or ae.estado != "Consolidada":
+        frappe.throw(
+            _("Los niveles se confirman con la autoevaluación consolidada y antes de cerrarla (está «{0}»).").format(
+                _(ae.estado)),
+            title=_("Todavía no"),
+        )
+    return ae
+
+
+@frappe.whitelist()
+def niveles_por_confirmar(autoevaluacion):
+    """Los estándares de la autoevaluación con el nivel que propone el sistema y el ya confirmado.
+
+    Es lo que enseña el diálogo «Confirmar niveles»: hasta el 30-nov-2026 confirmar solo se podía
+    por API, así que la dirección de calidad no podía cerrar una autoevaluación desde la pantalla.
+    """
+    ae = _autoevaluacion_para_confirmar(autoevaluacion)
+    filas = {v.elemento_marco: v for v in frappe.get_all(
+        "Valoracion Estandar", filters={"autoevaluacion": ae.name},
+        fields=["elemento_marco", "nivel_propuesto", "nivel", "confirmado", "justificacion"], limit=0)}
+    elementos = {e.name: e for e in frappe.get_all(
+        "Elemento Marco", filters={"name": ["in", scoring._estandares_de_autoevaluacion(ae.name) or [""]]},
+        fields=["name", "codigo", "denominacion"], limit=0)}
+    salida = []
+    for est in scoring._estandares_de_autoevaluacion(ae.name):
+        v = filas.get(est) or {}
+        e = elementos.get(est) or {}
+        confirmado = v.get("nivel") and v.get("confirmado")
+        salida.append({
+            "estandar": est,
+            "denominacion": f"{(e.get('codigo') or est).rsplit('-', 1)[-1]}. {e.get('denominacion') or ''}".strip(),
+            "propuesto": (v.get("nivel_propuesto") or "").strip().upper() or None,
+            "confirmado": frappe.db.get_value("Nivel Escala", v.get("nivel"), "sigla") if confirmado else None,
+            "justificacion": v.get("justificacion"),
+        })
+    return salida
+
+
+@frappe.whitelist()
+def confirmar_niveles(autoevaluacion, niveles):
+    """Confirma de una vez los niveles que el usuario eligió en el diálogo.
+
+    `niveles`: lista (o JSON) de {estandar, nivel (NL/L/LP), comentario}. Todo o nada: si una fila
+    falla, no queda ninguna confirmada. Cambiar el nivel que propone el sistema exige un comentario,
+    porque es la justificación que verá quien revise el expediente.
+    """
+    ae = _autoevaluacion_para_confirmar(autoevaluacion)
+    niveles = frappe.parse_json(niveles) if isinstance(niveles, str) else (niveles or [])
+    validos = set(scoring._estandares_de_autoevaluacion(ae.name))
+    propuestos = dict(frappe.get_all("Valoracion Estandar", filters={"autoevaluacion": ae.name},
+                                     fields=["elemento_marco", "nivel_propuesto"], as_list=True, limit=0))
+    resultados = []
+    for fila in niveles:
+        fila = frappe._dict(fila)
+        if fila.estandar not in validos:
+            frappe.throw(_("{0} no es un estándar de esta autoevaluación.").format(fila.estandar))
+        sigla = (fila.nivel or "").strip().upper()
+        propuesto = (propuestos.get(fila.estandar) or "").strip().upper()
+        if propuesto and sigla != propuesto and not (fila.comentario or "").strip():
+            frappe.throw(
+                _("{0}: el sistema propone {1} y usted elige {2}. Escriba en el comentario por qué.").format(
+                    fila.estandar, propuesto, sigla),
+                title=_("Falta la justificación"),
+            )
+        resultados.append(confirmar_nivel(ae.name, fila.estandar, sigla, (fila.comentario or "").strip() or None))
+    faltan = len(validos) - frappe.db.count(
+        "Valoracion Estandar", {"autoevaluacion": ae.name, "confirmado": 1, "nivel": ["is", "set"]})
+    return {"ok": True, "confirmados": len(resultados), "faltan": max(faltan, 0)}
+
+
+# ===========================================================================
 # Finalización: promueve la vigencia oficial
 # ===========================================================================
 
