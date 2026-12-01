@@ -9,6 +9,17 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.6] - 2026-12-01
+
+**Requiere migrar:** sí (módulo nuevo «SGC» y la portada general cambia de módulo). Sin cambios de datos.
+
+### Cambiado
+- **Inicio general, sin ningún módulo preseleccionado.** Al entrar al SGC el menú de la izquierda ya no es el de
+  Mejora continua: es el menú «Inicio», con la portada general y, debajo, los 9 módulos. Al elegir uno se abre su
+  menú; la entrada «Inicio» de cada módulo vuelve aquí. Es nativo: Frappe pone el menú según el módulo de la
+  portada, y la portada general pasó de «SGC Nucleo» a un módulo propio, «SGC». Las direcciones no cambian
+  (`/desk/sgc`).
+
 ## [1.8.5] - 2026-11-30
 
 **Requiere migrar:** no. Solo la imagen.

@@ -93,7 +93,7 @@ class TestPoliticaNativa(unittest.TestCase):
 		"""La bandeja de decisiones filtra Workflow Action por estado: un estado renombrado la vaciaría sin avisar."""
 		estados = {s["state"] for w in json.loads((APP / "fixtures" / "workflow.json").read_text(encoding="utf-8"))
 				   for s in w["states"]}
-		portada = json.loads((APP / "sgc_nucleo" / "workspace" / "sgc" / "sgc.json").read_text(encoding="utf-8"))
+		portada = json.loads((APP / "sgc" / "workspace" / "sgc" / "sgc.json").read_text(encoding="utf-8"))
 		lista = next(q for q in portada["quick_lists"] if q["document_type"] == "Workflow Action")
 		filtrados = json.loads(re.search(r'"in",(\[.*?\])\]', lista["quick_list_filter"]).group(1))
 		self.assertTrue(filtrados)

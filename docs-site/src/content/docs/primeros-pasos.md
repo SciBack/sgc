@@ -11,14 +11,16 @@ en qué punto termina tu parte del trabajo.
 
 :::tip[Cómo te mueves por el sistema]
 - **Inicio** reúne lo tuyo: **Lo que te toca**, **Esperan mi decisión**, **Mis tareas** y el
-  **Estado del sistema**.
+  **Estado del sistema**. Es donde entras al SGC, y no pertenece a ningún área: su menú de la
+  izquierda lista los **Módulos**.
   Si te piden confirmar la lectura de un documento, aparece en **Lecturas por confirmar**.
 - El sistema se divide en **áreas**: Procesos, Documentos, Indicadores, Acreditación y
   licenciamiento, Mejora continua, Auditoría, Riesgos, Dirección y partes interesadas, y
   Configuración. Cada área tiene su portada con lo pendiente.
-- **Para cambiar de área:** arriba a la izquierda, pulse el nombre del área en la que está (el que
-  lleva la flecha ⌄) → **Módulos** → el área. El **menú de la izquierda** muestra las entradas del
-  área en la que está.
+- **Para entrar a un área:** en **Inicio**, pulse el área bajo **Módulos**. Dentro de un área, el
+  **menú de la izquierda** muestra sus entradas, y la primera, **Inicio**, le devuelve a la portada
+  general. También puede saltar de un área a otra arriba a la izquierda: pulse el nombre del área
+  (el que lleva la flecha ⌄) → **Módulos** → el área.
 - Cada registro tiene un **estado**; los botones de acción (por ejemplo, *Enviar a revisión*)
   mueven ese estado. Solo verás los botones que tu rol puede ejecutar.
 - **El color del estado dice cómo va:** gris, todavía sin empezar o ya sin vigencia; celeste, en

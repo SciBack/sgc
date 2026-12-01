@@ -24,8 +24,9 @@ para la acreditación.
 
 ## El menú del área
 
-**Cómo entrar:** arriba a la izquierda, pulse el nombre del área en la que está (el que lleva
-la flecha ⌄) → **Módulos** → **Acreditación y licenciamiento**.
+**Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Acreditación y licenciamiento**.
+Desde otra área: **Inicio** (primera entrada de su menú), o arriba a la izquierda el nombre del
+área (el que lleva la flecha ⌄) → **Módulos** → **Acreditación y licenciamiento**.
 
 ![Menú «Módulos» con Acreditación y licenciamiento resaltado](captura:navegacion-acreditacion)
 

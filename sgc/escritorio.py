@@ -17,7 +17,10 @@ from pathlib import Path
 import frappe
 
 APP = "sgc"
-INICIO = "SGC"  # la portada general; el resto de portadas se llaman como su módulo
+# La portada general, su módulo y su menú «Inicio» (1.8.6). Tiene módulo propio porque Frappe pone
+# el menú de la izquierda según el módulo de la portada: en «SGC Nucleo» abría el de Mejora continua.
+# Como el resto, la portada se llama como su módulo.
+INICIO = "SGC"
 
 
 def _ficheros(carpeta):
