@@ -1,3 +1,4 @@
+SGC
 SGC Estructura
 SGC Nucleo
 SGC Auditoria

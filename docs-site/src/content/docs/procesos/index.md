@@ -29,8 +29,9 @@ izquierda, el menú del área en la que está.
 
 ## 2. El área de Procesos
 
-**Cómo entrar:** arriba a la izquierda, pulse el nombre del área en la que está (el que lleva
-la flecha ⌄) → **Módulos** → **Procesos**.
+**Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Procesos**.
+Desde otra área: **Inicio** (primera entrada de su menú), o arriba a la izquierda el nombre del
+área (el que lleva la flecha ⌄) → **Módulos** → **Procesos**.
 
 ![Menú «Módulos» con Procesos resaltado](captura:navegacion-procesos)
 

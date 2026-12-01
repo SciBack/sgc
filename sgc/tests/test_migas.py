@@ -57,6 +57,9 @@ class IntegrationTestMigas(IntegrationTestCase):
     def test_cada_area_e_informe_tiene_nombre_humano(self):
         traducciones = _traducciones()
         for modulo, nombre in escritorio.areas().items():
+            if modulo == escritorio.INICIO:
+                # «SGC» es también el nombre del app: traducirlo a «Inicio» renombraría el app entero.
+                continue
             self.assertEqual(traducciones.get(modulo), nombre)
         for informe in frappe.get_all("Report", filters={"module": ["in", _modulos()],
                                                          "is_standard": "Yes"}, pluck="name"):
@@ -73,6 +76,15 @@ class IntegrationTestMigas(IntegrationTestCase):
 
     def test_la_portada_general_es_estandar(self):
         self.assertEqual(frappe.db.get_value("Workspace", escritorio.INICIO, "standard"), 1)
+
+    def test_el_inicio_no_es_de_ningun_area_y_lleva_a_todas(self):
+        """El Inicio tiene su propio menú: la portada general y, debajo, cada área una vez (1.8.6).
+        Si la portada volviera a un módulo de área, entrar al SGC abriría el menú de esa área."""
+        self.assertEqual(frappe.db.get_value("Workspace", escritorio.INICIO, "module"), escritorio.INICIO)
+        destinos = [d for _e, tipo, d in escritorio.destinos(escritorio.menus()[escritorio.INICIO])
+                    if tipo == "Workspace"]
+        self.assertEqual(destinos[0], escritorio.INICIO)
+        self.assertEqual(sorted(destinos[1:]), sorted(set(escritorio.areas()) - {escritorio.INICIO}))
 
     def test_ninguna_pantalla_esta_en_dos_menus(self):
         """Una pantalla vive en UN área (su miga). Dos accesos dentro del mismo menú, por ejemplo una

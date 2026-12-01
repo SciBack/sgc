@@ -24,8 +24,9 @@ En este sistema **el código de un documento es su identidad**. Un proceso cuyo 
 `S04.04` se llama literalmente `S04.04` por dentro, y todo lo que lo referencia apunta a ese
 código. No hay un identificador oculto detrás.
 
-**Cómo entrar:** arriba a la izquierda, pulse el nombre del área en la que está (el que lleva
-la flecha ⌄) → **Módulos** → **Configuración**.
+**Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Configuración**.
+Desde otra área: **Inicio** (primera entrada de su menú), o arriba a la izquierda el nombre del
+área (el que lleva la flecha ⌄) → **Módulos** → **Configuración**.
 
 ![Menú «Módulos» con Configuración resaltado](captura:navegacion-configuracion)
 
