@@ -8,6 +8,16 @@ frappe.query_reports["Avance de Autoevaluaciones"] = {
 		{ fieldname: "sede", label: __("Sede"), fieldtype: "Link", options: "Unidad Organica" },
 		{ fieldname: "programa_sede", label: __("Programa y sede"), fieldtype: "Link", options: "Programa Sede" },
 		{
+			fieldname: "estandar",
+			label: __("Estándar"),
+			fieldtype: "Link",
+			options: "Elemento Marco",
+			get_query() {
+				const marco = frappe.query_report.get_filter_value("marco_normativo");
+				return { filters: { tipo: "Estandar", ...(marco ? { marco_normativo: marco } : {}) } };
+			},
+		},
+		{
 			fieldname: "estado",
 			label: __("Estado"),
 			fieldtype: "Select",

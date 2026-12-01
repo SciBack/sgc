@@ -254,6 +254,43 @@ class IntegrationTestValoracionCriterio(IntegrationTestCase):
 		self.assertEqual(por_estandar[e2], "Sin empezar")
 		self.assertEqual(resumen[0]["datatype"], "Percent")
 
+	def test_los_tableros_colorean_por_estado_y_filtran_por_estandar(self):
+		"""1.8.7: barras horizontales coloreadas por estado con la línea del umbral; el ranking deja fuera
+		las planificadas, filtra por estándar y dice qué estándar frena a cada programa; en el resumen,
+		color solo donde hay algo."""
+		from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones import avance_de_autoevaluaciones
+		from sgc.sgc_acreditacion.report.avance_por_estandar import avance_por_estandar
+
+		marco = factories.crear_marco_prueba(n_estandares=2, n_criterios=1, prefijo="TESTVE8")
+		e1, e2 = marco["estandares"]
+		ae = factories.crear_autoevaluacion(marco, prefijo="TESTVE8")
+		frappe.db.set_value("Autoevaluacion", ae.name, "estado", "En curso")
+		factories.valorar_criterio(ae, marco["criterios"][e1][0], cumple="Cumple")
+		factories.valorar_criterio(ae, marco["criterios"][e2][0], cumple="No cumple")
+		planificada = factories.crear_autoevaluacion(marco, prefijo="TESTVE8")
+
+		_c, filas, _m, grafico, resumen = avance_por_estandar.execute({"autoevaluacion": ae.name})
+		self.assertEqual(grafico["barOptions"], {"horizontal": 1, "stacked": 1, "spaceRatio": 0.3})
+		self.assertEqual(grafico["colors"], ["green", "orange", "red"])
+		self.assertEqual(grafico["data"]["yMarkers"][0]["value"], 75.0)
+		logrado, en_proceso, no_logrado = (d["values"] for d in grafico["data"]["datasets"])
+		self.assertEqual((logrado, en_proceso, no_logrado), ([100.0, 0], [0, 0], [0, 0.0]))
+		por_etiqueta = {r["label"]: r for r in resumen}
+		self.assertNotIn("Le falta para la evaluación externa (75 %)", por_etiqueta)
+		self.assertEqual(por_etiqueta["Criterios logrados"]["indicator"], "Green")
+		self.assertEqual(por_etiqueta["No logrados"]["indicator"], "Red")
+		self.assertIsNone(por_etiqueta["En proceso"]["indicator"])  # 0: sin color
+
+		_c, filas, _m, grafico, _r = avance_de_autoevaluaciones.execute({"marco_normativo": marco["marco"]})
+		por_ae = {f["autoevaluacion"]: f for f in filas}
+		self.assertEqual(por_ae[ae.name]["mas_bajo"], "E2 · 0 %")
+		self.assertIsNone(por_ae[planificada.name]["mas_bajo"])
+		self.assertEqual(len(grafico["data"]["labels"]), 1)  # la planificada no entra en el gráfico
+
+		_c, filas, *_ = avance_de_autoevaluaciones.execute({"marco_normativo": marco["marco"], "estandar": e1})
+		fila = next(f for f in filas if f["autoevaluacion"] == ae.name)
+		self.assertEqual((fila["avance"], fila["logrados"], fila["no_logrados"]), (100.0, 1, 0))
+
 	def test_la_lista_de_valoraciones_dice_de_que_autoevaluacion_son(self):
 		"""Las valoraciones se abren desde su autoevaluación y no están en el menú: la lista
 		tiene que mostrar a cuál pertenecen, con enlace de vuelta (Frappe 16.60 no pinta esa
