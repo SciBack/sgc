@@ -47,6 +47,46 @@ incluido. Se arregló en la 1.7.14 subiendo la fecha.
 Si algo no se puede hacer con lo nativo, se discute antes y se anota abajo como deuda con su
 motivo. Lo que no está en la lista no entra.
 
+## La capa de presentación (desde el 1-dic-2026)
+
+**Dos capas, dos reglas.** Lo de arriba vale para el **núcleo**: pantallas, flujos, permisos,
+avisos, menús y portadas del Desk. Eso sigue siendo 100 % nativo y se actualiza con un `migrate`.
+Para **mostrar y gestionar los datos y los documentos** (tableros, evidencias, el inicio de cada
+persona) se permite una **capa de presentación propia**, mejor que lo que da el Desk, siempre que
+no frene las actualizaciones de Frappe, que tienen que seguir siendo rápidas y directas (decisión
+de Alberto, 1-dic-2026).
+
+**Por qué con reglas.** La SPA Vue que se retiró en agosto de 2026 fracasó porque rehacía lo que
+el Desk ya resuelve: los botones del flujo, el modo de solo lectura, los permisos y las etiquetas
+de los enlaces. Cada flujo nuevo destapaba otro hueco. Estas cuatro reglas evitan repetirlo:
+
+1. **Solo habla con el núcleo por la API.** Lee y escribe con la API REST de Frappe
+   (`/api/resource`, `/api/v2`) y con métodos propios en `sgc/api/v<n>/`. Esos métodos llevan
+   versión en la ruta (`sgc.api.v1.…`) y cada uno tiene su prueba de contrato. Nada de leer la
+   base de datos por otro camino.
+2. **No rehace flujos ni permisos.** Un cambio de estado se hace con el flujo de Frappe
+   (`frappe.model.workflow.apply_workflow`), y las acciones posibles se piden al servidor
+   (`get_transitions`), no se deducen en el navegador. Los métodos de `sgc/api/` corren con los
+   permisos de quien llama: sin `ignore_permissions` y sin escribir `workflow_state` a mano. Si la
+   capa enseña algo que la persona no puede ver, el fallo es del servidor, que es quien decide.
+3. **No toca el Desk.** Vive en su propia ruta (`/sgc/`, una página `www` con `website_route_rules`)
+   y no carga nada dentro del Desk: ni JS ni CSS globales, ni bloques en las portadas.
+4. **El Desk funciona sin ella.** Entrar al SGC sigue llevando al Desk (`/desk/sgc`). Si la capa
+   falla o se retira, nadie pierde acceso a nada: todo lo que hace la capa se puede hacer en el Desk.
+
+**Cómo se construye.**
+- **Dónde:** el código fuente va en `presentacion/`, en la raíz del repo. No se llama `frontend/`,
+  que era la SPA retirada, ni `capa`, que en el SGC es el flujo de acciones correctivas
+  (`sgc/capa.py`).
+- **Con qué:** Vue + Vite + Nuxt UI, con los tokens `--color-*` y los iconos `reicon-vue` del
+  design system de SciBack (`sciback-design-system/canonico/`, con sus verificadores
+  `verificar-stack.mjs` y `verificar-iconos.mjs`). No `frappe-ui`: trae su propia estética.
+- **Cómo se publica:** se compila dentro de la imagen del SGC, como Helpdesk, CRM y LMS. Misma
+  sesión que el Desk (y el mismo inicio con la cuenta institucional), una sola imagen y el mismo
+  `actualizar.sh`. Si la compilación falla, falla el CI, no producción.
+- **Lo público, sin cuenta,** no va aquí: va en su propio contenedor, como el portal de procesos
+  (`sgc-portal`).
+
 ## Deuda conocida (se reduce, no crece)
 
 | Qué | Por qué existe |
@@ -65,5 +105,13 @@ motivo. Lo que no está en la lista no entra.
   Print Format, Role, Custom DocPerm, Number Card, Dashboard Chart, Sidebar, Custom Field,
   Property Setter o List Filter;
 - una portada usa un bloque que no es nativo.
+- la entrada del SGC deja de ser el Desk, o una ruta web propia no es la de la capa (`/sgc/`);
+- un método de `sgc/api/` no lleva versión en su ruta, admite invitados, salta permisos, escribe
+  `workflow_state` o no tiene prueba de contrato;
+- el código de `presentacion/` llama a un método de Frappe que no está en la lista permitida,
+  escribe `workflow_state` o depende de `frappe-ui`.
+
+Las reglas de la capa ya están en la prueba aunque la capa todavía no exista: así muerde desde el
+primer fichero.
 
 Ampliar la deuda exige cambiar esa prueba y este documento en el mismo PR, con el motivo.

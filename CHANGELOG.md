@@ -9,6 +9,16 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+### Política
+- **Reglas de la capa de presentación** en `docs/desarrollo/nativo-frappe.md`. El núcleo sigue siendo nativo. Una capa
+  propia para mostrar y gestionar datos y documentos se permite con cuatro condiciones:
+  1. Solo usa la API: REST y `sgc.api.v<n>`, cada método con su prueba de contrato.
+  2. No rehace flujos ni permisos: los cambios de estado van por `apply_workflow`.
+  3. Vive en su propia ruta (`/sgc/`) sin tocar el Desk.
+  4. El Desk funciona sin ella.
+
+  `tests/test_politica_nativa.py` ya las vigila, aunque la capa aún no existe. No cambia nada para quien usa el SGC.
+
 ## [1.8.6] - 2026-12-01
 
 **Requiere migrar:** sí (módulo nuevo «SGC» y la portada general cambia de módulo). Sin cambios de datos.
