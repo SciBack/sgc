@@ -9,6 +9,14 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.9.1] - 2026-12-02
+
+**Requiere migrar:** no. Solo la imagen (cambia la capa de presentación).
+
+### Cambiado
+- **El tablero de acreditación se ve siempre en tema claro**, como el Desk del SGC. Antes seguía el modo
+  oscuro del sistema y, en un equipo con modo oscuro, salía en negro aunque el SGC se viera en claro.
+
 ## [1.9.0] - 2026-12-01
 
 **Requiere migrar:** sí (la portada de Acreditación gana un atajo). Sin cambios de datos.

@@ -29,7 +29,7 @@ function datosDemo(): Plugin {
 
 export default defineConfig(({ mode }) => ({
 	base: mode === "demo" ? "/" : "/assets/sgc/presentacion/",
-	plugins: [vue(), ui({ ui: configuracionUi }), ...(mode === "demo" ? [datosDemo()] : [])],
+	plugins: [vue(), ui({ ui: configuracionUi, colorMode: false }), ...(mode === "demo" ? [datosDemo()] : [])],
 	build: { outDir: SALIDA, emptyOutDir: true, manifest: true },
 	server: { port: 5178 },
 }))

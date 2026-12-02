@@ -4,10 +4,6 @@ import App from "./App.vue"
 import { router } from "./rutas"
 import "./estilos/main.css"
 
-// Modo noche según el sistema (los tokens SciBack lo leen de la clase `.dark`).
-const oscuro = window.matchMedia("(prefers-color-scheme: dark)")
-const aplicarTema = () => document.documentElement.classList.toggle("dark", oscuro.matches)
-aplicarTema()
-oscuro.addEventListener("change", aplicarTema)
-
+// Siempre en tema claro, como el Desk del SGC (decisión de Alberto, 2-dic-2026): no sigue el modo
+// oscuro del sistema. El modo de color de Nuxt UI está apagado en vite.config.ts (`colorMode: false`).
 createApp(App).use(router).use(ui).mount("#app")
