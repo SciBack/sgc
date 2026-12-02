@@ -2,6 +2,7 @@
 // umbrales y estados los decide el servidor (política: docs/desarrollo/nativo-frappe.md).
 
 export type Valoracion = "Logrado" | "En proceso" | "No logrado" | "Sin empezar"
+export type Juicio = "Logrado" | "En proceso" | "No logrado" | "No aplica" | "Sin valorar"
 
 export interface Programa {
 	autoevaluacion: string
@@ -22,6 +23,19 @@ export interface Programa {
 	no_logrados: number
 	pendientes: number
 	por_estandar: AvanceEstandar[]
+	por_criterio: Record<string, Juicio>
+}
+
+export interface Criterio {
+	criterio: string
+	codigo: string
+	estandar: string
+	estandar_codigo: string
+	denominacion: string
+	logrados: number
+	en_proceso: number
+	no_logrados: number
+	pendientes: number
 }
 
 export interface AvanceEstandar {
@@ -66,6 +80,7 @@ export interface Tablero {
 	}
 	programas: Programa[]
 	estandares: PromedioEstandar[]
+	criterios: Criterio[]
 	filtros: { sedes: Opcion[]; facultades: Opcion[]; estandares: Opcion[] }
 }
 

@@ -79,7 +79,8 @@ def filas(filters):
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
 			"pendientes": c["pendientes"], "lista": avance >= umbral,
 			"mas_bajo": min(por_estandar, key=lambda e: e["avance"]) if por_estandar else None,
-			"por_estandar": por_estandar, "fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
+			"por_estandar": por_estandar, "juicios": de_la_ae if iniciada else {},
+			"fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
 		})
 	data.sort(key=lambda f: -f["avance"])
 	return data

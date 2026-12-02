@@ -74,10 +74,14 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
     cuántas ya pueden pedir la evaluación externa.
   - Un **velocímetro** con el avance (rojo, ámbar, verde) y cuántos puntos faltan para la evaluación
     externa.
-  - El **avance por estándar**, el **avance por programa** (de mayor a menor) y la **valoración de los
-    criterios** (logrados, en proceso, no logrados, sin valorar).
+  - La **valoración diagnóstica de criterios**: cuántos están logrados, en proceso, no logrados y, aparte,
+    sin valorar (aún nadie los ha revisado).
+  - El **avance por programa** (de mayor a menor) y el **avance del estándar**, de mayor a menor con su
+    semáforo.
+  - La tabla de **criterios** (E1-C1…) con cuántos programas tienen cada uno en cada estado; con un programa
+    elegido, cómo está cada criterio en él.
   - Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.
-  - Filtros por sede, facultad y estándar. **Al pulsar un programa** el velocímetro y los gráficos se
+  - Filtros por sede, facultad, estándar y programa de estudio. **Al pulsar un programa** el velocímetro y los gráficos se
     enfocan en él; **al pulsar un estándar** se filtra por él; **al pulsar una celda** del mapa se abre esa
     autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
     autoevaluación en el SGC.

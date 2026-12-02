@@ -9,13 +9,25 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
-## [1.10.1] - 2026-12-02
+## [1.11.0] - 2026-12-02
 
 **Requiere migrar:** no. Solo la imagen.
 
+### Añadido
+- El tablero de acreditación completa las piezas del Power BI de la dirección de calidad:
+  - **Valoración diagnóstica de criterios** en barras, con sus contadores (logrados, en proceso, no logrados
+    y, aparte, sin valorar). Sustituye a la dona.
+  - **Avance del estándar** de mayor a menor con su semáforo (✓ logrado, ⚠ en proceso, ✗ no logrado); al pulsar
+    uno se filtra por él.
+  - **Tabla de criterios** (E1-C1…) con su nombre y cuántos programas tienen cada uno logrado, en proceso, no
+    logrado o sin valorar; con un programa elegido, la valoración de cada criterio en él.
+  - Filtro **Programa de estudio** en un desplegable (además de pulsar su barra).
+- `sgc.api.v1.acreditacion.tablero` añade `criterios` (del modelo, con su conteo) y `por_criterio` en cada
+  programa. Probado en el contrato.
+
 ### Corregido
-- El tablero de acreditación concuerda en número: «de la autoevaluación en curso», «1 planificada», «del
-  programa en curso» cuando hay una sola (antes decía «de las 1 autoevaluaciones en curso»).
+- Concordancia de número: «promedio de la autoevaluación en curso», «1 planificada», «del programa en curso»
+  cuando hay una sola (antes decía «de las 1 autoevaluaciones en curso»).
 
 ## [1.10.0] - 2026-12-02
 
