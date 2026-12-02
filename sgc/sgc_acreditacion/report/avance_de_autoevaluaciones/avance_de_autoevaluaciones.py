@@ -7,8 +7,10 @@ autoevaluación (programa y sede), su % de avance, sus criterios logrados / en p
 alcanzó el umbral para pedir la evaluación externa (`sgc_umbral_evaluacion_externa`, 75 % por defecto).
 
 El avance es el de la autoevaluación (`scoring._calcular_avance_pct`): con evidencias esperadas, el promedio
-del % de sus evidencias; sin ellas, los criterios con juicio. Cada usuario ve las autoevaluaciones que puede
-leer (p. ej., un responsable de sede, solo las de su sede).
+del % de sus evidencias; sin ellas, los criterios con juicio. Con el filtro «Estándar», el avance y los
+criterios son los de ese estándar. La columna «Estándar más bajo» dice cuál frena a cada programa: el CONEAU
+acredita solo si todos los estándares están logrados, así que un buen promedio no basta. Cada usuario ve las
+autoevaluaciones que puede leer (p. ej., un responsable de sede, solo las de su sede).
 """
 
 from collections import Counter
@@ -17,8 +19,11 @@ import frappe
 from frappe import _
 
 from sgc import scoring
-
-ESTADO_CRITERIO = {"Cumple": "logrados", "Cumple parcial": "en_proceso", "No cumple": "no_logrados", "No aplica": "no_aplica"}
+from sgc.sgc_acreditacion.report.avance_por_estandar.avance_por_estandar import (
+	JUICIO,
+	avance_de_estandar,
+	grafico_por_estado,
+)
 
 
 def execute(filters=None):
@@ -40,16 +45,24 @@ def execute(filters=None):
 
 	umbral = scoring.umbrales()["evaluacion_externa"]
 	juicios = _juicios({a.name for a in aes})
+	estandares = _estandares({a.marco_normativo for a in aes})
 	data = []
 	for a in aes:
 		p = programas.get(a.programa_sede, {})
-		c = juicios.get(a.name, Counter())
-		avance = scoring._calcular_avance_pct(a.name) if a.estado != "Planificada" else 0.0
+		de_la_ae = juicios.get(a.name, {})
+		iniciada = a.estado != "Planificada"
+		if filters.estandar:
+			avance, c, _criterios = avance_de_estandar(a.name, filters.estandar, de_la_ae)
+			avance = avance if iniciada else 0.0
+		else:
+			c = Counter(JUICIO.get(cumple or "", "pendientes") for cumple in de_la_ae.values())
+			avance = scoring._calcular_avance_pct(a.name) if iniciada else 0.0
 		data.append({
 			"autoevaluacion": a.name, "programa": p.get("nombre") or a.programa_sede or a.name, "sede": p.get("sede"),
 			"facultad": p.get("facultad"), "estado": a.estado, "avance": avance,
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
 			"pendientes": c["pendientes"], "evaluacion_externa": _("Sí") if avance >= umbral else _("No"),
+			"mas_bajo": _mas_bajo(a.name, estandares.get(a.marco_normativo, []), de_la_ae) if iniciada else None,
 			"fecha_cierre": a.fecha_cierre,
 		})
 	data.sort(key=lambda f: -f["avance"])
@@ -62,11 +75,12 @@ COLUMNAS = [
 	{"fieldname": "sede", "label": _("Sede"), "fieldtype": "Link", "options": "Unidad Organica", "width": 130},
 	{"fieldname": "estado", "label": _("Estado"), "fieldtype": "Data", "width": 100},
 	{"fieldname": "avance", "label": _("Avance (%)"), "fieldtype": "Percent", "width": 110},
-	{"fieldname": "logrados", "label": _("Criterios logrados"), "fieldtype": "Int", "width": 90},
-	{"fieldname": "en_proceso", "label": _("En proceso"), "fieldtype": "Int", "width": 90},
-	{"fieldname": "no_logrados", "label": _("No logrados"), "fieldtype": "Int", "width": 90},
-	{"fieldname": "pendientes", "label": _("Pendientes"), "fieldtype": "Int", "width": 90},
-	{"fieldname": "evaluacion_externa", "label": _("Lista para evaluación externa"), "fieldtype": "Data", "width": 120},
+	{"fieldname": "evaluacion_externa", "label": _("¿Lista?"), "fieldtype": "Data", "width": 85},
+	{"fieldname": "mas_bajo", "label": _("Estándar más bajo"), "fieldtype": "Data", "width": 150},
+	{"fieldname": "logrados", "label": _("Logrados"), "fieldtype": "Int", "width": 95},
+	{"fieldname": "en_proceso", "label": _("En proceso"), "fieldtype": "Int", "width": 100},
+	{"fieldname": "no_logrados", "label": _("No logrados"), "fieldtype": "Int", "width": 105},
+	{"fieldname": "pendientes", "label": _("Pendientes"), "fieldtype": "Int", "width": 100},
 	{"fieldname": "fecha_cierre", "label": _("Cierre previsto"), "fieldtype": "Date", "width": 110},
 	{"fieldname": "facultad", "label": _("Facultad"), "fieldtype": "Link", "options": "Unidad Organica", "width": 160},
 ]
@@ -85,25 +99,41 @@ def _programas(nombres):
 
 
 def _juicios(autoevaluaciones):
-	"""{autoevaluación: Counter(logrados, en_proceso, no_logrados, no_aplica, pendientes)} de sus criterios."""
+	"""{autoevaluación: {criterio: cumple}} de sus valoraciones."""
 	if not autoevaluaciones:
 		return {}
 	salida = {}
 	for v in frappe.get_all("Valoracion Criterio", filters={"autoevaluacion": ["in", list(autoevaluaciones)]},
-							fields=["autoevaluacion", "cumple"], limit=0):
-		salida.setdefault(v.autoevaluacion, Counter())[ESTADO_CRITERIO.get(v.cumple or "", "pendientes")] += 1
+							fields=["autoevaluacion", "criterio", "cumple"], limit=0):
+		salida.setdefault(v.autoevaluacion, {})[v.criterio] = v.cumple
 	return salida
 
 
-def _grafico(data, umbral):
-	if not data:
+def _estandares(marcos):
+	"""{marco: [(elemento, código corto)]} de los estándares de cada modelo."""
+	salida = {}
+	for e in frappe.get_all("Elemento Marco", filters={"marco_normativo": ["in", list(marcos)], "tipo": "Estandar"},
+							fields=["name", "codigo", "marco_normativo"], order_by="lft asc", limit=0):
+		salida.setdefault(e.marco_normativo, []).append((e.name, (e.codigo or e.name).rsplit("-", 1)[-1]))
+	return salida
+
+
+def _mas_bajo(autoevaluacion, estandares, juicios):
+	"""«E6 · 20 %»: el estándar con menos avance, que es el que decide si el programa se acredita."""
+	if not estandares:
 		return None
-	return {
-		"data": {"labels": [f"{f['programa'][:22]} · {(f['sede'] or '').replace('SEDE-', '')[:10]}" for f in data],
-				 "datasets": [{"name": _("Avance (%)"), "values": [f["avance"] for f in data]}],
-				 "yMarkers": [{"label": _("Evaluación externa ({0} %)").format(int(umbral)), "value": umbral}]},
-		"type": "bar", "colors": ["#2b6cb0"], "axisOptions": {"xIsSeries": 1}, "barOptions": {"spaceRatio": 0.4},
-	}
+	avances = [(avance_de_estandar(autoevaluacion, nombre, juicios)[0], corto) for nombre, corto in estandares]
+	avance, corto = min(avances, key=lambda x: x[0])
+	return f"{corto} · {avance:.0f} %"
+
+
+def _grafico(data, umbral):
+	"""Solo las iniciadas: las planificadas están en 0 y llenarían el gráfico de barras vacías."""
+	iniciadas = [f for f in data if f["estado"] != "Planificada"]
+	if not iniciadas:
+		return None
+	etiquetas = [f"{f['programa']} · {(f['sede'] or '').replace('SEDE-', '').title()}" for f in iniciadas]
+	return grafico_por_estado(etiquetas, [f["avance"] for f in iniciadas], umbral)
 
 
 def _resumen(data, umbral):

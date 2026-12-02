@@ -9,6 +9,22 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.8.7] - 2026-12-01
+
+**Requiere migrar:** no. Solo la imagen (cambian dos informes).
+
+### Cambiado
+- **Los gráficos de los tableros de acreditación se leen por estado.** «Avance de autoevaluaciones» y «Avance
+  por estándar» pasan a barras horizontales, cada una con el color de su estado (verde logrado, naranja en
+  proceso, rojo no logrado), con la línea de la evaluación externa y el nombre completo del programa o del
+  estándar. El ranking deja fuera del gráfico las autoevaluaciones planificadas (salían todas en 0).
+- **Ranking: filtro «Estándar» y columna «Estándar más bajo».** El SINEACE acredita solo si todos los
+  estándares están logrados: el más bajo dice cuál frena a cada programa aunque el promedio sea bueno.
+- **Cifras del resumen con color solo cuando hay algo** («No logrados 0» ya no sale en rojo). «En proceso» va
+  en azul: Frappe no pinta en naranja las cifras de un informe. Sale «Le falta para la evaluación externa»:
+  se lee en la línea del gráfico.
+- Encabezados de las tablas que ya no se cortan.
+
 ### Política
 - **Reglas de la capa de presentación** en `docs/desarrollo/nativo-frappe.md`. El núcleo sigue siendo nativo. Una capa
   propia para mostrar y gestionar datos y documentos se permite con cuatro condiciones:

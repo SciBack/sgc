@@ -57,11 +57,16 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
 ## Ver el avance: los tableros
 
 - **Avance de autoevaluaciones** (menú del área): todas las autoevaluaciones que usted puede ver, de mayor a
-  menor avance, con sus criterios logrados, en proceso y no logrados, y si ya alcanzan el umbral para pedir la
-  **evaluación externa** (75 % por defecto). Filtros por modelo, facultad, sede, programa y estado.
+  menor avance, con sus criterios logrados, en proceso y no logrados, si ya alcanzan el umbral para pedir la
+  **evaluación externa** (75 % por defecto) y su **estándar más bajo**. El promedio no basta: el SINEACE
+  acredita solo si todos los estándares están logrados, y el más bajo dice cuál frena al programa. El gráfico
+  muestra las autoevaluaciones iniciadas, cada barra con el color de su estado (verde logrado, naranja en
+  proceso, rojo no logrado) y la línea del umbral. Filtros por modelo, facultad, sede, programa, estado y
+  **estándar**: con un estándar elegido, el avance y los criterios son los de ese estándar.
 - **Avance por estándar** (botón en la autoevaluación, cuando ya está iniciada): el % de cada estándar con su
-  semáforo, sus criterios por estado, el nivel propuesto y el confirmado, y cuántos puntos le faltan para la
-  evaluación externa.
+  semáforo, sus criterios por estado, el nivel propuesto y el confirmado. En el gráfico, cada estándar con el
+  color de su estado frente a la línea de la evaluación externa: lo que le falta a cada uno se ve en la
+  distancia a esa línea.
 
 ## Paso 2 — El motor propone el nivel del estándar
 
