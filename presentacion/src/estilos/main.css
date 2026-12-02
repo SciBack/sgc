@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/archivo";
+@import "./sciback-core.css";
+@import "./marca.css";
+
+/* Adaptador Nuxt UI → tokens SciBack (como-consumir.md §1): una sola paleta. */
+:root {
+	--ui-primary: var(--color-accion);
+	--ui-success: var(--color-exito);
+	--ui-info: var(--color-info);
+	--ui-warning: var(--color-aviso);
+	--ui-error: var(--color-peligro);
+	--ui-text-dimmed: var(--color-tinta-tenue);
+	--ui-text-muted: var(--color-tinta-tenue);
+	--ui-text-toned: var(--color-tinta-suave);
+	--ui-text: var(--color-tinta-suave);
+	--ui-text-highlighted: var(--color-tinta);
+	--ui-bg: var(--color-fondo);
+	--ui-bg-muted: var(--color-superficie-2);
+	--ui-bg-elevated: var(--color-superficie);
+	--ui-bg-accented: var(--color-superficie-3);
+	--ui-border-muted: var(--color-borde);
+	--ui-border: var(--color-borde);
+	--ui-border-accented: var(--color-borde-fuerte);
+	--ui-radius: var(--radius-control);
+	--ui-container: var(--container-content);
+}
+
+@layer base {
+	html { background: var(--color-fondo); }
+	body { margin: 0; min-width: 320px; background: var(--color-fondo); color: var(--color-tinta); font-family: var(--font-sans); }
+	:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-foco) 42%, transparent); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -2,6 +2,18 @@
 # default ni un tag hardcodeado. Se limpian la app y su enlace de assets para no heredar
 # archivos eliminados.
 ARG BASE_IMAGE
+
+# Capa de presentación (presentacion/, Vue + Vite + Nuxt UI): se compila aparte con Node y solo su
+# resultado entra en la app (sgc/public/presentacion). Política: docs/desarrollo/nativo-frappe.md.
+# Si no compila o no pasa los verificadores del design system, la imagen no se construye.
+FROM node:24.16.0-bookworm-slim AS presentacion
+WORKDIR /src/presentacion
+COPY presentacion/package.json presentacion/pnpm-lock.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile
+COPY presentacion/ ./
+RUN mkdir -p /src/sgc/public && pnpm build && pnpm verify:design \
+    && test -f /src/sgc/public/presentacion/.vite/manifest.json
+
 FROM ${BASE_IMAGE}
 USER root
 # Debian bookworm trae pg_dump 15: no puede respaldar el servidor PostgreSQL 16.
@@ -48,6 +60,7 @@ RUN set -eu; \
 
 RUN rm -rf /home/frappe/frappe-bench/apps/sgc /home/frappe/frappe-bench/assets/sgc
 COPY --chown=frappe:frappe . /home/frappe/frappe-bench/apps/sgc
+COPY --from=presentacion --chown=frappe:frappe /src/sgc/public/presentacion /home/frappe/frappe-bench/apps/sgc/sgc/public/presentacion
 USER frappe
 RUN cd /home/frappe/frappe-bench && ln -s ../apps/sgc/sgc/public assets/sgc && bench build --app sgc
 

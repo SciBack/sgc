@@ -5,6 +5,9 @@
 
 frontend/node_modules
 frontend/dist
+presentacion/node_modules
+# la capa la compila la propia imagen (etapa «presentacion» del Dockerfile.overlay)
+sgc/public/presentacion
 docs-site/node_modules
 docs-site/dist
 docs-site/.astro

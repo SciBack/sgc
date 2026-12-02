@@ -1,0 +1,97 @@
+// Cliente de la API de la capa (sgc.api.v1). Solo lectura por GET con la sesión del Desk: los permisos,
+// umbrales y estados los decide el servidor (política: docs/desarrollo/nativo-frappe.md).
+
+export type Valoracion = "Logrado" | "En proceso" | "No logrado" | "Sin empezar"
+
+export interface Programa {
+	autoevaluacion: string
+	titulo: string
+	programa: string
+	sede: string | null
+	sede_nombre: string | null
+	estado: string
+	iniciada: boolean
+	avance: number
+	valoracion: Valoracion
+	lista: boolean
+	mas_bajo: { codigo: string; avance: number; valoracion: Valoracion } | null
+	logrados: number
+	en_proceso: number
+	no_logrados: number
+	pendientes: number
+}
+
+export interface Opcion {
+	value: string
+	label: string
+}
+
+export interface Tablero {
+	umbral: number
+	resumen: { autoevaluaciones: number; iniciadas: number; promedio: number; listas: number }
+	programas: Programa[]
+	filtros: { sedes: Opcion[]; estandares: Opcion[] }
+}
+
+export interface Estandar {
+	estandar: string
+	codigo: string
+	denominacion: string
+	avance: number
+	valoracion: Valoracion
+	criterios: number
+	logrados: number
+	en_proceso: number
+	no_logrados: number
+	pendientes: number
+	nivel_propuesto: string | null
+	nivel: string | null
+}
+
+export interface Detalle {
+	autoevaluacion: string
+	titulo: string
+	estado: string
+	programa_sede: string | null
+	avance: number
+	valoracion: Valoracion
+	umbral: number
+	estandares: Estandar[]
+}
+
+export class ErrorApi extends Error {
+	constructor(
+		message: string,
+		readonly estado: number,
+	) {
+		super(message)
+	}
+}
+
+async function leer<T>(metodo: string, parametros: Record<string, string | undefined> = {}): Promise<T> {
+	const consulta = new URLSearchParams()
+	for (const [clave, valor] of Object.entries(parametros)) if (valor) consulta.set(clave, valor)
+	const respuesta = await fetch(`/api/method/sgc.api.v1.${metodo}?${consulta}`, {
+		headers: { Accept: "application/json" },
+		credentials: "same-origin",
+	})
+	if (respuesta.status === 401 || respuesta.status === 403) {
+		throw new ErrorApi("No tiene permiso para ver esta información.", respuesta.status)
+	}
+	if (!respuesta.ok) throw new ErrorApi("El servidor no respondió como se esperaba.", respuesta.status)
+	return ((await respuesta.json()) as { message: T }).message
+}
+
+export const api = {
+	tablero: (filtros: { sede?: string; estandar?: string } = {}) =>
+		leer<Tablero>("acreditacion.tablero", filtros),
+	detalle: (autoevaluacion: string) => leer<Detalle>("acreditacion.detalle", { autoevaluacion }),
+}
+
+// Enlaces al Desk: todo lo que hace la capa también se hace allí (regla 4 de la política).
+export const enDesk = {
+	inicio: "/desk/sgc",
+	autoevaluacion: (nombre: string) => `/desk/autoevaluacion/${encodeURIComponent(nombre)}`,
+	informePorEstandar: (nombre: string) =>
+		`/desk/query-report/Avance por Estandar?autoevaluacion=${encodeURIComponent(nombre)}`,
+}

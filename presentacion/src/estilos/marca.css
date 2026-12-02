@@ -1,0 +1,41 @@
+/* SciBack — capa de marca de la propia casa.
+   Solo marca. Los neutros, estados y dataviz viven en canonico/tokens.css.
+
+   Existe porque `canonico/tokens.css` define `--color-accion: var(--color-marca-primaria-600)`
+   y sin una capa institucional esa variable no resuelve a nada. Los escaparates de
+   producto (rims.sciback.com, demos) no son de ninguna universidad: son de SciBack, y
+   necesitan una marca igual que UPeU o UNIQ.
+
+   NO ES UNA RAMPA COMPLETA, y es a propósito. Los cuatro valores de abajo son los que
+   YA están en producción en el RIMS con su contraste medido y anotado
+   (`frontend/src/styles/sciback-app.css` y `portada.css`, medidos el 21-jul-2026).
+   Los pasos 50–400 y 900 se dejan sin definir en vez de interpolarlos: un hex inventado
+   pasa desapercibido hasta que alguien lo usa de fondo con texto encima. Cuando haga
+   falta un paso, se mide y se añade con su medición al lado. */
+@theme static {
+  /* Anclaje: el 600 es «la acción», que es lo que canonico consume. El naranja oficial
+     de SciBack es exactamente ese, no un paso vecino. */
+  --color-marca-primaria-500: #ff9f33; /* anillo de foco (--sb-focus en el RIMS) */
+  --color-marca-primaria-600: #ff8800; /* naranja oficial SciBack — botón en reposo */
+  --color-marca-primaria-700: #d46600; /* hover del botón */
+  --color-marca-primaria-800: #c2410c; /* 5.18:1 sobre blanco — el único que sirve para TEXTO */
+  --color-marca-texto: var(--color-marca-primaria-800); /* 5.18:1 sobre #fff */
+
+  /* Sobre el naranja va tinta oscura, nunca blanco: #ffffff sobre #ff8800 da 2.39:1.
+     Medido, no supuesto. */
+  --color-sobre-marca-primaria: #18181b;
+}
+
+/* El naranja que sirve para TEXTO cambia con el modo, y la capa canónica no lo puede
+   resolver: `--color-accion-texto` apunta a `--color-marca-texto`, y el 800 de SciBack
+   (#c2410c) el contraste sobre el fondo de noche es 3.55:1 — no llega a 4.5:1. Sobre
+   negro el que pasa es el naranja de marca a secas: 7.67:1 contra #141419, medido, y
+   coincide con lo que el RIMS ya tenía anotado en portada.css («7.40-8.36:1 contra las
+   superficies oscuras»).
+
+   Toda institución con marca cálida se encuentra esto. Si al añadir una nueva no se
+   comprueba, el resultado es un enlace ilegible de noche que nadie reporta porque casi
+   nadie usa el modo noche. */
+.dark {
+  --color-marca-texto: var(--color-marca-primaria-600); /* 7.67:1 sobre #141419 */
+}

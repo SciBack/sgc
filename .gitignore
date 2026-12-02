@@ -13,3 +13,6 @@ docs-site/playwright-report/
 
 # macOS
 .DS_Store
+
+# Capa de presentación compilada (la compila la imagen; ver deploy/Dockerfile.overlay)
+sgc/public/presentacion/
