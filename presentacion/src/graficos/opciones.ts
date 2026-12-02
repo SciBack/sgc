@@ -116,32 +116,35 @@ const JUICIOS: [keyof Juicios, string, (c: Colores) => string][] = [
 	["pendientes", "Sin valorar", (c) => c.superficie3],
 ]
 
-/** Dona de la valoración de los criterios (logrados / en proceso / no logrados / sin valorar). */
-export function donaCriterios(j: Juicios, c: Colores): Opciones {
+/** Valoración diagnóstica de criterios: cuántos están logrados, en proceso, no logrados y sin valorar. */
+export function valoracionDiagnostica(j: Juicios, c: Colores): Opciones {
 	return {
 		...base(c),
-		tooltip: { ...(base(c).tooltip as object), trigger: "item", formatter: "{b}: <b>{c}</b> criterios ({d} %)" },
-		legend: {
-			bottom: 0,
-			icon: "circle",
-			itemWidth: 10,
-			itemHeight: 10,
-			textStyle: { color: c.tintaSuave, fontSize: 12 },
+		tooltip: { ...(base(c).tooltip as object), trigger: "item", formatter: "{b}: <b>{c}</b> criterios" },
+		grid: { left: 8, right: 8, top: 28, bottom: 8, containLabel: true },
+		xAxis: {
+			type: "category",
+			data: JUICIOS.map(([, nombre]) => nombre),
+			axisTick: { show: false },
+			axisLine: { lineStyle: { color: c.borde } },
+			axisLabel: { color: c.tinta, fontWeight: 700, fontSize: 12 },
+		},
+		yAxis: {
+			type: "value",
+			minInterval: 1,
+			axisLabel: { color: c.tintaTenue, fontSize: 11 },
+			splitLine: { lineStyle: { color: c.rejilla } },
 		},
 		series: [
 			{
-				type: "pie",
-				radius: ["52%", "78%"],
-				center: ["50%", "44%"],
-				avoidLabelOverlap: true,
-				padAngle: 1.5,
-				itemStyle: { borderRadius: 4, borderColor: c.superficie, borderWidth: 1 },
-				label: { show: false },
-				emphasis: { scale: true, scaleSize: 4 },
-				data: JUICIOS.map(([clave, nombre, color]) => ({
-					name: nombre,
+				type: "bar",
+				barMaxWidth: 72,
+				itemStyle: { borderRadius: [6, 6, 0, 0] },
+				label: { show: true, position: "top", color: c.tinta, fontWeight: 700, fontSize: 13 },
+				data: JUICIOS.map(([clave, , color]) => ({
 					value: j[clave],
-					itemStyle: { color: color(c) },
+					// «sin valorar» en gris medio: el gris de fondo no se vería sobre la superficie
+					itemStyle: { color: clave === "pendientes" ? c.tintaTenue : color(c) },
 				})),
 			},
 		],

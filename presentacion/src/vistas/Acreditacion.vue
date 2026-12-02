@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { Activity, ArrowDown2, ArrowRight2, Award, CloseCircle, Danger, Layer, Refresh, TaskSquare } from "reicon-vue"
+import { Activity, ArrowDown2, ArrowRight2, Award, CloseCircle, Danger, Layer, Refresh, TaskSquare, TickCircle } from "reicon-vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import { useRouter } from "vue-router"
-import { api, ErrorApi, type Programa, type Tablero } from "../api"
+import { api, ErrorApi, type Juicio, type Programa, type Tablero, type Valoracion } from "../api"
 import EstadoValoracion from "../componentes/EstadoValoracion.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
 import Grafico from "../graficos/Grafico.vue"
 import * as g from "../graficos/opciones"
+import { segun } from "../texto"
 
 const router = useRouter()
 const datos = ref<Tablero | null>(null)
@@ -96,12 +97,15 @@ const opciones = computed(() => {
 	if (!d || !c || !f) return null
 	return {
 		velocimetro: g.velocimetro(f.avance, f.valoracion, d.umbrales, c),
-		estandares: g.barrasPorEstandar(f.estandares, d.umbral, c, estandar.value),
 		ranking: g.rankingProgramas(iniciadas.value, d.umbral, c, seleccionado.value, compacto.value),
-		dona: g.donaCriterios(f.juicios, c),
+		diagnostico: g.valoracionDiagnostica(f.juicios, c),
 		calor: g.mapaDeCalor(iniciadas.value, d.umbrales, c, compacto.value),
 	}
 })
+// «promedio de los programas en curso», o «del programa en curso» cuando solo hay uno
+const delConjunto = computed(() =>
+	segun(iniciadas.value.length, "del programa en curso", "promedio de los programas en curso"),
+)
 const hayMapa = computed(() => iniciadas.value.some((p) => p.por_estandar.length))
 const altoFilas = (n: number) => `${Math.max(12, n * 2.75 + 3)}rem`
 
@@ -109,9 +113,43 @@ function elegirPrograma(indice: number) {
 	const p = porAvance.value[indice]
 	if (p) seleccionado.value = seleccionado.value === p.autoevaluacion ? undefined : p.autoevaluacion
 }
-function elegirEstandar(indice: number) {
-	const e = foco.value?.estandares[indice]
-	if (e) estandar.value = estandar.value === e.estandar ? undefined : e.estandar
+function elegirEstandar(nombre: string) {
+	estandar.value = estandar.value === nombre ? undefined : nombre
+}
+
+// El programa también se elige en un desplegable, como en el Power BI de la dirección de calidad.
+const opcionesPrograma = computed(() =>
+	porAvance.value.map((p) => ({ value: p.autoevaluacion, label: g.etiquetaPrograma(p) })),
+)
+
+// «Avance del estándar»: de mayor a menor, con su semáforo.
+const estandaresOrdenados = computed(() => [...(foco.value?.estandares ?? [])].sort((a, b) => b.avance - a.avance))
+const SEMAFORO = {
+	Logrado: { icono: TickCircle, color: "text-relleno-exito" },
+	"En proceso": { icono: Danger, color: "text-relleno-aviso" },
+	"No logrado": { icono: CloseCircle, color: "text-relleno-peligro" },
+	"Sin empezar": { icono: CloseCircle, color: "text-tinta-tenue" },
+} as const
+const RELLENO: Record<Valoracion, string> = {
+	Logrado: "bg-relleno-exito",
+	"En proceso": "bg-relleno-aviso",
+	"No logrado": "bg-relleno-peligro",
+	"Sin empezar": "bg-tinta-tenue",
+}
+
+// Tabla estándar-criterio: con un programa elegido, el juicio de cada criterio en él.
+const filasCriterio = computed(() =>
+	(datos.value?.criterios ?? []).map((c) => ({
+		...c,
+		juicio: programa.value ? (programa.value.por_criterio[c.criterio] ?? "Sin valorar") : undefined,
+	})),
+)
+const COLOR_JUICIO: Record<Juicio, string> = {
+	Logrado: "bg-relleno-exito",
+	"En proceso": "bg-relleno-aviso",
+	"No logrado": "bg-relleno-peligro",
+	"No aplica": "bg-borde-fuerte",
+	"Sin valorar": "bg-borde-fuerte",
 }
 function abrirCelda(_indice: number, valor: unknown) {
 	const p: Programa | undefined = porAvance.value[(valor as number[])[1]]
@@ -157,9 +195,12 @@ function quitarFiltros() {
 					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
 				</USelect>
 			</label>
-			<UButton v-if="programa" color="neutral" variant="soft" :label="`Programa: ${programa.programa}`" @click="seleccionado = undefined">
-				<template #trailing><CloseCircle :size="16" aria-hidden="true" /></template>
-			</UButton>
+			<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
+				Programa de estudio
+				<USelect v-model="seleccionado" :items="opcionesPrograma" placeholder="Todos" class="w-72 max-w-full" :disabled="!opcionesPrograma.length">
+					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
+				</USelect>
+			</label>
 			<UButton v-if="hayFiltros" color="neutral" variant="ghost" label="Quitar filtros" @click="quitarFiltros" />
 		</div>
 		<p v-if="nombreEstandar" class="mt-3 text-sm text-tinta-suave" aria-live="polite">
@@ -189,7 +230,7 @@ function quitarFiltros() {
 					etiqueta="Autoevaluaciones en curso"
 					:valor="datos?.resumen.iniciadas"
 					:sufijo="`de ${datos?.resumen.autoevaluaciones ?? 0}`"
-					:nota="`${planificadas.length} planificadas`"
+					:nota="segun(planificadas.length, '1 planificada', `${planificadas.length} planificadas`, 'ninguna planificada')"
 					:cargando="!datos"
 				/>
 				<Tarjeta
@@ -212,12 +253,12 @@ function quitarFiltros() {
 			</Panel>
 
 			<template v-else-if="opciones && foco">
-				<!-- Velocímetro y estándares -->
+				<!-- Velocímetro y valoración diagnóstica -->
 				<div class="mt-4 grid gap-4 lg:grid-cols-3">
 					<Panel
 						id="titulo-velocimetro"
-						:titulo="foco.titulo ? 'Avance del programa' : 'Avance promedio'"
-						:nota="foco.titulo ?? `de las ${iniciadas.length} autoevaluaciones en curso`"
+						:titulo="foco.titulo ? 'Avance del programa' : 'Avance de estándar'"
+						:nota="foco.titulo ?? segun(iniciadas.length, 'promedio de la autoevaluación en curso', `promedio de las ${iniciadas.length} autoevaluaciones en curso`)"
 					>
 						<Grafico
 							:opciones="opciones.velocimetro"
@@ -244,21 +285,28 @@ function quitarFiltros() {
 					</Panel>
 
 					<Panel
-						id="titulo-estandares"
+						id="titulo-diagnostico"
 						class="lg:col-span-2"
-						titulo="Avance por estándar"
-						:nota="foco.titulo ? `de ${foco.titulo}` : 'promedio de los programas en curso · pulsa uno para filtrar'"
+						titulo="Valoración diagnóstica de criterios"
+						:nota="foco.titulo ? `de ${foco.titulo}` : 'criterios de los programas en curso · «sin valorar» va aparte: aún nadie lo ha revisado'"
 					>
 						<Grafico
-							:opciones="opciones.estandares"
-							alto="17rem"
-							descripcion="Avance de cada estándar con su estado"
-							@clic="elegirEstandar"
+							:opciones="opciones.diagnostico"
+							alto="13rem"
+							:descripcion="`${foco.juicios.logrados} logrados, ${foco.juicios.en_proceso} en proceso, ${foco.juicios.no_logrados} no logrados, ${foco.juicios.pendientes} sin valorar`"
 						/>
+						<dl class="m-0 mt-3 grid grid-cols-2 gap-2 border-t border-borde pt-3 sm:grid-cols-4">
+							<div v-for="[clave, nombre, relleno] in ([['logrados', 'Logrados', 'bg-relleno-exito'], ['en_proceso', 'En proceso', 'bg-relleno-aviso'], ['no_logrados', 'No logrados', 'bg-relleno-peligro'], ['pendientes', 'Sin valorar', 'bg-tinta-tenue']] as const)" :key="clave" class="text-center">
+								<dt class="inline-flex items-center gap-1.5 text-xs font-semibold text-tinta-suave">
+									<span class="size-2 rounded-full" :class="relleno" aria-hidden="true" />{{ nombre }}
+								</dt>
+								<dd class="m-0 font-display text-2xl font-bold tabular-nums text-tinta">{{ foco.juicios[clave] }}</dd>
+							</div>
+						</dl>
 					</Panel>
 				</div>
 
-				<!-- Ranking y criterios -->
+				<!-- Ranking y avance del estándar -->
 				<div class="mt-4 grid gap-4 lg:grid-cols-5">
 					<Panel id="titulo-ranking" class="lg:col-span-3" titulo="Avance por programa" nota="pulsa un programa para enfocar el tablero">
 						<Grafico
@@ -268,20 +316,78 @@ function quitarFiltros() {
 							@clic="elegirPrograma"
 						/>
 					</Panel>
-					<Panel id="titulo-criterios" class="lg:col-span-2" titulo="Valoración de los criterios" :nota="foco.titulo ?? 'de los programas en curso'">
-						<div class="relative">
-							<Grafico
-								:opciones="opciones.dona"
-								alto="17rem"
-								:descripcion="`${foco.juicios.logrados} logrados, ${foco.juicios.en_proceso} en proceso, ${foco.juicios.no_logrados} no logrados, ${foco.juicios.pendientes} sin valorar`"
-							/>
-							<div class="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 text-center" aria-hidden="true">
-								<p class="m-0 font-display text-3xl font-bold tabular-nums text-tinta">{{ criteriosValorados }}</p>
-								<p class="m-0 text-xs text-tinta-tenue">criterios</p>
-							</div>
-						</div>
+					<Panel
+						id="titulo-avance-estandar"
+						class="lg:col-span-2"
+						titulo="Avance del estándar"
+						:nota="foco.titulo ? `de ${foco.titulo} · pulsa uno para filtrar` : `${delConjunto} · pulsa uno para filtrar`"
+					>
+						<ul class="m-0 grid list-none gap-1 p-0">
+							<li v-for="e in estandaresOrdenados" :key="e.estandar">
+								<button
+									type="button"
+									class="fila-estandar grid w-full grid-cols-[1.25rem_2.5rem_minmax(0,1fr)_3.5rem] items-center gap-2 rounded-control px-2 py-1.5 text-left"
+									:class="estandar === e.estandar ? 'bg-superficie-3' : ''"
+									:aria-pressed="estandar === e.estandar"
+									:title="'denominacion' in e ? e.denominacion : undefined"
+									@click="elegirEstandar(e.estandar)"
+								>
+									<component :is="SEMAFORO[e.valoracion].icono" :size="18" :class="SEMAFORO[e.valoracion].color" aria-hidden="true" />
+									<strong class="text-sm tabular-nums text-tinta">{{ e.codigo }}</strong>
+									<span class="relative h-2.5 overflow-hidden rounded-full bg-superficie-3" aria-hidden="true">
+										<span class="absolute inset-y-0 left-0 rounded-full" :class="RELLENO[e.valoracion]" :style="{ width: `${e.avance}%` }" />
+									</span>
+									<span class="text-right text-sm font-bold tabular-nums text-tinta">
+										{{ Math.round(e.avance) }} %<span class="sr-only">, {{ e.valoracion }}</span>
+									</span>
+								</button>
+							</li>
+						</ul>
 					</Panel>
 				</div>
+
+				<!-- Tabla estándar-criterio -->
+				<Panel
+					id="titulo-criterios"
+					class="mt-4"
+					titulo="Criterios"
+					:nota="programa ? `valoración de cada criterio en ${foco.titulo}` : 'cuántos programas en curso tienen cada criterio en cada estado'"
+				>
+					<div class="max-h-[28rem] overflow-auto rounded-control border border-borde">
+						<table class="w-full border-collapse text-sm">
+							<thead class="sticky top-0 z-[1] bg-superficie-2 text-xs text-tinta-suave">
+								<tr>
+									<th scope="col" class="px-3 py-2 text-left font-semibold">Criterio</th>
+									<template v-if="!programa">
+										<th scope="col" class="w-24 px-3 py-2 text-right font-semibold">Logrados</th>
+										<th scope="col" class="w-24 px-3 py-2 text-right font-semibold">En proceso</th>
+										<th scope="col" class="w-24 px-3 py-2 text-right font-semibold">No logrados</th>
+										<th scope="col" class="w-24 px-3 py-2 text-right font-semibold">Sin valorar</th>
+									</template>
+									<th v-else scope="col" class="w-36 px-3 py-2 text-left font-semibold">Valoración</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr v-for="c in filasCriterio" :key="c.criterio" class="border-t border-borde">
+									<th scope="row" class="px-3 py-2 text-left font-normal text-tinta">
+										<strong class="mr-2 tabular-nums">{{ c.codigo }}</strong>{{ c.denominacion }}
+									</th>
+									<template v-if="!c.juicio">
+										<td class="px-3 py-2 text-right tabular-nums" :class="c.logrados ? 'font-bold text-tinta' : 'text-tinta-tenue'">{{ c.logrados }}</td>
+										<td class="px-3 py-2 text-right tabular-nums" :class="c.en_proceso ? 'font-bold text-tinta' : 'text-tinta-tenue'">{{ c.en_proceso }}</td>
+										<td class="px-3 py-2 text-right tabular-nums" :class="c.no_logrados ? 'font-bold text-tinta' : 'text-tinta-tenue'">{{ c.no_logrados }}</td>
+										<td class="px-3 py-2 text-right tabular-nums text-tinta-tenue">{{ c.pendientes }}</td>
+									</template>
+									<td v-else class="px-3 py-2">
+										<span class="inline-flex items-center gap-1.5 text-xs font-bold text-tinta-suave">
+											<span class="size-2 rounded-full" :class="COLOR_JUICIO[c.juicio]" aria-hidden="true" />{{ c.juicio }}
+										</span>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</Panel>
 
 				<!-- Mapa de calor -->
 				<Panel
@@ -323,3 +429,12 @@ function quitarFiltros() {
 		</template>
 	</section>
 </template>
+
+<style scoped>
+.fila-estandar {
+	transition: background-color var(--duration-fast) var(--ease-out);
+}
+.fila-estandar:hover {
+	background: var(--color-superficie-3);
+}
+</style>

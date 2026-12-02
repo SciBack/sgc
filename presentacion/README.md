@@ -13,7 +13,7 @@ presentación», y las vigila `tests/test_politica_nativa.py`:
 
 | Ruta | Vista | API |
 |---|---|---|
-| `/sgc/acreditacion` | Tablero: cifras del modelo, velocímetro del avance, avance por estándar, ranking de programas, valoración de los criterios y mapa de calor programa × estándar. Filtros por sede, facultad y estándar; pulsar un programa enfoca los gráficos en él | `sgc.api.v1.acreditacion.tablero` |
+| `/sgc/acreditacion` | Tablero: cifras del modelo, velocímetro del avance, valoración diagnóstica de criterios, ranking de programas, avance del estándar con semáforo, tabla de criterios y mapa de calor programa × estándar. Filtros por sede, facultad, estándar y programa; pulsar un programa o un estándar enfoca el tablero | `sgc.api.v1.acreditacion.tablero` |
 | `/sgc/acreditacion/<autoevaluación>` | Una autoevaluación: velocímetro, avance y criterios por estándar, detalle | `sgc.api.v1.acreditacion.detalle` |
 
 ## Cómo está hecha

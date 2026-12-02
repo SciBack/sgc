@@ -7,6 +7,8 @@ servidor: la capa solo los pinta.
 Contrato (v1). Cambiar la forma de una respuesta exige una v2; añadir claves no.
 """
 
+import re
+
 import frappe
 from frappe import _
 
@@ -30,14 +32,20 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 		                "facultad_nombre", "estado", "iniciada", "avance", "valoracion", "lista",
 		                "mas_bajo": {"codigo", "avance", "valoracion"} | None, "logrados", "en_proceso",
 		                "no_logrados", "pendientes",
-		                "por_estandar": [{"estandar", "codigo", "avance", "valoracion"}]}],
+		                "por_estandar": [{"estandar", "codigo", "avance", "valoracion"}],
+		                "por_criterio": {criterio: juicio}}],
 		 "estandares": [{"estandar", "codigo", "denominacion", "avance", "valoracion"}],
+		 "criterios": [{"criterio", "codigo", "estandar", "estandar_codigo", "denominacion", "logrados",
+		                "en_proceso", "no_logrados", "pendientes"}],
 		 "filtros": {"sedes", "facultades", "estandares": [{"value", "label"}]}}
 
 	`valoracion` es «Logrado», «En proceso», «No logrado» o «Sin empezar» (planificada); `umbrales` son los
 	cortes de esa valoración en la instancia (para pintar las zonas, no para recalcularla). En `resumen`,
 	`estandares` y `criterios` son los del modelo (o del estándar filtrado) y los juicios suman los criterios
 	de las iniciadas. `estandares` (raíz) es el avance promedio de cada estándar entre las iniciadas.
+	`criterios` son los del modelo (o del estándar filtrado) con cuántos programas en curso lo tienen en
+	cada juicio; `por_criterio` es el juicio de cada criterio en ese programa: «Logrado», «En proceso»,
+	«No logrado», «No aplica» o «Sin valorar».
 	"""
 	filtros = frappe._dict(marco_normativo=marco_normativo, sede=sede, estandar=estandar, facultad=facultad)
 	umbral = scoring.umbrales()["evaluacion_externa"]
@@ -47,6 +55,10 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 	facultades = _titulos("Unidad Organica", "nombre", {f["facultad"] for f in filas if f.get("facultad")})
 	marcos = {f["marco_normativo"] for f in filas if f.get("marco_normativo")}
 	opciones_estandar = _estandares(marcos)
+	criterios = _criterios(marcos, opciones_estandar, estandar)
+	de_cada_marco = {}
+	for c in criterios:
+		de_cada_marco.setdefault(c.pop("marco_normativo"), []).append(c["criterio"])
 
 	programas = []
 	for f in filas:
@@ -78,6 +90,10 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 				"estandar": e["estandar"], "codigo": e["codigo"], "avance": round(e["avance"], 1),
 				"valoracion": scoring.valoracion_por_avance(e["avance"]),
 			} for e in f.get("por_estandar") or []],
+			"por_criterio": {
+				c: JUICIO_DE.get(f["juicios"].get(c) or "", SIN_VALORAR)
+				for c in de_cada_marco.get(f.get("marco_normativo"), [])
+			} if iniciada else {},
 		})
 
 	iniciadas = [p for p in programas if p["iniciada"]]
@@ -98,12 +114,62 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 		},
 		"programas": programas,
 		"estandares": _promedio_por_estandar(iniciadas, opciones_estandar),
+		"criterios": _conteo_por_criterio(criterios, iniciadas),
 		"filtros": {
 			"sedes": _opciones(sedes),
 			"facultades": _opciones(facultades),
 			"estandares": opciones_estandar,
 		},
 	}
+
+
+SIN_VALORAR = "Sin valorar"
+JUICIO_DE = {"Cumple": "Logrado", "Cumple parcial": "En proceso", "No cumple": "No logrado", "No aplica": "No aplica"}
+CLAVE_DE = {"Logrado": "logrados", "En proceso": "en_proceso", "No logrado": "no_logrados", SIN_VALORAR: "pendientes"}
+
+
+def _criterios(marcos, opciones_estandar, estandar=None):
+	"""Criterios del modelo en su orden, con código corto «E1-C1» y su estándar."""
+	if not marcos:
+		return []
+	cortos = {o["value"]: o["label"].partition(". ")[0] for o in opciones_estandar}
+	filtro = {"marco_normativo": ["in", list(marcos)], "tipo": "Criterio"}
+	if estandar:
+		filtro["parent_elemento_marco"] = estandar
+	try:
+		filas = frappe.get_list(
+			"Elemento Marco", filters=filtro, order_by="lft asc", limit=0,
+			fields=["name", "codigo", "denominacion", "parent_elemento_marco", "marco_normativo"])
+	except frappe.PermissionError:
+		return []
+	salida = []
+	for c in filas:
+		corto_est = cortos.get(c.parent_elemento_marco, "")
+		corto = (c.codigo or c.name).rsplit("-", 1)[-1]
+		# «CONEAU-1.1» → «E1-C1»; «…-E1-C1» → «E1-C1»; otro formato, tal cual
+		numero = re.fullmatch(r"\d+\.(\d+)|C(\d+)", corto)
+		salida.append({
+			"criterio": c.name,
+			"codigo": f"{corto_est}-C{numero.group(1) or numero.group(2)}" if numero and corto_est else corto,
+			"estandar": c.parent_elemento_marco,
+			"estandar_codigo": corto_est,
+			"denominacion": c.denominacion or "",
+			"marco_normativo": c.marco_normativo,
+		})
+	return salida
+
+
+def _conteo_por_criterio(criterios, iniciadas):
+	"""Cuántos programas en curso tienen cada criterio logrado, en proceso, no logrado o sin valorar."""
+	salida = []
+	for c in criterios:
+		cuenta = dict.fromkeys(CLAVE_DE.values(), 0)
+		for p in iniciadas:
+			juicio = p["por_criterio"].get(c["criterio"])
+			if juicio in CLAVE_DE:
+				cuenta[CLAVE_DE[juicio]] += 1
+		salida.append({**c, **cuenta})
+	return salida
 
 
 def _opciones(titulos):

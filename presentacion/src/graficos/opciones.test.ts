@@ -40,6 +40,7 @@ function programa(id: string, avance: number, valoracion: Programa["valoracion"]
 		no_logrados: 1,
 		pendientes: 1,
 		por_estandar: por.map(([codigo, a, v]) => ({ estandar: `X-${codigo}`, codigo, avance: a, valoracion: v })),
+		por_criterio: {},
 	}
 }
 
@@ -99,14 +100,15 @@ describe("mapa de calor", () => {
 	})
 })
 
-describe("dona y criterios", () => {
-	it("la dona reparte los criterios por juicio", () => {
-		const s = serie(g.donaCriterios({ logrados: 3, en_proceso: 2, no_logrados: 1, pendientes: 4 }, c))
-		expect(s.data.map((d: { name: string; value: number }) => [d.name, d.value])).toEqual([
-			["Logrados", 3],
-			["En proceso", 2],
-			["No logrados", 1],
-			["Sin valorar", 4],
+describe("valoración diagnóstica y criterios", () => {
+	it("la valoración diagnóstica cuenta los criterios por juicio", () => {
+		const o = g.valoracionDiagnostica({ logrados: 3, en_proceso: 2, no_logrados: 1, pendientes: 4 }, c)
+		expect((o as any).xAxis.data).toEqual(["Logrados", "En proceso", "No logrados", "Sin valorar"])
+		expect(serie(o).data.map((d: { value: number; itemStyle: { color: string } }) => [d.value, d.itemStyle.color])).toEqual([
+			[3, "verde"],
+			[2, "ambar"],
+			[1, "rojo"],
+			[4, "tenue"],
 		])
 	})
 

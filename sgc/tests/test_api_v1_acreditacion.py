@@ -24,7 +24,11 @@ SIN_PERMISO = "sin-permiso@sgc-prueba-api.example.com"
 CLAVES_PROGRAMA = {
 	"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "estado", "iniciada", "avance",
 	"valoracion", "lista", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
-	"facultad", "facultad_nombre", "por_estandar",
+	"facultad", "facultad_nombre", "por_estandar", "por_criterio",
+}
+CLAVES_CRITERIO = {
+	"criterio", "codigo", "estandar", "estandar_codigo", "denominacion", "logrados", "en_proceso", "no_logrados",
+	"pendientes",
 }
 CLAVES_RESUMEN = {
 	"autoevaluaciones", "iniciadas", "promedio", "valoracion", "listas", "estandares", "criterios", "logrados", "en_proceso",
@@ -54,7 +58,7 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 
 	def test_tablero_respeta_el_contrato(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
-		self.assertEqual(set(r), {"umbral", "umbrales", "resumen", "programas", "estandares", "filtros"})
+		self.assertEqual(set(r), {"umbral", "umbrales", "resumen", "programas", "estandares", "criterios", "filtros"})
 		self.assertEqual(set(r["umbrales"]), {"logrado", "en_proceso"})
 		self.assertIsInstance(r["umbral"], float)
 		self.assertEqual(set(r["resumen"]), CLAVES_RESUMEN)
@@ -81,6 +85,23 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		self.assertEqual(r["resumen"]["autoevaluaciones"], 2)
 		self.assertEqual(r["resumen"]["iniciadas"], 1)
 		self.assertEqual(planificada["por_estandar"], [])
+		self.assertEqual(planificada["por_criterio"], {})
+
+	def test_tablero_trae_cada_criterio_con_su_juicio(self):
+		"""La tabla estándar-criterio y la valoración diagnóstica: cada criterio y cómo está en cada programa."""
+		c1, c2 = self.marco["criterios"][self.e1][0], self.marco["criterios"][self.e2][0]
+		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
+		self.assertTrue(all(set(c) == CLAVES_CRITERIO for c in r["criterios"]))
+		self.assertEqual(
+			[(c["criterio"], c["codigo"], c["estandar"], c["estandar_codigo"]) for c in r["criterios"]],
+			[(c1, "E1-C1", self.e1, "E1"), (c2, "E2-C1", self.e2, "E2")])
+		self.assertEqual([(c["logrados"], c["no_logrados"], c["pendientes"]) for c in r["criterios"]],
+						 [(1, 0, 0), (0, 1, 0)])
+		en_curso = next(p for p in r["programas"] if p["autoevaluacion"] == self.ae.name)
+		self.assertEqual(en_curso["por_criterio"], {c1: "Logrado", c2: "No logrado"})
+
+		solo_e1 = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)
+		self.assertEqual([c["criterio"] for c in solo_e1["criterios"]], [c1])
 
 	def test_tablero_trae_los_datos_de_los_graficos(self):
 		"""Tamaño del modelo, juicios de las iniciadas, avance por estándar de cada programa y su promedio."""
