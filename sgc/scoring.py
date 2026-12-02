@@ -482,8 +482,9 @@ def proponer_vigencia(autoevaluacion):
     umbral N de la Tabla 10 desmiente. Al implementar los 8 años hay que leerla.
 
     Vigencia se basa en los `nivel` CONFIRMADOS de TODOS los estándares del marco
-    (el conteo es dinámico: no hay número fijo en el código); avance, en el conteo
-    de criterios valorados sobre el total de criterios del marco.
+    (el conteo es dinámico: no hay número fijo en el código); avance, en el promedio
+    del % de las evidencias esperadas o, si el marco no las trae, en los criterios
+    valorados sobre el total del marco (ver `_calcular_avance_pct`).
     """
     estandares = _estandares_de_autoevaluacion(autoevaluacion)
 
@@ -513,7 +514,7 @@ def proponer_vigencia(autoevaluacion):
     else:
         vigencia = "Acreditado 3 anios"                       # todos L, o combo L/LP
 
-    # --- Avance (criterios valorados / total criterios valorables del marco) ---
+    # --- Avance (por evidencias esperadas; si no hay, criterios valorados / valorables) ---
     avance = _calcular_avance_pct(autoevaluacion)
 
     frappe.db.set_value(

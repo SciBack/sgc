@@ -9,6 +9,15 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.11.1] - 2026-12-02
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): cambia la ayuda de un campo.
+
+### Corregido
+- La ayuda de «Avance (%)» en la autoevaluación explica el cálculo real desde la 1.8.0: el promedio del % de
+  avance de las evidencias esperadas que aplican (una pendiente cuenta 0) y, si el marco no trae evidencias
+  esperadas, los criterios valorados sobre el total del marco. Antes seguía diciendo solo lo segundo.
+
 ## [1.11.0] - 2026-12-02
 
 **Requiere migrar:** no. Solo la imagen.

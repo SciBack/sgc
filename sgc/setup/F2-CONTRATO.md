@@ -23,7 +23,7 @@ Los añade **un solo script** `f2_fields.py` (lo escribe el agente S). Patrón: 
 | `Valoracion Estandar` | `nivel_propuesto` | Select | `NL\nL\nLP` **read_only** (lo calcula el motor) |
 | `Valoracion Estandar` | `confirmado` | Check | el humano confirmó el `nivel` oficial (permlevel 1) |
 | `Autoevaluacion` | `vigencia_propuesta` | Select | `En proceso\nAcreditado 3 anios\nAcreditado 6 anios\nAcreditado 8 anios` read_only |
-| `Autoevaluacion` | `avance_pct` | Percent | % de criterios valorados (read_only) |
+| `Autoevaluacion` | `avance_pct` | Percent | promedio del % de las evidencias esperadas; sin ellas, % de criterios valorados (read_only) |
 
 > `Valoracion Estandar.nivel` (permlevel 1, F1) sigue siendo el **oficial confirmado por humano**. El motor nunca lo escribe; escribe `nivel_propuesto`.
 
