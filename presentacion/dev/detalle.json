@@ -147,5 +147,9 @@
    "nivel_propuesto": "L",
    "nivel": null
   }
- ]
+ ],
+ "umbrales": {
+  "logrado": 75.0,
+  "en_proceso": 25.0
+ }
 }

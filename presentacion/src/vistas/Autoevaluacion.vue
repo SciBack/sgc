@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { ArrowLeft, Danger, Export, Refresh } from "reicon-vue"
-import { onMounted, ref, watch } from "vue"
+import { computed, onMounted, ref, shallowRef, watch } from "vue"
 import { api, type Detalle, enDesk, ErrorApi } from "../api"
 import BarraAvance from "../componentes/BarraAvance.vue"
 import EstadoValoracion from "../componentes/EstadoValoracion.vue"
+import Panel from "../componentes/Panel.vue"
+import { type Colores, leerColores } from "../graficos/echarts"
+import Grafico from "../graficos/Grafico.vue"
+import * as g from "../graficos/opciones"
 
 const props = defineProps<{ autoevaluacion: string }>()
 const datos = ref<Detalle | null>(null)
@@ -22,8 +26,24 @@ async function cargar() {
 	}
 }
 
-onMounted(cargar)
+const colores = shallowRef<Colores | null>(null)
+onMounted(() => {
+	colores.value = leerColores()
+	cargar()
+})
 watch(() => props.autoevaluacion, cargar)
+
+const faltan = computed(() => (datos.value ? Math.max(0, datos.value.umbral - datos.value.avance) : 0))
+const opciones = computed(() => {
+	const d = datos.value
+	const c = colores.value
+	if (!d || !c) return null
+	return {
+		velocimetro: g.velocimetro(d.avance, d.valoracion, d.umbrales, c),
+		estandares: g.barrasPorEstandar(d.estandares, d.umbral, c),
+		criterios: g.criteriosPorEstandar(d.estandares, c),
+	}
+})
 </script>
 
 <template>
@@ -68,20 +88,29 @@ watch(() => props.autoevaluacion, cargar)
 				</div>
 			</div>
 
-			<div class="mt-8 grid gap-2 border-y border-borde py-5">
-				<div class="flex items-baseline justify-between gap-4">
-					<span class="text-xs font-semibold text-tinta-suave">Avance de la autoevaluación</span>
-					<span class="flex items-baseline gap-3">
-						<EstadoValoracion :valoracion="datos.valoracion" />
-						<strong class="font-display text-2xl tabular-nums text-tinta">{{ datos.avance }} %</strong>
-					</span>
+			<template v-if="opciones">
+				<div class="mt-6 grid gap-4 lg:grid-cols-3">
+					<Panel id="titulo-velocimetro" titulo="Avance de la autoevaluación" :nota="datos.estado">
+						<Grafico :opciones="opciones.velocimetro" alto="14rem" :descripcion="`Avance ${datos.avance} %, ${datos.valoracion}`" />
+						<p class="m-0 text-center text-sm text-tinta-suave">
+							<template v-if="faltan > 0">
+								Faltan <strong class="text-tinta">{{ faltan.toFixed(1) }} puntos</strong> para la evaluación externa
+							</template>
+							<strong v-else class="text-exito">Alcanza la evaluación externa</strong>
+						</p>
+					</Panel>
+					<Panel id="titulo-avance-estandar" class="lg:col-span-2" titulo="Avance por estándar" :nota="`la línea marca la evaluación externa (${datos.umbral} %)`">
+						<Grafico :opciones="opciones.estandares" alto="17rem" descripcion="Avance de cada estándar con su estado" />
+					</Panel>
 				</div>
-				<BarraAvance :avance="datos.avance" :valoracion="datos.valoracion" :umbral="datos.umbral" etiqueta="Avance de la autoevaluación" />
-			</div>
+				<Panel id="titulo-criterios" class="mt-4" titulo="Criterios de cada estándar" nota="cuántos están logrados, en proceso, no logrados o sin valorar">
+					<Grafico :opciones="opciones.criterios" alto="17rem" descripcion="Criterios de cada estándar según su valoración" />
+				</Panel>
+			</template>
 
 			<section class="mt-8 rounded-panel border border-borde bg-superficie" aria-labelledby="titulo-estandares">
 				<header class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-borde px-5 py-4">
-					<h2 id="titulo-estandares" class="m-0 shrink-0 font-display text-lg font-bold tracking-tight text-tinta">Por estándar</h2>
+					<h2 id="titulo-estandares" class="m-0 shrink-0 font-display text-lg font-bold tracking-tight text-tinta">Detalle por estándar</h2>
 					<span class="text-xs text-tinta-tenue">La línea marca la evaluación externa ({{ datos.umbral }} %)</span>
 				</header>
 				<ul class="m-0 list-none p-0">

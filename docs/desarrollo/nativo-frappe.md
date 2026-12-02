@@ -81,6 +81,10 @@ de los enlaces. Cada flujo nuevo destapaba otro hueco. Estas cuatro reglas evita
 - **Con qué:** Vue + Vite + Nuxt UI, con los tokens `--color-*` y los iconos `reicon-vue` del
   design system de SciBack (`sciback-design-system/canonico/`, con sus verificadores
   `verificar-stack.mjs` y `verificar-iconos.mjs`). No `frappe-ui`: trae su propia estética.
+  Gráficos con **Apache ECharts** (el «adaptador validado por producto» del design system): es el
+  motor que usan los gráficos nuevos del propio Frappe (`frappe-ui/charts`) y Frappe Insights, pero
+  directo, con todos sus tipos (velocímetro, mapa de calor) y coloreado con los tokens. Siempre en
+  tema claro, como el Desk.
 - **Cómo se publica:** se compila dentro de la imagen del SGC, como Helpdesk, CRM y LMS. Misma
   sesión que el Desk (y el mismo inicio con la cuenta institucional), una sola imagen y el mismo
   `actualizar.sh`. Si la compilación falla, falla el CI, no producción.

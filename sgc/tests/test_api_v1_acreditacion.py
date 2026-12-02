@@ -24,6 +24,11 @@ SIN_PERMISO = "sin-permiso@sgc-prueba-api.example.com"
 CLAVES_PROGRAMA = {
 	"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "estado", "iniciada", "avance",
 	"valoracion", "lista", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
+	"facultad", "facultad_nombre", "por_estandar",
+}
+CLAVES_RESUMEN = {
+	"autoevaluaciones", "iniciadas", "promedio", "valoracion", "listas", "estandares", "criterios", "logrados", "en_proceso",
+	"no_logrados", "pendientes",
 }
 CLAVES_ESTANDAR = {
 	"estandar", "codigo", "denominacion", "avance", "valoracion", "criterios", "logrados", "en_proceso",
@@ -49,10 +54,11 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 
 	def test_tablero_respeta_el_contrato(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
-		self.assertEqual(set(r), {"umbral", "resumen", "programas", "filtros"})
+		self.assertEqual(set(r), {"umbral", "umbrales", "resumen", "programas", "estandares", "filtros"})
+		self.assertEqual(set(r["umbrales"]), {"logrado", "en_proceso"})
 		self.assertIsInstance(r["umbral"], float)
-		self.assertEqual(set(r["resumen"]), {"autoevaluaciones", "iniciadas", "promedio", "listas"})
-		self.assertEqual(set(r["filtros"]), {"sedes", "estandares"})
+		self.assertEqual(set(r["resumen"]), CLAVES_RESUMEN)
+		self.assertEqual(set(r["filtros"]), {"sedes", "facultades", "estandares"})
 		self.assertEqual([e["value"] for e in r["filtros"]["estandares"]], [self.e1, self.e2])
 		self.assertTrue(all(set(e) == {"value", "label"} for e in r["filtros"]["estandares"]))
 
@@ -74,6 +80,27 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		self.assertIsNone(planificada["mas_bajo"])
 		self.assertEqual(r["resumen"]["autoevaluaciones"], 2)
 		self.assertEqual(r["resumen"]["iniciadas"], 1)
+		self.assertEqual(planificada["por_estandar"], [])
+
+	def test_tablero_trae_los_datos_de_los_graficos(self):
+		"""Tamaño del modelo, juicios de las iniciadas, avance por estándar de cada programa y su promedio."""
+		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
+		resumen = r["resumen"]
+		self.assertEqual((resumen["estandares"], resumen["criterios"]), (2, 2))
+		self.assertEqual((resumen["logrados"], resumen["no_logrados"]), (1, 1))
+
+		en_curso = next(p for p in r["programas"] if p["autoevaluacion"] == self.ae.name)
+		self.assertEqual(
+			[(e["estandar"], e["codigo"], e["avance"], e["valoracion"]) for e in en_curso["por_estandar"]],
+			[(self.e1, "E1", 100.0, "Logrado"), (self.e2, "E2", 0.0, "No logrado")])
+		self.assertEqual(
+			[(e["estandar"], e["avance"], e["valoracion"]) for e in r["estandares"]],
+			[(self.e1, 100.0, "Logrado"), (self.e2, 0.0, "No logrado")])
+		self.assertTrue(all(set(e) == {"estandar", "codigo", "denominacion", "avance", "valoracion"}
+							for e in r["estandares"]))
+
+		con_filtro = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)["resumen"]
+		self.assertEqual((con_filtro["estandares"], con_filtro["criterios"]), (1, 1))
 
 	def test_tablero_filtra_por_estandar(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)
@@ -85,7 +112,7 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		r = acreditacion.detalle(self.ae.name)
 		self.assertEqual(
 			set(r), {"autoevaluacion", "titulo", "estado", "programa_sede", "avance", "valoracion", "umbral",
-					 "estandares"})
+					 "umbrales", "estandares"})
 		self.assertEqual(len(r["estandares"]), 2)
 		for e in r["estandares"]:
 			self.assertEqual(set(e), CLAVES_ESTANDAR)

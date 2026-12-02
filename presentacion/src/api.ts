@@ -9,12 +9,38 @@ export interface Programa {
 	programa: string
 	sede: string | null
 	sede_nombre: string | null
+	facultad: string | null
+	facultad_nombre: string | null
 	estado: string
 	iniciada: boolean
 	avance: number
 	valoracion: Valoracion
 	lista: boolean
 	mas_bajo: { codigo: string; avance: number; valoracion: Valoracion } | null
+	logrados: number
+	en_proceso: number
+	no_logrados: number
+	pendientes: number
+	por_estandar: AvanceEstandar[]
+}
+
+export interface AvanceEstandar {
+	estandar: string
+	codigo: string
+	avance: number
+	valoracion: Valoracion
+}
+
+export interface PromedioEstandar extends AvanceEstandar {
+	denominacion: string
+}
+
+export interface Umbrales {
+	logrado: number
+	en_proceso: number
+}
+
+export interface Juicios {
 	logrados: number
 	en_proceso: number
 	no_logrados: number
@@ -28,9 +54,19 @@ export interface Opcion {
 
 export interface Tablero {
 	umbral: number
-	resumen: { autoevaluaciones: number; iniciadas: number; promedio: number; listas: number }
+	umbrales: Umbrales
+	resumen: Juicios & {
+		autoevaluaciones: number
+		iniciadas: number
+		promedio: number
+		valoracion: Valoracion
+		listas: number
+		estandares: number
+		criterios: number
+	}
 	programas: Programa[]
-	filtros: { sedes: Opcion[]; estandares: Opcion[] }
+	estandares: PromedioEstandar[]
+	filtros: { sedes: Opcion[]; facultades: Opcion[]; estandares: Opcion[] }
 }
 
 export interface Estandar {
@@ -56,6 +92,7 @@ export interface Detalle {
 	avance: number
 	valoracion: Valoracion
 	umbral: number
+	umbrales: Umbrales
 	estandares: Estandar[]
 }
 
@@ -83,7 +120,7 @@ async function leer<T>(metodo: string, parametros: Record<string, string | undef
 }
 
 export const api = {
-	tablero: (filtros: { sede?: string; estandar?: string } = {}) =>
+	tablero: (filtros: { sede?: string; facultad?: string; estandar?: string } = {}) =>
 		leer<Tablero>("acreditacion.tablero", filtros),
 	detalle: (autoevaluacion: string) => leer<Detalle>("acreditacion.detalle", { autoevaluacion }),
 }

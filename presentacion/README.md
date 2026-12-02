@@ -13,13 +13,17 @@ presentación», y las vigila `tests/test_politica_nativa.py`:
 
 | Ruta | Vista | API |
 |---|---|---|
-| `/sgc/acreditacion` | Avance de las autoevaluaciones: barra por programa con la línea de la evaluación externa, estándar más bajo, filtros por sede y estándar | `sgc.api.v1.acreditacion.tablero` |
-| `/sgc/acreditacion/<autoevaluación>` | Avance por estándar de una autoevaluación | `sgc.api.v1.acreditacion.detalle` |
+| `/sgc/acreditacion` | Tablero: cifras del modelo, velocímetro del avance, avance por estándar, ranking de programas, valoración de los criterios y mapa de calor programa × estándar. Filtros por sede, facultad y estándar; pulsar un programa enfoca los gráficos en él | `sgc.api.v1.acreditacion.tablero` |
+| `/sgc/acreditacion/<autoevaluación>` | Una autoevaluación: velocímetro, avance y criterios por estándar, detalle | `sgc.api.v1.acreditacion.detalle` |
 
 ## Cómo está hecha
 
 - **Stack del design system SciBack** (`sciback-design-system/canonico/stack.md`): Vue + Vite + Nuxt UI 4,
   Tailwind 4 con los tokens `--color-*`, iconos `reicon-vue`. Sin `frappe-ui`.
+- **Gráficos:** Apache ECharts con `vue-echarts`, solo las piezas que se usan (`src/graficos/echarts.ts`).
+  Cada gráfico es una función pura en `src/graficos/opciones.ts`, probada en `opciones.test.ts`. Los
+  colores salen de los tokens; los rellenos de estado (`--color-relleno-*`, en `main.css`) están medidos.
+- **Siempre en tema claro**, como el Desk: no sigue el modo oscuro del sistema.
 - **Tokens:** `src/estilos/sciback-core.css` y `src/estilos/marca.css` son copias de
   `canonico/tokens.css` y `instituciones/sciback/tokens.css` del design system. La marca de cada
   institución no va aquí: este repositorio es público.

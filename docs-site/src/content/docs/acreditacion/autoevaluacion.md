@@ -69,9 +69,18 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
   distancia a esa línea.
 
 - **Tablero de acreditación** (atajo en la portada del área; se abre en otra pestaña): la misma información
-  en una vista más clara. Una barra por programa con la línea de la evaluación externa, su estado y su
-  estándar más bajo; filtros por sede y estándar. Al pulsar un programa se ve su avance por estándar, y
-  **Abrir para trabajar** lleva a la autoevaluación en el SGC.
+  en gráficos.
+  - Arriba, cuántos estándares y criterios tiene el modelo, cuántas autoevaluaciones están en curso y
+    cuántas ya pueden pedir la evaluación externa.
+  - Un **velocímetro** con el avance (rojo, ámbar, verde) y cuántos puntos faltan para la evaluación
+    externa.
+  - El **avance por estándar**, el **avance por programa** (de mayor a menor) y la **valoración de los
+    criterios** (logrados, en proceso, no logrados, sin valorar).
+  - Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.
+  - Filtros por sede, facultad y estándar. **Al pulsar un programa** el velocímetro y los gráficos se
+    enfocan en él; **al pulsar un estándar** se filtra por él; **al pulsar una celda** del mapa se abre esa
+    autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
+    autoevaluación en el SGC.
 
 ## Paso 2 — El motor propone el nivel del estándar
 

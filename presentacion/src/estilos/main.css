@@ -5,6 +5,19 @@
 @import "./sciback-core.css";
 @import "./marca.css";
 
+/* Relleno de los estados en gráficos (tablero de acreditación, 2-dic-2026). Los tokens de estado del
+   núcleo (--color-exito/aviso/peligro) están pensados para TEXTO y como relleno se ven apagados (el ámbar
+   #a16207 parece marrón). Estos son para barras, arcos y celdas, medidos contra el blanco de la superficie
+   (mínimo 3:1 para gráficos, WCAG 1.4.11):
+     verde #16a34a 3.30:1 · ámbar #d97706 3.19:1 · rojo #dc2626 4.83:1
+   Cifra encima de una celda: tinta #18181b sobre verde (5.38) y ámbar (5.56); blanco sobre rojo (4.83).
+   Candidatos a subir al design system como tokens de dataviz. */
+@theme static {
+	--color-relleno-exito: #16a34a;
+	--color-relleno-aviso: #d97706;
+	--color-relleno-peligro: #dc2626;
+}
+
 /* Adaptador Nuxt UI → tokens SciBack (como-consumir.md §1): una sola paleta. */
 :root {
 	--ui-primary: var(--color-accion);

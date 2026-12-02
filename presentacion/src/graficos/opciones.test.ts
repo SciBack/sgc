@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest"
+import type { Programa } from "../api"
+import type { Colores } from "./echarts"
+import * as g from "./opciones"
+
+const c: Colores = {
+	exito: "verde",
+	aviso: "ambar",
+	peligro: "rojo",
+	info: "azul",
+	tinta: "tinta",
+	tintaSuave: "suave",
+	tintaTenue: "tenue",
+	borde: "borde",
+	rejilla: "rejilla",
+	superficie: "blanco",
+	superficie3: "gris",
+	fuente: "sans",
+	fuenteDisplay: "display",
+}
+const umbrales = { logrado: 75, en_proceso: 25 }
+
+function programa(id: string, avance: number, valoracion: Programa["valoracion"], por: [string, number, Programa["valoracion"]][]): Programa {
+	return {
+		autoevaluacion: id,
+		titulo: id,
+		programa: `Programa ${id}`,
+		sede: "S",
+		sede_nombre: "Sede Norte",
+		facultad: null,
+		facultad_nombre: null,
+		estado: "En curso",
+		iniciada: true,
+		avance,
+		valoracion,
+		lista: avance >= 75,
+		mas_bajo: null,
+		logrados: 1,
+		en_proceso: 1,
+		no_logrados: 1,
+		pendientes: 1,
+		por_estandar: por.map(([codigo, a, v]) => ({ estandar: `X-${codigo}`, codigo, avance: a, valoracion: v })),
+	}
+}
+
+const serie = (o: g.Opciones, i = 0) => (o as any).series[i]
+
+describe("velocímetro", () => {
+	it("pinta las zonas con los cortes que manda el servidor", () => {
+		const s = serie(g.velocimetro(48.9, "En proceso", umbrales, c))
+		expect(s.type).toBe("gauge")
+		expect(s.axisLine.lineStyle.color).toEqual([
+			[0.25, "rojo"],
+			[0.75, "ambar"],
+			[1, "verde"],
+		])
+		expect(s.data).toEqual([{ value: 48.9, name: "En proceso" }])
+		expect(s.axisLabel.formatter(25)).toBe("25")
+		expect(s.axisLabel.formatter(30)).toBe("")
+	})
+})
+
+describe("ranking de programas", () => {
+	const programas = [programa("B", 20, "No logrado", []), programa("A", 80, "Logrado", [])]
+
+	it("ordena de mayor a menor y colorea por estado", () => {
+		const o = g.rankingProgramas(programas, 75, c)
+		expect((o as any).yAxis.data).toEqual(["Programa A · Norte", "Programa B · Norte"])
+		expect(serie(o).data.map((d: { itemStyle: { color: string } }) => d.itemStyle.color)).toEqual(["verde", "rojo"])
+		expect(serie(o).markLine.data).toEqual([{ xAxis: 75 }])
+	})
+
+	it("atenúa los que no están elegidos", () => {
+		const opacidades = serie(g.rankingProgramas(programas, 75, c, "B")).data.map(
+			(d: { itemStyle: { opacity: number } }) => d.itemStyle.opacity,
+		)
+		expect(opacidades).toEqual([0.3, 1])
+	})
+})
+
+describe("mapa de calor", () => {
+	it("una celda por programa y estándar, con la cifra legible sobre su color", () => {
+		const o = g.mapaDeCalor(
+			[
+				programa("A", 80, "Logrado", [
+					["E1", 90, "Logrado"],
+					["E2", 10, "No logrado"],
+				]),
+			],
+			umbrales,
+			c,
+		)
+		expect((o as any).xAxis.data).toEqual(["E1", "E2"])
+		expect(serie(o).data).toEqual([
+			{ value: [0, 0, 90], label: { color: "tinta" } },
+			{ value: [1, 0, 10], label: { color: "#ffffff" } },
+		])
+		expect((o as any).visualMap.pieces.map((p: { color: string }) => p.color)).toEqual(["verde", "ambar", "rojo"])
+	})
+})
+
+describe("dona y criterios", () => {
+	it("la dona reparte los criterios por juicio", () => {
+		const s = serie(g.donaCriterios({ logrados: 3, en_proceso: 2, no_logrados: 1, pendientes: 4 }, c))
+		expect(s.data.map((d: { name: string; value: number }) => [d.name, d.value])).toEqual([
+			["Logrados", 3],
+			["En proceso", 2],
+			["No logrados", 1],
+			["Sin valorar", 4],
+		])
+	})
+
+	it("las barras de criterios se apilan por juicio", () => {
+		const o = g.criteriosPorEstandar([{ codigo: "E1", logrados: 2, en_proceso: 1, no_logrados: 0, pendientes: 1 }], c)
+		const series = (o as any).series
+		expect(series.map((s: { stack: string }) => s.stack)).toEqual(["criterios", "criterios", "criterios", "criterios"])
+		expect(series.map((s: { data: number[] }) => s.data[0])).toEqual([2, 1, 0, 1])
+	})
+})

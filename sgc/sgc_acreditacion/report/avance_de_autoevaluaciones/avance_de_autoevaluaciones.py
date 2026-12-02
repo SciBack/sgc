@@ -72,13 +72,14 @@ def filas(filters):
 		else:
 			c = Counter(JUICIO.get(cumple or "", "pendientes") for cumple in de_la_ae.values())
 			avance = scoring._calcular_avance_pct(a.name) if iniciada else 0.0
+		por_estandar = _por_estandar(a.name, estandares.get(a.marco_normativo, []), de_la_ae) if iniciada else []
 		data.append({
 			"autoevaluacion": a.name, "programa": p.get("nombre") or a.programa_sede or a.name, "sede": p.get("sede"),
 			"facultad": p.get("facultad"), "estado": a.estado, "avance": avance,
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
 			"pendientes": c["pendientes"], "lista": avance >= umbral,
-			"mas_bajo": _mas_bajo(a.name, estandares.get(a.marco_normativo, []), de_la_ae) if iniciada else None,
-			"fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
+			"mas_bajo": min(por_estandar, key=lambda e: e["avance"]) if por_estandar else None,
+			"por_estandar": por_estandar, "fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
 		})
 	data.sort(key=lambda f: -f["avance"])
 	return data
@@ -133,13 +134,11 @@ def _estandares(marcos):
 	return salida
 
 
-def _mas_bajo(autoevaluacion, estandares, juicios):
-	"""{codigo: «E6», avance: 20.0}: el estándar con menos avance, que decide si el programa se acredita."""
-	if not estandares:
-		return None
-	avances = [(avance_de_estandar(autoevaluacion, nombre, juicios)[0], corto) for nombre, corto in estandares]
-	avance, corto = min(avances, key=lambda x: x[0])
-	return {"codigo": corto, "avance": avance}
+def _por_estandar(autoevaluacion, estandares, juicios):
+	"""[{estandar, codigo: «E6», avance: 20.0}] en el orden del modelo. El de menos avance es el «más bajo»,
+	que decide si el programa se acredita."""
+	return [{"estandar": nombre, "codigo": corto, "avance": avance_de_estandar(autoevaluacion, nombre, juicios)[0]}
+			for nombre, corto in estandares]
 
 
 def _grafico(data, umbral):
