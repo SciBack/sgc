@@ -9,13 +9,26 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
-## [1.9.1] - 2026-12-02
+## [1.10.0] - 2026-12-02
 
-**Requiere migrar:** no. Solo la imagen (cambia la capa de presentación).
+**Requiere migrar:** no. Solo la imagen (cambian la capa de presentación y su API, que solo añade datos).
 
 ### Cambiado
-- **El tablero de acreditación se ve siempre en tema claro**, como el Desk del SGC. Antes seguía el modo
-  oscuro del sistema y, en un equipo con modo oscuro, salía en negro aunque el SGC se viera en claro.
+- **El tablero de acreditación pasa a gráficos**, como el Power BI que usa hoy la dirección de calidad:
+  cifras del modelo (estándares, criterios, autoevaluaciones en curso y listas para la evaluación externa),
+  **velocímetro** del avance con lo que falta para la evaluación externa, **avance por estándar**, **avance
+  por programa**, **valoración de los criterios** y un **mapa de calor programa × estándar**. Nuevo filtro
+  por facultad. Es interactivo: pulsar un programa enfoca los gráficos en él, pulsar un estándar filtra por
+  él y pulsar una celda abre la autoevaluación, que también trae su velocímetro y sus criterios por estándar.
+- **Siempre en tema claro**, como el Desk. Antes seguía el modo oscuro del sistema y salía en negro.
+- Gráficos con Apache ECharts, el mismo motor de los gráficos nuevos de Frappe, coloreado con los tokens
+  del design system.
+
+### Añadido
+- `sgc.api.v1.acreditacion.tablero` añade (sin cambiar lo que ya daba) la facultad de cada programa, su
+  avance por estándar, el promedio de cada estándar, el tamaño del modelo, los criterios por juicio, la
+  valoración del promedio, los cortes de la valoración (`umbrales`) y el filtro `facultad`; `detalle` añade
+  `umbrales`. Probado en el contrato.
 
 ## [1.9.0] - 2026-12-01
 

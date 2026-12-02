@@ -8,9 +8,9 @@ const props = defineProps<{ avance: number; valoracion: Valoracion; umbral: numb
 const relleno = computed(
 	() =>
 		({
-			Logrado: "bg-exito",
-			"En proceso": "bg-aviso",
-			"No logrado": "bg-peligro",
+			Logrado: "bg-relleno-exito",
+			"En proceso": "bg-relleno-aviso",
+			"No logrado": "bg-relleno-peligro",
 			"Sin empezar": "bg-tinta-tenue",
 		})[props.valoracion],
 )

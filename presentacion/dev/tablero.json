@@ -1,84 +1,629 @@
 {
  "umbral": 75.0,
+ "umbrales": {
+  "logrado": 75.0,
+  "en_proceso": 25.0
+ },
  "resumen": {
-  "autoevaluaciones": 9,
-  "iniciadas": 4,
-  "promedio": 44.1,
-  "listas": 1
+  "autoevaluaciones": 12,
+  "iniciadas": 8,
+  "promedio": 48.9,
+  "valoracion": "En proceso",
+  "listas": 0,
+  "estandares": 10,
+  "criterios": 53,
+  "logrados": 166,
+  "en_proceso": 104,
+  "no_logrados": 66,
+  "pendientes": 88
  },
  "programas": [
   {
    "autoevaluacion": "AE-EJEMPLO-1",
    "titulo": "Autoevaluación Ingeniería Civil · Sede Norte",
    "programa": "Ingeniería Civil",
-   "sede": "Sede Norte",
+   "sede": "SEDE-NORTE",
    "sede_nombre": "Sede Norte",
+   "facultad": "FAC-ING",
+   "facultad_nombre": "Facultad de Ingeniería",
    "estado": "En curso",
    "iniciada": true,
-   "avance": 82.4,
-   "valoracion": "Logrado",
-   "lista": true,
-   "mas_bajo": {
-    "codigo": "E6",
-    "avance": 61.0,
-    "valoracion": "En proceso"
-   },
-   "logrados": 38,
-   "en_proceso": 9,
-   "no_logrados": 2,
-   "pendientes": 4
-  },
-  {
-   "autoevaluacion": "AE-EJEMPLO-2",
-   "titulo": "Autoevaluación Enfermería · Sede Central",
-   "programa": "Enfermería",
-   "sede": "Sede Central",
-   "sede_nombre": "Sede Central",
-   "estado": "En curso",
-   "iniciada": true,
-   "avance": 54.3,
+   "avance": 72.2,
    "valoracion": "En proceso",
    "lista": false,
    "mas_bajo": {
     "codigo": "E4",
-    "avance": 12.5,
-    "valoracion": "No logrado"
+    "avance": 51.0,
+    "valoracion": "En proceso"
    },
-   "logrados": 21,
-   "en_proceso": 14,
-   "no_logrados": 6,
-   "pendientes": 12
+   "logrados": 31,
+   "en_proceso": 13,
+   "no_logrados": 4,
+   "pendientes": 5,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 86.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 64.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 95.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 51.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 54.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 57.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 91.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 52.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 100.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 72.0,
+     "valoracion": "En proceso"
+    }
+   ]
   },
   {
-   "autoevaluacion": "AE-EJEMPLO-3",
-   "titulo": "Autoevaluación Administración · Sede Sur",
-   "programa": "Administración",
-   "sede": "Sede Sur",
-   "sede_nombre": "Sede Sur",
-   "estado": "En revision",
+   "autoevaluacion": "AE-EJEMPLO-7",
+   "titulo": "Autoevaluación Nutrición · Sede Norte",
+   "programa": "Nutrición",
+   "sede": "SEDE-NORTE",
+   "sede_nombre": "Sede Norte",
+   "facultad": "FAC-SAL",
+   "facultad_nombre": "Facultad de Ciencias de la Salud",
+   "estado": "En curso",
    "iniciada": true,
-   "avance": 31.0,
+   "avance": 70.9,
    "valoracion": "En proceso",
    "lista": false,
    "mas_bajo": {
-    "codigo": "E2",
-    "avance": 0.0,
-    "valoracion": "No logrado"
+    "codigo": "E6",
+    "avance": 42.0,
+    "valoracion": "En proceso"
    },
-   "logrados": 9,
-   "en_proceso": 11,
-   "no_logrados": 8,
-   "pendientes": 25
+   "logrados": 30,
+   "en_proceso": 13,
+   "no_logrados": 5,
+   "pendientes": 5,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 58.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 80.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 56.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 99.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 90.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 42.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 46.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 77.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 80.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 81.0,
+     "valoracion": "Logrado"
+    }
+   ]
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-5",
+   "titulo": "Autoevaluación Contabilidad · Sede Central",
+   "programa": "Contabilidad",
+   "sede": "SEDE-CENTRAL",
+   "sede_nombre": "Sede Central",
+   "facultad": "FAC-EMP",
+   "facultad_nombre": "Facultad de Ciencias Empresariales",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 58.3,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E9",
+    "avance": 37.0,
+    "valoracion": "En proceso"
+   },
+   "logrados": 25,
+   "en_proceso": 13,
+   "no_logrados": 7,
+   "pendientes": 8,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 77.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 68.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 54.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 73.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 72.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 60.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 52.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 45.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 37.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 45.0,
+     "valoracion": "En proceso"
+    }
+   ]
   },
   {
    "autoevaluacion": "AE-EJEMPLO-4",
    "titulo": "Autoevaluación Psicología · Sede Central",
    "programa": "Psicología",
-   "sede": "Sede Central",
+   "sede": "SEDE-CENTRAL",
    "sede_nombre": "Sede Central",
+   "facultad": "FAC-SAL",
+   "facultad_nombre": "Facultad de Ciencias de la Salud",
    "estado": "En curso",
    "iniciada": true,
-   "avance": 8.8,
+   "avance": 52.4,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E9",
+    "avance": 38.0,
+    "valoracion": "En proceso"
+   },
+   "logrados": 22,
+   "en_proceso": 13,
+   "no_logrados": 8,
+   "pendientes": 10,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 46.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 70.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 54.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 44.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 55.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 78.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 43.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 39.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 38.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 57.0,
+     "valoracion": "En proceso"
+    }
+   ]
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-2",
+   "titulo": "Autoevaluación Enfermería · Sede Central",
+   "programa": "Enfermería",
+   "sede": "SEDE-CENTRAL",
+   "sede_nombre": "Sede Central",
+   "facultad": "FAC-SAL",
+   "facultad_nombre": "Facultad de Ciencias de la Salud",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 47.8,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E1",
+    "avance": 27.0,
+    "valoracion": "En proceso"
+   },
+   "logrados": 20,
+   "en_proceso": 13,
+   "no_logrados": 8,
+   "pendientes": 12,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 27.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 34.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 78.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 76.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 31.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 53.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 34.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 77.0,
+     "valoracion": "Logrado"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 30.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 38.0,
+     "valoracion": "En proceso"
+    }
+   ]
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-6",
+   "titulo": "Autoevaluación Ingeniería Ambiental · Sede Central",
+   "programa": "Ingeniería Ambiental",
+   "sede": "SEDE-CENTRAL",
+   "sede_nombre": "Sede Central",
+   "facultad": "FAC-ING",
+   "facultad_nombre": "Facultad de Ingeniería",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 44.9,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E7",
+    "avance": 15.0,
+    "valoracion": "No logrado"
+   },
+   "logrados": 19,
+   "en_proceso": 13,
+   "no_logrados": 9,
+   "pendientes": 12,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 16.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 44.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 69.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 49.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 63.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 42.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 15.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 21.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 71.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 59.0,
+     "valoracion": "En proceso"
+    }
+   ]
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-3",
+   "titulo": "Autoevaluación Administración · Sede Sur",
+   "programa": "Administración",
+   "sede": "SEDE-SUR",
+   "sede_nombre": "Sede Sur",
+   "facultad": "FAC-EMP",
+   "facultad_nombre": "Facultad de Ciencias Empresariales",
+   "estado": "En revision",
+   "iniciada": true,
+   "avance": 23.9,
+   "valoracion": "No logrado",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E6",
+    "avance": 4.0,
+    "valoracion": "No logrado"
+   },
+   "logrados": 10,
+   "en_proceso": 13,
+   "no_logrados": 12,
+   "pendientes": 18,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 27.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 6.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 49.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 5.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 27.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 4.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 16.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 36.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 52.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 17.0,
+     "valoracion": "No logrado"
+    }
+   ]
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-8",
+   "titulo": "Autoevaluación Educación Inicial · Sede Sur",
+   "programa": "Educación Inicial",
+   "sede": "SEDE-SUR",
+   "sede_nombre": "Sede Sur",
+   "facultad": "FAC-EDU",
+   "facultad_nombre": "Facultad de Ciencias Humanas y Educación",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 20.9,
    "valoracion": "No logrado",
    "lista": false,
    "mas_bajo": {
@@ -86,17 +631,81 @@
     "avance": 0.0,
     "valoracion": "No logrado"
    },
-   "logrados": 4,
-   "en_proceso": 1,
-   "no_logrados": 0,
-   "pendientes": 48
+   "logrados": 9,
+   "en_proceso": 13,
+   "no_logrados": 13,
+   "pendientes": 18,
+   "por_estandar": [
+    {
+     "estandar": "EJ-E1",
+     "codigo": "E1",
+     "avance": 46.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E2",
+     "codigo": "E2",
+     "avance": 41.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E3",
+     "codigo": "E3",
+     "avance": 0.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E4",
+     "codigo": "E4",
+     "avance": 0.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E5",
+     "codigo": "E5",
+     "avance": 17.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E6",
+     "codigo": "E6",
+     "avance": 43.0,
+     "valoracion": "En proceso"
+    },
+    {
+     "estandar": "EJ-E7",
+     "codigo": "E7",
+     "avance": 0.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E8",
+     "codigo": "E8",
+     "avance": 0.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E9",
+     "codigo": "E9",
+     "avance": 22.0,
+     "valoracion": "No logrado"
+    },
+    {
+     "estandar": "EJ-E10",
+     "codigo": "E10",
+     "avance": 40.0,
+     "valoracion": "En proceso"
+    }
+   ]
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P1",
-   "titulo": "Autoevaluación Derecho · Sede Central",
-   "programa": "Derecho",
-   "sede": "Sede Central",
-   "sede_nombre": "Sede Central",
+   "titulo": "Autoevaluación Ingeniería de Sistemas · Sede Sur",
+   "programa": "Ingeniería de Sistemas",
+   "sede": "SEDE-SUR",
+   "sede_nombre": "Sede Sur",
+   "facultad": "FAC-ING",
+   "facultad_nombre": "Facultad de Ingeniería",
    "estado": "Planificada",
    "iniciada": false,
    "avance": 0.0,
@@ -106,14 +715,17 @@
    "logrados": 0,
    "en_proceso": 0,
    "no_logrados": 0,
-   "pendientes": 53
+   "pendientes": 0,
+   "por_estandar": []
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P2",
-   "titulo": "Autoevaluación Contabilidad · Sede Norte",
-   "programa": "Contabilidad",
-   "sede": "Sede Norte",
-   "sede_nombre": "Sede Norte",
+   "titulo": "Autoevaluación Medicina · Sede Central",
+   "programa": "Medicina",
+   "sede": "SEDE-CENTRAL",
+   "sede_nombre": "Sede Central",
+   "facultad": "FAC-SAL",
+   "facultad_nombre": "Facultad de Ciencias de la Salud",
    "estado": "Planificada",
    "iniciada": false,
    "avance": 0.0,
@@ -123,14 +735,17 @@
    "logrados": 0,
    "en_proceso": 0,
    "no_logrados": 0,
-   "pendientes": 53
+   "pendientes": 0,
+   "por_estandar": []
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P3",
-   "titulo": "Autoevaluación Educación Inicial · Sede Sur",
-   "programa": "Educación Inicial",
-   "sede": "Sede Sur",
-   "sede_nombre": "Sede Sur",
+   "titulo": "Autoevaluación Arquitectura · Sede Norte",
+   "programa": "Arquitectura",
+   "sede": "SEDE-NORTE",
+   "sede_nombre": "Sede Norte",
+   "facultad": "FAC-ING",
+   "facultad_nombre": "Facultad de Ingeniería",
    "estado": "Planificada",
    "iniciada": false,
    "avance": 0.0,
@@ -140,14 +755,17 @@
    "logrados": 0,
    "en_proceso": 0,
    "no_logrados": 0,
-   "pendientes": 53
+   "pendientes": 0,
+   "por_estandar": []
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P4",
-   "titulo": "Autoevaluación Arquitectura · Sede Central",
-   "programa": "Arquitectura",
-   "sede": "Sede Central",
+   "titulo": "Autoevaluación Educación Primaria · Sede Central",
+   "programa": "Educación Primaria",
+   "sede": "SEDE-CENTRAL",
    "sede_nombre": "Sede Central",
+   "facultad": "FAC-EDU",
+   "facultad_nombre": "Facultad de Ciencias Humanas y Educación",
    "estado": "Planificada",
    "iniciada": false,
    "avance": 0.0,
@@ -157,81 +775,155 @@
    "logrados": 0,
    "en_proceso": 0,
    "no_logrados": 0,
-   "pendientes": 53
+   "pendientes": 0,
+   "por_estandar": []
+  }
+ ],
+ "estandares": [
+  {
+   "estandar": "EJ-E1",
+   "codigo": "E1",
+   "denominacion": "Propósitos articulados",
+   "avance": 47.9,
+   "valoracion": "En proceso"
   },
   {
-   "autoevaluacion": "AE-EJEMPLO-P5",
-   "titulo": "Autoevaluación Nutrición · Sede Norte",
-   "programa": "Nutrición",
-   "sede": "Sede Norte",
-   "sede_nombre": "Sede Norte",
-   "estado": "Planificada",
-   "iniciada": false,
-   "avance": 0.0,
-   "valoracion": "Sin empezar",
-   "lista": false,
-   "mas_bajo": null,
-   "logrados": 0,
-   "en_proceso": 0,
-   "no_logrados": 0,
-   "pendientes": 53
+   "estandar": "EJ-E2",
+   "codigo": "E2",
+   "denominacion": "Participación de los grupos de interés",
+   "avance": 50.9,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E3",
+   "codigo": "E3",
+   "denominacion": "Revisión periódica del plan de estudios",
+   "avance": 56.9,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E4",
+   "codigo": "E4",
+   "denominacion": "Sostenibilidad",
+   "avance": 49.6,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E5",
+   "codigo": "E5",
+   "denominacion": "Plan de estudios",
+   "avance": 51.1,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E6",
+   "codigo": "E6",
+   "denominacion": "Características del plan de estudios",
+   "avance": 47.4,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E7",
+   "codigo": "E7",
+   "denominacion": "Proceso de enseñanza-aprendizaje",
+   "avance": 37.1,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E8",
+   "codigo": "E8",
+   "denominacion": "Gestión de los docentes",
+   "avance": 43.4,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E9",
+   "codigo": "E9",
+   "denominacion": "Seguimiento a estudiantes",
+   "avance": 53.8,
+   "valoracion": "En proceso"
+  },
+  {
+   "estandar": "EJ-E10",
+   "codigo": "E10",
+   "denominacion": "Investigación y responsabilidad social",
+   "avance": 51.1,
+   "valoracion": "En proceso"
   }
  ],
  "filtros": {
   "sedes": [
    {
-    "value": "Sede Central",
+    "value": "SEDE-CENTRAL",
     "label": "Sede Central"
    },
    {
-    "value": "Sede Norte",
+    "value": "SEDE-NORTE",
     "label": "Sede Norte"
    },
    {
-    "value": "Sede Sur",
+    "value": "SEDE-SUR",
     "label": "Sede Sur"
+   }
+  ],
+  "facultades": [
+   {
+    "value": "FAC-EMP",
+    "label": "Facultad de Ciencias Empresariales"
+   },
+   {
+    "value": "FAC-EDU",
+    "label": "Facultad de Ciencias Humanas y Educación"
+   },
+   {
+    "value": "FAC-SAL",
+    "label": "Facultad de Ciencias de la Salud"
+   },
+   {
+    "value": "FAC-ING",
+    "label": "Facultad de Ingeniería"
    }
   ],
   "estandares": [
    {
-    "value": "MODELO-E1",
-    "label": "E1. Gestión del programa de estudios"
+    "value": "EJ-E1",
+    "label": "E1. Propósitos articulados"
    },
    {
-    "value": "MODELO-E2",
-    "label": "E2. Currículo"
+    "value": "EJ-E2",
+    "label": "E2. Participación de los grupos de interés"
    },
    {
-    "value": "MODELO-E3",
-    "label": "E3. Evaluación de la enseñanza y el aprendizaje"
+    "value": "EJ-E3",
+    "label": "E3. Revisión periódica del plan de estudios"
    },
    {
-    "value": "MODELO-E4",
-    "label": "E4. Plana docente"
+    "value": "EJ-E4",
+    "label": "E4. Sostenibilidad"
    },
    {
-    "value": "MODELO-E5",
-    "label": "E5. Recursos para la enseñanza y el aprendizaje"
+    "value": "EJ-E5",
+    "label": "E5. Plan de estudios"
    },
    {
-    "value": "MODELO-E6",
-    "label": "E6. Responsabilidad social"
+    "value": "EJ-E6",
+    "label": "E6. Características del plan de estudios"
    },
    {
-    "value": "MODELO-E7",
-    "label": "E7. Bienestar y servicios de apoyo"
+    "value": "EJ-E7",
+    "label": "E7. Proceso de enseñanza-aprendizaje"
    },
    {
-    "value": "MODELO-E8",
-    "label": "E8. Gestión de la información"
+    "value": "EJ-E8",
+    "label": "E8. Gestión de los docentes"
    },
    {
-    "value": "MODELO-E9",
-    "label": "E9. Supervisión y revisión del programa"
+    "value": "EJ-E9",
+    "label": "E9. Seguimiento a estudiantes"
    },
    {
-    "value": "MODELO-E10",
-    "label": "E10. Gestión de la calidad"
+    "value": "EJ-E10",
+    "label": "E10. Investigación y responsabilidad social"
    }
   ]
  }
