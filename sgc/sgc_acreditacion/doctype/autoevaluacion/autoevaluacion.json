@@ -150,7 +150,7 @@
    "label": "Resultado"
   },
   {
-   "description": "% de criterios valorados sobre el total de criterios del marco.",
+   "description": "Promedio del % de avance de las evidencias esperadas que aplican (una pendiente cuenta 0). Si el marco no trae evidencias esperadas, % de criterios valorados sobre el total del marco.",
    "fieldname": "avance_pct",
    "fieldtype": "Percent",
    "label": "Avance (%)",
@@ -241,7 +241,7 @@
    "link_fieldname": "autoevaluacion"
   }
  ],
- "modified": "2026-11-30 12:00:00.000000",
+ "modified": "2026-12-02 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Acreditacion",
  "name": "Autoevaluacion",
