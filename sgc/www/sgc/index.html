@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ boot.lang }}">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<title>{{ boot.sistema }}</title>
+		{% if recursos %}{% for css in recursos.css %}<link rel="stylesheet" href="{{ css }}" />
+		{% endfor %}{% endif %}
+	</head>
+	<body>
+		<div id="app">
+			{% if not recursos %}
+			<p style="font-family: system-ui, sans-serif; margin: 3rem auto; max-width: 32rem; line-height: 1.5">
+				Esta vista todavía no está disponible en este servidor.
+				<a href="/desk/sgc">Abrir el {{ boot.sistema }}</a>
+			</p>
+			{% endif %}
+		</div>
+		<script>
+			window.sgc_boot = {{ boot | tojson }};
+		</script>
+		{% if recursos %}<script type="module" src="{{ recursos.js }}"></script>{% endif %}
+	</body>
+</html>

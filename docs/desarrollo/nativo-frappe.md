@@ -87,6 +87,20 @@ de los enlaces. Cada flujo nuevo destapaba otro hueco. Estas cuatro reglas evita
 - **Lo público, sin cuenta,** no va aquí: va en su propio contenedor, como el portal de procesos
   (`sgc-portal`).
 
+**Dónde está cada pieza** (desde la 1.9.0, con el tablero de acreditación):
+
+| Pieza | Fichero |
+|---|---|
+| Código de la capa | `presentacion/` (ver su `README.md`) |
+| Página que la sirve, con la sesión del Desk | `sgc/www/sgc/` + `website_route_rules` `/sgc/<path>` |
+| API | `sgc/api/v1/` (solo GET); contratos en `sgc/tests/test_api_v1_*.py` |
+| Compilación en la imagen | etapa `presentacion` de `deploy/Dockerfile.overlay` |
+| CI | trabajo «Capa de presentación» de `.github/workflows/tests.yml` |
+| Entrada desde el Desk | atajo nativo (Workspace Shortcut de tipo URL) en la portada del área |
+
+La API reutiliza los cálculos de los informes del Desk (`filas()`, `estandares_de()`): la capa y el Desk
+dicen lo mismo porque leen de lo mismo.
+
 ## Deuda conocida (se reduce, no crece)
 
 | Qué | Por qué existe |

@@ -25,7 +25,15 @@ def execute(filters=None):
 		return COLUMNAS, [], _("Elija una autoevaluación."), None, []
 	ae = frappe.get_doc("Autoevaluacion", filters.autoevaluacion)
 	ae.check_permission("read")
+	data, total = estandares_de(ae)
+	return COLUMNAS, data, None, _grafico(data), _resumen(data, total)
 
+
+def estandares_de(ae):
+	"""([fila por estándar], avance total) de una autoevaluación ya comprobada con `check_permission`.
+
+	La usan el informe y la API de la capa de presentación (`sgc.api.v1.acreditacion.detalle`).
+	"""
 	estandares = frappe.get_all(
 		"Elemento Marco", filters={"marco_normativo": ae.marco_normativo, "tipo": "Estandar"},
 		fields=["name", "codigo", "denominacion"], order_by="lft asc", limit=0)
@@ -47,7 +55,7 @@ def execute(filters=None):
 			"nivel": nivel.get("nivel") if nivel.get("confirmado") else None,
 		})
 	total = scoring._calcular_avance_pct(ae.name) if ae.estado != "Planificada" else 0.0
-	return COLUMNAS, data, None, _grafico(data), _resumen(data, total)
+	return data, total
 
 
 COLUMNAS = [

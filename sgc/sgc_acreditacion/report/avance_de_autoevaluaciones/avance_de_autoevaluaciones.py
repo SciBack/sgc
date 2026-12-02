@@ -28,6 +28,21 @@ from sgc.sgc_acreditacion.report.avance_por_estandar.avance_por_estandar import 
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
+	umbral = scoring.umbrales()["evaluacion_externa"]
+	data = filas(filters)
+	for f in data:
+		f["evaluacion_externa"] = _("Sí") if f["lista"] else _("No")
+		f["mas_bajo"] = f"{f['mas_bajo']['codigo']} · {f['mas_bajo']['avance']:.0f} %" if f["mas_bajo"] else None
+	return COLUMNAS, data, None, _grafico(data, umbral), _resumen(data, umbral)
+
+
+def filas(filters):
+	"""Una fila por autoevaluación que el usuario puede leer, de mayor a menor avance.
+
+	La usan el informe y la API de la capa de presentación (`sgc.api.v1.acreditacion`): los dos dicen
+	lo mismo porque leen de aquí. `mas_bajo` es {codigo, avance} o None; `lista`, si alcanza el umbral.
+	"""
+	filters = frappe._dict(filters or {})
 	condiciones = {}
 	for campo in ("marco_normativo", "estado", "programa_sede"):
 		if filters.get(campo):
@@ -61,12 +76,12 @@ def execute(filters=None):
 			"autoevaluacion": a.name, "programa": p.get("nombre") or a.programa_sede or a.name, "sede": p.get("sede"),
 			"facultad": p.get("facultad"), "estado": a.estado, "avance": avance,
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
-			"pendientes": c["pendientes"], "evaluacion_externa": _("Sí") if avance >= umbral else _("No"),
+			"pendientes": c["pendientes"], "lista": avance >= umbral,
 			"mas_bajo": _mas_bajo(a.name, estandares.get(a.marco_normativo, []), de_la_ae) if iniciada else None,
-			"fecha_cierre": a.fecha_cierre,
+			"fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
 		})
 	data.sort(key=lambda f: -f["avance"])
-	return COLUMNAS, data, None, _grafico(data, umbral), _resumen(data, umbral)
+	return data
 
 
 COLUMNAS = [
@@ -119,12 +134,12 @@ def _estandares(marcos):
 
 
 def _mas_bajo(autoevaluacion, estandares, juicios):
-	"""«E6 · 20 %»: el estándar con menos avance, que es el que decide si el programa se acredita."""
+	"""{codigo: «E6», avance: 20.0}: el estándar con menos avance, que decide si el programa se acredita."""
 	if not estandares:
 		return None
 	avances = [(avance_de_estandar(autoevaluacion, nombre, juicios)[0], corto) for nombre, corto in estandares]
 	avance, corto = min(avances, key=lambda x: x[0])
-	return f"{corto} · {avance:.0f} %"
+	return {"codigo": corto, "avance": avance}
 
 
 def _grafico(data, umbral):

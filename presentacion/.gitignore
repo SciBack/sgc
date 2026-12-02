@@ -1,0 +1,3 @@
+# Los genera el plugin de Nuxt UI en cada arranque
+auto-imports.d.ts
+components.d.ts

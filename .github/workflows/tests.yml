@@ -18,6 +18,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  capa:
+    name: Capa de presentación
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: presentacion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Pruebas, compilación y verificadores del design system
+        run: |
+          pnpm test
+          mkdir -p ../sgc/public
+          pnpm build
+          pnpm verify:design
+          test -f ../sgc/public/presentacion/.vite/manifest.json
+
   tests:
     name: Integración (PostgreSQL)
     runs-on: ubuntu-latest

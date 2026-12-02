@@ -9,6 +9,22 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.9.0] - 2026-12-01
+
+**Requiere migrar:** sí (la portada de Acreditación gana un atajo). Sin cambios de datos.
+
+### Añadido
+- **Primera vista de la capa de presentación: el tablero de acreditación** (`/sgc/acreditacion`). Una barra
+  por programa con la línea de la evaluación externa y su estado escrito, el estándar más bajo, cifras de
+  conjunto y filtros por sede y estándar. Al pulsar un programa se ve su avance por estándar, con enlaces
+  para trabajarlo en el Desk. Se abre desde el atajo «Tablero de acreditación» de la portada del área.
+- Funciona en el móvil y en modo noche.
+- Cumple la política de la capa: solo lee por la API nueva `sgc.api.v1.acreditacion` (con los permisos de
+  quien mira y los mismos cálculos que los informes del Desk), vive en su propia ruta y el Desk sigue
+  igual. Hecha con el stack del design system de SciBack (Vue + Nuxt UI + Reicon).
+- La imagen compila la capa y pasa los verificadores del design system; el CI la prueba en un trabajo
+  propio.
+
 ## [1.8.7] - 2026-12-01
 
 **Requiere migrar:** no. Solo la imagen (cambian dos informes).

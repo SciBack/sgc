@@ -1,0 +1,138 @@
+/* SciBack Design System 4.0 — núcleo visual agnóstico a instituciones. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --font-sans: "Public Sans Variable", "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-marca-display, "Archivo Variable", "Archivo", "Public Sans Variable", ui-sans-serif, sans-serif);
+
+  /* Geometría semántica: evita que cada producto vuelva a decidir radios y elevación. */
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-overlay: 1rem;
+  --shadow-floating: 0 8px 24px rgb(24 24 27 / 0.10), 0 2px 8px rgb(24 24 27 / 0.06);
+  --shadow-overlay: 0 20px 48px rgb(24 24 27 / 0.16), 0 4px 12px rgb(24 24 27 / 0.08);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Anchuras deliberadas: lectura, formulario y aplicación no son el mismo lienzo. */
+  --container-reading: 72ch;
+  --container-form: 48rem;
+  --container-content: 80rem;
+
+  --color-fondo: #f7f7f8;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #fafafa;
+  --color-superficie-3: #f1f1f3;
+  --color-borde: #e4e4e7;
+  --color-borde-fuerte: #d1d1d6;
+  --color-tinta: #18181b;
+  --color-tinta-suave: #52525b;
+  --color-tinta-tenue: #71717a;
+
+  --color-accion: var(--color-marca-primaria-600);
+  --color-accion-hover: var(--color-marca-primaria-700);
+  --color-foco: var(--color-marca-primaria-500);
+  /* La marca como TEXTO, que no es la misma que la marca como FONDO. Añadido el
+     28-jul-2026 tras encontrarlo en el RIMS: su naranja de acción (#ff8800) da
+     2.39:1 sobre blanco y no puede llevar texto; ya tenía un segundo valor
+     medido (#c2410c, 5.18:1) para enlaces y pestaña activa, sin token que lo
+     nombrara. Sin este token, cada producto repite el hallazgo por su cuenta. */
+  --color-accion-texto: var(--color-marca-texto);
+  --color-info: #2563eb;
+  --color-exito: #15803d;
+  --color-aviso: #a16207;
+  --color-peligro: #b91c1c;
+
+  /* Series categóricas. ORDEN DE PINTADO = 1·2·3·4·5 (índigo, teal, naranja, violeta, rosa).
+     Validadas con validate_palette.js (skill dataviz) el 14-oct-2026 contra las superficies
+     del tema, en ese orden de adyacencia:
+       día   #ffffff / #fafafa → ALL CHECKS PASS · peor adyacente ΔE 13.8 CVD, 23.4 normal
+       noche #141419 / #1b1b21 → ALL CHECKS PASS · peor adyacente ΔE 13.8 CVD, 19.2 normal
+       todos contra todos (dispersión, mapas): SOLO las 3 primeras pasan, en los dos modos.
+     Tope de 3 series en dispersión: serie-1 (índigo) y serie-4 (violeta) dan ΔE 0.9 en
+     protanopía — iguales para quien no distingue el rojo; no pueden convivir sin adyacencia.
+     Antes (hasta el 14-oct): serie-2 #0f766e bajo el piso de croma (0.086, se lee gris);
+     serie-2/serie-5 (teal/celeste) adyacentes ΔE 13.8 normal (<15); y TODOS los pasos de noche
+     fuera de la banda de luminosidad (L 0.68–0.79; la banda de noche es 0.48–0.67).
+     serie-5 cambió de familia (celeste → rosa) para separarse del teal; las demás conservan
+     su tono y solo cambian de paso. */
+  --color-serie-1: #4f46e5;
+  --color-serie-2: #0d9488;
+  --color-serie-3: #ea580c;
+  --color-serie-4: #9333ea;
+  --color-serie-5: #db2777;
+  --color-rejilla: #e4e4e7;
+
+  --color-nivel-1: #71717a;
+  --color-nivel-2: #4f46e5;
+  --color-nivel-3: #4338ca;
+  --color-nivel-4: #3730a3;
+  --color-nivel-5: #a16207;
+  --color-nivel-6: #854d0e;
+}
+
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 140ms;
+  --duration-normal: 200ms;
+  --duration-slow: 280ms;
+  --size-control: 2.75rem;
+  --size-row: 3rem;
+  --size-sidebar: 14rem;
+  --space-section: 2rem;
+}
+
+/* Se activa en vistas de alta densidad, nunca como default global ni en quioscos. */
+.density-compact {
+  --size-control: 2.25rem;
+  --size-row: 2.5rem;
+  --space-section: 1.5rem;
+}
+
+.dark {
+  --color-fondo: #0b0b0f;
+  --color-superficie: #141419;
+  --color-superficie-2: #1b1b21;
+  --color-superficie-3: #24242c;
+  --color-borde: #2d2d36;
+  --color-borde-fuerte: #3f3f4a;
+  --color-tinta: #f4f4f5;
+  --color-tinta-suave: #c4c4cc;
+  --color-tinta-tenue: #a1a1aa;
+
+  /* Estados en modo noche. Faltaban hasta el 28-jul-2026: el bloque `.dark` redefinía
+     neutros y series pero NO los estados, así que `--color-exito|aviso|peligro|info`
+     conservaban su valor de día sobre un fondo casi negro. Medido contra
+     `--color-superficie` (#141419) y contra `--color-superficie-2` (#1b1b21), que es
+     la peor de las dos:
+
+       exito   #15803d → 3.66 / 3.42   aviso   #a16207 → 3.73 / 3.48
+       peligro #b91c1c → 2.84 / 2.65   info    #2563eb → 3.55 / 3.32
+
+     Ninguno llega a 4.5:1, y estos colores llevan texto encima. Los tres primeros
+     valores de abajo vienen del RIMS, donde ya estaban validados con
+     `validate_palette.js` contra #1a1b1e (superficie de Mantine); aquí la superficie
+     es más oscura, así que el contraste solo sube. El de info se midió al añadirlo. */
+  --color-exito: #0ca678; /* 5.89 / 5.50 */
+  --color-aviso: #e8590c; /* 5.13 / 4.79 */
+  --color-peligro: #f04040; /* 4.82 / 4.50 */
+  --color-info: #60a5fa; /* 7.22 / 6.74 */
+
+  /* Pasos de noche ELEGIDOS dentro de la banda L 0.48–0.67 (no aclarados en bloque: el
+     método §1.6). teal y naranja valen igual en los dos modos. Contraste ≥3:1 sobre
+     #141419 y #1b1b21 en las cinco. */
+  --color-serie-1: #6366f1;
+  --color-serie-2: #0d9488;
+  --color-serie-3: #ea580c;
+  --color-serie-4: #a855f7;
+  --color-serie-5: #ec4899;
+  --color-rejilla: #2d2d36;
+  --color-nivel-1: #a1a1aa;
+  --color-nivel-2: #818cf8;
+  --color-nivel-3: #a5b4fc;
+  --color-nivel-4: #c4b5fd;
+  --color-nivel-5: #f59e0b;
+  --color-nivel-6: #fbbf24;
+  --shadow-floating: 0 10px 30px rgb(0 0 0 / 0.28), 0 2px 8px rgb(0 0 0 / 0.20);
+  --shadow-overlay: 0 24px 56px rgb(0 0 0 / 0.42), 0 6px 16px rgb(0 0 0 / 0.24);
+}

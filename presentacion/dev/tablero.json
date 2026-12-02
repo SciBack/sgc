@@ -1,0 +1,238 @@
+{
+ "umbral": 75.0,
+ "resumen": {
+  "autoevaluaciones": 9,
+  "iniciadas": 4,
+  "promedio": 44.1,
+  "listas": 1
+ },
+ "programas": [
+  {
+   "autoevaluacion": "AE-EJEMPLO-1",
+   "titulo": "Autoevaluación Ingeniería Civil · Sede Norte",
+   "programa": "Ingeniería Civil",
+   "sede": "Sede Norte",
+   "sede_nombre": "Sede Norte",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 82.4,
+   "valoracion": "Logrado",
+   "lista": true,
+   "mas_bajo": {
+    "codigo": "E6",
+    "avance": 61.0,
+    "valoracion": "En proceso"
+   },
+   "logrados": 38,
+   "en_proceso": 9,
+   "no_logrados": 2,
+   "pendientes": 4
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-2",
+   "titulo": "Autoevaluación Enfermería · Sede Central",
+   "programa": "Enfermería",
+   "sede": "Sede Central",
+   "sede_nombre": "Sede Central",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 54.3,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E4",
+    "avance": 12.5,
+    "valoracion": "No logrado"
+   },
+   "logrados": 21,
+   "en_proceso": 14,
+   "no_logrados": 6,
+   "pendientes": 12
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-3",
+   "titulo": "Autoevaluación Administración · Sede Sur",
+   "programa": "Administración",
+   "sede": "Sede Sur",
+   "sede_nombre": "Sede Sur",
+   "estado": "En revision",
+   "iniciada": true,
+   "avance": 31.0,
+   "valoracion": "En proceso",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E2",
+    "avance": 0.0,
+    "valoracion": "No logrado"
+   },
+   "logrados": 9,
+   "en_proceso": 11,
+   "no_logrados": 8,
+   "pendientes": 25
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-4",
+   "titulo": "Autoevaluación Psicología · Sede Central",
+   "programa": "Psicología",
+   "sede": "Sede Central",
+   "sede_nombre": "Sede Central",
+   "estado": "En curso",
+   "iniciada": true,
+   "avance": 8.8,
+   "valoracion": "No logrado",
+   "lista": false,
+   "mas_bajo": {
+    "codigo": "E3",
+    "avance": 0.0,
+    "valoracion": "No logrado"
+   },
+   "logrados": 4,
+   "en_proceso": 1,
+   "no_logrados": 0,
+   "pendientes": 48
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-P1",
+   "titulo": "Autoevaluación Derecho · Sede Central",
+   "programa": "Derecho",
+   "sede": "Sede Central",
+   "sede_nombre": "Sede Central",
+   "estado": "Planificada",
+   "iniciada": false,
+   "avance": 0.0,
+   "valoracion": "Sin empezar",
+   "lista": false,
+   "mas_bajo": null,
+   "logrados": 0,
+   "en_proceso": 0,
+   "no_logrados": 0,
+   "pendientes": 53
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-P2",
+   "titulo": "Autoevaluación Contabilidad · Sede Norte",
+   "programa": "Contabilidad",
+   "sede": "Sede Norte",
+   "sede_nombre": "Sede Norte",
+   "estado": "Planificada",
+   "iniciada": false,
+   "avance": 0.0,
+   "valoracion": "Sin empezar",
+   "lista": false,
+   "mas_bajo": null,
+   "logrados": 0,
+   "en_proceso": 0,
+   "no_logrados": 0,
+   "pendientes": 53
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-P3",
+   "titulo": "Autoevaluación Educación Inicial · Sede Sur",
+   "programa": "Educación Inicial",
+   "sede": "Sede Sur",
+   "sede_nombre": "Sede Sur",
+   "estado": "Planificada",
+   "iniciada": false,
+   "avance": 0.0,
+   "valoracion": "Sin empezar",
+   "lista": false,
+   "mas_bajo": null,
+   "logrados": 0,
+   "en_proceso": 0,
+   "no_logrados": 0,
+   "pendientes": 53
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-P4",
+   "titulo": "Autoevaluación Arquitectura · Sede Central",
+   "programa": "Arquitectura",
+   "sede": "Sede Central",
+   "sede_nombre": "Sede Central",
+   "estado": "Planificada",
+   "iniciada": false,
+   "avance": 0.0,
+   "valoracion": "Sin empezar",
+   "lista": false,
+   "mas_bajo": null,
+   "logrados": 0,
+   "en_proceso": 0,
+   "no_logrados": 0,
+   "pendientes": 53
+  },
+  {
+   "autoevaluacion": "AE-EJEMPLO-P5",
+   "titulo": "Autoevaluación Nutrición · Sede Norte",
+   "programa": "Nutrición",
+   "sede": "Sede Norte",
+   "sede_nombre": "Sede Norte",
+   "estado": "Planificada",
+   "iniciada": false,
+   "avance": 0.0,
+   "valoracion": "Sin empezar",
+   "lista": false,
+   "mas_bajo": null,
+   "logrados": 0,
+   "en_proceso": 0,
+   "no_logrados": 0,
+   "pendientes": 53
+  }
+ ],
+ "filtros": {
+  "sedes": [
+   {
+    "value": "Sede Central",
+    "label": "Sede Central"
+   },
+   {
+    "value": "Sede Norte",
+    "label": "Sede Norte"
+   },
+   {
+    "value": "Sede Sur",
+    "label": "Sede Sur"
+   }
+  ],
+  "estandares": [
+   {
+    "value": "MODELO-E1",
+    "label": "E1. Gestión del programa de estudios"
+   },
+   {
+    "value": "MODELO-E2",
+    "label": "E2. Currículo"
+   },
+   {
+    "value": "MODELO-E3",
+    "label": "E3. Evaluación de la enseñanza y el aprendizaje"
+   },
+   {
+    "value": "MODELO-E4",
+    "label": "E4. Plana docente"
+   },
+   {
+    "value": "MODELO-E5",
+    "label": "E5. Recursos para la enseñanza y el aprendizaje"
+   },
+   {
+    "value": "MODELO-E6",
+    "label": "E6. Responsabilidad social"
+   },
+   {
+    "value": "MODELO-E7",
+    "label": "E7. Bienestar y servicios de apoyo"
+   },
+   {
+    "value": "MODELO-E8",
+    "label": "E8. Gestión de la información"
+   },
+   {
+    "value": "MODELO-E9",
+    "label": "E9. Supervisión y revisión del programa"
+   },
+   {
+    "value": "MODELO-E10",
+    "label": "E10. Gestión de la calidad"
+   }
+  ]
+ }
+}

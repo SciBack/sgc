@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Solo para `vite` en desarrollo. En el servidor la página la da sgc/www/sgc/index.html. -->
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<title>SGC</title>
+	</head>
+	<body>
+		<div id="app"></div>
+		<script>
+			window.sgc_boot = { csrf_token: "", usuario: "demo@example.com", nombre: "Persona de prueba", sistema: "SGC", institucion: "Universidad de ejemplo", lang: "es" }
+		</script>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

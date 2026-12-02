@@ -68,6 +68,11 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
   color de su estado frente a la línea de la evaluación externa: lo que le falta a cada uno se ve en la
   distancia a esa línea.
 
+- **Tablero de acreditación** (atajo en la portada del área; se abre en otra pestaña): la misma información
+  en una vista más clara. Una barra por programa con la línea de la evaluación externa, su estado y su
+  estándar más bajo; filtros por sede y estándar. Al pulsar un programa se ve su avance por estándar, y
+  **Abrir para trabajar** lleva a la autoevaluación en el SGC.
+
 ## Paso 2 — El motor propone el nivel del estándar
 
 Regla (por estándar, sobre sus criterios hijos):

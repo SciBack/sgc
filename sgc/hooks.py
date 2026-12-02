@@ -108,6 +108,12 @@ standard_help_items = [
 
 # Website Route Rules
 # --------------------
+# La capa de presentación (docs/desarrollo/nativo-frappe.md): sus rutas internas las resuelve la propia
+# capa, así que todas las de /sgc/… sirven la misma página (sgc/www/sgc/). Es la única ruta web propia.
+website_route_rules = [
+	{"from_route": "/sgc/<path:app_path>", "to_route": "sgc"},
+]
+
 # website_route_rules = [
 # 	{"from_route": "/notes/<path:app_path>", "to_route": "Note"},
 # ]
