@@ -9,6 +9,14 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.10.1] - 2026-12-02
+
+**Requiere migrar:** no. Solo la imagen.
+
+### Corregido
+- El tablero de acreditación concuerda en número: «de la autoevaluación en curso», «1 planificada», «del
+  programa en curso» cuando hay una sola (antes decía «de las 1 autoevaluaciones en curso»).
+
 ## [1.10.0] - 2026-12-02
 
 **Requiere migrar:** no. Solo la imagen (cambian la capa de presentación y su API, que solo añade datos).

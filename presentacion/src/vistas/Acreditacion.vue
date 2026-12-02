@@ -9,6 +9,7 @@ import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
 import Grafico from "../graficos/Grafico.vue"
 import * as g from "../graficos/opciones"
+import { segun } from "../texto"
 
 const router = useRouter()
 const datos = ref<Tablero | null>(null)
@@ -102,6 +103,10 @@ const opciones = computed(() => {
 		calor: g.mapaDeCalor(iniciadas.value, d.umbrales, c, compacto.value),
 	}
 })
+// «promedio de los programas en curso», o «del programa en curso» cuando solo hay uno
+const delConjunto = computed(() =>
+	segun(iniciadas.value.length, "del programa en curso", "promedio de los programas en curso"),
+)
 const hayMapa = computed(() => iniciadas.value.some((p) => p.por_estandar.length))
 const altoFilas = (n: number) => `${Math.max(12, n * 2.75 + 3)}rem`
 
@@ -189,7 +194,7 @@ function quitarFiltros() {
 					etiqueta="Autoevaluaciones en curso"
 					:valor="datos?.resumen.iniciadas"
 					:sufijo="`de ${datos?.resumen.autoevaluaciones ?? 0}`"
-					:nota="`${planificadas.length} planificadas`"
+					:nota="segun(planificadas.length, '1 planificada', `${planificadas.length} planificadas`, 'ninguna planificada')"
 					:cargando="!datos"
 				/>
 				<Tarjeta
@@ -217,7 +222,7 @@ function quitarFiltros() {
 					<Panel
 						id="titulo-velocimetro"
 						:titulo="foco.titulo ? 'Avance del programa' : 'Avance promedio'"
-						:nota="foco.titulo ?? `de las ${iniciadas.length} autoevaluaciones en curso`"
+						:nota="foco.titulo ?? segun(iniciadas.length, 'de la autoevaluación en curso', `de las ${iniciadas.length} autoevaluaciones en curso`)"
 					>
 						<Grafico
 							:opciones="opciones.velocimetro"
@@ -247,7 +252,7 @@ function quitarFiltros() {
 						id="titulo-estandares"
 						class="lg:col-span-2"
 						titulo="Avance por estándar"
-						:nota="foco.titulo ? `de ${foco.titulo}` : 'promedio de los programas en curso · pulsa uno para filtrar'"
+						:nota="foco.titulo ? `de ${foco.titulo}` : `${delConjunto} · pulsa uno para filtrar`"
 					>
 						<Grafico
 							:opciones="opciones.estandares"
@@ -268,7 +273,7 @@ function quitarFiltros() {
 							@clic="elegirPrograma"
 						/>
 					</Panel>
-					<Panel id="titulo-criterios" class="lg:col-span-2" titulo="Valoración de los criterios" :nota="foco.titulo ?? 'de los programas en curso'">
+					<Panel id="titulo-criterios" class="lg:col-span-2" titulo="Valoración de los criterios" :nota="foco.titulo ?? (iniciadas.length === 1 ? 'del programa en curso' : 'de los programas en curso')">
 						<div class="relative">
 							<Grafico
 								:opciones="opciones.dona"
