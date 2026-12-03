@@ -18,8 +18,8 @@ no hace falta vigilarlo.
 ## 1. El área de Auditoría
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Auditoría**.
-Desde otra área: arriba a la izquierda el nombre del
-área (el que lleva la flecha ⌄) → **Módulos** → **Auditoría**.
+Desde otra área: en la **columna de iconos** de la izquierda, pulse el icono de **Auditoría** (al pasar el
+ratón sale su nombre).
 
 ![Menú «Módulos» con Auditoría resaltado](captura:navegacion-auditoria)
 

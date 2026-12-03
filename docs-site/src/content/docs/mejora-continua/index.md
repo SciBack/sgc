@@ -18,8 +18,8 @@ alguien diga que está hecho: se cierra con evidencia y lo cierra otra persona.
 ## 1. El área de Mejora continua
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Mejora continua**.
-Desde otra área: arriba a la izquierda el nombre del
-área (el que lleva la flecha ⌄) → **Módulos** → **Mejora continua**.
+Desde otra área: en la **columna de iconos** de la izquierda, pulse el icono de **Mejora continua** (al pasar el
+ratón sale su nombre).
 
 ![Menú «Módulos» con Mejora continua resaltado](captura:navegacion-mejora-continua)
 

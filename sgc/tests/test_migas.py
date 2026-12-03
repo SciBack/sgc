@@ -86,6 +86,18 @@ class IntegrationTestMigas(IntegrationTestCase):
         self.assertEqual(destinos[0], escritorio.INICIO)
         self.assertEqual(sorted(destinos[1:]), sorted(set(escritorio.areas()) - {escritorio.INICIO}))
 
+    def test_el_dock_lleva_al_inicio_y_a_cada_area(self):
+        """La columna de iconos de Frappe 16.61 (Dock, como ERPNext): un clic al Inicio o a cualquier área desde
+        cualquier pantalla (1.11.4). Sin dock, Frappe solo ofrece el submenú «Módulos» de la cabecera."""
+        dock = frappe.get_doc("Dock", APP)
+        self.assertEqual((dock.app, dock.standard), (APP, 1))
+        destinos = [(i.link_type, i.link_to) for i in dock.items]
+        menus = {m: d["name"] for m, d in escritorio.menus().items()}
+        self.assertEqual(destinos[0], ("Sidebar", menus[escritorio.INICIO]))
+        self.assertEqual(sorted(destinos), sorted(("Sidebar", n) for n in menus.values()))
+        for _tipo, nombre in destinos:
+            self.assertTrue(frappe.db.exists("Sidebar", nombre), nombre)
+
     def test_ningun_area_lleva_al_inicio_desde_su_menu(self):
         """Dentro de un área su menú solo tiene lo del área (1.11.3, pedido de Alberto). Un «Inicio» ahí parecía
         una entrada del módulo; al Inicio se vuelve con el selector de arriba → Módulos → Inicio."""

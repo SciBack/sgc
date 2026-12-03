@@ -19,8 +19,8 @@ que la institución se entere a tiempo.
 ## 1. El área de Riesgos
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Riesgos**.
-Desde otra área: arriba a la izquierda el nombre del
-área (el que lleva la flecha ⌄) → **Módulos** → **Riesgos**.
+Desde otra área: en la **columna de iconos** de la izquierda, pulse el icono de **Riesgos** (al pasar el
+ratón sale su nombre).
 
 ![Menú «Módulos» con Riesgos resaltado](captura:navegacion-riesgos)
 

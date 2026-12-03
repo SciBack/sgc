@@ -19,8 +19,8 @@ en qué punto termina tu parte del trabajo.
   Configuración. Cada área tiene su portada con lo pendiente.
 - **Para entrar a un área:** en **Inicio**, pulse el área bajo **Módulos**. Dentro de un área, el
   **menú de la izquierda** muestra solo sus entradas. Para ir a otra área o volver a la portada
-  general, pulse arriba a la izquierda el nombre del área (el que lleva la flecha ⌄) → **Módulos** →
-  el área, o **Inicio**, que es la primera.
+  general, use la **columna de iconos** del borde izquierdo, siempre visible: la casa es el **Inicio**
+  y cada icono es un área (al pasar el ratón sale su nombre).
 - Cada registro tiene un **estado**; los botones de acción (por ejemplo, *Enviar a revisión*)
   mueven ese estado. Solo verás los botones que tu rol puede ejecutar.
 - **El color del estado dice cómo va:** gris, todavía sin empezar o ya sin vigencia; celeste, en
