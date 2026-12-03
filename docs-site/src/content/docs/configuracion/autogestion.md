@@ -25,7 +25,7 @@ En este sistema **el código de un documento es su identidad**. Un proceso cuyo 
 código. No hay un identificador oculto detrás.
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Configuración**.
-Desde otra área: **Inicio** (primera entrada de su menú), o arriba a la izquierda el nombre del
+Desde otra área: arriba a la izquierda el nombre del
 área (el que lleva la flecha ⌄) → **Módulos** → **Configuración**.
 
 ![Menú «Módulos» con Configuración resaltado](captura:navegacion-configuracion)

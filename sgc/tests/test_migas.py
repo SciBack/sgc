@@ -86,6 +86,16 @@ class IntegrationTestMigas(IntegrationTestCase):
         self.assertEqual(destinos[0], escritorio.INICIO)
         self.assertEqual(sorted(destinos[1:]), sorted(set(escritorio.areas()) - {escritorio.INICIO}))
 
+    def test_ningun_area_lleva_al_inicio_desde_su_menu(self):
+        """Dentro de un área su menú solo tiene lo del área (1.11.3, pedido de Alberto). Un «Inicio» ahí parecía
+        una entrada del módulo; al Inicio se vuelve con el selector de arriba → Módulos → Inicio."""
+        for modulo, menu in escritorio.menus().items():
+            if modulo == escritorio.INICIO:
+                continue
+            with self.subTest(area=modulo):
+                self.assertNotIn(("Workspace", escritorio.INICIO),
+                                 [(tipo, d) for _e, tipo, d in escritorio.destinos(menu)])
+
     def test_ninguna_pantalla_esta_en_dos_menus(self):
         """Una pantalla vive en UN área (su miga). Dos accesos dentro del mismo menú, por ejemplo una
         lista filtrada, no rompen eso."""
