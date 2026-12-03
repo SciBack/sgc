@@ -1,0 +1,95 @@
+{
+ "app": "sgc",
+ "creation": "2026-12-03 12:00:00",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "Inicio",
+   "link_type": "Sidebar",
+   "title": "Inicio"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "workflow",
+   "link_to": "Procesos",
+   "link_type": "Sidebar",
+   "title": "Procesos"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "file-text",
+   "link_to": "Documentos",
+   "link_type": "Sidebar",
+   "title": "Documentos"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "gauge",
+   "link_to": "Indicadores",
+   "link_type": "Sidebar",
+   "title": "Indicadores"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "award",
+   "link_to": "Acreditación y licenciamiento",
+   "link_type": "Sidebar",
+   "title": "Acreditación y licenciamiento"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "refresh-cw",
+   "link_to": "Mejora continua",
+   "link_type": "Sidebar",
+   "title": "Mejora continua"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "clipboard-check",
+   "link_to": "Auditoría",
+   "link_type": "Sidebar",
+   "title": "Auditoría"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "triangle-alert",
+   "link_to": "Riesgos",
+   "link_type": "Sidebar",
+   "title": "Riesgos"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "landmark",
+   "link_to": "Dirección y partes interesadas",
+   "link_type": "Sidebar",
+   "title": "Dirección y partes interesadas"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Configuración",
+   "link_type": "Sidebar",
+   "title": "Configuración"
+  }
+ ],
+ "modified": "2026-12-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "sgc",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

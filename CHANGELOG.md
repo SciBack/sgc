@@ -9,6 +9,16 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.11.4] - 2026-12-03
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): instala la columna de iconos del SGC.
+
+### Añadido
+- **Columna de iconos a la izquierda (el «dock» de Frappe 16.61, como ERPNext).** Con un clic se va al Inicio
+  (la casa) o a cualquiera de las 9 áreas desde cualquier pantalla; al pasar el ratón sale el nombre. Es un
+  fichero estándar (`sgc/dock/sgc/sgc.json`) que el `migrate` instala. Con ella, Frappe quita de la cabecera el
+  submenú «Módulos», que era el único camino para cambiar de área (pedido de Alberto, 3-dic).
+
 ## [1.11.3] - 2026-12-03
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): cambian los menús de las 9 áreas.

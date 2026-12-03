@@ -19,8 +19,8 @@ falso es peor que un hueco.
 ## 1. El área de Indicadores
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Indicadores**.
-Desde otra área: arriba a la izquierda el nombre del
-área (el que lleva la flecha ⌄) → **Módulos** → **Indicadores**.
+Desde otra área: en la **columna de iconos** de la izquierda, pulse el icono de **Indicadores** (al pasar el
+ratón sale su nombre).
 
 ![Menú «Módulos» con Indicadores resaltado](captura:navegacion-indicadores)
 
