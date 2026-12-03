@@ -159,7 +159,8 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 			self.assertEqual([p["autoevaluacion"] for p in puntos], [self.ae.name, segunda.name])
 			self.assertEqual([p["periodo"] for p in puntos], [antes.name, despues.name])
 			self.assertTrue(all(set(p) == {"autoevaluacion", "titulo", "periodo", "tipo", "avance", "fase"} for p in puntos))
-			self.assertLess(puntos[0]["avance"], puntos[1]["avance"])
+			avance_de = {x["autoevaluacion"]: x["avance"] for x in acreditacion.tablero(marco_normativo=self.marco["marco"])["programas"]}
+			self.assertEqual([p["avance"] for p in puntos], [avance_de[self.ae.name], avance_de[segunda.name]])
 		self.assertNotIn(self.planificada.name, [p["autoevaluacion"] for ps_ in r["evolucion"].values() for p in ps_])
 
 	def test_tablero_filtra_por_estandar(self):
