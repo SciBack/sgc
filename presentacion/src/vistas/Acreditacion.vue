@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { Activity, ArrowDown2, ArrowRight2, Award, CloseCircle, Danger, Layer, Refresh, TaskSquare, TickCircle } from "reicon-vue"
+import { Activity, ArrowDown2, ArrowRight2, Award, Chart, CloseCircle, Danger, Layer, Refresh, TaskSquare, TickCircle } from "reicon-vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import { useRouter } from "vue-router"
 import { api, ErrorApi, type Juicio, type Programa, type Tablero, type Valoracion } from "../api"
+import EstadoFase from "../componentes/EstadoFase.vue"
 import EstadoValoracion from "../componentes/EstadoValoracion.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
@@ -59,6 +60,12 @@ const porAvance = computed(() => [...iniciadas.value].sort((a, b) => b.avance - 
 const programa = computed(() => iniciadas.value.find((p) => p.autoevaluacion === seleccionado.value))
 const denominaciones = computed(() => new Map(datos.value?.estandares.map((e) => [e.estandar, e.denominacion]) ?? []))
 const nombreEstandar = computed(() => datos.value?.filtros.estandares.find((e) => e.value === estandar.value)?.label)
+// El modelo en pantalla, para no confundir este tablero con el de otro ente (3-dic-2026, con la DPGC).
+const modelo = computed(() => {
+	const m = datos.value?.modelos ?? []
+	if (m.length !== 1) return null
+	return { ente: m[0].ente, nombre: [m[0].nombre, m[0].version].filter(Boolean).join(" · ") }
+})
 const hayFiltros = computed(() => Boolean(sede.value || facultad.value || estandar.value || seleccionado.value))
 
 // Lo que enseñan el velocímetro, la dona y las barras por estándar: un programa o el conjunto.
@@ -97,7 +104,7 @@ const opciones = computed(() => {
 	if (!d || !c || !f) return null
 	return {
 		velocimetro: g.velocimetro(f.avance, f.valoracion, d.umbrales, c),
-		ranking: g.rankingProgramas(iniciadas.value, d.umbral, c, seleccionado.value, compacto.value),
+		ranking: g.rankingProgramas(iniciadas.value, d.umbrales, c, seleccionado.value, compacto.value),
 		diagnostico: g.valoracionDiagnostica(f.juicios, c),
 		calor: g.mapaDeCalor(iniciadas.value, d.umbrales, c, compacto.value),
 	}
@@ -166,8 +173,9 @@ function quitarFiltros() {
 			<div class="min-w-0">
 				<p class="mb-1 text-xs font-bold uppercase tracking-widest text-tinta-tenue">Acreditación</p>
 				<h1 id="titulo-tablero" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta sm:text-3xl">
-					Tablero de autoevaluaciones
+					{{ modelo?.ente ? `Tablero de autoevaluaciones ${modelo.ente}` : "Tablero de autoevaluaciones" }}
 				</h1>
+				<p v-if="modelo" class="m-0 mt-1 text-sm text-tinta-suave">{{ modelo.nombre }}</p>
 			</div>
 			<p class="m-0 max-w-xl text-sm text-tinta-suave">
 				Un programa se acredita cuando todos sus estándares están logrados. Pulsa un programa o un estándar
@@ -222,7 +230,7 @@ function quitarFiltros() {
 
 		<template v-else>
 			<!-- Cifras -->
-			<div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+			<div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
 				<Tarjeta :icono="Layer" etiqueta="Estándares" :valor="datos?.resumen.estandares" nota="del modelo de acreditación" :cargando="!datos" />
 				<Tarjeta :icono="TaskSquare" etiqueta="Criterios" :valor="datos?.resumen.criterios" nota="a valorar en cada programa" :cargando="!datos" />
 				<Tarjeta
@@ -234,10 +242,18 @@ function quitarFiltros() {
 					:cargando="!datos"
 				/>
 				<Tarjeta
+					:icono="Chart"
+					etiqueta="Brecha básica superada"
+					:valor="datos?.resumen.brecha_superada"
+					:nota="`avance ≥ ${datos?.umbrales.brecha_basica ?? 50} %: pasan a la siguiente fase`"
+					:cargando="!datos"
+				/>
+				<Tarjeta
+					class="sm:col-span-2 xl:col-span-1"
 					:icono="Award"
 					etiqueta="Listas para la evaluación externa"
 					:valor="datos?.resumen.listas"
-					:nota="`con el avance ≥ ${datos?.umbral ?? 75} %`"
+					:nota="`todos sus estándares ≥ ${datos?.umbral ?? 75} %`"
 					:cargando="!datos"
 				/>
 			</div>
@@ -308,7 +324,19 @@ function quitarFiltros() {
 
 				<!-- Ranking y avance del estándar -->
 				<div class="mt-4 grid gap-4 lg:grid-cols-5">
-					<Panel id="titulo-ranking" class="lg:col-span-3" titulo="Avance por programa" nota="pulsa un programa para enfocar el tablero">
+					<Panel
+						id="titulo-ranking"
+						class="lg:col-span-3"
+						titulo="Avance por programa"
+						:nota="`líneas: brecha básica (${datos?.umbrales.brecha_basica ?? 50} %) y evaluación externa (${datos?.umbral ?? 75} %) · pulsa un programa para enfocar el tablero`"
+					>
+						<template #accion>
+							<div class="flex flex-wrap gap-3">
+								<EstadoFase fase="Lista para presentarse" />
+								<EstadoFase fase="Brecha básica superada" />
+								<EstadoFase fase="Cerrando brechas" />
+							</div>
+						</template>
 						<Grafico
 							:opciones="opciones.ranking"
 							:alto="altoFilas(iniciadas.length)"

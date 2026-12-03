@@ -291,6 +291,42 @@ class IntegrationTestValoracionCriterio(IntegrationTestCase):
 		fila = next(f for f in filas if f["autoevaluacion"] == ae.name)
 		self.assertEqual((fila["avance"], fila["logrados"], fila["no_logrados"]), (100.0, 1, 0))
 
+	def test_la_fase_del_programa_y_lista_con_todos_los_estandares(self):
+		"""3-dic-2026, con la DPGC: el 50 % es la brecha básica y el 75 % el mínimo para presentarse, pero un
+		programa solo está listo si TODOS sus estándares llegan al 75 %: el ente rechaza al que falla uno."""
+		from sgc import scoring
+		from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones import avance_de_autoevaluaciones
+
+		self.assertTrue(scoring.lista_para_presentarse(80, [90, 75]))
+		self.assertFalse(scoring.lista_para_presentarse(80, [100, 60]))  # buen promedio, un estándar bajo
+		self.assertTrue(scoring.lista_para_presentarse(80, []))  # sin estándares decide el total
+		self.assertEqual(scoring.fase_del_programa(80, [100, 60]), scoring.BRECHA_SUPERADA)
+		self.assertEqual(scoring.fase_del_programa(50, [50, 50]), scoring.BRECHA_SUPERADA)
+		self.assertEqual(scoring.fase_del_programa(49.9, [49.9]), scoring.CERRANDO_BRECHAS)
+
+		marco = factories.crear_marco_prueba(n_estandares=2, n_criterios=1, prefijo="TESTFASE")
+		e1, e2 = marco["estandares"]
+		ae = factories.crear_autoevaluacion(marco, prefijo="TESTFASE")
+		frappe.db.set_value("Autoevaluacion", ae.name, "estado", "En curso")
+		factories.valorar_criterio(ae, marco["criterios"][e1][0], cumple="Cumple")
+		factories.valorar_criterio(ae, marco["criterios"][e2][0], cumple="No cumple")
+		planificada = factories.crear_autoevaluacion(marco, prefijo="TESTFASE")
+
+		_c, filas, _m, grafico, resumen = avance_de_autoevaluaciones.execute({"marco_normativo": marco["marco"]})
+		por_ae = {f["autoevaluacion"]: f for f in filas}
+		self.assertFalse(por_ae[ae.name]["lista"])  # E2 en 0 %
+		self.assertNotEqual(por_ae[ae.name]["fase"], scoring.LISTA)
+		self.assertEqual(por_ae[planificada.name]["fase"], "Sin empezar")
+		self.assertEqual([m["value"] for m in grafico["data"]["yMarkers"]], [50.0, 75.0])
+		self.assertEqual([d["name"] for d in grafico["data"]["datasets"]],
+						 [scoring.LISTA, scoring.BRECHA_SUPERADA, scoring.CERRANDO_BRECHAS])
+		self.assertEqual(grafico["colors"], ["green", "orange", "red"])
+		self.assertIn("Brecha básica superada (≥ 50 %)", {r["label"] for r in resumen})
+
+		_c, filas, *_ = avance_de_autoevaluaciones.execute({"marco_normativo": marco["marco"], "estandar": e1})
+		fila = next(f for f in filas if f["autoevaluacion"] == ae.name)
+		self.assertTrue(fila["lista"])  # con un estándar elegido, cuenta solo ese (E1 al 100 %)
+
 	def test_la_lista_de_valoraciones_dice_de_que_autoevaluacion_son(self):
 		"""Las valoraciones se abren desde su autoevaluación y no están en el menú: la lista
 		tiene que mostrar a cuál pertenecen, con enlace de vuelta (Frappe 16.60 no pinta esa

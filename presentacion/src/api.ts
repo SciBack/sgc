@@ -2,6 +2,8 @@
 // umbrales y estados los decide el servidor (política: docs/desarrollo/nativo-frappe.md).
 
 export type Valoracion = "Logrado" | "En proceso" | "No logrado" | "Sin empezar"
+// En qué punto del ciclo de acreditación está un programa (lo decide el servidor con sus cortes).
+export type Fase = "Lista para presentarse" | "Brecha básica superada" | "Cerrando brechas" | "Sin empezar"
 export type Juicio = "Logrado" | "En proceso" | "No logrado" | "No aplica" | "Sin valorar"
 
 export interface Programa {
@@ -17,6 +19,7 @@ export interface Programa {
 	avance: number
 	valoracion: Valoracion
 	lista: boolean
+	fase: Fase
 	mas_bajo: { codigo: string; avance: number; valoracion: Valoracion } | null
 	logrados: number
 	en_proceso: number
@@ -52,6 +55,15 @@ export interface PromedioEstandar extends AvanceEstandar {
 export interface Umbrales {
 	logrado: number
 	en_proceso: number
+	brecha_basica?: number
+	evaluacion_externa?: number
+}
+
+export interface Modelo {
+	marco: string
+	ente: string | null
+	nombre: string
+	version: string | null
 }
 
 export interface Juicios {
@@ -69,12 +81,14 @@ export interface Opcion {
 export interface Tablero {
 	umbral: number
 	umbrales: Umbrales
+	modelos: Modelo[]
 	resumen: Juicios & {
 		autoevaluaciones: number
 		iniciadas: number
 		promedio: number
 		valoracion: Valoracion
 		listas: number
+		brecha_superada: number
 		estandares: number
 		criterios: number
 	}

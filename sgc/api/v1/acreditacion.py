@@ -77,6 +77,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"avance": round(f["avance"], 1),
 			"valoracion": scoring.valoracion_por_avance(f["avance"]) if iniciada else _("Sin empezar"),
 			"lista": f["lista"],
+			"fase": f["fase"],
 			"mas_bajo": {
 				"codigo": mas_bajo["codigo"],
 				"avance": round(mas_bajo["avance"], 1),
@@ -102,12 +103,14 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 	return {
 		"umbral": umbral,
 		"umbrales": _cortes(),
+		"modelos": _modelos(marcos),
 		"resumen": {
 			"autoevaluaciones": len(programas),
 			"iniciadas": len(iniciadas),
 			"promedio": promedio,
 			"valoracion": scoring.valoracion_por_avance(promedio) if iniciadas else _("Sin empezar"),
 			"listas": sum(1 for p in programas if p["lista"]),
+			"brecha_superada": sum(1 for p in programas if p["fase"] == scoring.BRECHA_SUPERADA),
 			"estandares": n_estandares,
 			"criterios": n_criterios,
 			**{k: sum(p[k] for p in iniciadas) for k in ("logrados", "en_proceso", "no_logrados", "pendientes")},
@@ -257,7 +260,20 @@ def detalle(autoevaluacion):
 
 def _cortes():
 	u = scoring.umbrales()
-	return {"logrado": u["logrado"], "en_proceso": u["en_proceso"]}
+	return {"logrado": u["logrado"], "en_proceso": u["en_proceso"], "brecha_basica": u["brecha_basica"],
+			"evaluacion_externa": u["evaluacion_externa"]}
+
+
+def _modelos(marcos):
+	"""El modelo de cada marco en pantalla (ente, nombre y versión), para nombrarlo en el título: un tablero de
+	un ente no debe confundirse con el de otro (3-dic-2026, con la DPGC)."""
+	if not marcos:
+		return []
+	return [
+		{"marco": m.name, "ente": m.ente, "nombre": m.nombre or m.codigo or m.name, "version": m.version}
+		for m in frappe.get_all("Marco Normativo", filters={"name": ["in", list(marcos)]},
+								fields=["name", "codigo", "nombre", "ente", "version"], order_by="name asc")
+	]
 
 
 def _titulos(doctype, campo, nombres):

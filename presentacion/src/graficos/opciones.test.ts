@@ -34,6 +34,7 @@ function programa(id: string, avance: number, valoracion: Programa["valoracion"]
 		avance,
 		valoracion,
 		lista: avance >= 75,
+		fase: avance >= 75 ? "Lista para presentarse" : avance >= 50 ? "Brecha básica superada" : "Cerrando brechas",
 		mas_bajo: null,
 		logrados: 1,
 		en_proceso: 1,
@@ -63,16 +64,22 @@ describe("velocímetro", () => {
 
 describe("ranking de programas", () => {
 	const programas = [programa("B", 20, "No logrado", []), programa("A", 80, "Logrado", [])]
+	const cortes = { ...umbrales, brecha_basica: 50, evaluacion_externa: 75 }
 
 	it("ordena de mayor a menor y colorea por estado", () => {
-		const o = g.rankingProgramas(programas, 75, c)
+		const o = g.rankingProgramas(programas, cortes, c)
 		expect((o as any).yAxis.data).toEqual(["Programa A · Norte", "Programa B · Norte"])
 		expect(serie(o).data.map((d: { itemStyle: { color: string } }) => d.itemStyle.color)).toEqual(["verde", "rojo"])
-		expect(serie(o).markLine.data).toEqual([{ xAxis: 75 }])
+		expect(serie(o).markLine.data.map((d: { xAxis: number }) => d.xAxis)).toEqual([50, 75])
+	})
+
+	it("colorea por fase: el 50 % ya es brecha básica superada", () => {
+		const o = g.rankingProgramas([programa("C", 50, "En proceso", []), programa("D", 49.9, "En proceso", [])], cortes, c)
+		expect(serie(o).data.map((d: { itemStyle: { color: string } }) => d.itemStyle.color)).toEqual(["ambar", "rojo"])
 	})
 
 	it("atenúa los que no están elegidos", () => {
-		const opacidades = serie(g.rankingProgramas(programas, 75, c, "B")).data.map(
+		const opacidades = serie(g.rankingProgramas(programas, cortes, c, "B")).data.map(
 			(d: { itemStyle: { opacity: number } }) => d.itemStyle.opacity,
 		)
 		expect(opacidades).toEqual([0.3, 1])

@@ -9,6 +9,27 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.12.0] - 2026-12-03
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): añade un gráfico a la portada de Acreditación.
+
+### Añadido
+- **Fase de cada programa en el ciclo de acreditación** (reunión con la DPGC del 3-dic): *Cerrando brechas*
+  (por debajo del 50 %), *Brecha básica superada* (desde el 50 %) y *Lista para presentarse*. El corte del 50 % es
+  configurable (`sgc_umbral_brecha_basica`), como el de la evaluación externa.
+- **El ranking de programas, coloreado por fase** (rojo, ámbar, verde), con las dos líneas: la brecha básica y la
+  evaluación externa. En el tablero, una tarjeta nueva cuenta los programas con la brecha básica superada; en el
+  informe «Avance de autoevaluaciones», una columna «Fase».
+- **El ranking en la portada del área de Acreditación**, para ver de un vistazo qué programas están listos sin abrir
+  el tablero (gráfico estándar del propio informe).
+- **El tablero nombra el modelo**: «Tablero de autoevaluaciones SINEACE» y, debajo, el nombre y la versión del modelo.
+  API v1: `fase` en cada programa, `modelos`, `resumen.brecha_superada` y los dos cortes en `umbrales` (solo añade
+  claves).
+
+### Cambiado
+- **«Lista para la evaluación externa» exige que todos los estándares lleguen al 75 %**, no solo el promedio: el ente
+  rechaza al programa que falla un estándar. Con un estándar elegido en el filtro, cuenta solo ese.
+
 ## [1.11.4] - 2026-12-03
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): instala la columna de iconos del SGC.

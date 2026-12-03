@@ -57,7 +57,8 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
 ## Ver el avance: el tablero de acreditación
 
 El **Tablero de acreditación** se abre desde el menú del área (en otra pestaña) o desde el atajo de su
-portada. Dentro de una autoevaluación ya iniciada, el botón **Ver en el tablero** abre directamente la de esa
+portada. Su título dice de qué ente y modelo es (por ejemplo, SINEACE). La portada del área muestra además el
+**ranking de programas por fase**, para ver qué programas están listos sin abrir el tablero. Dentro de una autoevaluación ya iniciada, el botón **Ver en el tablero** abre directamente la de esa
 autoevaluación.
 
 - Arriba, cuántos estándares y criterios tiene el modelo, cuántas autoevaluaciones están en curso y
@@ -66,8 +67,13 @@ autoevaluación.
   externa.
 - La **valoración diagnóstica de criterios**: cuántos están logrados, en proceso, no logrados y, aparte,
   sin valorar (aún nadie los ha revisado).
-- El **avance por programa** (de mayor a menor) y el **avance del estándar**, de mayor a menor con su
-  semáforo.
+- El **avance por programa** (de mayor a menor), coloreado por la **fase** de cada programa en el ciclo de
+  acreditación, con dos líneas:
+  - **rojo, cerrando brechas:** por debajo del 50 %;
+  - **ámbar, brecha básica superada:** desde el 50 %, el programa pasa a la siguiente fase;
+  - **verde, lista para presentarse:** **todos** sus estándares llegan al 75 %. El promedio no basta: el ente
+    rechaza al programa que falla un estándar.
+- El **avance del estándar**, de mayor a menor con su semáforo.
 - La tabla de **criterios** (E1-C1…) con cuántos programas tienen cada uno en cada estado; con un programa
   elegido, cómo está cada criterio en él.
 - Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.

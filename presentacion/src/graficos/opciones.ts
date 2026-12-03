@@ -2,13 +2,38 @@
 // colores de los tokens, y devuelven la configuración. Así se prueban sin navegador (opciones.test.ts).
 // Los cortes de la valoración los manda el servidor (`umbrales`); aquí solo se pintan.
 import type { EChartsCoreOption } from "echarts/core"
-import type { AvanceEstandar, Juicios, Programa, Umbrales, Valoracion } from "../api"
+import type { AvanceEstandar, Fase, Juicios, Programa, Umbrales, Valoracion } from "../api"
 import type { Colores } from "./echarts"
 
 export type Opciones = EChartsCoreOption
 
 export function colorDe(valoracion: Valoracion, c: Colores): string {
 	return { Logrado: c.exito, "En proceso": c.aviso, "No logrado": c.peligro, "Sin empezar": c.tintaTenue }[valoracion]
+}
+
+/** Color de la fase del programa: el de su Power BI de la DPGC (rojo, ámbar, verde). */
+export function colorDeFase(fase: Fase, c: Colores): string {
+	return {
+		"Lista para presentarse": c.exito,
+		"Brecha básica superada": c.aviso,
+		"Cerrando brechas": c.peligro,
+		"Sin empezar": c.tintaTenue,
+	}[fase]
+}
+
+/** Las dos líneas del ranking: la brecha básica (50 %, ámbar) y la evaluación externa (75 %, verde). Sin
+ * etiqueta sobre el gráfico: a 25 puntos de distancia se montan; las nombra la leyenda del panel. */
+export function lineasDeCorte(u: Umbrales, c: Colores) {
+	const brecha = u.brecha_basica ?? 50
+	const externa = u.evaluacion_externa ?? u.logrado
+	const linea = (valor: number, color: string) => ({ xAxis: valor, lineStyle: { color } })
+	return {
+		silent: true,
+		symbol: "none",
+		lineStyle: { type: "dashed", width: 1.5 },
+		label: { show: false },
+		data: [linea(brecha, c.aviso), linea(externa, c.exito)],
+	}
 }
 
 export const etiquetaPrograma = (p: Pick<Programa, "programa" | "sede_nombre">) =>
@@ -151,10 +176,11 @@ export function valoracionDiagnostica(j: Juicios, c: Colores): Opciones {
 	}
 }
 
-/** Ranking horizontal de programas, del más avanzado al menos, con la línea de la evaluación externa. */
+/** Ranking horizontal de programas, del más avanzado al menos, coloreado por fase y con las líneas de la
+ * brecha básica y de la evaluación externa (cómo prioriza la DPGC, 3-dic-2026). */
 export function rankingProgramas(
 	programas: Programa[],
-	umbral: number,
+	umbrales: Umbrales,
 	c: Colores,
 	seleccionado?: string,
 	compacto = false,
@@ -168,10 +194,10 @@ export function rankingProgramas(
 			formatter: (p: { dataIndex: number }) => {
 				const f = filas[p.dataIndex]
 				const bajo = f.mas_bajo ? `<br/>Estándar más bajo: <b>${f.mas_bajo.codigo} · ${pct(f.mas_bajo.avance)}</b>` : ""
-				return `<b>${etiquetaPrograma(f)}</b><br/>${f.valoracion} · <b>${pct(f.avance)}</b>${bajo}`
+				return `<b>${etiquetaPrograma(f)}</b><br/>${f.fase} · <b>${pct(f.avance)}</b>${bajo}`
 			},
 		},
-		grid: { left: 8, right: 56, top: 24, bottom: 8, containLabel: true },
+		grid: { left: 8, right: 56, top: 32, bottom: 8, containLabel: true },
 		xAxis: {
 			type: "value",
 			max: 100,
@@ -205,11 +231,11 @@ export function rankingProgramas(
 				data: filas.map((f) => ({
 					value: f.avance,
 					itemStyle: {
-						color: colorDe(f.valoracion, c),
+						color: colorDeFase(f.fase, c),
 						opacity: seleccionado && seleccionado !== f.autoevaluacion ? 0.3 : 1,
 					},
 				})),
-				markLine: lineaUmbral(umbral, c, "x"),
+				markLine: lineasDeCorte(umbrales, c),
 			},
 		],
 	}
