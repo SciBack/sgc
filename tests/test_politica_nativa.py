@@ -31,6 +31,9 @@ CONFIGURACION = (
 	"List Filter",
 )
 BLOQUES_NATIVOS = {"header", "paragraph", "shortcut", "quick_list", "number_card", "chart", "card", "spacer", "onboarding"}
+# Excepción documentada (docs/desarrollo/nativo-frappe.md, 3-dic-2026): el ranking de programas de la capa de
+# presentación, incrustado en la portada de Acreditación. Solo ahí y solo ese bloque.
+EXCEPCIONES_CUSTOM_BLOCK = {"SGC Acreditacion": {"Ranking de programas"}}
 
 # La capa de presentación (política, sección «La capa de presentación», 1-dic-2026).
 RUTA_CAPA = "/sgc"
@@ -192,9 +195,23 @@ class TestPoliticaNativa(unittest.TestCase):
 	def test_las_portadas_solo_usan_bloques_nativos(self):
 		for ruta in sorted(APP.glob("*/workspace/*/*.json")):
 			portada = json.loads(ruta.read_text(encoding="utf-8"))
-			tipos = {b["type"] for b in json.loads(portada["content"])}
+			bloques = json.loads(portada["content"])
+			permitidos = EXCEPCIONES_CUSTOM_BLOCK.get(portada["name"], set())
+			propios = {b["data"].get("custom_block_name") for b in bloques if b["type"] == "custom_block"}
+			tipos = {b["type"] for b in bloques} - ({"custom_block"} if propios <= permitidos else set())
 			with self.subTest(portada=portada["name"]):
 				self.assertEqual(tipos - BLOQUES_NATIVOS, set())
+				self.assertTrue(propios <= permitidos, f"bloque HTML no autorizado: {propios - permitidos}")
+
+	def test_el_bloque_html_de_la_excepcion_solo_incrusta_la_capa(self):
+		"""El único Custom HTML Block (el ranking de Acreditación) solo muestra la capa de presentación del
+		propio sitio: nada de HTML de terceros ni scripts que toquen el Desk."""
+		bloques = json.loads((APP / "fixtures" / "custom_html_block.json").read_text(encoding="utf-8"))
+		self.assertEqual([b["name"] for b in bloques], ["SGC - Ranking de programas"])
+		html = bloques[0]["html"]
+		self.assertIn('src="/sgc/acreditacion/ranking"', html)
+		self.assertNotIn("://", html)  # solo rutas del propio sitio
+		self.assertNotRegex(bloques[0]["script"], r"frappe\.|document\.(body|head)|\$\(")
 
 
 	def test_esperan_mi_decision_filtra_estados_que_existen(self):

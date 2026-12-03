@@ -29,6 +29,12 @@ Las portadas solo usan bloques nativos de Workspace: `header`, `paragraph`, `sho
 `stats_filter`, que admite `frappe.session.user` para «lo mío»), `quick_list`, `number_card`,
 `chart`, `card` y `spacer`. **No** `custom_block`: es HTML y JS propios metidos en la portada.
 
+**Excepción (3-dic-2026, decisión de Alberto):** la portada de Acreditación incrusta el ranking de programas de la
+capa de presentación (`/sgc/acreditacion/ranking`) con un Custom HTML Block (fixture «SGC - Ranking de programas»):
+el gráfico nativo de Frappe no servía para lo que la dirección de calidad mira primero. El bloque solo lleva un
+`iframe` del propio sitio y un script que ajusta su alto; los datos y permisos son los de la API v1. Lo vigila
+`tests/test_politica_nativa.py` (solo en esa portada y solo ese bloque).
+
 **Al cambiar un fichero estándar, sube su `modified`.** El `migrate` solo reimporta una portada,
 un menú, una guía, una cifra o un gráfico si el `modified` del fichero es posterior al de la base;
 si no, lo salta en silencio. Pasó en la 1.7.13: los DocTypes y los filtros nuevos entraron, pero

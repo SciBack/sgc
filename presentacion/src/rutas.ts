@@ -8,6 +8,13 @@ export const router = createRouter({
 	routes: [
 		{ path: "/", redirect: "/acreditacion" },
 		{ path: "/acreditacion", name: "acreditacion", component: () => import("./vistas/Acreditacion.vue") },
+		// Antes que «/acreditacion/:autoevaluacion»: si no, «ranking» se leería como el nombre de una autoevaluación.
+		{
+			path: "/acreditacion/ranking",
+			name: "ranking",
+			component: () => import("./vistas/RankingIncrustado.vue"),
+			meta: { incrustado: true },
+		},
 		{
 			path: "/acreditacion/:autoevaluacion",
 			name: "autoevaluacion",
