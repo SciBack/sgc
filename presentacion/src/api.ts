@@ -97,7 +97,7 @@ export interface Tablero {
 	programas: Programa[]
 	estandares: PromedioEstandar[]
 	criterios: Criterio[]
-	filtros: { sedes: Opcion[]; facultades: Opcion[]; estandares: Opcion[] }
+	filtros: { sedes: Opcion[]; facultades: Opcion[]; estandares: Opcion[]; periodos: Opcion[] }
 }
 
 export interface Estandar {
@@ -151,7 +151,7 @@ async function leer<T>(metodo: string, parametros: Record<string, string | undef
 }
 
 export const api = {
-	tablero: (filtros: { sede?: string; facultad?: string; estandar?: string } = {}) =>
+	tablero: (filtros: { periodo?: string; sede?: string; facultad?: string; estandar?: string } = {}) =>
 		leer<Tablero>("acreditacion.tablero", filtros),
 	detalle: (autoevaluacion: string) => leer<Detalle>("acreditacion.detalle", { autoevaluacion }),
 }

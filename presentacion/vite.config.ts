@@ -19,9 +19,14 @@ function datosDemo(): Plugin {
 			server.middlewares.use((req, res, next) => {
 				const m = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.acreditacion\.(tablero|detalle)/)
 				if (!m) return next()
-				const datos = readFileSync(new URL(`./dev/${m[1]}.json`, import.meta.url), "utf-8")
+				const datos = JSON.parse(readFileSync(new URL(`./dev/${m[1]}.json`, import.meta.url), "utf-8"))
+				// El filtro de periodo se imita aquí para verlo funcionar; los demás no cambian los datos de la demo.
+				const periodo = new URL(req.url ?? "", "http://demo").searchParams.get("periodo")
+				if (m[1] === "tablero" && periodo) {
+					datos.programas = datos.programas.filter((p: { periodo: string | null }) => p.periodo === periodo)
+				}
 				res.setHeader("Content-Type", "application/json")
-				res.end(JSON.stringify({ message: JSON.parse(datos) }))
+				res.end(JSON.stringify({ message: datos }))
 			})
 		},
 	}

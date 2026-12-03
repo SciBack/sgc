@@ -63,7 +63,7 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		self.assertTrue(all(set(m) == {"marco", "ente", "nombre", "version"} for m in r["modelos"]))
 		self.assertIsInstance(r["umbral"], float)
 		self.assertEqual(set(r["resumen"]), CLAVES_RESUMEN)
-		self.assertEqual(set(r["filtros"]), {"sedes", "facultades", "estandares"})
+		self.assertEqual(set(r["filtros"]), {"sedes", "facultades", "estandares", "periodos"})
 		self.assertEqual([e["value"] for e in r["filtros"]["estandares"]], [self.e1, self.e2])
 		self.assertTrue(all(set(e) == {"value", "label"} for e in r["filtros"]["estandares"]))
 
@@ -123,6 +123,19 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 
 		con_filtro = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)["resumen"]
 		self.assertEqual((con_filtro["estandares"], con_filtro["criterios"]), (1, 1))
+
+	def test_tablero_filtra_por_periodo(self):
+		"""El periodo acota las autoevaluaciones; la lista de periodos no depende del elegido."""
+		periodo = factories.crear_periodo_academico(prefijo="TESTAPI")
+		frappe.db.set_value("Autoevaluacion", self.ae.name, "periodo_academico", periodo.name)
+		self.addCleanup(frappe.db.set_value, "Autoevaluacion", self.ae.name, "periodo_academico", None)
+		todos = acreditacion.tablero(marco_normativo=self.marco["marco"])
+		self.assertEqual([p["value"] for p in todos["filtros"]["periodos"]], [periodo.name])
+		uno = acreditacion.tablero(marco_normativo=self.marco["marco"], periodo=periodo.name)
+		self.assertEqual([p["autoevaluacion"] for p in uno["programas"]], [self.ae.name])
+		self.assertEqual(uno["programas"][0]["periodo"], periodo.name)
+		self.assertEqual(uno["filtros"]["periodos"], todos["filtros"]["periodos"])
+		self.assertEqual(acreditacion.tablero(marco_normativo=self.marco["marco"], periodo="NO-EXISTE")["programas"], [])
 
 	def test_tablero_filtra_por_estandar(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)

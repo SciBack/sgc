@@ -20,7 +20,7 @@ PLANIFICADA = "Planificada"
 
 
 @frappe.whitelist(methods=["GET"])
-def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
+def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, periodo=None):
 	"""Avance de cada autoevaluación que el usuario puede leer.
 
 	Respuesta::
@@ -37,7 +37,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 		 "estandares": [{"estandar", "codigo", "denominacion", "avance", "valoracion"}],
 		 "criterios": [{"criterio", "codigo", "estandar", "estandar_codigo", "denominacion", "logrados",
 		                "en_proceso", "no_logrados", "pendientes"}],
-		 "filtros": {"sedes", "facultades", "estandares": [{"value", "label"}]}}
+		 "filtros": {"sedes", "facultades", "estandares", "periodos": [{"value", "label"}]}}
 
 	`valoracion` es «Logrado», «En proceso», «No logrado» o «Sin empezar» (planificada); `umbrales` son los
 	cortes de esa valoración en la instancia (para pintar las zonas, no para recalcularla). En `resumen`,
@@ -45,9 +45,12 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 	de las iniciadas. `estandares` (raíz) es el avance promedio de cada estándar entre las iniciadas.
 	`criterios` son los del modelo (o del estándar filtrado) con cuántos programas en curso lo tienen en
 	cada juicio; `por_criterio` es el juicio de cada criterio en ese programa: «Logrado», «En proceso»,
-	«No logrado», «No aplica» o «Sin valorar».
+	«No logrado», «No aplica» o «Sin valorar». `periodo` acota a las autoevaluaciones de ese periodo académico;
+	`filtros.periodos` son los periodos con alguna autoevaluación que el usuario puede leer, del más reciente al
+	más antiguo, y no dependen del periodo elegido (para poder cambiar de uno a otro).
 	"""
-	filtros = frappe._dict(marco_normativo=marco_normativo, sede=sede, estandar=estandar, facultad=facultad)
+	filtros = frappe._dict(marco_normativo=marco_normativo, sede=sede, estandar=estandar, facultad=facultad,
+						   periodo_academico=periodo)
 	umbral = scoring.umbrales()["evaluacion_externa"]
 	filas = avance_de_autoevaluaciones.filas(filtros)
 	titulos = _titulos("Autoevaluacion", "titulo", {f["autoevaluacion"] for f in filas})
@@ -124,6 +127,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"sedes": _opciones(sedes),
 			"facultades": _opciones(facultades),
 			"estandares": opciones_estandar,
+			"periodos": _periodos(marco_normativo),
 		},
 	}
 
@@ -258,6 +262,17 @@ def detalle(autoevaluacion):
 		"umbrales": _cortes(),
 		"estandares": estandares,
 	}
+
+
+def _periodos(marco_normativo=None):
+	"""Los periodos académicos con alguna autoevaluación que el usuario puede leer, del más reciente al más antiguo
+	(«2027-I», «2026-II», «2026-I»: el código ordena bien así). Con la DPGC el ciclo va por semestres (3-dic-2026)."""
+	filtros = {"periodo_academico": ["is", "set"]}
+	if marco_normativo:
+		filtros["marco_normativo"] = marco_normativo
+	nombres = {r.periodo_academico for r in frappe.get_list(
+		"Autoevaluacion", filters=filtros, fields=["periodo_academico"], limit=0)}
+	return [{"value": n, "label": n} for n in sorted(nombres, reverse=True)]
 
 
 def _avance(valor):

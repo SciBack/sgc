@@ -9,6 +9,16 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.13.0] - 2026-12-03
+
+**Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).
+
+### Añadido
+- **Filtro «Periodo» en el tablero de acreditación** (acta del 3-dic con la DPGC: el ciclo va por semestres). Acota
+  el tablero a las autoevaluaciones de un periodo académico; por defecto «Todos», como hasta ahora. La lista ofrece
+  los periodos con alguna autoevaluación que el usuario puede leer, del más reciente al más antiguo, y no cambia al
+  elegir uno. `sgc.api.v1.acreditacion.tablero` acepta `periodo` y devuelve `filtros.periodos`; lo demás no cambia.
+
 ## [1.12.4] - 2026-12-03
 
 **Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).

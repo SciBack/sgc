@@ -20,6 +20,7 @@ const error = ref<string | null>(null)
 const colores = shallowRef<Colores | null>(null)
 
 // Filtros del servidor (cambian los datos) y programa elegido (solo enfoca los gráficos).
+const periodo = ref<string | undefined>()
 const sede = ref<string | undefined>()
 const facultad = ref<string | undefined>()
 const estandar = ref<string | undefined>()
@@ -31,7 +32,12 @@ async function cargar() {
 	cargando.value = true
 	error.value = null
 	try {
-		const r = await api.tablero({ sede: sede.value, facultad: facultad.value, estandar: estandar.value })
+		const r = await api.tablero({
+			periodo: periodo.value,
+			sede: sede.value,
+			facultad: facultad.value,
+			estandar: estandar.value,
+		})
 		if (este !== pedido) return
 		datos.value = r
 		if (!r.programas.some((p) => p.iniciada && p.autoevaluacion === seleccionado.value)) seleccionado.value = undefined
@@ -53,7 +59,7 @@ onMounted(() => {
 	cargar()
 })
 onBeforeUnmount(() => estrecha.removeEventListener("change", alCambiarAncho))
-watch([sede, facultad, estandar], cargar)
+watch([periodo, sede, facultad, estandar], cargar)
 
 const iniciadas = computed(() => datos.value?.programas.filter((p) => p.iniciada) ?? [])
 const planificadas = computed(() => datos.value?.programas.filter((p) => !p.iniciada) ?? [])
@@ -69,7 +75,7 @@ const modelo = computed(() => {
 	const { ente, nombre, version } = m[0]
 	return { ente, nombre: version && !nombre.includes(version) ? `${nombre} · ${version}` : nombre }
 })
-const hayFiltros = computed(() => Boolean(sede.value || facultad.value || estandar.value || seleccionado.value))
+const hayFiltros = computed(() => Boolean(periodo.value || sede.value || facultad.value || estandar.value || seleccionado.value))
 
 // Lo que enseñan el velocímetro, la dona y las barras por estándar: un programa o el conjunto.
 const foco = computed(() => {
@@ -166,7 +172,7 @@ function abrirCelda(_indice: number, valor: unknown) {
 	if (p) router.push({ name: "autoevaluacion", params: { autoevaluacion: p.autoevaluacion } })
 }
 function quitarFiltros() {
-	sede.value = facultad.value = estandar.value = seleccionado.value = undefined
+	periodo.value = sede.value = facultad.value = estandar.value = seleccionado.value = undefined
 }
 </script>
 
@@ -188,6 +194,12 @@ function quitarFiltros() {
 
 		<!-- Filtros -->
 		<div class="mt-6 flex flex-wrap items-end gap-3" role="search" aria-label="Filtrar el tablero">
+			<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
+				Periodo
+				<USelect v-model="periodo" :items="datos?.filtros.periodos ?? []" placeholder="Todos" class="w-32" :disabled="!datos">
+					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
+				</USelect>
+			</label>
 			<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
 				Sede
 				<USelect v-model="sede" :items="datos?.filtros.sedes ?? []" placeholder="Todas" class="w-44" :disabled="!datos">
