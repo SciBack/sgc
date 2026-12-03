@@ -20,6 +20,8 @@ export interface Programa {
 	valoracion: Valoracion
 	lista: boolean
 	fase: Fase
+	tipo: "Formal" | "Diagnóstica"
+	periodo: string | null
 	mas_bajo: { codigo: string; avance: number; valoracion: Valoracion } | null
 	logrados: number
 	en_proceso: number

@@ -35,6 +35,8 @@ function programa(id: string, avance: number, valoracion: Programa["valoracion"]
 		valoracion,
 		lista: avance >= 75,
 		fase: avance >= 75 ? "Lista para presentarse" : avance >= 50 ? "Brecha básica superada" : "Cerrando brechas",
+		tipo: "Formal",
+		periodo: null,
 		mas_bajo: null,
 		logrados: 1,
 		en_proceso: 1,

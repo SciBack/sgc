@@ -194,7 +194,8 @@ export function rankingProgramas(
 			formatter: (p: { dataIndex: number }) => {
 				const f = filas[p.dataIndex]
 				const bajo = f.mas_bajo ? `<br/>Estándar más bajo: <b>${f.mas_bajo.codigo} · ${pct(f.mas_bajo.avance)}</b>` : ""
-				return `<b>${etiquetaPrograma(f)}</b><br/>${f.fase} · <b>${pct(f.avance)}</b>${bajo}`
+				const tipo = f.tipo === "Diagnóstica" ? `<br/>Diagnóstico${f.periodo ? ` ${f.periodo}` : ""}` : ""
+				return `<b>${etiquetaPrograma(f)}</b>${tipo}<br/>${f.fase} · <b>${pct(f.avance)}</b>${bajo}`
 			},
 		},
 		grid: { left: 8, right: 56, top: 32, bottom: 8, containLabel: true },

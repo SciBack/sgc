@@ -23,7 +23,7 @@ SIN_PERMISO = "sin-permiso@sgc-prueba-api.example.com"
 
 CLAVES_PROGRAMA = {
 	"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "estado", "iniciada", "avance",
-	"valoracion", "lista", "fase", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
+	"valoracion", "lista", "fase", "tipo", "periodo", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
 	"facultad", "facultad_nombre", "por_estandar", "por_criterio",
 }
 CLAVES_CRITERIO = {

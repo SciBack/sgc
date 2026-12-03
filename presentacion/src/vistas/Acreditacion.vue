@@ -64,7 +64,9 @@ const nombreEstandar = computed(() => datos.value?.filtros.estandares.find((e) =
 const modelo = computed(() => {
 	const m = datos.value?.modelos ?? []
 	if (m.length !== 1) return null
-	return { ente: m[0].ente, nombre: [m[0].nombre, m[0].version].filter(Boolean).join(" · ") }
+	// La versión solo se añade si el nombre no la lleva ya («… del Coneau (2025)» no repite «2025»).
+	const { ente, nombre, version } = m[0]
+	return { ente, nombre: version && !nombre.includes(version) ? `${nombre} · ${version}` : nombre }
 })
 const hayFiltros = computed(() => Boolean(sede.value || facultad.value || estandar.value || seleccionado.value))
 

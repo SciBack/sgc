@@ -7,6 +7,8 @@ frappe.query_reports["Avance de Autoevaluaciones"] = {
 		{ fieldname: "facultad", label: __("Facultad"), fieldtype: "Link", options: "Unidad Organica" },
 		{ fieldname: "sede", label: __("Sede"), fieldtype: "Link", options: "Unidad Organica" },
 		{ fieldname: "programa_sede", label: __("Programa y sede"), fieldtype: "Link", options: "Programa Sede" },
+		{ fieldname: "tipo", label: __("Tipo"), fieldtype: "Select", options: ["", "Formal", "Diagnóstica"] },
+		{ fieldname: "periodo_academico", label: __("Periodo"), fieldtype: "Link", options: "Periodo Academico" },
 		{
 			fieldname: "estandar",
 			label: __("Estándar"),

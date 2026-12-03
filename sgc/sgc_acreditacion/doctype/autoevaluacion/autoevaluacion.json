@@ -16,6 +16,7 @@
   "estado",
   "programa_sede",
   "periodo_academico",
+  "tipo",
   "sec_alcance",
   "alcance",
   "sec_responsable",
@@ -95,6 +96,16 @@
    "in_standard_filter": 1,
    "label": "Periodo académico",
    "options": "Periodo Academico"
+  },
+  {
+   "default": "Formal",
+   "description": "Diagnóstica: el trabajo previo interno de la etapa previa del ciclo (diagnóstico y cierre de brechas), que se repite hasta llegar al umbral. Formal: la autoevaluación que se presenta ante el ente.",
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tipo",
+   "options": "Formal\nDiagnóstica"
   },
   {
    "fieldname": "sec_alcance",
@@ -241,7 +252,7 @@
    "link_fieldname": "autoevaluacion"
   }
  ],
- "modified": "2026-12-02 12:00:00.000000",
+ "modified": "2026-12-03 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Acreditacion",
  "name": "Autoevaluacion",
