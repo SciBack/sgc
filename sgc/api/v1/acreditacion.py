@@ -74,7 +74,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"facultad_nombre": facultades.get(f.get("facultad")) or f.get("facultad"),
 			"estado": f["estado"],
 			"iniciada": iniciada,
-			"avance": round(f["avance"], 1),
+			"avance": _avance(f["avance"]),
 			"valoracion": scoring.valoracion_por_avance(f["avance"]) if iniciada else _("Sin empezar"),
 			"lista": f["lista"],
 			"fase": f["fase"],
@@ -82,7 +82,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"periodo": f["periodo"],
 			"mas_bajo": {
 				"codigo": mas_bajo["codigo"],
-				"avance": round(mas_bajo["avance"], 1),
+				"avance": _avance(mas_bajo["avance"]),
 				"valoracion": scoring.valoracion_por_avance(mas_bajo["avance"]),
 			} if mas_bajo else None,
 			"logrados": f["logrados"],
@@ -90,7 +90,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"no_logrados": f["no_logrados"],
 			"pendientes": f["pendientes"],
 			"por_estandar": [{
-				"estandar": e["estandar"], "codigo": e["codigo"], "avance": round(e["avance"], 1),
+				"estandar": e["estandar"], "codigo": e["codigo"], "avance": _avance(e["avance"]),
 				"valoracion": scoring.valoracion_por_avance(e["avance"]),
 			} for e in f.get("por_estandar") or []],
 			"por_criterio": {
@@ -100,7 +100,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 		})
 
 	iniciadas = [p for p in programas if p["iniciada"]]
-	promedio = round(sum(p["avance"] for p in iniciadas) / len(iniciadas), 1) if iniciadas else 0.0
+	promedio = _avance(sum(p["avance"] for p in iniciadas) / len(iniciadas)) if iniciadas else 0.0
 	n_estandares, n_criterios = _tamano_del_modelo(marcos, estandar)
 	return {
 		"umbral": umbral,
@@ -192,7 +192,7 @@ def _promedio_por_estandar(iniciadas, opciones_estandar):
 	for nombre, (codigo, avances) in acumulado.items():
 		avance = sum(avances) / len(avances)
 		salida.append({"estandar": nombre, "codigo": codigo, "denominacion": denominaciones.get(nombre, ""),
-					   "avance": round(avance, 1), "valoracion": scoring.valoracion_por_avance(avance)})
+					   "avance": _avance(avance), "valoracion": scoring.valoracion_por_avance(avance)})
 	orden = list(denominaciones)
 	salida.sort(key=lambda e: orden.index(e["estandar"]) if e["estandar"] in orden else len(orden))
 	return salida
@@ -237,7 +237,7 @@ def detalle(autoevaluacion):
 			"estandar": f["estandar"],
 			"codigo": codigo,
 			"denominacion": denominacion or f["denominacion"],
-			"avance": round(f["avance"], 1),
+			"avance": _avance(f["avance"]),
 			"valoracion": f["semaforo"],
 			"criterios": f["criterios"],
 			"logrados": f["logrados"],
@@ -252,12 +252,18 @@ def detalle(autoevaluacion):
 		"titulo": ae.titulo,
 		"estado": ae.estado,
 		"programa_sede": ae.programa_sede,
-		"avance": round(total, 1),
+		"avance": _avance(total),
 		"valoracion": scoring.valoracion_por_avance(total) if iniciada else _("Sin empezar"),
 		"umbral": scoring.umbrales()["evaluacion_externa"],
 		"umbrales": _cortes(),
 		"estandares": estandares,
 	}
+
+
+def _avance(valor):
+	"""El avance tal cual, con 4 decimales: la pantalla decide cómo mostrarlo. Redondear aquí a uno subía 49,96 a
+	50,0, la cifra exacta del corte de la brecha básica, en un programa que no lo alcanza."""
+	return round(valor, 4)
 
 
 def _cortes():

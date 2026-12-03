@@ -138,6 +138,14 @@ describe("cifras sin subir al corte", () => {
 		expect(pct(50)).toBe("50 %")
 		expect(pct(49.04)).toBe("49 %")
 		expect(cifra(49.9999999)).toBe("50")
+		expect(cifra(74.96, 0)).toBe("74.96")
+		expect(cifra(75, 0)).toBe("75")
+	})
+	it("no deja en 0 lo que falta cuando falta algo", async () => {
+		const { cifra } = await import("./formato")
+		expect(cifra(75 - 74.96)).toBe("0.04")
+		expect(cifra(0)).toBe("0")
+		expect(cifra(75 - 32.6957)).toBe("42.3")
 	})
 	it("el mapa de calor colorea con el valor sin redondear y no lo etiqueta como el corte", () => {
 		const o = g.mapaDeCalor([programa("A", 74.96, "En proceso", [["E1", 74.96, "En proceso"]])], umbrales, c)

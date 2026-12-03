@@ -6,6 +6,7 @@ import BarraAvance from "../componentes/BarraAvance.vue"
 import EstadoValoracion from "../componentes/EstadoValoracion.vue"
 import Panel from "../componentes/Panel.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
+import { cifra, pct } from "../graficos/formato"
 import Grafico from "../graficos/Grafico.vue"
 import * as g from "../graficos/opciones"
 
@@ -94,7 +95,7 @@ const opciones = computed(() => {
 						<Grafico :opciones="opciones.velocimetro" alto="14rem" :descripcion="`Avance ${datos.avance} %, ${datos.valoracion}`" />
 						<p class="m-0 text-center text-sm text-tinta-suave">
 							<template v-if="faltan > 0">
-								Faltan <strong class="text-tinta">{{ faltan.toFixed(1) }} puntos</strong> para la evaluación externa
+								Faltan <strong class="text-tinta">{{ cifra(faltan) }} puntos</strong> para la evaluación externa
 							</template>
 							<strong v-else class="text-exito">Alcanza la evaluación externa</strong>
 						</p>
@@ -127,7 +128,7 @@ const opciones = computed(() => {
 						</span>
 						<span class="col-span-2 flex items-center gap-3 md:col-span-1">
 							<BarraAvance :avance="e.avance" :valoracion="e.valoracion" :umbral="datos.umbral" :etiqueta="`Avance del estándar ${e.codigo}`" />
-							<span class="w-14 shrink-0 text-right text-sm font-bold tabular-nums text-tinta">{{ e.avance }} %</span>
+							<span class="w-14 shrink-0 text-right text-sm font-bold tabular-nums text-tinta">{{ pct(e.avance) }}</span>
 						</span>
 						<span class="grid text-xs">
 							<EstadoValoracion :valoracion="e.valoracion" />
