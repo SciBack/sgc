@@ -9,6 +9,19 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.12.1] - 2026-12-03
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): añade un campo a la autoevaluación.
+
+### Añadido
+- **Tipo de autoevaluación: Formal o Diagnóstica.** La diagnóstica es el trabajo previo interno del ciclo (diagnóstico
+  y cierre de brechas, que se repite hasta llegar al umbral); la formal, la que se presenta ante el ente. Por defecto,
+  Formal. El informe «Avance de autoevaluaciones» filtra por tipo y por periodo y los muestra; en el tablero, el
+  ranking dice «Diagnóstico 2026-II» al pasar el ratón. API v1: `tipo` y `periodo` en cada programa (solo añade claves).
+
+### Corregido
+- El subtítulo del tablero ya no repite la versión cuando el nombre del modelo la lleva («… (2025) · 2025»).
+
 ## [1.12.0] - 2026-12-03
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): añade un gráfico a la portada de Acreditación.

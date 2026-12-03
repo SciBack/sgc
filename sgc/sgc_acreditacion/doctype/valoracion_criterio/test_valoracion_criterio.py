@@ -317,6 +317,10 @@ class IntegrationTestValoracionCriterio(IntegrationTestCase):
 		self.assertFalse(por_ae[ae.name]["lista"])  # E2 en 0 %
 		self.assertNotEqual(por_ae[ae.name]["fase"], scoring.LISTA)
 		self.assertEqual(por_ae[planificada.name]["fase"], "Sin empezar")
+		self.assertEqual(por_ae[ae.name]["tipo"], "Formal")  # 1.12.1: sin marcar, una autoevaluación es formal
+		frappe.db.set_value("Autoevaluacion", ae.name, "tipo", "Diagnóstica")
+		_c, solo_diag, *_ = avance_de_autoevaluaciones.execute({"marco_normativo": marco["marco"], "tipo": "Diagnóstica"})
+		self.assertEqual([f["autoevaluacion"] for f in solo_diag], [ae.name])
 		self.assertEqual([m["value"] for m in grafico["data"]["yMarkers"]], [50.0, 75.0])
 		self.assertEqual([d["name"] for d in grafico["data"]["datasets"]],
 						 [scoring.LISTA, scoring.BRECHA_SUPERADA, scoring.CERRANDO_BRECHAS])

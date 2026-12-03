@@ -10,7 +10,7 @@
   {
    "marco": "DEMO-PROGRAMAS",
    "ente": "SINEACE",
-   "nombre": "Modelo de acreditación de programas de estudio (demostración)",
+   "nombre": "Modelo de acreditación de programas de estudio (demostración, 2025)",
    "version": "2025"
   }
  ],
@@ -165,7 +165,9 @@
     "EJ-10.4": "No logrado",
     "EJ-10.5": "No logrado"
    },
-   "fase": "Lista para presentarse"
+   "fase": "Lista para presentarse",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-7",
@@ -303,7 +305,9 @@
     "EJ-10.4": "Logrado",
     "EJ-10.5": "En proceso"
    },
-   "fase": "Brecha básica superada"
+   "fase": "Brecha básica superada",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-5",
@@ -441,7 +445,9 @@
     "EJ-10.4": "Sin valorar",
     "EJ-10.5": "En proceso"
    },
-   "fase": "Brecha básica superada"
+   "fase": "Brecha básica superada",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-4",
@@ -579,7 +585,9 @@
     "EJ-10.4": "En proceso",
     "EJ-10.5": "Logrado"
    },
-   "fase": "Brecha básica superada"
+   "fase": "Brecha básica superada",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-2",
@@ -717,7 +725,9 @@
     "EJ-10.4": "Logrado",
     "EJ-10.5": "Sin valorar"
    },
-   "fase": "Cerrando brechas"
+   "fase": "Cerrando brechas",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-6",
@@ -855,7 +865,9 @@
     "EJ-10.4": "No logrado",
     "EJ-10.5": "No logrado"
    },
-   "fase": "Cerrando brechas"
+   "fase": "Cerrando brechas",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-3",
@@ -993,7 +1005,9 @@
     "EJ-10.4": "No logrado",
     "EJ-10.5": "En proceso"
    },
-   "fase": "Cerrando brechas"
+   "fase": "Cerrando brechas",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-8",
@@ -1131,7 +1145,9 @@
     "EJ-10.4": "En proceso",
     "EJ-10.5": "Sin valorar"
    },
-   "fase": "Cerrando brechas"
+   "fase": "Cerrando brechas",
+   "tipo": "Diagnóstica",
+   "periodo": "2026-II"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P1",
@@ -1153,7 +1169,9 @@
    "pendientes": 0,
    "por_estandar": [],
    "por_criterio": {},
-   "fase": "Sin empezar"
+   "fase": "Sin empezar",
+   "tipo": "Formal",
+   "periodo": null
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P2",
@@ -1175,7 +1193,9 @@
    "pendientes": 0,
    "por_estandar": [],
    "por_criterio": {},
-   "fase": "Sin empezar"
+   "fase": "Sin empezar",
+   "tipo": "Formal",
+   "periodo": null
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P3",
@@ -1197,7 +1217,9 @@
    "pendientes": 0,
    "por_estandar": [],
    "por_criterio": {},
-   "fase": "Sin empezar"
+   "fase": "Sin empezar",
+   "tipo": "Formal",
+   "periodo": null
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P4",
@@ -1219,7 +1241,9 @@
    "pendientes": 0,
    "por_estandar": [],
    "por_criterio": {},
-   "fase": "Sin empezar"
+   "fase": "Sin empezar",
+   "tipo": "Formal",
+   "periodo": null
   }
  ],
  "estandares": [

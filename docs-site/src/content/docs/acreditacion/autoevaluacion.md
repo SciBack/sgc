@@ -82,6 +82,10 @@ autoevaluación.
   autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
   autoevaluación en el SGC.
 
+Una autoevaluación es **Formal** (la que se presenta ante el ente) o **Diagnóstica** (el trabajo previo de cada
+vuelta del ciclo: diagnóstico y cierre de brechas, hasta llegar al umbral). El tipo se elige en la autoevaluación;
+el informe filtra por tipo y por periodo.
+
 Los informes del Desk **Avance de autoevaluaciones** y **Avance por estándar**, con las mismas cifras en tabla,
 siguen disponibles en el buscador; desde la vista de una autoevaluación, **Informe en el Desk** abre el suyo.
 

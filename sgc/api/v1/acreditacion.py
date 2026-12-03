@@ -78,6 +78,8 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None):
 			"valoracion": scoring.valoracion_por_avance(f["avance"]) if iniciada else _("Sin empezar"),
 			"lista": f["lista"],
 			"fase": f["fase"],
+			"tipo": f["tipo"],
+			"periodo": f["periodo"],
 			"mas_bajo": {
 				"codigo": mas_bajo["codigo"],
 				"avance": round(mas_bajo["avance"], 1),

@@ -44,12 +44,13 @@ def filas(filters):
 	"""
 	filters = frappe._dict(filters or {})
 	condiciones = {}
-	for campo in ("marco_normativo", "estado", "programa_sede"):
+	for campo in ("marco_normativo", "estado", "programa_sede", "tipo", "periodo_academico"):
 		if filters.get(campo):
 			condiciones[campo] = filters.get(campo)
 	aes = frappe.get_list(
 		"Autoevaluacion", filters=condiciones,
-		fields=["name", "titulo", "programa_sede", "marco_normativo", "estado", "fecha_inicio", "fecha_cierre"],
+		fields=["name", "titulo", "programa_sede", "marco_normativo", "estado", "tipo", "periodo_academico",
+				"fecha_inicio", "fecha_cierre"],
 		order_by="programa_sede asc", limit=0,
 	)
 	programas = _programas({a.programa_sede for a in aes if a.programa_sede})
@@ -84,6 +85,7 @@ def filas(filters):
 			"mas_bajo": min(por_estandar, key=lambda e: e["avance"]) if por_estandar else None,
 			"por_estandar": por_estandar, "juicios": de_la_ae if iniciada else {},
 			"fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
+			"tipo": a.tipo or "Formal", "periodo": a.periodo_academico,
 		})
 	data.sort(key=lambda f: -f["avance"])
 	return data
@@ -94,6 +96,8 @@ COLUMNAS = [
 	{"fieldname": "programa", "label": _("Programa"), "fieldtype": "Data", "width": 230},
 	{"fieldname": "sede", "label": _("Sede"), "fieldtype": "Link", "options": "Unidad Organica", "width": 130},
 	{"fieldname": "estado", "label": _("Estado"), "fieldtype": "Data", "width": 100},
+	{"fieldname": "tipo", "label": _("Tipo"), "fieldtype": "Data", "width": 100},
+	{"fieldname": "periodo", "label": _("Periodo"), "fieldtype": "Link", "options": "Periodo Academico", "width": 90},
 	{"fieldname": "avance", "label": _("Avance (%)"), "fieldtype": "Percent", "width": 110},
 	{"fieldname": "fase", "label": _("Fase"), "fieldtype": "Data", "width": 170},
 	{"fieldname": "evaluacion_externa", "label": _("¿Lista?"), "fieldtype": "Data", "width": 85},
