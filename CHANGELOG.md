@@ -9,6 +9,16 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.12.2] - 2026-12-03
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): cambia la portada de Acreditación e instala su bloque.
+
+### Cambiado
+- **La portada de Acreditación muestra el ranking del tablero**, con su mismo aspecto, en lugar del gráfico nativo de
+  Frappe, que se veía pobre: colores por fase, las dos líneas y los nombres completos. Al pulsar un programa se abre su
+  vista del tablero en otra pestaña. Es una vista nueva de la capa (`/sgc/acreditacion/ranking`) incrustada con un
+  Custom HTML Block; excepción documentada a la regla «solo bloques nativos» (`docs/desarrollo/nativo-frappe.md`).
+
 ## [1.12.1] - 2026-12-03
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): añade un campo a la autoevaluación.

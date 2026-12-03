@@ -1,0 +1,12 @@
+[
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Ranking de programas",
+  "html": "<div class=\"sgc-ranking\">\n\t<iframe title=\"Avance por programa\" src=\"/sgc/acreditacion/ranking\" loading=\"lazy\"></iframe>\n\t<a class=\"sgc-ranking-enlace\" href=\"/sgc/acreditacion\" target=\"_blank\" rel=\"noopener\">Abrir el tablero completo ↗</a>\n</div>\n",
+  "style": ".sgc-ranking { border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: 12px 16px; background: var(--card-bg); }\n.sgc-ranking iframe { display: block; width: 100%; height: 320px; border: 0; }\n.sgc-ranking-enlace { display: inline-block; margin-top: 8px; font-size: var(--text-sm); color: var(--text-muted); }\n",
+  "script": "// El ranking de la capa de presentación (/sgc/acreditacion/ranking) avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-03 14:00:00.000000"
+ }
+]
