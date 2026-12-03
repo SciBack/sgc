@@ -23,7 +23,7 @@ SIN_PERMISO = "sin-permiso@sgc-prueba-api.example.com"
 
 CLAVES_PROGRAMA = {
 	"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "estado", "iniciada", "avance",
-	"valoracion", "lista", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
+	"valoracion", "lista", "fase", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
 	"facultad", "facultad_nombre", "por_estandar", "por_criterio",
 }
 CLAVES_CRITERIO = {
@@ -31,7 +31,7 @@ CLAVES_CRITERIO = {
 	"pendientes",
 }
 CLAVES_RESUMEN = {
-	"autoevaluaciones", "iniciadas", "promedio", "valoracion", "listas", "estandares", "criterios", "logrados", "en_proceso",
+	"autoevaluaciones", "iniciadas", "promedio", "valoracion", "listas", "brecha_superada", "estandares", "criterios", "logrados", "en_proceso",
 	"no_logrados", "pendientes",
 }
 CLAVES_ESTANDAR = {
@@ -58,8 +58,9 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 
 	def test_tablero_respeta_el_contrato(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
-		self.assertEqual(set(r), {"umbral", "umbrales", "resumen", "programas", "estandares", "criterios", "filtros"})
-		self.assertEqual(set(r["umbrales"]), {"logrado", "en_proceso"})
+		self.assertEqual(set(r), {"umbral", "umbrales", "modelos", "resumen", "programas", "estandares", "criterios", "filtros"})
+		self.assertEqual(set(r["umbrales"]), {"logrado", "en_proceso", "brecha_basica", "evaluacion_externa"})
+		self.assertTrue(all(set(m) == {"marco", "ente", "nombre", "version"} for m in r["modelos"]))
 		self.assertIsInstance(r["umbral"], float)
 		self.assertEqual(set(r["resumen"]), CLAVES_RESUMEN)
 		self.assertEqual(set(r["filtros"]), {"sedes", "facultades", "estandares"})

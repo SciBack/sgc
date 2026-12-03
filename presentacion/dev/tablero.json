@@ -2,20 +2,31 @@
  "umbral": 75.0,
  "umbrales": {
   "logrado": 75.0,
-  "en_proceso": 25.0
+  "en_proceso": 25.0,
+  "brecha_basica": 50.0,
+  "evaluacion_externa": 75.0
  },
+ "modelos": [
+  {
+   "marco": "DEMO-PROGRAMAS",
+   "ente": "SINEACE",
+   "nombre": "Modelo de acreditación de programas de estudio (demostración)",
+   "version": "2025"
+  }
+ ],
  "resumen": {
   "autoevaluaciones": 12,
   "iniciadas": 8,
   "promedio": 48.9,
   "valoracion": "En proceso",
-  "listas": 0,
+  "listas": 1,
   "estandares": 10,
   "criterios": 50,
   "logrados": 149,
   "en_proceso": 92,
   "no_logrados": 71,
-  "pendientes": 88
+  "pendientes": 88,
+  "brecha_superada": 3
  },
  "programas": [
   {
@@ -28,13 +39,13 @@
    "facultad_nombre": "Facultad de Ingeniería",
    "estado": "En curso",
    "iniciada": true,
-   "avance": 72.2,
-   "valoracion": "En proceso",
-   "lista": false,
+   "avance": 84.4,
+   "valoracion": "Logrado",
+   "lista": true,
    "mas_bajo": {
-    "codigo": "E4",
-    "avance": 51.0,
-    "valoracion": "En proceso"
+    "codigo": "E5",
+    "avance": 76.0,
+    "valoracion": "Logrado"
    },
    "logrados": 29,
    "en_proceso": 11,
@@ -50,8 +61,8 @@
     {
      "estandar": "EJ-E2",
      "codigo": "E2",
-     "avance": 64.0,
-     "valoracion": "En proceso"
+     "avance": 78.0,
+     "valoracion": "Logrado"
     },
     {
      "estandar": "EJ-E3",
@@ -62,20 +73,20 @@
     {
      "estandar": "EJ-E4",
      "codigo": "E4",
-     "avance": 51.0,
-     "valoracion": "En proceso"
+     "avance": 80.0,
+     "valoracion": "Logrado"
     },
     {
      "estandar": "EJ-E5",
      "codigo": "E5",
-     "avance": 54.0,
-     "valoracion": "En proceso"
+     "avance": 76.0,
+     "valoracion": "Logrado"
     },
     {
      "estandar": "EJ-E6",
      "codigo": "E6",
-     "avance": 57.0,
-     "valoracion": "En proceso"
+     "avance": 79.0,
+     "valoracion": "Logrado"
     },
     {
      "estandar": "EJ-E7",
@@ -86,8 +97,8 @@
     {
      "estandar": "EJ-E8",
      "codigo": "E8",
-     "avance": 52.0,
-     "valoracion": "En proceso"
+     "avance": 77.0,
+     "valoracion": "Logrado"
     },
     {
      "estandar": "EJ-E9",
@@ -98,8 +109,8 @@
     {
      "estandar": "EJ-E10",
      "codigo": "E10",
-     "avance": 72.0,
-     "valoracion": "En proceso"
+     "avance": 82.0,
+     "valoracion": "Logrado"
     }
    ],
    "por_criterio": {
@@ -153,7 +164,8 @@
     "EJ-10.3": "Logrado",
     "EJ-10.4": "No logrado",
     "EJ-10.5": "No logrado"
-   }
+   },
+   "fase": "Lista para presentarse"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-7",
@@ -290,7 +302,8 @@
     "EJ-10.3": "En proceso",
     "EJ-10.4": "Logrado",
     "EJ-10.5": "En proceso"
-   }
+   },
+   "fase": "Brecha básica superada"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-5",
@@ -427,7 +440,8 @@
     "EJ-10.3": "Sin valorar",
     "EJ-10.4": "Sin valorar",
     "EJ-10.5": "En proceso"
-   }
+   },
+   "fase": "Brecha básica superada"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-4",
@@ -564,7 +578,8 @@
     "EJ-10.3": "En proceso",
     "EJ-10.4": "En proceso",
     "EJ-10.5": "Logrado"
-   }
+   },
+   "fase": "Brecha básica superada"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-2",
@@ -701,7 +716,8 @@
     "EJ-10.3": "En proceso",
     "EJ-10.4": "Logrado",
     "EJ-10.5": "Sin valorar"
-   }
+   },
+   "fase": "Cerrando brechas"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-6",
@@ -838,7 +854,8 @@
     "EJ-10.3": "Sin valorar",
     "EJ-10.4": "No logrado",
     "EJ-10.5": "No logrado"
-   }
+   },
+   "fase": "Cerrando brechas"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-3",
@@ -975,7 +992,8 @@
     "EJ-10.3": "No logrado",
     "EJ-10.4": "No logrado",
     "EJ-10.5": "En proceso"
-   }
+   },
+   "fase": "Cerrando brechas"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-8",
@@ -1112,7 +1130,8 @@
     "EJ-10.3": "Logrado",
     "EJ-10.4": "En proceso",
     "EJ-10.5": "Sin valorar"
-   }
+   },
+   "fase": "Cerrando brechas"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P1",
@@ -1133,7 +1152,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "por_estandar": [],
-   "por_criterio": {}
+   "por_criterio": {},
+   "fase": "Sin empezar"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P2",
@@ -1154,7 +1174,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "por_estandar": [],
-   "por_criterio": {}
+   "por_criterio": {},
+   "fase": "Sin empezar"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P3",
@@ -1175,7 +1196,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "por_estandar": [],
-   "por_criterio": {}
+   "por_criterio": {},
+   "fase": "Sin empezar"
   },
   {
    "autoevaluacion": "AE-EJEMPLO-P4",
@@ -1196,7 +1218,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "por_estandar": [],
-   "por_criterio": {}
+   "por_criterio": {},
+   "fase": "Sin empezar"
   }
  ],
  "estandares": [
@@ -1271,82 +1294,6 @@
    "valoracion": "En proceso"
   }
  ],
- "filtros": {
-  "sedes": [
-   {
-    "value": "SEDE-CENTRAL",
-    "label": "Sede Central"
-   },
-   {
-    "value": "SEDE-NORTE",
-    "label": "Sede Norte"
-   },
-   {
-    "value": "SEDE-SUR",
-    "label": "Sede Sur"
-   }
-  ],
-  "facultades": [
-   {
-    "value": "FAC-EMP",
-    "label": "Facultad de Ciencias Empresariales"
-   },
-   {
-    "value": "FAC-EDU",
-    "label": "Facultad de Ciencias Humanas y Educación"
-   },
-   {
-    "value": "FAC-SAL",
-    "label": "Facultad de Ciencias de la Salud"
-   },
-   {
-    "value": "FAC-ING",
-    "label": "Facultad de Ingeniería"
-   }
-  ],
-  "estandares": [
-   {
-    "value": "EJ-E1",
-    "label": "E1. Propósitos articulados"
-   },
-   {
-    "value": "EJ-E2",
-    "label": "E2. Participación de los grupos de interés"
-   },
-   {
-    "value": "EJ-E3",
-    "label": "E3. Revisión periódica del plan de estudios"
-   },
-   {
-    "value": "EJ-E4",
-    "label": "E4. Sostenibilidad"
-   },
-   {
-    "value": "EJ-E5",
-    "label": "E5. Plan de estudios"
-   },
-   {
-    "value": "EJ-E6",
-    "label": "E6. Características del plan de estudios"
-   },
-   {
-    "value": "EJ-E7",
-    "label": "E7. Proceso de enseñanza-aprendizaje"
-   },
-   {
-    "value": "EJ-E8",
-    "label": "E8. Gestión de los docentes"
-   },
-   {
-    "value": "EJ-E9",
-    "label": "E9. Seguimiento a estudiantes"
-   },
-   {
-    "value": "EJ-E10",
-    "label": "E10. Investigación y responsabilidad social"
-   }
-  ]
- },
  "criterios": [
   {
    "criterio": "EJ-1.1",
@@ -1898,5 +1845,81 @@
    "no_logrados": 2,
    "pendientes": 2
   }
- ]
+ ],
+ "filtros": {
+  "sedes": [
+   {
+    "value": "SEDE-CENTRAL",
+    "label": "Sede Central"
+   },
+   {
+    "value": "SEDE-NORTE",
+    "label": "Sede Norte"
+   },
+   {
+    "value": "SEDE-SUR",
+    "label": "Sede Sur"
+   }
+  ],
+  "facultades": [
+   {
+    "value": "FAC-EMP",
+    "label": "Facultad de Ciencias Empresariales"
+   },
+   {
+    "value": "FAC-EDU",
+    "label": "Facultad de Ciencias Humanas y Educación"
+   },
+   {
+    "value": "FAC-SAL",
+    "label": "Facultad de Ciencias de la Salud"
+   },
+   {
+    "value": "FAC-ING",
+    "label": "Facultad de Ingeniería"
+   }
+  ],
+  "estandares": [
+   {
+    "value": "EJ-E1",
+    "label": "E1. Propósitos articulados"
+   },
+   {
+    "value": "EJ-E2",
+    "label": "E2. Participación de los grupos de interés"
+   },
+   {
+    "value": "EJ-E3",
+    "label": "E3. Revisión periódica del plan de estudios"
+   },
+   {
+    "value": "EJ-E4",
+    "label": "E4. Sostenibilidad"
+   },
+   {
+    "value": "EJ-E5",
+    "label": "E5. Plan de estudios"
+   },
+   {
+    "value": "EJ-E6",
+    "label": "E6. Características del plan de estudios"
+   },
+   {
+    "value": "EJ-E7",
+    "label": "E7. Proceso de enseñanza-aprendizaje"
+   },
+   {
+    "value": "EJ-E8",
+    "label": "E8. Gestión de los docentes"
+   },
+   {
+    "value": "EJ-E9",
+    "label": "E9. Seguimiento a estudiantes"
+   },
+   {
+    "value": "EJ-E10",
+    "label": "E10. Investigación y responsabilidad social"
+   }
+  ]
+ }
 }

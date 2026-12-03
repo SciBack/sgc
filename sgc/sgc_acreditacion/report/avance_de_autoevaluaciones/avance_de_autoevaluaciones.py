@@ -4,7 +4,8 @@
 
 El tablero que la dirección de calidad enseña a las escuelas para que vean cuánto les falta: una fila por
 autoevaluación (programa y sede), su % de avance, sus criterios logrados / en proceso / no logrados y si ya
-alcanzó el umbral para pedir la evaluación externa (`sgc_umbral_evaluacion_externa`, 75 % por defecto).
+alcanzó el umbral para pedir la evaluación externa (`sgc_umbral_evaluacion_externa`, 75 % por defecto) en
+todos sus estándares, y su fase: cerrando brechas, brecha básica superada (`sgc_umbral_brecha_basica`, 50 %) o lista.
 
 El avance es el de la autoevaluación (`scoring._calcular_avance_pct`): con evidencias esperadas, el promedio
 del % de sus evidencias; sin ellas, los criterios con juicio. Con el filtro «Estándar», el avance y los
@@ -22,7 +23,6 @@ from sgc import scoring
 from sgc.sgc_acreditacion.report.avance_por_estandar.avance_por_estandar import (
 	JUICIO,
 	avance_de_estandar,
-	grafico_por_estado,
 )
 
 
@@ -40,7 +40,7 @@ def filas(filters):
 	"""Una fila por autoevaluación que el usuario puede leer, de mayor a menor avance.
 
 	La usan el informe y la API de la capa de presentación (`sgc.api.v1.acreditacion`): los dos dicen
-	lo mismo porque leen de aquí. `mas_bajo` es {codigo, avance} o None; `lista`, si alcanza el umbral.
+	lo mismo porque leen de aquí. `mas_bajo` es {codigo, avance} o None; `lista`, si todos los estándares alcanzan el umbral; `fase`, la del ciclo.
 	"""
 	filters = frappe._dict(filters or {})
 	condiciones = {}
@@ -58,7 +58,6 @@ def filas(filters):
 	if filters.sede:
 		aes = [a for a in aes if programas.get(a.programa_sede, {}).get("sede") == filters.sede]
 
-	umbral = scoring.umbrales()["evaluacion_externa"]
 	juicios = _juicios({a.name for a in aes})
 	estandares = _estandares({a.marco_normativo for a in aes})
 	data = []
@@ -73,11 +72,15 @@ def filas(filters):
 			c = Counter(JUICIO.get(cumple or "", "pendientes") for cumple in de_la_ae.values())
 			avance = scoring._calcular_avance_pct(a.name) if iniciada else 0.0
 		por_estandar = _por_estandar(a.name, estandares.get(a.marco_normativo, []), de_la_ae) if iniciada else []
+		# Con un estándar elegido, la fase es la de ese estándar; si no, la del programa con todos sus estándares.
+		cuentan = [e["avance"] for e in por_estandar if not filters.estandar or e["estandar"] == filters.estandar]
+		lista = iniciada and scoring.lista_para_presentarse(avance, cuentan)
+		fase = scoring.fase_del_programa(avance, cuentan) if iniciada else _("Sin empezar")
 		data.append({
 			"autoevaluacion": a.name, "programa": p.get("nombre") or a.programa_sede or a.name, "sede": p.get("sede"),
 			"facultad": p.get("facultad"), "estado": a.estado, "avance": avance,
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
-			"pendientes": c["pendientes"], "lista": avance >= umbral,
+			"pendientes": c["pendientes"], "lista": lista, "fase": fase,
 			"mas_bajo": min(por_estandar, key=lambda e: e["avance"]) if por_estandar else None,
 			"por_estandar": por_estandar, "juicios": de_la_ae if iniciada else {},
 			"fecha_cierre": a.fecha_cierre, "marco_normativo": a.marco_normativo,
@@ -92,6 +95,7 @@ COLUMNAS = [
 	{"fieldname": "sede", "label": _("Sede"), "fieldtype": "Link", "options": "Unidad Organica", "width": 130},
 	{"fieldname": "estado", "label": _("Estado"), "fieldtype": "Data", "width": 100},
 	{"fieldname": "avance", "label": _("Avance (%)"), "fieldtype": "Percent", "width": 110},
+	{"fieldname": "fase", "label": _("Fase"), "fieldtype": "Data", "width": 170},
 	{"fieldname": "evaluacion_externa", "label": _("¿Lista?"), "fieldtype": "Data", "width": 85},
 	{"fieldname": "mas_bajo", "label": _("Estándar más bajo"), "fieldtype": "Data", "width": 150},
 	{"fieldname": "logrados", "label": _("Logrados"), "fieldtype": "Int", "width": 95},
@@ -143,23 +147,57 @@ def _por_estandar(autoevaluacion, estandares, juicios):
 
 
 def _grafico(data, umbral):
-	"""Solo las iniciadas: las planificadas están en 0 y llenarían el gráfico de barras vacías."""
+	"""Ranking de las iniciadas, coloreado por fase y con las líneas de la brecha básica y de la evaluación
+	externa. Las planificadas están en 0 y llenarían el gráfico de barras vacías."""
 	iniciadas = [f for f in data if f["estado"] != "Planificada"]
 	if not iniciadas:
 		return None
 	etiquetas = [f"{f['programa']} · {(f['sede'] or '').replace('SEDE-', '').title()}" for f in iniciadas]
-	return grafico_por_estado(etiquetas, [f["avance"] for f in iniciadas], umbral)
+	return grafico_por_fase(etiquetas, iniciadas)
+
+
+# Una serie por fase, apiladas: cada barra lleva un solo valor y toma el color de su fase (los gráficos de
+# Frappe colorean por serie, no por barra). El mismo orden de colores lo usa el gráfico de la portada.
+FASES = (scoring.LISTA, scoring.BRECHA_SUPERADA, scoring.CERRANDO_BRECHAS)
+COLORES_FASE = ["green", "orange", "red"]
+
+
+def grafico_por_fase(etiquetas, filas):
+	u = scoring.umbrales()
+	series = {fase: [] for fase in FASES}
+	for f in filas:
+		for fase, valores in series.items():
+			valores.append(round(f["avance"], 1) if f["fase"] == fase else 0)
+	return {
+		"data": {
+			"labels": etiquetas,
+			"datasets": [{"name": _(fase), "values": valores} for fase, valores in series.items()],
+			"yMarkers": [
+				{"label": _("Brecha básica ({0} %)").format(int(u["brecha_basica"])), "value": u["brecha_basica"]},
+				{"label": _("Evaluación externa ({0} %)").format(int(u["evaluacion_externa"])), "value": u["evaluacion_externa"]},
+			],
+		},
+		"type": "bar",
+		"colors": COLORES_FASE,
+		"axisOptions": {"xIsSeries": 1},
+		"barOptions": {"horizontal": 1, "stacked": 1, "spaceRatio": 0.3},
+		"height": max(240, 34 * len(etiquetas) + 60),
+	}
 
 
 def _resumen(data, umbral):
 	en_marcha = [f for f in data if f["estado"] != "Planificada"]
 	promedio = round(sum(f["avance"] for f in en_marcha) / len(en_marcha), 1) if en_marcha else 0
-	listas = sum(1 for f in data if f["avance"] >= umbral)
+	listas = sum(1 for f in data if f["lista"])
+	superada = sum(1 for f in data if f["fase"] == scoring.BRECHA_SUPERADA)
+	brecha = int(scoring.umbrales()["brecha_basica"])
 	return [
 		{"value": len(data), "label": _("Autoevaluaciones"), "datatype": "Int"},
 		{"value": len(en_marcha), "label": _("Iniciadas"), "datatype": "Int", "indicator": "Blue"},
 		{"value": promedio, "label": _("Avance promedio de las iniciadas"), "datatype": "Percent",
-		 "indicator": "Green" if promedio >= umbral else "Orange" if promedio > 25 else "Red"},
-		{"value": listas, "label": _("Listas para evaluación externa (≥ {0} %)").format(int(umbral)), "datatype": "Int",
-		 "indicator": "Green" if listas else "Gray"},
+		 "indicator": "Green" if promedio >= umbral else "Orange" if promedio >= brecha else "Red"},
+		{"value": superada, "label": _("Brecha básica superada (≥ {0} %)").format(brecha), "datatype": "Int",
+		 "indicator": "Orange" if superada else "Gray"},
+		{"value": listas, "label": _("Listas para evaluación externa (todos los estándares ≥ {0} %)").format(int(umbral)),
+		 "datatype": "Int", "indicator": "Green" if listas else "Gray"},
 	]

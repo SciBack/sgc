@@ -51,14 +51,44 @@ def umbrales():
     """Umbrales de la valoración por evidencia, en % (`site_config`).
 
     Por defecto, los de la matriz de autoevaluación de la institución piloto: ≥ 75 % logrado, > 25 % en
-    proceso. `sgc_umbral_evaluacion_externa` marca cuándo un programa puede pedir la evaluación externa.
+    proceso. `sgc_umbral_evaluacion_externa` marca cuándo un programa puede pedir la evaluación externa, y
+    `sgc_umbral_brecha_basica` (50 %), cuándo ha cerrado la brecha básica y pasa a la siguiente fase.
     """
     conf = frappe.conf or {}
     return {
         "logrado": float(conf.get("sgc_umbral_logrado", 75)),
         "en_proceso": float(conf.get("sgc_umbral_en_proceso", 25)),
         "evaluacion_externa": float(conf.get("sgc_umbral_evaluacion_externa", 75)),
+        "brecha_basica": float(conf.get("sgc_umbral_brecha_basica", 50)),
     }
+
+
+# En qué punto del ciclo de acreditación está un programa, por su avance (3-dic-2026, con la DPGC).
+LISTA = "Lista para presentarse"
+BRECHA_SUPERADA = "Brecha básica superada"
+CERRANDO_BRECHAS = "Cerrando brechas"
+
+
+def lista_para_presentarse(avance, avances_por_estandar=()):
+    """Si el programa puede presentarse a la evaluación externa.
+
+    El ente acredita solo si se cumplen todos los estándares: un programa con buen promedio y un estándar
+    por debajo del umbral no está listo. Sin avance por estándar (un marco sin estándares), decide el total.
+    """
+    umbral = umbrales()["evaluacion_externa"]
+    avances = [float(a or 0) for a in avances_por_estandar]
+    if avances:
+        return all(a >= umbral for a in avances)
+    return float(avance or 0) >= umbral
+
+
+def fase_del_programa(avance, avances_por_estandar=()):
+    """Lista para presentarse / Brecha básica superada (≥ `brecha_basica`) / Cerrando brechas."""
+    if lista_para_presentarse(avance, avances_por_estandar):
+        return LISTA
+    if float(avance or 0) >= umbrales()["brecha_basica"]:
+        return BRECHA_SUPERADA
+    return CERRANDO_BRECHAS
 
 
 def valoracion_por_avance(avance):

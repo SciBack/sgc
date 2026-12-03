@@ -26,6 +26,10 @@ frappe.query_reports["Avance de Autoevaluaciones"] = {
 	],
 	formatter(value, row, column, data, default_formatter) {
 		value = default_formatter(value, row, column, data);
+		if (column.fieldname === "fase" && data) {
+			const color = { [__("Lista para presentarse")]: "green", [__("Brecha básica superada")]: "orange", [__("Cerrando brechas")]: "red" }[data.fase] || "gray";
+			value = `<span class="indicator-pill ${color}">${value}</span>`;
+		}
 		if (column.fieldname === "evaluacion_externa" && data) {
 			const color = data.evaluacion_externa === __("Sí") ? "green" : "gray";
 			value = `<span class="indicator-pill ${color}">${value}</span>`;
