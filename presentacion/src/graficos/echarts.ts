@@ -1,7 +1,7 @@
 // Adaptador de gráficos de la capa (design system: «Gráficos: adaptador validado por producto»).
 // Apache ECharts, cargando solo las piezas que usa el SGC para no inflar el paquete. Los colores salen de
 // los tokens del design system (leerColores), nunca de la paleta por defecto de ECharts.
-import { BarChart, GaugeChart, HeatmapChart, PieChart } from "echarts/charts"
+import { BarChart, GaugeChart, HeatmapChart, LineChart, PieChart } from "echarts/charts"
 import {
 	AriaComponent,
 	GridComponent,
@@ -18,6 +18,7 @@ use([
 	BarChart,
 	GaugeChart,
 	HeatmapChart,
+	LineChart,
 	PieChart,
 	AriaComponent,
 	GridComponent,

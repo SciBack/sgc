@@ -25,6 +25,7 @@ function programa(id: string, avance: number, valoracion: Programa["valoracion"]
 		autoevaluacion: id,
 		titulo: id,
 		programa: `Programa ${id}`,
+		programa_sede: `PS-${id}`,
 		sede: "S",
 		sede_nombre: "Sede Norte",
 		facultad: null,
@@ -106,6 +107,26 @@ describe("mapa de calor", () => {
 			{ value: [1, 0, 10], label: { color: "#ffffff" } },
 		])
 		expect((o as any).visualMap.pieces.map((p: { color: string }) => p.color)).toEqual(["verde", "ambar", "rojo"])
+	})
+})
+
+describe("evolución por ciclo", () => {
+	it("un punto por autoevaluación, en orden, coloreado por fase y con las líneas de corte en horizontal", () => {
+		const cortes = { ...umbrales, brecha_basica: 50, evaluacion_externa: 75 }
+		const o = g.evolucionPrograma(
+			[
+				{ autoevaluacion: "A", titulo: "Diagnóstico", periodo: "2026-I", tipo: "Diagnóstica", avance: 30, fase: "Cerrando brechas" },
+				{ autoevaluacion: "B", titulo: "Plan", periodo: null, tipo: "Formal", avance: 80, fase: "Lista para presentarse" },
+			],
+			cortes,
+			c,
+		)
+		expect((o as any).xAxis.data).toEqual(["2026-I", "Plan"])
+		expect(serie(o).data).toEqual([
+			{ value: 30, itemStyle: { color: "rojo" } },
+			{ value: 80, itemStyle: { color: "verde" } },
+		])
+		expect(serie(o).markLine.data.map((d: { yAxis: number }) => d.yAxis)).toEqual([50, 75])
 	})
 })
 

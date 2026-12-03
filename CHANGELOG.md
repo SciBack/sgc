@@ -9,6 +9,17 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.14.0] - 2026-12-03
+
+**Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).
+
+### Añadido
+- **Evolución del programa por las vueltas del ciclo** (acta del 3-dic con la DPGC). Al elegir un programa en el
+  tablero aparece su avance en cada autoevaluación iniciada, de la más antigua a la más reciente, con cada punto del
+  color de su fase y las líneas del 50 % y el 75 %. Con una sola autoevaluación lo dice y espera a la siguiente.
+  `sgc.api.v1.acreditacion.tablero` añade `evolucion` (por programa y sede; respeta los filtros salvo el de periodo,
+  porque muestra todos los ciclos) y `programa_sede` en cada programa; lo demás no cambia.
+
 ## [1.13.0] - 2026-12-03
 
 **Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).

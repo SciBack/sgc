@@ -28,7 +28,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, perio
 		{"umbral": 75.0, "umbrales": {"logrado": 75.0, "en_proceso": 25.0},
 		 "resumen": {"autoevaluaciones", "iniciadas", "promedio", "valoracion", "listas", "estandares", "criterios",
 		             "logrados", "en_proceso", "no_logrados", "pendientes"},
-		 "programas": [{"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "facultad",
+		 "programas": [{"autoevaluacion", "titulo", "programa", "programa_sede", "sede", "sede_nombre", "facultad",
 		                "facultad_nombre", "estado", "iniciada", "avance", "valoracion", "lista",
 		                "mas_bajo": {"codigo", "avance", "valoracion"} | None, "logrados", "en_proceso",
 		                "no_logrados", "pendientes",
@@ -37,7 +37,8 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, perio
 		 "estandares": [{"estandar", "codigo", "denominacion", "avance", "valoracion"}],
 		 "criterios": [{"criterio", "codigo", "estandar", "estandar_codigo", "denominacion", "logrados",
 		                "en_proceso", "no_logrados", "pendientes"}],
-		 "filtros": {"sedes", "facultades", "estandares", "periodos": [{"value", "label"}]}}
+		 "filtros": {"sedes", "facultades", "estandares", "periodos": [{"value", "label"}]},
+		 "evolucion": {programa_sede: [{"autoevaluacion", "titulo", "periodo", "tipo", "avance", "fase"}]}}
 
 	`valoracion` es «Logrado», «En proceso», «No logrado» o «Sin empezar» (planificada); `umbrales` son los
 	cortes de esa valoración en la instancia (para pintar las zonas, no para recalcularla). En `resumen`,
@@ -47,7 +48,9 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, perio
 	cada juicio; `por_criterio` es el juicio de cada criterio en ese programa: «Logrado», «En proceso»,
 	«No logrado», «No aplica» o «Sin valorar». `periodo` acota a las autoevaluaciones de ese periodo académico;
 	`filtros.periodos` son los periodos con alguna autoevaluación que el usuario puede leer, del más reciente al
-	más antiguo, y no dependen del periodo elegido (para poder cambiar de uno a otro).
+	más antiguo, y no dependen del periodo elegido (para poder cambiar de uno a otro). `evolucion` da, por
+	programa y sede, sus autoevaluaciones iniciadas de la más antigua a la más reciente: respeta los demás filtros,
+	pero no el de periodo, porque muestra las vueltas del ciclo.
 	"""
 	filtros = frappe._dict(marco_normativo=marco_normativo, sede=sede, estandar=estandar, facultad=facultad,
 						   periodo_academico=periodo)
@@ -71,6 +74,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, perio
 			"autoevaluacion": f["autoevaluacion"],
 			"titulo": titulos.get(f["autoevaluacion"]) or f["autoevaluacion"],
 			"programa": f["programa"],
+			"programa_sede": f["programa_sede"],
 			"sede": f["sede"],
 			"sede_nombre": sedes.get(f["sede"]) or f["sede"],
 			"facultad": f.get("facultad"),
@@ -129,6 +133,7 @@ def tablero(marco_normativo=None, sede=None, estandar=None, facultad=None, perio
 			"estandares": opciones_estandar,
 			"periodos": _periodos(marco_normativo),
 		},
+		"evolucion": _evolucion(filas if not periodo else avance_de_autoevaluaciones.filas({**filtros, "periodo_academico": None})),
 	}
 
 
@@ -262,6 +267,25 @@ def detalle(autoevaluacion):
 		"umbrales": _cortes(),
 		"estandares": estandares,
 	}
+
+
+def _evolucion(filas):
+	"""Las autoevaluaciones iniciadas de cada programa y sede, de la más antigua a la más reciente: por periodo
+	(«2026-I» antes que «2026-II») y, dentro de él, por fecha de inicio. Las vueltas del ciclo de acreditación
+	(acta del 3-dic-2026 con la DPGC): si el avance sube de un semestre a otro."""
+	iniciadas = [f for f in filas if f["estado"] != PLANIFICADA and f.get("programa_sede")]
+	titulos = _titulos("Autoevaluacion", "titulo", {f["autoevaluacion"] for f in iniciadas})
+	evolucion = {}
+	for f in sorted(iniciadas, key=lambda f: (f["periodo"] or "~", str(f.get("fecha_inicio") or ""), f["autoevaluacion"])):
+		evolucion.setdefault(f["programa_sede"], []).append({
+			"autoevaluacion": f["autoevaluacion"],
+			"titulo": titulos.get(f["autoevaluacion"]) or f["autoevaluacion"],
+			"periodo": f["periodo"],
+			"tipo": f["tipo"],
+			"avance": _avance(f["avance"]),
+			"fase": f["fase"],
+		})
+	return evolucion
 
 
 def _periodos(marco_normativo=None):

@@ -22,7 +22,7 @@ ADMIN = "Administrator"
 SIN_PERMISO = "sin-permiso@sgc-prueba-api.example.com"
 
 CLAVES_PROGRAMA = {
-	"autoevaluacion", "titulo", "programa", "sede", "sede_nombre", "estado", "iniciada", "avance",
+	"autoevaluacion", "titulo", "programa", "programa_sede", "sede", "sede_nombre", "estado", "iniciada", "avance",
 	"valoracion", "lista", "fase", "tipo", "periodo", "mas_bajo", "logrados", "en_proceso", "no_logrados", "pendientes",
 	"facultad", "facultad_nombre", "por_estandar", "por_criterio",
 }
@@ -58,7 +58,8 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 
 	def test_tablero_respeta_el_contrato(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"])
-		self.assertEqual(set(r), {"umbral", "umbrales", "modelos", "resumen", "programas", "estandares", "criterios", "filtros"})
+		self.assertEqual(set(r), {"umbral", "umbrales", "modelos", "resumen", "programas", "estandares", "criterios", "filtros",
+								  "evolucion"})
 		self.assertEqual(set(r["umbrales"]), {"logrado", "en_proceso", "brecha_basica", "evaluacion_externa"})
 		self.assertTrue(all(set(m) == {"marco", "ente", "nombre", "version"} for m in r["modelos"]))
 		self.assertIsInstance(r["umbral"], float)
@@ -136,6 +137,30 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		self.assertEqual(uno["programas"][0]["periodo"], periodo.name)
 		self.assertEqual(uno["filtros"]["periodos"], todos["filtros"]["periodos"])
 		self.assertEqual(acreditacion.tablero(marco_normativo=self.marco["marco"], periodo="NO-EXISTE")["programas"], [])
+
+	def test_tablero_trae_la_evolucion_por_ciclo(self):
+		"""Las iniciadas de cada programa y sede, de la más antigua a la más reciente, aunque se filtre un periodo."""
+		ps = factories.crear_programa_sede(prefijo="TESTAPI")
+		antes = factories.crear_periodo_academico("TESTAPI-2026-I", semestre="I")
+		despues = factories.crear_periodo_academico("TESTAPI-2026-II", semestre="II")
+		segunda = factories.crear_autoevaluacion(self.marco, prefijo="TESTAPI")
+		frappe.db.set_value("Autoevaluacion", segunda.name, {"estado": "En curso", "programa_sede": ps.name,
+															  "periodo_academico": despues.name})
+		frappe.db.set_value("Autoevaluacion", self.ae.name, {"programa_sede": ps.name, "periodo_academico": antes.name})
+		self.addCleanup(frappe.db.set_value, "Autoevaluacion", self.ae.name,
+						{"programa_sede": None, "periodo_academico": None})
+		self.addCleanup(frappe.delete_doc, "Autoevaluacion", segunda.name, force=True)
+		factories.valorar_criterio(segunda, self.marco["criterios"][self.e1][0], cumple="Cumple")
+		factories.valorar_criterio(segunda, self.marco["criterios"][self.e2][0], cumple="Cumple")
+
+		for periodo in (None, despues.name):
+			r = acreditacion.tablero(marco_normativo=self.marco["marco"], periodo=periodo)
+			puntos = r["evolucion"][ps.name]
+			self.assertEqual([p["autoevaluacion"] for p in puntos], [self.ae.name, segunda.name])
+			self.assertEqual([p["periodo"] for p in puntos], [antes.name, despues.name])
+			self.assertTrue(all(set(p) == {"autoevaluacion", "titulo", "periodo", "tipo", "avance", "fase"} for p in puntos))
+			self.assertLess(puntos[0]["avance"], puntos[1]["avance"])
+		self.assertNotIn(self.planificada.name, [p["autoevaluacion"] for ps_ in r["evolucion"].values() for p in ps_])
 
 	def test_tablero_filtra_por_estandar(self):
 		r = acreditacion.tablero(marco_normativo=self.marco["marco"], estandar=self.e1)

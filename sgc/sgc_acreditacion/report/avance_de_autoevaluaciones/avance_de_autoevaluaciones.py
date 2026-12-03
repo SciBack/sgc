@@ -79,6 +79,7 @@ def filas(filters):
 		fase = scoring.fase_del_programa(avance, cuentan) if iniciada else _("Sin empezar")
 		data.append({
 			"autoevaluacion": a.name, "programa": p.get("nombre") or a.programa_sede or a.name, "sede": p.get("sede"),
+			"programa_sede": a.programa_sede, "fecha_inicio": a.fecha_inicio,
 			"facultad": p.get("facultad"), "estado": a.estado, "avance": avance,
 			"logrados": c["logrados"], "en_proceso": c["en_proceso"], "no_logrados": c["no_logrados"],
 			"pendientes": c["pendientes"], "lista": lista, "fase": fase,
