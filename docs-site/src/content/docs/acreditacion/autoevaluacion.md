@@ -54,37 +54,30 @@ Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en
 5. El **avance** de la autoevaluación es entonces el promedio del % de todas sus evidencias (una pendiente
    cuenta 0).
 
-## Ver el avance: los tableros
+## Ver el avance: el tablero de acreditación
 
-- **Avance de autoevaluaciones** (menú del área): todas las autoevaluaciones que usted puede ver, de mayor a
-  menor avance, con sus criterios logrados, en proceso y no logrados, si ya alcanzan el umbral para pedir la
-  **evaluación externa** (75 % por defecto) y su **estándar más bajo**. El promedio no basta: el SINEACE
-  acredita solo si todos los estándares están logrados, y el más bajo dice cuál frena al programa. El gráfico
-  muestra las autoevaluaciones iniciadas, cada barra con el color de su estado (verde logrado, naranja en
-  proceso, rojo no logrado) y la línea del umbral. Filtros por modelo, facultad, sede, programa, estado y
-  **estándar**: con un estándar elegido, el avance y los criterios son los de ese estándar.
-- **Avance por estándar** (botón en la autoevaluación, cuando ya está iniciada): el % de cada estándar con su
-  semáforo, sus criterios por estado, el nivel propuesto y el confirmado. En el gráfico, cada estándar con el
-  color de su estado frente a la línea de la evaluación externa: lo que le falta a cada uno se ve en la
-  distancia a esa línea.
+El **Tablero de acreditación** se abre desde el menú del área (en otra pestaña) o desde el atajo de su
+portada. Dentro de una autoevaluación ya iniciada, el botón **Ver en el tablero** abre directamente la de esa
+autoevaluación.
 
-- **Tablero de acreditación** (atajo en la portada del área; se abre en otra pestaña): la misma información
-  en gráficos.
-  - Arriba, cuántos estándares y criterios tiene el modelo, cuántas autoevaluaciones están en curso y
-    cuántas ya pueden pedir la evaluación externa.
-  - Un **velocímetro** con el avance (rojo, ámbar, verde) y cuántos puntos faltan para la evaluación
-    externa.
-  - La **valoración diagnóstica de criterios**: cuántos están logrados, en proceso, no logrados y, aparte,
-    sin valorar (aún nadie los ha revisado).
-  - El **avance por programa** (de mayor a menor) y el **avance del estándar**, de mayor a menor con su
-    semáforo.
-  - La tabla de **criterios** (E1-C1…) con cuántos programas tienen cada uno en cada estado; con un programa
-    elegido, cómo está cada criterio en él.
-  - Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.
-  - Filtros por sede, facultad, estándar y programa de estudio. **Al pulsar un programa** el velocímetro y los gráficos se
-    enfocan en él; **al pulsar un estándar** se filtra por él; **al pulsar una celda** del mapa se abre esa
-    autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
-    autoevaluación en el SGC.
+- Arriba, cuántos estándares y criterios tiene el modelo, cuántas autoevaluaciones están en curso y
+  cuántas ya pueden pedir la evaluación externa.
+- Un **velocímetro** con el avance (rojo, ámbar, verde) y cuántos puntos faltan para la evaluación
+  externa.
+- La **valoración diagnóstica de criterios**: cuántos están logrados, en proceso, no logrados y, aparte,
+  sin valorar (aún nadie los ha revisado).
+- El **avance por programa** (de mayor a menor) y el **avance del estándar**, de mayor a menor con su
+  semáforo.
+- La tabla de **criterios** (E1-C1…) con cuántos programas tienen cada uno en cada estado; con un programa
+  elegido, cómo está cada criterio en él.
+- Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.
+- Filtros por sede, facultad, estándar y programa de estudio. **Al pulsar un programa** el velocímetro y los gráficos se
+  enfocan en él; **al pulsar un estándar** se filtra por él; **al pulsar una celda** del mapa se abre esa
+  autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
+  autoevaluación en el SGC.
+
+Los informes del Desk **Avance de autoevaluaciones** y **Avance por estándar**, con las mismas cifras en tabla,
+siguen disponibles en el buscador; desde la vista de una autoevaluación, **Informe en el Desk** abre el suyo.
 
 ## Paso 2 — El motor propone el nivel del estándar
 

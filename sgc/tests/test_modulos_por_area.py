@@ -17,7 +17,10 @@ FUERA_DE_MENUS = {
 	"Mapa Procesos",  # desde el árbol: ⋯ → Mapa institucional / Versiones del mapa institucional
 	"Valoracion Criterio",  # desde su autoevaluación
 	"Valoracion Estandar",  # desde su autoevaluación
-	"Avance por Estandar",  # informe de UNA autoevaluación: botón «Avance por estándar» en ella
+	# Los dos informes del Desk que el tablero de acreditación (/sgc/acreditacion) sustituye en el menú y en el
+	# botón de la autoevaluación (1.11.2). Siguen existiendo: la capa enlaza al de cada autoevaluación.
+	"Avance de Autoevaluaciones",
+	"Avance por Estandar",
 	"Entrega Obligacion",  # desde su obligación
 	"Hallazgo Auditoria",  # desde su auditoría
 	"Informe Auditoria",  # desde su auditoría
@@ -61,6 +64,13 @@ class IntegrationTestModulosPorArea(IntegrationTestCase):
 		pantallas = set(frappe.get_all("DocType", filters={"module": ["in", modulos], "istable": 0}, pluck="name"))
 		informes = set(frappe.get_all("Report", filters={"module": ["in", modulos]}, pluck="name"))
 		self.assertEqual((pantallas | informes) - set(en_menus) - FUERA_DE_MENUS, set())
+
+	def test_el_tablero_de_acreditacion_esta_en_su_menu(self):
+		"""El menú del área lleva al tablero, no al informe antiguo (1.11.2): por el menú se llegaba al informe y el
+		tablero solo salía en un atajo de la portada."""
+		destinos = escritorio.destinos(escritorio.menus()["SGC Acreditacion"])
+		self.assertIn(("Tablero de acreditación", "URL", "/sgc/acreditacion"), destinos)
+		self.assertNotIn("Avance de Autoevaluaciones", [d for _e, _t, d in destinos])
 
 	def test_cada_pantalla_tiene_nombre_en_el_menu(self):
 		for _modulo, etiqueta, destino in _destinos():

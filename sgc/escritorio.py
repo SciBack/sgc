@@ -55,5 +55,9 @@ def areas():
 
 
 def destinos(menu):
-	"""[(etiqueta, tipo, destino)] de los enlaces de un menú."""
-	return [(i["label"], i["link_type"], i["link_to"]) for i in menu.get("items", []) if i.get("type") == "Link"]
+	"""[(etiqueta, tipo, destino)] de los enlaces de un menú. Un enlace URL tiene por destino su dirección."""
+	return [
+		(i["label"], i["link_type"], i["url"] if i["link_type"] == "URL" else i["link_to"])
+		for i in menu.get("items", [])
+		if i.get("type") == "Link"
+	]
