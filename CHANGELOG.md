@@ -9,6 +9,15 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.11.3] - 2026-12-03
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): cambian los menús de las 9 áreas.
+
+### Cambiado
+- **El menú de cada área ya no tiene «Inicio».** Desde la 1.7.22 era su primera entrada, pero dentro de un
+  área parecía un enlace más del módulo (pedido de Alberto, 3-dic). Al Inicio se vuelve con el selector de
+  arriba a la izquierda → **Módulos** → **Inicio**, que es la primera opción. El menú del propio Inicio no cambia.
+
 ## [1.11.2] - 2026-12-02
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): cambia el menú del área de Acreditación.

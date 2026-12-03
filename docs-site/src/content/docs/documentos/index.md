@@ -19,7 +19,7 @@ aprobó.
 ## 1. El área de Documentos
 
 **Cómo entrar:** en el menú de la izquierda de **Inicio**, bajo **Módulos**, pulse **Documentos**.
-Desde otra área: **Inicio** (primera entrada de su menú), o arriba a la izquierda el nombre del
+Desde otra área: arriba a la izquierda el nombre del
 área (el que lleva la flecha ⌄) → **Módulos** → **Documentos**.
 
 ![Menú «Módulos» con Documentos resaltado](captura:navegacion-documentos)

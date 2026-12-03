@@ -18,9 +18,9 @@ en qué punto termina tu parte del trabajo.
   licenciamiento, Mejora continua, Auditoría, Riesgos, Dirección y partes interesadas, y
   Configuración. Cada área tiene su portada con lo pendiente.
 - **Para entrar a un área:** en **Inicio**, pulse el área bajo **Módulos**. Dentro de un área, el
-  **menú de la izquierda** muestra sus entradas, y la primera, **Inicio**, le devuelve a la portada
-  general. También puede saltar de un área a otra arriba a la izquierda: pulse el nombre del área
-  (el que lleva la flecha ⌄) → **Módulos** → el área.
+  **menú de la izquierda** muestra solo sus entradas. Para ir a otra área o volver a la portada
+  general, pulse arriba a la izquierda el nombre del área (el que lleva la flecha ⌄) → **Módulos** →
+  el área, o **Inicio**, que es la primera.
 - Cada registro tiene un **estado**; los botones de acción (por ejemplo, *Enviar a revisión*)
   mueven ese estado. Solo verás los botones que tu rol puede ejecutar.
 - **El color del estado dice cómo va:** gris, todavía sin empezar o ya sin vigencia; celeste, en
