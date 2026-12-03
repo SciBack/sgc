@@ -128,3 +128,20 @@ describe("valoración diagnóstica y criterios", () => {
 		expect(series.map((s: { data: number[] }) => s.data[0])).toEqual([2, 1, 0, 1])
 	})
 })
+
+describe("cifras sin subir al corte", () => {
+	it("no redondea hacia un entero que no se alcanza", async () => {
+		const { cifra, pct } = await import("./formato")
+		expect(pct(49.96)).toBe("49.96 %")
+		expect(pct(74.96)).toBe("74.96 %")
+		expect(pct(59.66)).toBe("59.7 %")
+		expect(pct(50)).toBe("50 %")
+		expect(pct(49.04)).toBe("49 %")
+		expect(cifra(49.9999999)).toBe("50")
+	})
+	it("el mapa de calor colorea con el valor sin redondear y no lo etiqueta como el corte", () => {
+		const o = g.mapaDeCalor([programa("A", 74.96, "En proceso", [["E1", 74.96, "En proceso"]])], umbrales, c)
+		expect(serie(o).data[0].value[2]).toBe(74.96)
+		expect(serie(o).label.formatter({ value: [0, 0, 74.96] })).toBe("74")
+	})
+})

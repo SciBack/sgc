@@ -9,6 +9,18 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.12.3] - 2026-12-03
+
+**Requiere migrar:** no (solo cambia la capa de presentación; `actualizar.sh` migra igual, sin efecto).
+
+### Corregido
+- **Las cifras del tablero ya no se redondean hasta un corte que no alcanzan.** Un programa con 49,96 % salía en rojo
+  con la etiqueta «50 %», justo la cifra de la brecha básica; ahora dice «49.96 %». La regla vale para el ranking, sus
+  globos y el velocímetro: cuando el redondeo subiría la cifra a un número entero, se muestra un decimal más.
+- **El mapa de calor colorea cada celda con el valor real**, no con el redondeado: un estándar con 74,96 % salía verde
+  («logrado») sin llegar al 75 %. Sus celdas muestran el entero hacia abajo y la cifra exacta en el globo.
+- La lista de estándares del tablero muestra el avance con un decimal, como el resto (antes, el entero redondeado).
+
 ## [1.12.2] - 2026-12-03
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): cambia la portada de Acreditación e instala su bloque.
