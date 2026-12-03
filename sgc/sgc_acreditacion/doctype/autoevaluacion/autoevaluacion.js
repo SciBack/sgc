@@ -17,14 +17,15 @@ frappe.ui.form.on("Autoevaluacion", {
 	},
 });
 
-// Tablero de esta autoevaluación (informe «Avance por estándar»): % por estándar con semáforo y cuánto le
-// falta para la evaluación externa. Lo pidió la dirección de calidad (25-nov-2026): el Resumen «se ve plano».
+// Tablero de esta autoevaluación en la capa de presentación (/sgc/acreditacion/<nombre>): velocímetro, % por
+// estándar con semáforo y criterios. Lo pidió la dirección de calidad (25-nov-2026): el Resumen «se ve plano».
+// Desde la 1.11.2 sustituye al informe «Avance por estándar», que sigue enlazado desde el propio tablero.
 frappe.ui.form.on("Autoevaluacion", {
 	refresh(frm) {
 		if (frm.is_new() || frm.doc.estado === "Planificada") return;
-		frm.add_custom_button(__("Avance por estándar"), () =>
-			frappe.set_route("query-report", "Avance por Estandar", { autoevaluacion: frm.doc.name })
-		);
+		frm.add_custom_button(__("Ver en el tablero"), () => {
+			window.location.href = `/sgc/acreditacion/${encodeURIComponent(frm.doc.name)}`;
+		});
 	},
 });
 

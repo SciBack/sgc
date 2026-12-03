@@ -9,6 +9,18 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.11.2] - 2026-12-02
+
+**Requiere migrar:** sí (lo hace `actualizar.sh`): cambia el menú del área de Acreditación.
+
+### Cambiado
+- **El tablero de acreditación se abre desde el menú y desde la autoevaluación.** Hasta ahora solo salía en un
+  atajo de la portada del área: el menú lateral llevaba al informe «Avance de autoevaluaciones» y el botón de la
+  autoevaluación al informe «Avance por estándar», así que por el camino habitual se veían los informes
+  antiguos. Ahora el menú tiene **«Tablero de acreditación»** (Frappe lo abre en otra pestaña) y el botón de la
+  autoevaluación se llama **«Ver en el tablero»** y abre la vista de esa autoevaluación. Los dos informes siguen
+  existiendo y la vista de cada autoevaluación enlaza al suyo con «Informe en el Desk».
+
 ## [1.11.1] - 2026-12-02
 
 **Requiere migrar:** sí (lo hace `actualizar.sh`): cambia la ayuda de un campo.
