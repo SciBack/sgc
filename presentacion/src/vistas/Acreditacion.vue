@@ -8,6 +8,7 @@ import EstadoValoracion from "../componentes/EstadoValoracion.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
+import { pct } from "../graficos/formato"
 import Grafico from "../graficos/Grafico.vue"
 import * as g from "../graficos/opciones"
 import { segun } from "../texto"
@@ -368,7 +369,7 @@ function quitarFiltros() {
 										<span class="absolute inset-y-0 left-0 rounded-full" :class="RELLENO[e.valoracion]" :style="{ width: `${e.avance}%` }" />
 									</span>
 									<span class="text-right text-sm font-bold tabular-nums text-tinta">
-										{{ Math.round(e.avance) }} %<span class="sr-only">, {{ e.valoracion }}</span>
+										{{ pct(e.avance) }}<span class="sr-only">, {{ e.valoracion }}</span>
 									</span>
 								</button>
 							</li>

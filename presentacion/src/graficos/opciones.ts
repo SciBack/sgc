@@ -4,6 +4,7 @@
 import type { EChartsCoreOption } from "echarts/core"
 import type { AvanceEstandar, Fase, Juicios, Programa, Umbrales, Valoracion } from "../api"
 import type { Colores } from "./echarts"
+import { pct } from "./formato"
 
 export type Opciones = EChartsCoreOption
 
@@ -39,7 +40,6 @@ export function lineasDeCorte(u: Umbrales, c: Colores) {
 export const etiquetaPrograma = (p: Pick<Programa, "programa" | "sede_nombre">) =>
 	p.sede_nombre ? `${p.programa} · ${p.sede_nombre.replace(/^Sede\s+/i, "")}` : p.programa
 
-const pct = (v: number) => `${Number(v.toFixed(1))} %`
 
 function base(c: Colores): Opciones {
 	return {
@@ -309,7 +309,8 @@ export function mapaDeCalor(programas: Programa[], umbrales: Umbrales, c: Colore
 	const codigos = [...new Set(filas.flatMap((p) => p.por_estandar.map((e) => e.codigo)))]
 	const datos = filas.flatMap((p, y) =>
 		p.por_estandar.map((e) => ({
-			value: [codigos.indexOf(e.codigo), y, Number(e.avance.toFixed(1))],
+			// el valor sin redondear: el color lo decide él (74,96 no es «logrado»)
+			value: [codigos.indexOf(e.codigo), y, e.avance],
 			// la cifra en tinta sobre verde y ámbar, en blanco sobre rojo (contrastes en main.css)
 			label: { color: e.valoracion === "No logrado" ? "#ffffff" : c.tinta },
 		})),
@@ -358,7 +359,8 @@ export function mapaDeCalor(programas: Programa[], umbrales: Umbrales, c: Colore
 					show: true,
 					fontWeight: 700,
 					fontSize: compacto ? 10 : 12,
-					formatter: (p: { value: [number, number, number] }) => `${Math.round(p.value[2])}`,
+					// entero hacia abajo: en una celda no cabe un decimal y nunca debe subir al corte (la cifra exacta, en el globo)
+					formatter: (p: { value: [number, number, number] }) => `${Math.floor(p.value[2])}`,
 				},
 				itemStyle: { borderColor: c.superficie, borderWidth: compacto ? 2 : 3, borderRadius: compacto ? 4 : 6 },
 				emphasis: { itemStyle: { borderColor: c.tinta, borderWidth: 2 } },
