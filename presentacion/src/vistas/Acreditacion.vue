@@ -8,7 +8,7 @@ import EstadoValoracion from "../componentes/EstadoValoracion.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
-import { pct } from "../graficos/formato"
+import { cifra, pct } from "../graficos/formato"
 import Grafico from "../graficos/Grafico.vue"
 import * as g from "../graficos/opciones"
 import { segun } from "../texto"
@@ -286,7 +286,7 @@ function quitarFiltros() {
 						/>
 						<p class="m-0 text-center text-sm text-tinta-suave" aria-live="polite">
 							<template v-if="faltan > 0">
-								Faltan <strong class="text-tinta">{{ faltan.toFixed(1) }} puntos</strong> para la evaluación externa
+								Faltan <strong class="text-tinta">{{ cifra(faltan) }} puntos</strong> para la evaluación externa
 							</template>
 							<strong v-else class="text-exito">Alcanza la evaluación externa</strong>
 						</p>

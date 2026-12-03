@@ -9,6 +9,18 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.12.4] - 2026-12-03
+
+**Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).
+
+### Corregido
+- **La API del tablero ya no redondea el avance a un decimal.** Lo hacía antes de que la pantalla lo viera, así que 49,96
+  llegaba como 50,0 y la corrección de la 1.12.3 no tenía efecto en producción (Administración · Juliaca y · Tarapoto
+  seguían saliendo «50 %» en rojo). `sgc.api.v1.acreditacion` manda ahora el avance con 4 decimales y la pantalla
+  decide cómo mostrarlo; las claves y los tipos de la respuesta no cambian.
+- «Faltan N puntos» ya no dice 0,0 cuando falta algo (0,04 se muestra como 0.04), y el avance por estándar de la vista
+  de una autoevaluación y las etiquetas de sus barras usan la misma regla que el resto.
+
 ## [1.12.3] - 2026-12-03
 
 **Requiere migrar:** no (solo cambia la capa de presentación; `actualizar.sh` migra igual, sin efecto).

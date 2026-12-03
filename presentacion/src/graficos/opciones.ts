@@ -4,7 +4,7 @@
 import type { EChartsCoreOption } from "echarts/core"
 import type { AvanceEstandar, Fase, Juicios, Programa, Umbrales, Valoracion } from "../api"
 import type { Colores } from "./echarts"
-import { pct } from "./formato"
+import { cifra, pct } from "./formato"
 
 export type Opciones = EChartsCoreOption
 
@@ -285,7 +285,7 @@ export function barrasPorEstandar(
 				label: {
 					show: true,
 					position: "top",
-					formatter: (p: { value: number }) => `${Math.round(p.value)}`,
+					formatter: (p: { value: number }) => cifra(p.value, 0),
 					color: c.tinta,
 					fontWeight: 700,
 					fontSize: 11,

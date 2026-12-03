@@ -151,6 +151,12 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			acreditacion.detalle(self.ae.name)
 
+	def test_el_avance_no_se_redondea_hasta_el_corte(self):
+		"""49,96 no puede llegar a la pantalla como 50,0: sería la cifra exacta del corte de la brecha básica."""
+		self.assertEqual(acreditacion._avance(49.96), 49.96)
+		self.assertEqual(acreditacion._avance(74.9583333), 74.9583)
+		self.assertEqual(acreditacion._avance(100.0), 100.0)
+
 	def test_solo_lectura_por_get(self):
 		from frappe import allowed_http_methods_for_whitelisted_func as metodos
 
