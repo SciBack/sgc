@@ -126,6 +126,8 @@ export interface Estandar {
 	pendientes: number
 	nivel_propuesto: string | null
 	nivel: string | null
+	/** Quien responde por el estándar en el comité del programa, si lo hay. */
+	responsable: string | null
 }
 
 export interface Detalle {

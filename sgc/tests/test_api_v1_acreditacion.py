@@ -36,7 +36,7 @@ CLAVES_RESUMEN = {
 }
 CLAVES_ESTANDAR = {
 	"estandar", "codigo", "denominacion", "avance", "valoracion", "criterios", "logrados", "en_proceso",
-	"no_logrados", "pendientes", "nivel_propuesto", "nivel",
+	"no_logrados", "pendientes", "nivel_propuesto", "nivel", "responsable",
 }
 VALORACIONES = {"Logrado", "En proceso", "No logrado", "Sin empezar"}
 

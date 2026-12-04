@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-04 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "estandar",
+  "denominacion",
+  "responsable",
+  "nombre_responsable"
+ ],
+ "fields": [
+  {
+   "fieldname": "estandar",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Estándar",
+   "options": "Elemento Marco",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "estandar.denominacion",
+   "fieldname": "denominacion",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Denominación",
+   "read_only": 1
+  },
+  {
+   "description": "Miembro del comité que responde por el avance de este estándar.",
+   "fieldname": "responsable",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Responsable",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "responsable.full_name",
+   "fieldname": "nombre_responsable",
+   "fieldtype": "Data",
+   "label": "Nombre del responsable",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-04 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Gobierno",
+ "name": "Responsable Estandar",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

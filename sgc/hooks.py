@@ -522,6 +522,10 @@ scheduler_events = {
 		"sgc.competencias.marcar_vencidas",
 		"sgc.sgc_documental.doctype.documento_controlado.documento_controlado.tareas_revision_diaria",
 	],
+	"cron": {
+		# Lunes 8:00 (zona horaria del sitio): estándares por debajo de la brecha básica, a su responsable.
+		"0 8 * * 1": ["sgc.responsables.avisar_estandares_atrasados"],
+	},
 }
 
 # Actividad de los registros relacionados en el timeline del formulario (`sgc/actividad.py`).
