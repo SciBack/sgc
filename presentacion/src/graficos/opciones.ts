@@ -2,7 +2,7 @@
 // colores de los tokens, y devuelven la configuración. Así se prueban sin navegador (opciones.test.ts).
 // Los cortes de la valoración los manda el servidor (`umbrales`); aquí solo se pintan.
 import type { EChartsCoreOption } from "echarts/core"
-import type { AvanceEstandar, Fase, Juicios, Programa, Umbrales, Valoracion } from "../api"
+import type { AvanceEstandar, Fase, Juicios, Programa, PuntoEvolucion, Umbrales, Valoracion } from "../api"
 import type { Colores } from "./echarts"
 import { cifra, pct } from "./formato"
 
@@ -24,10 +24,10 @@ export function colorDeFase(fase: Fase, c: Colores): string {
 
 /** Las dos líneas del ranking: la brecha básica (50 %, ámbar) y la evaluación externa (75 %, verde). Sin
  * etiqueta sobre el gráfico: a 25 puntos de distancia se montan; las nombra la leyenda del panel. */
-export function lineasDeCorte(u: Umbrales, c: Colores) {
+export function lineasDeCorte(u: Umbrales, c: Colores, eje: "x" | "y" = "x") {
 	const brecha = u.brecha_basica ?? 50
 	const externa = u.evaluacion_externa ?? u.logrado
-	const linea = (valor: number, color: string) => ({ xAxis: valor, lineStyle: { color } })
+	const linea = (valor: number, color: string) => ({ [eje === "x" ? "xAxis" : "yAxis"]: valor, lineStyle: { color } })
 	return {
 		silent: true,
 		symbol: "none",
@@ -298,6 +298,58 @@ export function barrasPorEstandar(
 					},
 				})),
 				markLine: lineaUmbral(umbral, c, "y"),
+			},
+		],
+	}
+}
+
+/** Evolución de un programa por las vueltas del ciclo: su avance en cada autoevaluación, de la más antigua a la más
+ * reciente, con cada punto del color de su fase y las líneas de la brecha básica y la evaluación externa. */
+export function evolucionPrograma(puntos: PuntoEvolucion[], umbrales: Umbrales, c: Colores): Opciones {
+	const etiqueta = (p: PuntoEvolucion) => p.periodo ?? p.titulo
+	return {
+		...base(c),
+		tooltip: {
+			...(base(c).tooltip as object),
+			trigger: "item",
+			formatter: (p: { dataIndex: number }) => {
+				const e = puntos[p.dataIndex]
+				const tipo = e.tipo === "Diagnóstica" ? " · diagnóstica" : ""
+				return `<b>${etiqueta(e)}</b>${tipo}<br/>${e.fase} · <b>${pct(e.avance)}</b>`
+			},
+		},
+		grid: { left: 8, right: 24, top: 28, bottom: 8, containLabel: true },
+		xAxis: {
+			type: "category",
+			data: puntos.map(etiqueta),
+			axisTick: { show: false },
+			axisLine: { lineStyle: { color: c.borde } },
+			axisLabel: { color: c.tinta, fontSize: 12 },
+		},
+		yAxis: {
+			type: "value",
+			min: 0,
+			max: 100,
+			interval: 25,
+			axisLabel: { formatter: "{value} %", color: c.tintaTenue, fontSize: 11 },
+			splitLine: { lineStyle: { color: c.rejilla } },
+		},
+		series: [
+			{
+				type: "line",
+				symbol: "circle",
+				symbolSize: 12,
+				lineStyle: { color: c.tintaSuave, width: 2 },
+				label: {
+					show: true,
+					position: "top",
+					formatter: (p: { value: number }) => pct(p.value),
+					color: c.tinta,
+					fontWeight: 700,
+					fontSize: 12,
+				},
+				data: puntos.map((e) => ({ value: e.avance, itemStyle: { color: colorDeFase(e.fase, c) } })),
+				markLine: lineasDeCorte(umbrales, c, "y"),
 			},
 		],
 	}

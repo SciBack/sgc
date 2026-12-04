@@ -100,6 +100,12 @@ const foco = computed(() => {
 	}
 })
 
+// Las vueltas del ciclo del programa elegido: sus autoevaluaciones iniciadas, de la más antigua a la más reciente.
+const evolucion = computed(() => {
+	const ps = programa.value?.programa_sede
+	return ps ? (datos.value?.evolucion?.[ps] ?? []) : []
+})
+
 const faltan = computed(() => (datos.value && foco.value ? Math.max(0, datos.value.umbral - foco.value.avance) : 0))
 const criteriosValorados = computed(() => {
 	const j = foco.value?.juicios
@@ -116,6 +122,7 @@ const opciones = computed(() => {
 		ranking: g.rankingProgramas(iniciadas.value, d.umbrales, c, seleccionado.value, compacto.value),
 		diagnostico: g.valoracionDiagnostica(f.juicios, c),
 		calor: g.mapaDeCalor(iniciadas.value, d.umbrales, c, compacto.value),
+		evolucion: evolucion.value.length > 1 ? g.evolucionPrograma(evolucion.value, d.umbrales, c) : null,
 	}
 })
 // «promedio de los programas en curso», o «del programa en curso» cuando solo hay uno
@@ -294,7 +301,7 @@ function quitarFiltros() {
 						<Grafico
 							:opciones="opciones.velocimetro"
 							alto="14rem"
-							:descripcion="`Avance ${foco.avance} %, ${foco.valoracion}`"
+							:descripcion="`Avance ${pct(foco.avance)}, ${foco.valoracion}`"
 						/>
 						<p class="m-0 text-center text-sm text-tinta-suave" aria-live="polite">
 							<template v-if="faltan > 0">
@@ -336,6 +343,26 @@ function quitarFiltros() {
 						</dl>
 					</Panel>
 				</div>
+
+				<!-- Evolución del programa elegido por las vueltas del ciclo -->
+				<Panel
+					v-if="programa"
+					id="titulo-evolucion"
+					class="mt-4"
+					titulo="Evolución del programa"
+					:nota="`${foco.titulo} · su avance en cada autoevaluación, de la más antigua a la más reciente`"
+				>
+					<Grafico
+						v-if="opciones.evolucion"
+						:opciones="opciones.evolucion"
+						alto="16rem"
+						:descripcion="evolucion.map((e) => `${e.periodo ?? e.titulo}: ${pct(e.avance)}`).join('; ')"
+					/>
+					<p v-else class="m-0 text-sm text-tinta-suave">
+						Tiene una sola autoevaluación iniciada<template v-if="evolucion[0]?.periodo"> ({{ evolucion[0].periodo }})</template>:
+						la línea aparece cuando inicie la siguiente vuelta del ciclo.
+					</p>
+				</Panel>
 
 				<!-- Ranking y avance del estándar -->
 				<div class="mt-4 grid gap-4 lg:grid-cols-5">

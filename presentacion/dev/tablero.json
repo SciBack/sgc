@@ -31,6 +31,7 @@
  "programas": [
   {
    "autoevaluacion": "AE-EJEMPLO-1",
+   "programa_sede": "PS-EJEMPLO-1",
    "titulo": "Autoevaluación Ingeniería Civil · Sede Norte",
    "programa": "Ingeniería Civil",
    "sede": "SEDE-NORTE",
@@ -1870,6 +1871,26 @@
    "pendientes": 2
   }
  ],
+ "evolucion": {
+  "PS-EJEMPLO-1": [
+   {
+    "autoevaluacion": "AE-EJEMPLO-1-2026I",
+    "titulo": "Diagnóstico Ingeniería Civil · Sede Norte",
+    "periodo": "2026-I",
+    "tipo": "Diagnóstica",
+    "avance": 46.2,
+    "fase": "Cerrando brechas"
+   },
+   {
+    "autoevaluacion": "AE-EJEMPLO-1",
+    "titulo": "Autoevaluación Ingeniería Civil · Sede Norte",
+    "periodo": "2026-II",
+    "tipo": "Diagnóstica",
+    "avance": 84.4,
+    "fase": "Lista para presentarse"
+   }
+  ]
+ },
  "filtros": {
   "periodos": [
    {

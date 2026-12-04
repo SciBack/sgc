@@ -10,6 +10,7 @@ export interface Programa {
 	autoevaluacion: string
 	titulo: string
 	programa: string
+	programa_sede: string | null
 	sede: string | null
 	sede_nombre: string | null
 	facultad: string | null
@@ -80,6 +81,16 @@ export interface Opcion {
 	label: string
 }
 
+/** Una vuelta del ciclo de un programa: una de sus autoevaluaciones iniciadas. */
+export interface PuntoEvolucion {
+	autoevaluacion: string
+	titulo: string
+	periodo: string | null
+	tipo: "Formal" | "Diagnóstica"
+	avance: number
+	fase: Fase
+}
+
 export interface Tablero {
 	umbral: number
 	umbrales: Umbrales
@@ -98,6 +109,8 @@ export interface Tablero {
 	estandares: PromedioEstandar[]
 	criterios: Criterio[]
 	filtros: { sedes: Opcion[]; facultades: Opcion[]; estandares: Opcion[]; periodos: Opcion[] }
+	/** Por programa y sede, sus autoevaluaciones iniciadas de la más antigua a la más reciente. */
+	evolucion: Record<string, PuntoEvolucion[]>
 }
 
 export interface Estandar {
