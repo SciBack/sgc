@@ -12,6 +12,7 @@ import re
 import frappe
 from frappe import _
 
+from sgc import responsables as sgc_responsables
 from sgc import scoring
 from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones import avance_de_autoevaluaciones
 from sgc.sgc_acreditacion.report.avance_por_estandar import avance_por_estandar
@@ -233,12 +234,16 @@ def detalle(autoevaluacion):
 		{"autoevaluacion", "titulo", "estado", "programa_sede", "avance", "valoracion", "umbral", "umbrales",
 		 "estandares": [{"estandar", "codigo", "denominacion", "avance", "valoracion", "criterios",
 		                 "logrados", "en_proceso", "no_logrados", "pendientes", "nivel_propuesto",
-		                 "nivel"}]}
+		                 "nivel", "responsable"}]}
+
+	`responsable` es el nombre de quien responde por el estándar en el comité del programa (`sgc.responsables`),
+	o None si no lo hay.
 	"""
 	ae = frappe.get_doc("Autoevaluacion", autoevaluacion)
 	ae.check_permission("read")
 	filas, total = avance_por_estandar.estandares_de(ae)
 	iniciada = ae.estado != PLANIFICADA
+	responsables = sgc_responsables.de_programa(ae.programa_sede)
 	estandares = []
 	for f in filas:
 		codigo, _sep, denominacion = f["denominacion"].partition(". ")
@@ -255,6 +260,7 @@ def detalle(autoevaluacion):
 			"pendientes": f["pendientes"],
 			"nivel_propuesto": f["nivel_propuesto"],
 			"nivel": f["nivel"],
+			"responsable": (responsables.get(f["estandar"]) or {}).get("nombre"),
 		})
 	return {
 		"autoevaluacion": ae.name,

@@ -15,6 +15,8 @@
   "presidente",
   "secretario",
   "miembros",
+  "sec_responsables",
+  "responsables_estandar",
   "documento_controlado",
   "estado"
  ],
@@ -75,6 +77,19 @@
    "options": "Miembro Comite"
   },
   {
+   "collapsible": 0,
+   "description": "En un comité de autoevaluación de programa: quién responde por cada estándar. El tablero de acreditación lo muestra junto al avance del estándar y el SGC le avisa cada semana si su estándar está por debajo de la brecha básica.",
+   "fieldname": "sec_responsables",
+   "fieldtype": "Section Break",
+   "label": "Responsables por estándar"
+  },
+  {
+   "fieldname": "responsables_estandar",
+   "fieldtype": "Table",
+   "label": "Responsables por estándar",
+   "options": "Responsable Estandar"
+  },
+  {
    "description": "Resolución de creación (A2).",
    "fieldname": "documento_controlado",
    "fieldtype": "Link",
@@ -105,7 +120,7 @@
    "link_fieldname": "comite"
   }
  ],
- "modified": "2026-10-14 23:00:00.000000",
+ "modified": "2026-12-04 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Gobierno",
  "name": "Comite",

@@ -82,6 +82,20 @@ autoevaluación.
   autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
   autoevaluación en el SGC.
 
+### Quién responde por cada estándar
+
+Cada estándar de un programa tiene un responsable: un integrante del **comité de calidad del programa**. Se
+indica en el **Comité** de tipo «Autoevaluación de programa» de ese programa y sede, en la sección
+**Responsables por estándar**: un estándar por fila, y el responsable tiene que estar antes en «Miembros». Un
+programa tiene un solo comité de autoevaluación activo. El dato vale para todas las vueltas del ciclo: no hay que
+repetirlo en cada autoevaluación.
+
+- En el tablero, la vista de una autoevaluación muestra el responsable debajo de cada estándar (o «Sin responsable
+  asignado»).
+- **Cada lunes**, el SGC escribe a cada responsable si alguno de sus estándares sigue por debajo de la brecha
+  básica (50 %) en una autoevaluación en curso o en revisión, con el avance y un enlace al tablero. Quien está por
+  encima no recibe nada. El correo sigue el modo y la lista blanca de la instancia.
+
 Una autoevaluación es **Formal** (la que se presenta ante el ente) o **Diagnóstica** (el trabajo previo de cada
 vuelta del ciclo: diagnóstico y cierre de brechas, hasta llegar al umbral). El tipo se elige en la autoevaluación;
 el informe filtra por tipo y por periodo.

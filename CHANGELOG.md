@@ -9,6 +9,18 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+**Requiere migrar:** sí (tabla nueva «Responsable Estandar» en el Comité y tarea programada).
+
+### Añadido
+- **Responsable por estándar** (acta del 3-dic con la DPGC). El Comité de tipo «Autoevaluación de programa» lleva
+  la tabla «Responsables por estándar»: un responsable por estándar, que debe ser miembro vigente del comité; un
+  programa solo puede tener un comité de autoevaluación activo. La vista de una autoevaluación en el tablero muestra
+  el responsable de cada estándar (`sgc.api.v1.acreditacion.detalle` añade `responsable`; lo demás no cambia).
+- **Aviso semanal del estándar atrasado**: cada lunes a las 8:00 (`sgc.responsables.avisar_estandares_atrasados`),
+  un correo a cada responsable con sus estándares por debajo de la brecha básica (`sgc_umbral_brecha_basica`) en
+  las autoevaluaciones en curso o en revisión. Pasa por el modo y la lista blanca del correo; se apaga con
+  `sgc_aviso_estandar_atrasado: 0`.
+
 ## [1.14.0] - 2026-12-03
 
 **Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).

@@ -125,6 +125,10 @@ const opciones = computed(() => {
 							<span class="text-xs text-tinta-tenue">
 								{{ e.logrados }} logrados · {{ e.en_proceso }} en proceso · {{ e.no_logrados }} no logrados · {{ e.pendientes }} pendientes
 							</span>
+							<span class="text-xs text-tinta-suave">
+								<template v-if="e.responsable">Responsable: <strong>{{ e.responsable }}</strong></template>
+								<template v-else><span class="text-tinta-tenue">Sin responsable asignado</span></template>
+							</span>
 						</span>
 						<span class="col-span-2 flex items-center gap-3 md:col-span-1">
 							<BarraAvance :avance="e.avance" :valoracion="e.valoracion" :umbral="datos.umbral" :etiqueta="`Avance del estándar ${e.codigo}`" />

@@ -19,7 +19,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": "L"
+   "nivel": "L",
+   "responsable": "Ana Ejemplo"
   },
   {
    "estandar": "MODELO-E2",
@@ -33,7 +34,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": "L"
+   "nivel": "L",
+   "responsable": "Luis Ejemplo"
   },
   {
    "estandar": "MODELO-E3",
@@ -47,7 +49,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": "L"
+   "nivel": "L",
+   "responsable": null
   },
   {
    "estandar": "MODELO-E4",
@@ -61,7 +64,8 @@
    "no_logrados": 1,
    "pendientes": 1,
    "nivel_propuesto": "NL",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E5",
@@ -75,7 +79,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E6",
@@ -89,7 +94,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E7",
@@ -103,7 +109,8 @@
    "no_logrados": 1,
    "pendientes": 1,
    "nivel_propuesto": "NL",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E8",
@@ -117,7 +124,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E9",
@@ -131,7 +139,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   },
   {
    "estandar": "MODELO-E10",
@@ -145,7 +154,8 @@
    "no_logrados": 0,
    "pendientes": 0,
    "nivel_propuesto": "L",
-   "nivel": null
+   "nivel": null,
+   "responsable": null
   }
  ],
  "umbrales": {
