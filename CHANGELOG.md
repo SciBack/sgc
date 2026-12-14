@@ -9,6 +9,8 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.14.1] - 2026-12-14
+
 **Requiere migrar:** no (solo la capa de presentación y el manual).
 
 - **Tablero:** cuando el nombre del programa no cabe en el eje del ranking o del mapa de calor, se recorta
