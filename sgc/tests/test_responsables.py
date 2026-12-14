@@ -165,18 +165,16 @@ class IntegrationTestPreferenciasDeCorreo(IntegrationTestCase):
 		self.assertEqual(correo.direcciones(UNO, correo.SECUNDARIO, None), [UNO])
 
 	def test_el_secundario_es_institucional_y_distinto(self):
-		u = frappe.get_doc("User", UNO)
+		# un documento nuevo por intento: Frappe sella `modified` antes de validar y el siguiente save lo
+		# rechazaría por «modificado después de abrirlo»
+		casos = (("cargo@correo-externo.example.org", "institucional"), (UNO, "distinto"), (None, "secundario"))
 		with patch.dict(frappe.conf, {"sgc_dominios_institucionales": [DOMINIO]}):
-			u.sgc_avisos_a = correo.AMBOS
-			u.sgc_correo_secundario = "cargo@correo-externo.example.org"
-			with self.assertRaisesRegex(frappe.ValidationError, "institucional"):
-				u.save(ignore_permissions=True)
-			u.sgc_correo_secundario = UNO
-			with self.assertRaisesRegex(frappe.ValidationError, "distinto"):
-				u.save(ignore_permissions=True)
-			u.sgc_correo_secundario = None
-			with self.assertRaisesRegex(frappe.ValidationError, "secundario"):
-				u.save(ignore_permissions=True)
+			for secundario, motivo in casos:
+				u = frappe.get_doc("User", UNO)
+				u.sgc_avisos_a = correo.AMBOS
+				u.sgc_correo_secundario = secundario
+				with self.assertRaisesRegex(frappe.ValidationError, motivo):
+					u.save(ignore_permissions=True)
 
 	def _cola(self, **extra):
 		return frappe.get_doc({"doctype": "Email Queue", "recipients": [{"recipient": UNO}], "show_as_cc": "", **extra})
