@@ -78,6 +78,10 @@ const opciones = computed(() => {
 					<h1 id="titulo-autoevaluacion" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta sm:text-3xl">
 						{{ datos.titulo }}
 					</h1>
+					<p class="mt-2 mb-0 text-sm text-tinta-suave">
+						<template v-if="datos.responsable_calidad">Responsable de calidad: <strong>{{ datos.responsable_calidad }}</strong></template>
+						<span v-else class="text-tinta-tenue">Sin responsable de calidad asignado</span>
+					</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
 					<UButton :to="enDesk.informePorEstandar(datos.autoevaluacion)" color="neutral" variant="outline" label="Informe en el Desk">

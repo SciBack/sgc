@@ -9,6 +9,31 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.15.0] - 2026-12-14
+
+**Requiere migrar:** sí (campos nuevos en Comité y en Usuario, y dos tareas programadas).
+
+### Añadido
+- **Responsable de calidad por programa y sede** (reunión del 11-dic con la DPGC; comité de calidad del modelo
+  SINEACE). El presidente del Comité de tipo «Autoevaluación de programa» es el responsable de calidad: al guardar
+  el comité recibe el rol «Miembro de Comité de Calidad» y la vista acotada a su Programa-Sede; si se le reemplaza,
+  se desactiva el comité o vence su fecha «Responsable hasta» (tarea diaria `sgc.responsables.retirar_vencidos`),
+  lo pierde. A quien tiene un rol amplio (DPGC, analistas, lectores…) no se le acota. Un programa tiene un solo
+  comité de autoevaluación activo. Botón **Nuevo responsable de calidad** en el comité: crea la cuenta con el
+  correo institucional, sin correo de bienvenida. `sgc_dominios_institucionales` en `site_config` fija los dominios
+  admitidos.
+- **Aviso de los lunes** (8:00, `sgc.responsables.avisar_estandares_atrasados`): al responsable de calidad, los
+  estándares de su autoevaluación en curso o en revisión por debajo de la brecha básica. Pasa por el modo y la lista
+  blanca; se apaga con `sgc_aviso_estandar_atrasado: 0`.
+- **Preferencia de correo de avisos** en cada cuenta (sección «Avisos del SGC»): correo institucional (por
+  defecto), un correo secundario de la institución o ambos. El secundario solo recibe avisos: el inicio de sesión
+  y los correos de la propia cuenta siguen en el institucional. Se aplica en la cola de correo a todos los avisos.
+- **Tablero:** la vista de una autoevaluación muestra su responsable de calidad
+  (`sgc.api.v1.acreditacion.detalle` añade `responsable_calidad`; lo demás no cambia).
+
+### Cambiado
+- `sgc.permissions.otorgar_programa` reparte su trabajo con `crear_permisos_programa`, que usa también el comité.
+
 ## [1.14.1] - 2026-12-14
 
 **Requiere migrar:** no (solo la capa de presentación y el manual).

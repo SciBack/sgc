@@ -99,6 +99,86 @@ def lista_blanca():
 # --- intercepción: la cola de correo de Frappe ------------------------------------
 
 
+# --- a qué correo van los avisos de cada persona --------------------------------
+
+INSTITUCIONAL = "Correo institucional"
+SECUNDARIO = "Correo secundario"
+AMBOS = "Ambos"
+
+
+def direcciones(correo, preferencia, secundario):
+	"""Pura: a qué direcciones va un aviso dirigido a `correo` según la preferencia de la persona.
+
+	El correo institucional personal es la identidad (con él se entra); el secundario solo recibe avisos. Sin
+	secundario, o con una preferencia desconocida, se queda el institucional: nunca se pierde un aviso.
+	"""
+	secundario = (secundario or "").strip()
+	if not secundario or secundario.lower() == (correo or "").lower():
+		return [correo]
+	if preferencia == SECUNDARIO:
+		return [secundario]
+	if preferencia == AMBOS:
+		return [correo, secundario]
+	return [correo]
+
+
+def destinos_de(correo):
+	"""Las direcciones a las que la persona con `correo` quiere recibir los avisos (sus preferencias de cuenta)."""
+	fila = frappe.db.get_value("User", {"email": correo, "enabled": 1},
+							   ["sgc_avisos_a", "sgc_correo_secundario"], as_dict=True)
+	if not fila:
+		return [correo]
+	return direcciones(correo, fila.sgc_avisos_a, fila.sgc_correo_secundario)
+
+
+def validar_preferencias(doc, method=None):
+	"""`doc_events` de «User», en `validate`: el correo secundario es otro correo institucional, solo para avisos."""
+	if not doc.get("sgc_avisos_a"):
+		doc.sgc_avisos_a = INSTITUCIONAL
+	secundario = (doc.get("sgc_correo_secundario") or "").strip().lower()
+	doc.sgc_correo_secundario = secundario or None
+	if doc.sgc_avisos_a != INSTITUCIONAL and not secundario:
+		frappe.throw(frappe._("Indique el correo secundario o elija «{0}».").format(frappe._(INSTITUCIONAL)))
+	if not secundario:
+		return
+	frappe.utils.validate_email_address(secundario, throw=True)
+	if secundario == (doc.email or "").lower():
+		frappe.throw(frappe._("El correo secundario debe ser distinto de su correo institucional."))
+	from sgc import responsables
+
+	if not responsables.correo_institucional(secundario):
+		frappe.throw(frappe._("El correo secundario también debe ser institucional ({0}).")
+					 .format(", ".join(responsables.dominios())))
+
+
+def _redirigir(doc):
+	"""Cambia cada destinatario por las direcciones que eligió en sus preferencias (si es usuario del sistema).
+
+	Lo que trata de la propia cuenta va siempre al correo institucional: el secundario es solo para avisos, nunca
+	para la identidad. Frappe marca esos correos (acceso, contraseña, bienvenida) con `redact_message_after_send`
+	(frappe/core/doctype/user/user.py:619-631); también se respetan los que se refieren a un User.
+	"""
+	if doc.get("redact_message_after_send") or doc.reference_doctype == "User":
+		return
+	en_copia = {c.lower() for c in normalizar_lista(doc.show_as_cc)}
+	filas, vistos, copia = [], set(), list(normalizar_lista(doc.show_as_cc))
+	cambio = False
+	for fila in doc.recipients:
+		destinos = destinos_de(fila.recipient)
+		if destinos != [fila.recipient]:
+			cambio = True
+		for d in destinos:
+			if d.lower() in vistos:
+				continue
+			vistos.add(d.lower())
+			filas.append({"recipient": d, "status": fila.status})
+			if fila.recipient.lower() in en_copia and d.lower() not in en_copia:
+				copia.append(d)
+	if cambio:
+		doc.set("recipients", filas)
+		doc.show_as_cc = ", ".join(copia) if copia else doc.show_as_cc
+
+
 def filtrar_cola(doc, method=None):
 	"""`doc_events` de «Email Queue», en `before_insert`: el único punto de control.
 
@@ -108,8 +188,11 @@ def filtrar_cola(doc, method=None):
 	Filtrar aquí no depende de cómo Frappe arme cada correo: es un gancho
 	estándar sobre un DocType estándar, y sobrevive a las actualizaciones.
 
-	Hace dos cosas:
+	Hace tres cosas:
 
+	0. **Preferencias de cada persona (1.15.0).** Un aviso a un usuario va a la
+	   dirección que eligió en «Avisos del SGC» (su correo institucional, uno
+	   secundario o ambos). Después se aplican modo y lista blanca a esas direcciones.
 	1. **Adjuntos de solo consulta (#36).** Un documento que solo se consulta en
 	   pantalla no viaja adjunto por correo; tampoco un adjunto sin fichero.
 	2. **Modo y lista blanca (#41).** Quita los destinatarios no autorizados y
@@ -118,6 +201,7 @@ def filtrar_cola(doc, method=None):
 	   «Partially Sent» (frappe/email/queue.py:174), así que no se reintenta solo.
 	"""
 	_quitar_adjuntos_de_solo_consulta(doc)
+	_redirigir(doc)
 
 	en_copia = {c.lower() for c in normalizar_lista(doc.show_as_cc)}
 	destinos = {"Para": [], "CC": []}

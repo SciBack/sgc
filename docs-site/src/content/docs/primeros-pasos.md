@@ -54,6 +54,15 @@ en qué punto termina tu parte del trabajo.
 
 ![El menú Ayuda lleva a este manual](captura:ayuda-manual)
 
+## A qué correo le llegan los avisos
+
+Usted entra al SGC siempre con su **correo institucional personal**. Los avisos e informes del sistema llegan ahí,
+salvo que elija otra cosa: en su cuenta (su nombre arriba a la derecha → **Mi configuración** → pestaña
+*Configuración*, sección **Avisos del SGC**) puede indicar un **correo secundario**, por ejemplo el de su cargo, y
+elegir si los avisos van al institucional, al secundario o a los dos. El secundario también tiene que ser un correo
+de la institución y **solo recibe avisos**: no sirve para entrar, y lo que trata de su propia cuenta (acceso,
+contraseña) sigue yendo al institucional.
+
 ## Cualquier persona: reportar algo que pasó
 
 Si ocurrió algo que puede afectar a la institución (una caída de un servicio, un plazo
@@ -149,7 +158,10 @@ resultados de las encuestas. Ver el [manual de Indicadores](../indicadores/).
 
 ## Soy Miembro de Comité de Calidad
 
-Apoyas al Responsable de Calidad de Programa, sobre todo en cargar evidencias y valorar criterios,
+Si eres el **responsable de calidad** de tu programa en tu sede (el presidente de su comité de autoevaluación),
+la DPGC te da el acceso desde el comité y solo ves tu programa: subes las evidencias y valoras los criterios, y
+cada lunes recibes un aviso si algún estándar sigue por debajo del 50 %. Si no, apoyas al Responsable de Calidad de
+Programa, sobre todo en cargar evidencias y valorar criterios,
 y registras las **reuniones** y **acuerdos** del comité.
 
 ## Soy Autoridad Aprobadora · Rectorado · Coordinación

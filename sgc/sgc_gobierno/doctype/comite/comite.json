@@ -13,6 +13,7 @@
   "unidad_organica",
   "programa_sede",
   "presidente",
+  "responsable_hasta",
   "secretario",
   "miembros",
   "documento_controlado",
@@ -60,7 +61,15 @@
    "fieldname": "presidente",
    "fieldtype": "Link",
    "label": "Presidente",
-   "options": "User"
+   "options": "User",
+   "description": "En un comité de autoevaluación de programa, el presidente es el responsable de calidad del programa en su sede (el «presidente de la comisión de calidad» del modelo SINEACE). Al guardar el comité recibe acceso a su programa para subir evidencias y valorar criterios; si se le reemplaza o vence su fecha, lo pierde.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "responsable_hasta",
+   "fieldtype": "Date",
+   "label": "Responsable hasta",
+   "description": "Opcional. Desde el día siguiente el presidente deja de tener acceso al programa (p. ej. al terminar el semestre)."
   },
   {
    "fieldname": "secretario",
@@ -105,7 +114,7 @@
    "link_fieldname": "comite"
   }
  ],
- "modified": "2026-10-14 23:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Gobierno",
  "name": "Comite",

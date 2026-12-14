@@ -471,7 +471,11 @@ standard_queries = {
 
 doc_events = {
 	# Contraseña con elementos seguros (B4): ver sgc/contrasena.py.
-	"User": {"before_validate": "sgc.contrasena.antes_de_validar_usuario"},
+	"User": {
+		"before_validate": "sgc.contrasena.antes_de_validar_usuario",
+		# A qué correo van los avisos de la persona: ver sgc/correo.py (`destinos_de`).
+		"validate": "sgc.correo.validar_preferencias",
+	},
 	# Todo correo pasa por la cola: ahí se aplican el modo de ensayo, la lista blanca y
 	# los adjuntos de solo consulta (sgc/correo.py).
 	"Email Queue": {"before_insert": "sgc.correo.filtrar_cola"},
@@ -521,7 +525,12 @@ scheduler_events = {
 		"sgc.plazos.recalcular_abiertos",
 		"sgc.competencias.marcar_vencidas",
 		"sgc.sgc_documental.doctype.documento_controlado.documento_controlado.tareas_revision_diaria",
+		"sgc.responsables.retirar_vencidos",
 	],
+	"cron": {
+		# Lunes 8:00 (zona horaria del sitio): estándares por debajo de la brecha básica, al responsable de calidad.
+		"0 8 * * 1": ["sgc.responsables.avisar_estandares_atrasados"],
+	},
 }
 
 # Actividad de los registros relacionados en el timeline del formulario (`sgc/actividad.py`).
