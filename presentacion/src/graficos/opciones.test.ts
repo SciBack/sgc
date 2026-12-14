@@ -174,3 +174,22 @@ describe("cifras sin subir al corte", () => {
 		expect(serie(o).label.formatter({ value: [0, 0, 74.96] })).toBe("74")
 	})
 })
+
+describe("etiquetas de programa en el eje", () => {
+	const largo = { programa: "Contabilidad, Gestión Tributaria y Aduanera", sede_nombre: "Sede Juliaca" }
+	it("recorta el nombre y deja siempre la sede a la vista", () => {
+		const e = g.etiquetaEje(largo, 30)
+		expect(e.endsWith(" · Juliaca")).toBe(true)
+		expect(e).toContain("…")
+		expect(e.length).toBeLessThanOrEqual(30)
+	})
+	it("no toca lo que cabe", () => {
+		expect(g.etiquetaEje({ programa: "Medicina", sede_nombre: "Sede Lima" }, 30)).toBe("Medicina · Lima")
+	})
+	it("el eje conserva la etiqueta completa como dato y acorta solo al pintar", () => {
+		const p = { ...programa("A", 60, "En proceso", []), ...largo }
+		const o = g.rankingProgramas([p], umbrales, c) as { yAxis: { data: string[]; axisLabel: { formatter: (v: string, i: number) => string } } }
+		expect(o.yAxis.data[0]).toBe("Contabilidad, Gestión Tributaria y Aduanera · Juliaca")
+		expect(o.yAxis.axisLabel.formatter(o.yAxis.data[0], 0)).toMatch(/… · Juliaca$/)
+	})
+})

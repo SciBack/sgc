@@ -9,6 +9,14 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+**Requiere migrar:** no (solo la capa de presentación y el manual).
+
+- **Tablero:** cuando el nombre del programa no cabe en el eje del ranking o del mapa de calor, se recorta
+  el nombre y no la sede («Contabilidad, Gesti… · Juliaca»). Antes se cortaba por el final y las tres sedes
+  de un programa de nombre largo salían iguales. El nombre completo sigue en el tooltip.
+- **Manual:** el tablero de acreditación explica el filtro «Periodo» (1.13.0) y la evolución del programa
+  por las vueltas del ciclo (1.14.0).
+
 ## [1.14.0] - 2026-12-03
 
 **Requiere migrar:** no (cambia la API de solo lectura del tablero y la capa de presentación).

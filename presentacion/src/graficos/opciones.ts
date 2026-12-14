@@ -40,6 +40,25 @@ export function lineasDeCorte(u: Umbrales, c: Colores, eje: "x" | "y" = "x") {
 export const etiquetaPrograma = (p: Pick<Programa, "programa" | "sede_nombre">) =>
 	p.sede_nombre ? `${p.programa} · ${p.sede_nombre.replace(/^Sede\s+/i, "")}` : p.programa
 
+/** La etiqueta del eje: si no cabe, se recorta el nombre del programa y nunca la sede (con «Contabilidad,
+ * Gestión Tributaria…» de tres sedes, recortar por el final dejaba tres filas iguales). El nombre
+ * entero sigue en el tooltip. `maximo` son caracteres, no píxeles: ECharts recorta además por ancho. */
+export function etiquetaEje(p: Pick<Programa, "programa" | "sede_nombre">, maximo: number): string {
+	const sede = p.sede_nombre ? ` · ${p.sede_nombre.replace(/^Sede\s+/i, "")}` : ""
+	const cabe = Math.max(maximo - sede.length, 6)
+	const nombre = p.programa.length > cabe ? `${p.programa.slice(0, cabe - 1).trimEnd()}…` : p.programa
+	return nombre + sede
+}
+
+const ejeProgramas = (filas: Programa[], c: Colores, compacto: boolean) => ({
+	color: c.tinta,
+	fontSize: compacto ? 11 : 12,
+	width: compacto ? 120 : 190,
+	overflow: "truncate",
+	// los datos del eje siguen siendo la etiqueta completa (única por fila); solo se acorta lo que se ve
+	formatter: (_: string, i: number) => etiquetaEje(filas[i], compacto ? 19 : 30),
+})
+
 
 function base(c: Colores): Opciones {
 	return {
@@ -212,7 +231,7 @@ export function rankingProgramas(
 			data: filas.map(etiquetaPrograma),
 			axisTick: { show: false },
 			axisLine: { lineStyle: { color: c.borde } },
-			axisLabel: { color: c.tinta, fontSize: compacto ? 11 : 12, width: compacto ? 96 : 190, overflow: "truncate" },
+			axisLabel: ejeProgramas(filas, c, compacto),
 		},
 		series: [
 			{
@@ -391,7 +410,7 @@ export function mapaDeCalor(programas: Programa[], umbrales: Umbrales, c: Colore
 			data: filas.map(etiquetaPrograma),
 			axisTick: { show: false },
 			axisLine: { show: false },
-			axisLabel: { color: c.tinta, fontSize: compacto ? 11 : 12, width: compacto ? 96 : 190, overflow: "truncate" },
+			axisLabel: ejeProgramas(filas, c, compacto),
 		},
 		visualMap: {
 			type: "piecewise",
