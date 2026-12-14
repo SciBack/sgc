@@ -77,7 +77,12 @@ autoevaluación.
 - La tabla de **criterios** (E1-C1…) con cuántos programas tienen cada uno en cada estado; con un programa
   elegido, cómo está cada criterio en él.
 - Un **mapa de calor** programa × estándar: de un vistazo, qué estándar frena a cada programa.
-- Filtros por sede, facultad, estándar y programa de estudio. **Al pulsar un programa** el velocímetro y los gráficos se
+- Al elegir un programa, su **evolución por las vueltas del ciclo**: una línea con su avance en cada
+  autoevaluación iniciada (un punto por periodo, del color de su fase, con las líneas del 50 % y el 75 %). Con
+  una sola autoevaluación el tablero lo dice; la línea aparece cuando empieza la siguiente vuelta.
+- Filtros por **periodo** (el primero; por defecto «Todos»), sede, facultad, estándar y programa de estudio.
+  Con un periodo elegido, las cifras y los gráficos cuentan solo las autoevaluaciones de ese semestre.
+  **Al pulsar un programa** el velocímetro y los gráficos se
   enfocan en él; **al pulsar un estándar** se filtra por él; **al pulsar una celda** del mapa se abre esa
   autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
   autoevaluación en el SGC.
