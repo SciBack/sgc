@@ -124,7 +124,7 @@ class IntegrationTestResponsables(IntegrationTestCase):
 			self.assertEqual(nombre, correo_nuevo)
 			self.assertNotIn(ROL, frappe.get_roles(nombre))
 			with self.assertRaisesRegex(frappe.ValidationError, "institucional"):
-				responsables.nuevo_responsable(c.name, "alguien@gmail.com", "Otra")
+				responsables.nuevo_responsable(c.name, "alguien@correo-externo.example.org", "Otra")
 
 	def test_el_detalle_y_el_aviso_nombran_al_responsable(self):
 		marco = factories.crear_marco_prueba(n_estandares=2, n_criterios=1,
@@ -168,7 +168,7 @@ class IntegrationTestPreferenciasDeCorreo(IntegrationTestCase):
 		u = frappe.get_doc("User", UNO)
 		with patch.dict(frappe.conf, {"sgc_dominios_institucionales": [DOMINIO]}):
 			u.sgc_avisos_a = correo.AMBOS
-			u.sgc_correo_secundario = "cargo@gmail.com"
+			u.sgc_correo_secundario = "cargo@correo-externo.example.org"
 			with self.assertRaisesRegex(frappe.ValidationError, "institucional"):
 				u.save(ignore_permissions=True)
 			u.sgc_correo_secundario = UNO
