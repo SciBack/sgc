@@ -138,6 +138,8 @@ export interface Detalle {
 	umbral: number
 	umbrales: Umbrales
 	estandares: Estandar[]
+	/** El presidente del comité de autoevaluación del programa en su sede, si lo hay. */
+	responsable_calidad: string | null
 }
 
 export class ErrorApi extends Error {

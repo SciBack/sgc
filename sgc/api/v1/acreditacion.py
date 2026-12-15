@@ -12,6 +12,7 @@ import re
 import frappe
 from frappe import _
 
+from sgc import responsables as sgc_responsables
 from sgc import scoring
 from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones import avance_de_autoevaluaciones
 from sgc.sgc_acreditacion.report.avance_por_estandar import avance_por_estandar
@@ -233,7 +234,11 @@ def detalle(autoevaluacion):
 		{"autoevaluacion", "titulo", "estado", "programa_sede", "avance", "valoracion", "umbral", "umbrales",
 		 "estandares": [{"estandar", "codigo", "denominacion", "avance", "valoracion", "criterios",
 		                 "logrados", "en_proceso", "no_logrados", "pendientes", "nivel_propuesto",
-		                 "nivel"}]}
+		                 "nivel"}],
+		 "responsable_calidad"}
+
+	`responsable_calidad` es el nombre del responsable de calidad vigente del programa en su sede (el presidente de
+	su comité de autoevaluación, `sgc.responsables`), o None si no lo hay.
 	"""
 	ae = frappe.get_doc("Autoevaluacion", autoevaluacion)
 	ae.check_permission("read")
@@ -266,6 +271,7 @@ def detalle(autoevaluacion):
 		"umbral": scoring.umbrales()["evaluacion_externa"],
 		"umbrales": _cortes(),
 		"estandares": estandares,
+		"responsable_calidad": (sgc_responsables.de_programa(ae.programa_sede) or {}).get("nombre"),
 	}
 
 

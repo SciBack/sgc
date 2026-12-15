@@ -173,7 +173,7 @@ class IntegrationTestApiV1Acreditacion(IntegrationTestCase):
 		r = acreditacion.detalle(self.ae.name)
 		self.assertEqual(
 			set(r), {"autoevaluacion", "titulo", "estado", "programa_sede", "avance", "valoracion", "umbral",
-					 "umbrales", "estandares"})
+					 "umbrales", "estandares", "responsable_calidad"})
 		self.assertEqual(len(r["estandares"]), 2)
 		for e in r["estandares"]:
 			self.assertEqual(set(e), CLAVES_ESTANDAR)

@@ -311,6 +311,13 @@ def otorgar_programa(user, programa_sede):
             --kwargs '{"user":"persona@example.org","programa_sede":"PROG-SEDE"}'
     """
     frappe.only_for(("DPGC", "System Manager"))
+    return {"user": user, "programa_sede": programa_sede,
+            "user_permissions_creadas": crear_permisos_programa(user, programa_sede)}
+
+
+def crear_permisos_programa(user, programa_sede):
+    """Lo que hace `otorgar_programa`, sin comprobar quién llama: lo usa también el comité al dar acceso a su
+    responsable de calidad (`sgc.responsables`). Devuelve cuántas User Permission creó."""
     creadas = 0
     for dt in DOCTYPES_ACOTADOS_DIRECTOS:
         existe = frappe.db.exists(
@@ -330,7 +337,7 @@ def otorgar_programa(user, programa_sede):
         up.flags.ignore_permissions = True
         up.insert(ignore_permissions=True)
         creadas += 1
-    return {"user": user, "programa_sede": programa_sede, "user_permissions_creadas": creadas}
+    return creadas
 
 
 @frappe.whitelist()

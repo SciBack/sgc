@@ -87,6 +87,26 @@ autoevaluación.
   autoevaluación, con su velocímetro y sus criterios por estándar. **Abrir para trabajar** lleva a la
   autoevaluación en el SGC.
 
+### El responsable de calidad de cada programa y sede
+
+Cada programa, en cada sede, tiene un **responsable de calidad**: es quien sube las evidencias y valora los
+criterios. En el SGC es el **presidente** del **Comité** de tipo «Autoevaluación de programa» de ese programa y
+sede (el comité de calidad que pide SINEACE, con su resolución en «Documento controlado»). Un programa tiene un
+solo comité de autoevaluación activo, y el dato vale para todas las vueltas del ciclo.
+
+- **Dar el acceso:** en el comité, elija al presidente y guarde. Esa persona recibe el rol «Miembro de Comité de
+  Calidad» y ve solo su programa. Si aún no tiene cuenta, el botón **Nuevo responsable de calidad** la crea con su
+  correo institucional personal (con él entra al SGC; no se usan correos de cargo).
+- **Cambiar de responsable:** ponga a la persona nueva como presidente y guarde. La anterior pierde el acceso en ese
+  momento. Si ya sabe hasta cuándo responde (fin de semestre), llene **Responsable hasta**: al día siguiente pierde
+  el acceso sola. Desactivar el comité también lo retira.
+- Quien ya tiene un perfil de la DPGC o de lectura no queda limitado a un programa por ser presidente.
+- En el tablero, la vista de una autoevaluación muestra su responsable de calidad (o «Sin responsable de calidad
+  asignado»).
+- **Cada lunes**, el SGC escribe al responsable si algún estándar de su autoevaluación en curso o en revisión
+  sigue por debajo de la brecha básica (50 %), con el avance y un enlace al tablero. El correo sigue el modo y la
+  lista blanca de la instancia, y llega a la dirección que la persona eligió en sus preferencias.
+
 Una autoevaluación es **Formal** (la que se presenta ante el ente) o **Diagnóstica** (el trabajo previo de cada
 vuelta del ciclo: diagnóstico y cierre de brechas, hasta llegar al umbral). El tipo se elige en la autoevaluación;
 el informe filtra por tipo y por periodo.
