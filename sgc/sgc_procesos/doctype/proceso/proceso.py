@@ -87,3 +87,18 @@ class Proceso(NestedSet):
         # db castea, pero el valor del form puede venir como str).
         es_grupo = bool(int(self.is_group or 0))
         self.nivel_bpm = derivar_nivel_bpm(self.parent_proceso, es_grupo)
+        self._validar_requisitos()
+
+    def _validar_requisitos(self):
+        """Un requisito se anota una sola vez por proceso: si saliera dos veces, el informe de cobertura
+        no sabría si el proceso responde por él (Principal) o solo aporta (Apoyo)."""
+        vistos = set()
+        for fila in self.get("requisitos") or []:
+            if fila.elemento_marco in vistos:
+                frappe.throw(
+                    frappe._("El requisito {0} está dos veces en este proceso (fila {1}).").format(
+                        frappe.bold(fila.elemento_marco), fila.idx
+                    ),
+                    title=frappe._("Requisito repetido"),
+                )
+            vistos.add(fila.elemento_marco)
