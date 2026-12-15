@@ -29,6 +29,8 @@
   "lft",
   "rgt",
   "old_parent",
+  "tab_requisitos",
+  "requisitos",
   "tab_conexiones"
  ],
  "fields": [
@@ -89,8 +91,8 @@
   {
    "fieldname": "subsistema",
    "fieldtype": "Data",
-   "label": "Subsistema",
-   "hidden": 1
+   "hidden": 1,
+   "label": "Subsistema"
   },
   {
    "fieldname": "sec_responsables",
@@ -125,8 +127,8 @@
    "fieldname": "parent_proceso",
    "fieldtype": "Link",
    "label": "Proceso padre",
-   "options": "Proceso",
-   "link_filters": "[[\"Proceso\", \"nivel_bpm\", \"in\", [\"Macroproceso\", \"Proceso\"]]]"
+   "link_filters": "[[\"Proceso\", \"nivel_bpm\", \"in\", [\"Macroproceso\", \"Proceso\"]]]",
+   "options": "Proceso"
   },
   {
    "default": "0",
@@ -165,6 +167,18 @@
    "hidden": 1,
    "label": "Old Parent",
    "options": "Proceso"
+  },
+  {
+   "fieldname": "tab_requisitos",
+   "fieldtype": "Tab Break",
+   "label": "Requisitos"
+  },
+  {
+   "description": "Los requisitos de SUNEDU, SINEACE u otro marco que este proceso atiende. Un requisito se anota una sola vez por proceso.",
+   "fieldname": "requisitos",
+   "fieldtype": "Table",
+   "label": "Requisitos que atiende",
+   "options": "Requisito Proceso"
   },
   {
    "fieldname": "tab_conexiones",
@@ -259,7 +273,7 @@
    "link_fieldname": "proceso_destino"
   }
  ],
- "modified": "2026-10-29 12:00:00.000000",
+ "modified": "2026-12-15 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Procesos",
  "name": "Proceso",

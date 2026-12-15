@@ -9,6 +9,19 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.16.0] - 2026-12-15
+
+**Requiere migrar:** sí (pestaña y tabla nuevas en Proceso, informe y entrada de menú).
+
+### Añadido
+- **Requisitos que atiende cada proceso.** El proceso tiene una pestaña «Requisitos»: los elementos de un marco
+  normativo (indicadores de las CBC, criterios de acreditación, pantallas del IAC) que atiende, cada uno como
+  *Principal* (responde por él) o *Apoyo*. Un requisito se anota una sola vez por proceso. Hasta ahora el único
+  vínculo era la Trazabilidad, que exige una evidencia: no había dónde decir qué proceso responde a qué requisito.
+- **Informe «Cobertura de requisitos»** (menú de Procesos): por cada requisito del marco elegido, el proceso que
+  responde, los de apoyo y su estado (con proceso, solo apoyo, sin proceso); avisa si el proceso que responde no
+  está vigente. Filtros por estado y por proceso. Lo abre quien lee los marcos normativos.
+
 ## [1.15.0] - 2026-12-14
 
 **Requiere migrar:** sí (campos nuevos en Comité y en Usuario, y dos tareas programadas).

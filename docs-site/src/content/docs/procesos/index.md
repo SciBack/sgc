@@ -89,6 +89,30 @@ Al abrir un proceso ve:
 - El botón **Ficha de caracterización**, arriba, abre la ficha del proceso. Si todavía no tiene, está
   en **Crear ▾** y nace ya enlazada.
 
+### Los requisitos que atiende
+
+La pestaña **Requisitos** del proceso dice a qué requisitos de SUNEDU, SINEACE u otro marco responde.
+En cada fila:
+
+- **Requisito**: el indicador, criterio o pantalla del marco. El marco se rellena solo.
+- **Papel del proceso**: *Principal* si el proceso responde por ese requisito; *Apoyo* si aporta, pero
+  responde otro.
+- **Observación**, si hace falta explicar el vínculo.
+
+Un requisito se anota una sola vez por proceso. Lo editan quienes editan el proceso.
+
+Para verlo al revés, abra **Procesos → Cobertura de requisitos** y elija un marco: una fila por
+requisito, con el proceso que responde, los de apoyo y su estado.
+
+| Estado | Qué significa |
+|---|---|
+| Con proceso | Al menos un proceso responde por el requisito. |
+| Solo apoyo | Hay procesos que aportan, pero ninguno responde. |
+| Sin proceso | Ningún proceso lo tiene anotado: es un hueco del mapa. |
+
+La columna **Responde, pero no está vigente** avisa cuando el proceso que responde sigue en borrador.
+Filtre por **Estado** para ver solo los huecos, o por **Proceso** para ver todo lo que atiende uno.
+
 ### Crear, editar y retirar
 
 - **Crear** un proceso nuevo: **Mapa de procesos → + Agregar**. Lo hace la dirección de calidad.
