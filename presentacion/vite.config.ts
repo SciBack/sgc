@@ -17,6 +17,24 @@ function datosDemo(): Plugin {
 		apply: "serve",
 		configureServer(server) {
 			server.middlewares.use((req, res, next) => {
+				const a = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.auditoria\.(tablero|detalle)/)
+				if (a) {
+					const leidos = JSON.parse(readFileSync(new URL(`./dev/auditoria-${a[1]}.json`, import.meta.url), "utf-8"))
+					const q = new URL(req.url ?? "", "http://demo").searchParams
+					let datos = leidos
+					if (a[1] === "detalle") datos = leidos[q.get("auditoria") ?? ""] ?? null
+					else {
+						// Los filtros se imitan aquí para verlos funcionar (el servidor recalculará todo).
+						const f = (x: { sede: string | null; facultad: string | null; estado: string }) =>
+							(!q.get("sede") || x.sede === q.get("sede")) &&
+							(!q.get("facultad") || x.facultad === q.get("facultad")) &&
+							(!q.get("estado") || x.estado === q.get("estado"))
+						datos = { ...leidos, auditorias: leidos.auditorias.filter(f) }
+					}
+					res.setHeader("Content-Type", "application/json")
+					res.end(JSON.stringify({ message: datos }))
+					return
+				}
 				const m = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.acreditacion\.(tablero|detalle)/)
 				if (!m) return next()
 				const datos = JSON.parse(readFileSync(new URL(`./dev/${m[1]}.json`, import.meta.url), "utf-8"))

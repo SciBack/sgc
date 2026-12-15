@@ -60,7 +60,7 @@ const ejeProgramas = (filas: Programa[], c: Colores, compacto: boolean) => ({
 })
 
 
-function base(c: Colores): Opciones {
+export function base(c: Colores): Opciones {
 	return {
 		aria: { enabled: true },
 		animationDuration: 600,

@@ -142,6 +142,126 @@ export interface Detalle {
 	responsable_calidad: string | null
 }
 
+// ---- Auditoría interna (diseño del 15-dic-2026: prototipo con datos de demostración) ----
+
+/** Resultado de un punto de la lista de verificación. «Conforme parcialmente» vale medio punto (propuesta 1.17.0). */
+export type Resultado = "Conforme" | "Conforme parcialmente" | "No conforme" | "No aplica" | "Pendiente"
+export type EstadoAuditoria = "Planificada" | "En ejecucion" | "Ejecutada" | "Informe emitido" | "Cerrada"
+export type Nivel = "Alto" | "Medio" | "Bajo"
+
+/** Los cortes del cumplimiento los decide el servidor (configuración de la instancia), no la pantalla. */
+export interface UmbralesAuditoria {
+	alto: number
+	medio: number
+}
+
+interface Conteos {
+	conformes: number
+	parciales: number
+	no_conformes: number
+	no_aplica: number
+	pendientes: number
+}
+
+export interface AuditoriaFila extends Conteos {
+	auditoria: string
+	titulo: string
+	programa: string
+	sede: string | null
+	sede_nombre: string | null
+	facultad: string | null
+	facultad_nombre: string | null
+	proceso: string
+	estado: EstadoAuditoria
+	fecha_plan: string | null
+	vencida: boolean
+	lider: string | null
+	/** Puntos: Conforme 1, parcial 0,5, No conforme 0; «No aplica» y lo pendiente no cuentan. */
+	puntos: number
+	posibles: number
+	/** puntos / posibles × 100; null si aún no hay ningún punto evaluado. */
+	cumplimiento: number | null
+	hallazgos: number
+	/** Puntos «No conforme» que no generaron hallazgo: lo que el auditor dejó sin registrar. */
+	sin_hallazgo: number
+	/** Puntos conformes (total o parcial) sin evidencia adjunta. */
+	sin_evidencia: number
+	/** El resultado es oficial cuando el informe de la auditoría está aprobado; antes es preliminar. */
+	oficial: boolean
+	por_registro: Record<string, Resultado>
+}
+
+export interface RegistroResumen extends Conteos {
+	codigo: string
+	procedimiento: string
+	nombre: string
+}
+
+export interface TableroAuditoria {
+	umbrales: UmbralesAuditoria
+	programa_auditoria: { codigo: string; titulo: string; periodo: string | null; estado: string } | null
+	resumen: Conteos & {
+		auditorias: number
+		Planificada: number
+		"En ejecucion": number
+		Ejecutada: number
+		"Informe emitido": number
+		Cerrada: number
+		vencidas: number
+		evaluadas: number
+		puntos: number
+		posibles: number
+		cumplimiento: number | null
+		hallazgos: number
+		hallazgos_abiertos: number
+		nc_sin_escalar: number
+		sin_hallazgo: number
+		sin_evidencia: number
+	}
+	auditorias: AuditoriaFila[]
+	registros: RegistroResumen[]
+	hallazgos: {
+		por_tipo: Record<string, number>
+		total: number
+		no_conformidades: number
+		escalados: number
+		acciones: number
+		eficaces: number
+		cerrados: number
+	}
+	auditores: {
+		usuario: string
+		nombre: string
+		asignadas: number
+		planificadas: number
+		en_ejecucion: number
+		terminadas: number
+		vencidas: number
+	}[]
+	filtros: { programas_auditoria: Opcion[]; procesos: Opcion[]; sedes: Opcion[]; facultades: Opcion[]; estados: Opcion[] }
+}
+
+export interface PuntoLista {
+	orden: number
+	codigo: string
+	procedimiento: string
+	nombre: string
+	resultado: Resultado
+	observacion: string | null
+	evidencia: boolean
+	hallazgo: string | null
+}
+
+export interface DetalleAuditoria extends Omit<AuditoriaFila, "por_registro"> {
+	nivel: Nivel | null
+	umbrales: UmbralesAuditoria
+	periodo: string | null
+	programa_auditoria: string | null
+	equipo: { nombre: string; rol: string }[]
+	registros: PuntoLista[]
+	hallazgos_lista: { hallazgo: string; tipo: string; registro: string; estado: string }[]
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -169,12 +289,18 @@ export const api = {
 	tablero: (filtros: { periodo?: string; sede?: string; facultad?: string; estandar?: string } = {}) =>
 		leer<Tablero>("acreditacion.tablero", filtros),
 	detalle: (autoevaluacion: string) => leer<Detalle>("acreditacion.detalle", { autoevaluacion }),
+	auditorias: (
+		filtros: { programa_auditoria?: string; proceso?: string; sede?: string; facultad?: string; estado?: string } = {},
+	) => leer<TableroAuditoria>("auditoria.tablero", filtros),
+	auditoria: (auditoria: string) => leer<DetalleAuditoria>("auditoria.detalle", { auditoria }),
 }
 
 // Enlaces al Desk: todo lo que hace la capa también se hace allí (regla 4 de la política).
 export const enDesk = {
 	inicio: "/desk/sgc",
 	autoevaluacion: (nombre: string) => `/desk/autoevaluacion/${encodeURIComponent(nombre)}`,
+	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
+	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,
 	informePorEstandar: (nombre: string) =>
 		`/desk/query-report/Avance por Estandar?autoevaluacion=${encodeURIComponent(nombre)}`,
 }
