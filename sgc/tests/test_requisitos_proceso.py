@@ -19,6 +19,9 @@ PREFIJO = "TREQ"
 
 class IntegrationTestRequisitosProceso(IntegrationTestCase):
 	def setUp(self):
+		# Los requisitos de prueba tienen códigos fijos: sin deshacer cada prueba, lo que anota una se ve en la siguiente.
+		frappe.db.savepoint(PREFIJO)
+		self.addCleanup(frappe.db.rollback, save_point=PREFIJO)
 		self.marco = factories.crear_marco_prueba(n_estandares=2, n_criterios=2, prefijo=PREFIJO, con_escala=False)
 		self.c11, self.c12 = self.marco["criterios"][f"{PREFIJO}-E1"]
 		self.c21, self.c22 = self.marco["criterios"][f"{PREFIJO}-E2"]
