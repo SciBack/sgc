@@ -142,10 +142,10 @@ export interface Detalle {
 	responsable_calidad: string | null
 }
 
-// ---- Auditoría interna (diseño del 15-dic-2026: prototipo con datos de demostración) ----
+// ---- Auditoría interna (1.17.0): sgc.api.v1.auditoria ----
 
 /** Resultado de un punto de la lista de verificación. «Conforme parcialmente» vale medio punto (propuesta 1.17.0). */
-export type Resultado = "Conforme" | "Conforme parcialmente" | "No conforme" | "No aplica" | "Pendiente"
+export type Resultado = "Conforme" | "Conforme parcialmente" | "No conforme" | "Observacion" | "No aplica" | "Pendiente"
 export type EstadoAuditoria = "Planificada" | "En ejecucion" | "Ejecutada" | "Informe emitido" | "Cerrada"
 export type Nivel = "Alto" | "Medio" | "Bajo"
 
@@ -246,10 +246,14 @@ export interface PuntoLista {
 	codigo: string
 	procedimiento: string
 	nombre: string
+	pregunta: string
 	resultado: Resultado
 	observacion: string | null
+	/** Tiene evidencia enlazada o descrita. */
 	evidencia: boolean
+	sin_evidencia: boolean
 	hallazgo: string | null
+	lista: string
 }
 
 export interface DetalleAuditoria extends Omit<AuditoriaFila, "por_registro"> {
@@ -259,7 +263,7 @@ export interface DetalleAuditoria extends Omit<AuditoriaFila, "por_registro"> {
 	programa_auditoria: string | null
 	equipo: { nombre: string; rol: string }[]
 	registros: PuntoLista[]
-	hallazgos_lista: { hallazgo: string; tipo: string; registro: string; estado: string }[]
+	hallazgos_lista: { hallazgo: string; tipo: string; registro: string | null; estado: string; no_conformidad: string | null }[]
 }
 
 export class ErrorApi extends Error {

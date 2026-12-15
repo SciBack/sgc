@@ -32,6 +32,7 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | **Portada del área** | Programas por aprobar, auditorías en ejecución, informes por aprobar y hallazgos abiertos |
 | **Programas de auditoría** | El plan anual: qué se audita y cuándo |
 | **Auditorías** | Cada auditoría, con su equipo, criterios y plan de actividades |
+| **Tablero de auditoría** | El avance del programa y el cumplimiento de cada auditoría en gráficos (se abre en otra pestaña) |
 | **Listas de verificación** | Los puntos a comprobar en cada auditoría, y las plantillas reutilizables |
 | **Competencias** | Lo que se exige para auditar (y para otras funciones), su vigencia y el rol del equipo que habilita |
 | **Calificaciones del personal** | Quién está calificado en cada competencia, hasta cuándo y con qué sustento |
@@ -104,17 +105,23 @@ Cerrar la tarea desde la lista de pendientes no marca la actividad: se marca en 
 ## 4. La lista de verificación
 
 Es el documento de trabajo del auditor: una serie de puntos a comprobar, cada uno con su
-**resultado** (conforme, no conforme, observación o no aplica) y la **evidencia** vista.
+**resultado** (conforme, conforme parcialmente, no conforme, observación o no aplica) y la
+**evidencia** vista.
 
 - **Una lista sin auditoría es una plantilla:** guarda las preguntas que se repiten cada año. La
   dirección de calidad y su analista las mantienen.
 - **Usar una plantilla:** ábrala y pulse **Usar en una auditoría**. Se crea una copia con los
   mismos puntos, enlazada a la auditoría que elija y con los resultados en blanco.
-- **Completarla:** cada punto necesita su pregunta y su resultado. Si falta alguno, el sistema dice
-  qué filas. Al completarla, el sistema sella quién lo hizo y cuándo.
-- **Generar hallazgos:** crea un hallazgo de auditoría por cada punto *no conforme* u
-  *observación*, una sola vez por punto. Un punto no conforme nace como **no conformidad menor**:
-  la gravedad la ajusta el auditor en el hallazgo, porque la lista solo sabe que no se cumple.
+- **Completarla:** cada punto necesita su pregunta y su resultado, y los puntos **parciales** o **no
+  conformes** necesitan además una **nota** que diga por qué. Si falta algo, el sistema dice qué filas.
+  Al completarla, el sistema sella quién lo hizo y cuándo.
+- **El puntaje:** cada punto conforme vale 1, uno parcial ½ y uno no conforme 0; una observación
+  cuenta como conforme y «no aplica» no entra en la cuenta. La lista muestra sus **puntos**, los
+  **puntos posibles** y el **cumplimiento** (puntos ÷ posibles). Lo calcula el sistema al guardar.
+- **Generar hallazgos:** crea un hallazgo de auditoría por cada punto *no conforme*, *parcial* u
+  *observación*, una sola vez por punto. Un punto no conforme nace como **no conformidad menor** y
+  uno parcial como **observación**: la gravedad la ajusta el auditor en el hallazgo, porque la lista
+  solo sabe si se cumple. La nota del auditor pasa a la descripción del hallazgo.
 
 Cuando la auditoría se cierra, su lista queda bloqueada.
 
@@ -161,6 +168,30 @@ continua](../mejora-continua/). Una conformidad o una fortaleza no escalan.
 El informe **Resultados de auditoría** reúne los hallazgos de todas las auditorías. Se filtra por
 auditoría, tipo de hallazgo y proceso, y con **Solo no conformidades sin escalar** muestra las que
 todavía no pasaron a mejora continua: lo primero que revisar antes de cerrar.
+
+## 8. El tablero de auditoría
+
+**Tablero de auditoría** (menú del área, o **Ver en el tablero** en una auditoría ya iniciada) muestra
+en gráficos lo que dicen las listas de verificación. Se filtra por programa de auditoría, proceso, sede,
+facultad y estado, y solo enseña las auditorías que usted puede leer.
+
+- **Las cifras:** auditorías del programa y cuántas terminaron, el **cumplimiento** del conjunto (la suma
+  de los puntos entre la suma de los posibles, no un promedio de porcentajes), los hallazgos, las
+  auditorías **vencidas** (sin terminar y con la fecha pasada) y lo **por revisar**: puntos no conformes
+  sin hallazgo y puntos que se dan por cumplidos sin evidencia enlazada ni descrita.
+- **Estado del programa:** cuántas auditorías hay en cada estado; pulse uno para filtrar.
+- **Registros que más fallan:** si un mismo punto falla en muchos programas, el problema es del proceso.
+- **Del hallazgo a la mejora:** cuántos hallazgos llegan a no conformidad, a acción y a eficacia verificada.
+- **Cumplimiento por auditoría** y **Programas × registros:** el ranking con los cortes medio y alto, y
+  el resultado de cada punto en cada auditoría. El **asterisco** marca un resultado **preliminar**: es
+  oficial cuando la auditoría se cierra o su informe se aprueba.
+- **Carga de los auditores** y la **lista de auditorías**, con las vencidas primero.
+
+Pulse una auditoría para ver su detalle: el cumplimiento en puntos, una casilla por punto y el recuadro
+**Antes de cerrar**. El tablero solo muestra: los resultados se registran en la lista de verificación.
+
+Los cortes del cumplimiento (alto 90 %, medio 70 %) los fija la institución en la configuración del
+sitio (`sgc_auditoria_umbral_alto` y `sgc_auditoria_umbral_medio`).
 
 ## Quién puede qué
 

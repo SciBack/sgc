@@ -17,6 +17,8 @@ const router = useRouter()
 const datos = ref<TableroAuditoria | null>(null)
 const error = ref<string | null>(null)
 const colores = shallowRef<Colores | null>(null)
+const programaAuditoria = ref<string | undefined>()
+const proceso = ref<string | undefined>()
 const sede = ref<string | undefined>()
 const facultad = ref<string | undefined>()
 const estado = ref<string | undefined>()
@@ -26,7 +28,13 @@ async function cargar() {
 	const este = ++pedido
 	error.value = null
 	try {
-		const r = await api.auditorias({ sede: sede.value, facultad: facultad.value, estado: estado.value })
+		const r = await api.auditorias({
+			programa_auditoria: programaAuditoria.value,
+			proceso: proceso.value,
+			sede: sede.value,
+			facultad: facultad.value,
+			estado: estado.value,
+		})
 		if (este === pedido) datos.value = r
 	} catch (e) {
 		if (este === pedido) error.value = e instanceof ErrorApi ? e.message : "No se pudo cargar el tablero."
@@ -42,11 +50,13 @@ onMounted(() => {
 	cargar()
 })
 onBeforeUnmount(() => estrecha.removeEventListener("change", alCambiarAncho))
-watch([sede, facultad, estado], cargar)
+watch([programaAuditoria, proceso, sede, facultad, estado], cargar)
 
 const auditorias = computed(() => datos.value?.auditorias ?? [])
 const evaluadas = computed(() => auditorias.value.filter((a) => a.posibles > 0))
-const hayFiltros = computed(() => Boolean(sede.value || facultad.value || estado.value))
+const hayFiltros = computed(() =>
+	Boolean(programaAuditoria.value || proceso.value || sede.value || facultad.value || estado.value),
+)
 
 // Las cifras se recalculan sobre lo filtrado: suma de puntos, nunca promedio de porcentajes.
 const resumen = computed(() => {
@@ -127,7 +137,7 @@ const embudo = computed(() => {
 const maxEmbudo = computed(() => Math.max(1, ...embudo.value.map((p) => p.n)))
 
 function quitarFiltros() {
-	sede.value = facultad.value = estado.value = undefined
+	programaAuditoria.value = proceso.value = sede.value = facultad.value = estado.value = undefined
 }
 const fecha = (iso: string | null) =>
 	iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("es-PE", { day: "numeric", month: "short" }) : "—"
@@ -153,6 +163,18 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 		</div>
 
 		<div class="mt-6 flex flex-wrap items-end gap-3" role="search" aria-label="Filtrar el tablero">
+			<label v-if="(datos?.filtros.programas_auditoria.length ?? 0) > 1" class="grid gap-1 text-xs font-semibold text-tinta-suave">
+				Programa de auditoría
+				<USelect v-model="programaAuditoria" :items="datos?.filtros.programas_auditoria ?? []" placeholder="Todos" class="w-72 max-w-full">
+					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
+				</USelect>
+			</label>
+			<label v-if="(datos?.filtros.procesos.length ?? 0) > 1" class="grid gap-1 text-xs font-semibold text-tinta-suave">
+				Proceso
+				<USelect v-model="proceso" :items="datos?.filtros.procesos ?? []" placeholder="Todos" class="w-72 max-w-full">
+					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
+				</USelect>
+			</label>
 			<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
 				Sede
 				<USelect v-model="sede" :items="datos?.filtros.sedes ?? []" placeholder="Todas" class="w-44" :disabled="!datos">
@@ -241,7 +263,10 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 					</Panel>
 
 					<Panel id="titulo-criticos" titulo="Registros que más fallan" nota="en todas las auditorías evaluadas · si falla en muchos programas, el problema es del proceso">
-						<ul class="m-0 grid list-none gap-3 p-0">
+						<p v-if="!registrosCriticos.length" class="m-0 text-sm text-tinta-suave">
+							Aparece en cuanto los auditores marquen los primeros puntos de sus listas.
+						</p>
+						<ul v-else class="m-0 grid list-none gap-3 p-0">
 							<li v-for="r in registrosCriticos" :key="r.codigo" class="grid gap-1.5">
 								<div class="flex items-baseline justify-between gap-3">
 									<span class="min-w-0 text-sm text-tinta">
@@ -297,7 +322,7 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 
 				<!-- Mapa programas × registros -->
 				<Panel
-					v-if="opciones"
+					v-if="opciones && datos.registros.length <= 40"
 					id="titulo-mapa"
 					class="mt-4"
 					titulo="Programas × registros"

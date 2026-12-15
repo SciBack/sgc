@@ -47,6 +47,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -57,6 +60,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -67,6 +73,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -77,6 +86,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -87,6 +99,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -97,6 +112,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -107,6 +125,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -117,6 +138,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -127,6 +151,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -137,6 +164,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -147,6 +177,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -157,6 +190,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-001",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -214,6 +250,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -224,6 +263,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -234,6 +276,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -244,6 +289,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -254,6 +302,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -264,6 +315,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -274,6 +328,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -284,6 +341,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -294,6 +354,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -304,6 +367,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -314,6 +380,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -324,6 +393,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-002",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -377,6 +449,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -387,6 +462,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -397,6 +475,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -407,6 +488,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -417,6 +501,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -427,6 +514,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -437,6 +527,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -447,6 +540,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -457,6 +553,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -467,6 +566,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -477,6 +579,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -487,6 +592,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-003",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -544,6 +652,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -554,6 +665,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -564,6 +678,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -574,6 +691,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -584,6 +704,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -594,6 +717,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -604,6 +730,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -614,6 +743,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -624,6 +756,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -634,6 +769,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -644,6 +782,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -654,6 +795,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-004",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -707,6 +851,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -717,6 +864,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -727,6 +877,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -737,6 +890,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -747,6 +903,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -757,6 +916,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -767,6 +929,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -777,6 +942,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -787,6 +955,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -797,6 +968,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -807,6 +981,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -817,6 +994,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-005",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -874,6 +1054,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -884,6 +1067,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -894,6 +1080,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -904,6 +1093,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -914,6 +1106,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -924,6 +1119,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -934,6 +1132,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -944,6 +1145,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -954,6 +1158,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -964,6 +1171,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -974,6 +1184,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -984,6 +1197,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-006",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1037,6 +1253,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1047,6 +1266,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1057,6 +1279,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1067,6 +1292,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1077,6 +1305,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1087,6 +1318,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1097,6 +1331,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1107,6 +1344,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1117,6 +1357,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1127,6 +1370,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1137,6 +1383,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1147,6 +1396,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-007",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1204,6 +1456,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1214,6 +1469,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1224,6 +1482,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1234,6 +1495,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1244,6 +1508,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1254,6 +1521,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1264,6 +1534,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1274,6 +1547,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1284,6 +1560,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1294,6 +1573,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1304,6 +1586,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1314,6 +1599,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-008",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1367,6 +1655,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1377,6 +1668,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1387,6 +1681,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -1397,6 +1694,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1407,6 +1707,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-009-1",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -1417,6 +1720,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1427,6 +1733,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1437,6 +1746,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1447,6 +1759,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1457,6 +1772,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1467,6 +1785,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1477,6 +1798,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-009",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1485,6 +1809,7 @@
     "hallazgo": "HAL-2026-009-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Escalado a NC"
    }
   ]
@@ -1541,6 +1866,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1551,6 +1879,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1561,6 +1892,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1571,6 +1905,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1581,6 +1918,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1591,6 +1931,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1601,6 +1944,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1611,6 +1957,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1621,6 +1970,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1631,6 +1983,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1641,6 +1996,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1651,6 +2009,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-010",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1704,6 +2065,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1714,6 +2078,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1724,6 +2091,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-011-1",
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -1734,6 +2104,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1744,6 +2117,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1754,6 +2130,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1764,6 +2143,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1774,6 +2156,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1784,6 +2169,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1794,6 +2182,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1804,6 +2195,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1814,6 +2208,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-011",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1822,6 +2219,7 @@
     "hallazgo": "HAL-2026-011-1",
     "tipo": "Observacion",
     "registro": "PR-01-R03",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -1878,6 +2276,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1888,6 +2289,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1898,6 +2302,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1908,6 +2315,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1918,6 +2328,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1928,6 +2341,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1938,6 +2354,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1948,6 +2367,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-012-1",
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -1958,6 +2380,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1968,6 +2393,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1978,6 +2406,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -1988,6 +2419,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-012",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -1996,6 +2430,7 @@
     "hallazgo": "HAL-2026-012-1",
     "tipo": "No conformidad menor",
     "registro": "PR-02-R03",
+    "no_conformidad": null,
     "estado": "Escalado a NC"
    }
   ]
@@ -2048,6 +2483,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2058,6 +2496,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2068,6 +2509,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2078,6 +2522,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2088,6 +2535,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2098,6 +2548,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2108,6 +2561,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2118,6 +2574,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2128,6 +2587,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2138,6 +2600,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2148,6 +2613,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2158,6 +2626,9 @@
     "resultado": "Pendiente",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-013",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -2215,6 +2686,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2225,6 +2699,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2235,6 +2712,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2245,6 +2725,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -2255,6 +2738,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2265,6 +2751,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-014-1",
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -2275,6 +2764,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -2285,6 +2777,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2295,6 +2790,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-014-2",
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -2305,6 +2803,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2315,6 +2816,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2325,6 +2829,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-014",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -2333,12 +2840,14 @@
     "hallazgo": "HAL-2026-014-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-02-R01",
+    "no_conformidad": null,
     "estado": "Abierto"
    },
    {
     "hallazgo": "HAL-2026-014-2",
     "tipo": "Observacion",
     "registro": "PR-02-R04",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -2391,6 +2900,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2401,6 +2913,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2411,6 +2926,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -2421,6 +2939,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2431,6 +2952,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2441,6 +2965,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2451,6 +2978,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -2461,6 +2991,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2471,6 +3004,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2481,6 +3017,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2491,6 +3030,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2501,6 +3043,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-015",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    }
   ],
@@ -2558,6 +3103,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2568,6 +3116,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2578,6 +3129,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-016-1",
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -2588,6 +3142,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2598,6 +3155,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2608,6 +3168,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2618,6 +3181,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2628,6 +3194,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2638,6 +3207,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2648,6 +3220,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2658,6 +3233,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2668,6 +3246,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-016",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -2676,6 +3257,7 @@
     "hallazgo": "HAL-2026-016-1",
     "tipo": "Observacion",
     "registro": "PR-01-R03",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -2728,6 +3310,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2738,6 +3323,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2748,6 +3336,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2758,6 +3349,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-017-1",
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -2768,6 +3362,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-017-2",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -2778,6 +3375,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2788,6 +3388,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2798,6 +3401,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -2808,6 +3414,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2818,6 +3427,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2828,6 +3440,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2838,6 +3453,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-017",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -2846,12 +3464,14 @@
     "hallazgo": "HAL-2026-017-1",
     "tipo": "Observacion",
     "registro": "PR-01-R04",
+    "no_conformidad": null,
     "estado": "Abierto"
    },
    {
     "hallazgo": "HAL-2026-017-2",
     "tipo": "No conformidad mayor",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -2908,6 +3528,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2918,6 +3541,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2928,6 +3554,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2938,6 +3567,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -2948,6 +3580,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2958,6 +3593,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2968,6 +3606,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2978,6 +3619,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -2988,6 +3632,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -2998,6 +3645,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3008,6 +3658,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3018,6 +3671,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": false,
     "hallazgo": "HAL-2026-018-1",
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-018",
+    "sin_evidencia": true,
     "observacion": "Presentado, pero sin la firma de la comisión."
    }
   ],
@@ -3026,6 +3682,7 @@
     "hallazgo": "HAL-2026-018-1",
     "tipo": "Observacion",
     "registro": "PR-03-R03",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -3078,6 +3735,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -3088,6 +3748,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3098,6 +3761,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3108,6 +3774,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3118,6 +3787,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-019-1",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -3128,6 +3800,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3138,6 +3813,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3148,6 +3826,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3158,6 +3839,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3168,6 +3852,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3178,6 +3865,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3188,6 +3878,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-019",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -3196,6 +3889,7 @@
     "hallazgo": "HAL-2026-019-1",
     "tipo": "Observacion",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -3252,6 +3946,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3262,6 +3959,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3272,6 +3972,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3282,6 +3985,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3292,6 +3998,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3302,6 +4011,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3312,6 +4024,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -3322,6 +4037,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3332,6 +4050,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3342,6 +4063,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3352,6 +4076,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3362,6 +4089,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-020",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -3415,6 +4145,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3425,6 +4158,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3435,6 +4171,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3445,6 +4184,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3455,6 +4197,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-021-1",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3465,6 +4210,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3475,6 +4223,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -3485,6 +4236,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3495,6 +4249,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3505,6 +4262,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -3515,6 +4275,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-021-2",
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -3525,6 +4288,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-021-3",
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-021",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    }
   ],
@@ -3533,18 +4299,21 @@
     "hallazgo": "HAL-2026-021-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Abierto"
    },
    {
     "hallazgo": "HAL-2026-021-2",
     "tipo": "Observacion",
     "registro": "PR-03-R02",
+    "no_conformidad": null,
     "estado": "Abierto"
    },
    {
     "hallazgo": "HAL-2026-021-3",
     "tipo": "Observacion",
     "registro": "PR-03-R03",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -3601,6 +4370,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-022-1",
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3611,6 +4383,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3621,6 +4396,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3631,6 +4409,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3641,6 +4422,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3651,6 +4435,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3661,6 +4448,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3671,6 +4461,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3681,6 +4474,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3691,6 +4487,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3701,6 +4500,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-022-2",
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -3711,6 +4513,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-022",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -3719,12 +4524,14 @@
     "hallazgo": "HAL-2026-022-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-01-R01",
+    "no_conformidad": null,
     "estado": "Escalado a NC"
    },
    {
     "hallazgo": "HAL-2026-022-2",
     "tipo": "Observacion",
     "registro": "PR-03-R02",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -3777,6 +4584,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3787,6 +4597,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-023-1",
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3797,6 +4610,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3807,6 +4623,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3817,6 +4636,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-023-2",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3827,6 +4649,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3837,6 +4662,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3847,6 +4675,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3857,6 +4688,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-023-3",
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -3867,6 +4701,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3877,6 +4714,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3887,6 +4727,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-023-4",
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-023",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    }
   ],
@@ -3895,24 +4738,28 @@
     "hallazgo": "HAL-2026-023-1",
     "tipo": "No conformidad menor",
     "registro": "PR-01-R02",
+    "no_conformidad": null,
     "estado": "Escalado a NC"
    },
    {
     "hallazgo": "HAL-2026-023-2",
     "tipo": "No conformidad menor",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Abierto"
    },
    {
     "hallazgo": "HAL-2026-023-3",
     "tipo": "No conformidad menor",
     "registro": "PR-02-R04",
+    "no_conformidad": null,
     "estado": "Escalado a NC"
    },
    {
     "hallazgo": "HAL-2026-023-4",
     "tipo": "Observacion",
     "registro": "PR-03-R03",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -3969,6 +4816,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3979,6 +4829,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3989,6 +4842,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -3999,6 +4855,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4009,6 +4868,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4019,6 +4881,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4029,6 +4894,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4039,6 +4907,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -4049,6 +4920,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4059,6 +4933,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4069,6 +4946,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4079,6 +4959,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-024",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -4132,6 +5015,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4142,6 +5028,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4152,6 +5041,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4162,6 +5054,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -4172,6 +5067,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4182,6 +5080,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4192,6 +5093,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4202,6 +5106,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4212,6 +5119,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4222,6 +5132,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4232,6 +5145,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4242,6 +5158,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-025",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -4299,6 +5218,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4309,6 +5231,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4319,6 +5244,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4329,6 +5257,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4339,6 +5270,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4349,6 +5283,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4359,6 +5296,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4369,6 +5309,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4379,6 +5322,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4389,6 +5335,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4399,6 +5348,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4409,6 +5361,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-026",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -4462,6 +5417,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -4472,6 +5430,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4482,6 +5443,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4492,6 +5456,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4502,6 +5469,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -4512,6 +5482,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4522,6 +5495,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4532,6 +5508,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4542,6 +5521,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4552,6 +5534,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4562,6 +5547,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-027-1",
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4572,6 +5560,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-027",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    }
   ],
@@ -4580,6 +5571,7 @@
     "hallazgo": "HAL-2026-027-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-03-R02",
+    "no_conformidad": null,
     "estado": "Abierto"
    }
   ]
@@ -4636,6 +5628,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4646,6 +5641,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4656,6 +5654,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": true,
     "observacion": null
    },
    {
@@ -4666,6 +5667,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4676,6 +5680,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4686,6 +5693,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4696,6 +5706,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-028-1",
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4706,6 +5719,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4716,6 +5732,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4726,6 +5745,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4736,6 +5758,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4746,6 +5771,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-028",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -4754,6 +5782,7 @@
     "hallazgo": "HAL-2026-028-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-02-R02",
+    "no_conformidad": null,
     "estado": "Cerrado"
    }
   ]
@@ -4806,6 +5835,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4816,6 +5848,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4826,6 +5861,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4836,6 +5874,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4846,6 +5887,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-029-1",
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4856,6 +5900,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4866,6 +5913,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-029-2",
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -4876,6 +5926,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4886,6 +5939,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -4896,6 +5952,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4906,6 +5965,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4916,6 +5978,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-029",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -4924,12 +5989,14 @@
     "hallazgo": "HAL-2026-029-1",
     "tipo": "No conformidad menor",
     "registro": "PR-01-R05",
+    "no_conformidad": null,
     "estado": "Cerrado"
    },
    {
     "hallazgo": "HAL-2026-029-2",
     "tipo": "No conformidad mayor",
     "registro": "PR-02-R02",
+    "no_conformidad": null,
     "estado": "Cerrado"
    }
   ]
@@ -4986,6 +6053,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -4996,6 +6066,9 @@
     "resultado": "No aplica",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5006,6 +6079,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -5016,6 +6092,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5026,6 +6105,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5036,6 +6118,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5046,6 +6131,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-030-1",
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -5056,6 +6144,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5066,6 +6157,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5076,6 +6170,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5086,6 +6183,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5096,6 +6196,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-030",
+    "sin_evidencia": false,
     "observacion": null
    }
   ],
@@ -5104,6 +6207,7 @@
     "hallazgo": "HAL-2026-030-1",
     "tipo": "No conformidad mayor",
     "registro": "PR-02-R02",
+    "no_conformidad": null,
     "estado": "Cerrado"
    }
   ]
@@ -5156,6 +6260,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5166,6 +6273,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5176,6 +6286,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    },
    {
@@ -5186,6 +6299,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5196,6 +6312,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5206,6 +6325,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5216,6 +6338,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": "HAL-2026-031-1",
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -5226,6 +6351,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5236,6 +6364,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5246,6 +6377,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5256,6 +6390,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5266,6 +6403,9 @@
     "resultado": "Conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-031",
+    "sin_evidencia": true,
     "observacion": null
    }
   ],
@@ -5274,6 +6414,7 @@
     "hallazgo": "HAL-2026-031-1",
     "tipo": "No conformidad menor",
     "registro": "PR-02-R02",
+    "no_conformidad": null,
     "estado": "Cerrado"
    }
   ]
@@ -5330,6 +6471,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R01 · Calendario anual de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5340,6 +6484,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R02 · Resolución de la comisión evaluadora. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5350,6 +6497,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R03 · Plan de evaluación con su matriz. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5360,6 +6510,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-01-R04 · Rúbricas de las competencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5370,6 +6523,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-01-R05 · Validación de instrumentos por expertos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -5380,6 +6536,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R01 · Inducción y consentimiento de estudiantes. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5390,6 +6549,9 @@
     "resultado": "No conforme",
     "evidencia": false,
     "hallazgo": null,
+    "pregunta": "PR-02-R02 · Calibración de evaluadores. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": "No se presentó el registro."
    },
    {
@@ -5400,6 +6562,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R03 · Resultados del examen de conocimientos. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5410,6 +6575,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-02-R04 · Registro de incidencias. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5420,6 +6588,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R01 · Informe de logro por estudiante. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5430,6 +6601,9 @@
     "resultado": "Conforme",
     "evidencia": true,
     "hallazgo": null,
+    "pregunta": "PR-03-R02 · Informe general de la evaluación. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": null
    },
    {
@@ -5440,6 +6614,9 @@
     "resultado": "Conforme parcialmente",
     "evidencia": true,
     "hallazgo": "HAL-2026-032-1",
+    "pregunta": "PR-03-R03 · Plan de mejora aprobado. ¿Existe y está vigente?",
+    "lista": "LV-AUD-2026-032",
+    "sin_evidencia": false,
     "observacion": "Presentado, pero sin la firma de la comisión."
    }
   ],
@@ -5448,6 +6625,7 @@
     "hallazgo": "HAL-2026-032-1",
     "tipo": "Observacion",
     "registro": "PR-03-R03",
+    "no_conformidad": null,
     "estado": "Cerrado"
    }
   ]

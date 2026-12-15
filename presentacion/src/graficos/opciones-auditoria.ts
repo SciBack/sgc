@@ -92,6 +92,7 @@ const CODIGO: Record<Resultado, number> = {
 	Conforme: 0,
 	"Conforme parcialmente": 1,
 	"No conforme": 2,
+	Observacion: 0, // se cumple, con algo que mejorar
 	"No aplica": 3,
 	Pendiente: 4,
 }
@@ -128,7 +129,7 @@ export function mapaRegistros(
 			trigger: "item",
 			formatter: (p: { value: [number, number, number] }) => {
 				const cod = codigos[p.value[0]]
-				const res = Object.keys(CODIGO)[p.value[2]]
+				const res = ["Conforme", "Conforme parcialmente", "No conforme", "No aplica", "Pendiente"][p.value[2]]
 				return `<b>${etiquetaAuditoria(filas[p.value[1]])}</b><br/>${cortos[p.value[0]]} · ${cod} · ${nombres.get(cod)}<br/><b>${res}</b>`
 			},
 		},

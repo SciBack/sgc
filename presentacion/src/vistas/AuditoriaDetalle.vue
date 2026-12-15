@@ -30,14 +30,14 @@ const RESULTADO: Record<Resultado, { corto: string; clase: string; casilla: stri
 	Conforme: { corto: "Conforme", clase: "bg-exito/10 text-exito", casilla: "bg-relleno-exito text-tinta" },
 	"Conforme parcialmente": { corto: "Parcial", clase: "bg-aviso/10 text-aviso", casilla: "bg-relleno-aviso text-tinta" },
 	"No conforme": { corto: "No conforme", clase: "bg-peligro/10 text-peligro", casilla: "bg-relleno-peligro text-white" },
+	// Observación: se cumple, con algo que mejorar (cuenta como conforme)
+	Observacion: { corto: "Observación", clase: "bg-exito/10 text-exito", casilla: "bg-relleno-exito text-tinta" },
 	"No aplica": { corto: "No aplica", clase: "bg-superficie-3 text-tinta-suave", casilla: "bg-borde text-tinta-suave" },
 	Pendiente: { corto: "Pendiente", clase: "bg-superficie-3 text-tinta-tenue", casilla: "border border-dashed border-borde-fuerte text-tinta-tenue" },
 }
 
-// Lo que no cuadra: un «no conforme» sin hallazgo, o un conforme sin evidencia que lo sostenga.
-const revisar = (p: PuntoLista) =>
-	(p.resultado === "No conforme" && !p.hallazgo) ||
-	((p.resultado === "Conforme" || p.resultado === "Conforme parcialmente") && !p.evidencia)
+// Lo que no cuadra: un «no conforme» sin hallazgo, o un conforme sin evidencia que lo sostenga (lo decide el servidor).
+const revisar = (p: PuntoLista) => (p.resultado === "No conforme" && !p.hallazgo) || p.sin_evidencia
 
 const porProcedimiento = computed(() => {
 	const grupos = new Map<string, PuntoLista[]>()
@@ -201,7 +201,7 @@ const fecha = (iso: string | null) =>
 								<span v-if="p.observacion" class="block text-xs text-tinta-suave">{{ p.observacion }}</span>
 								<span class="mt-1 flex flex-wrap gap-3 text-xs">
 									<span v-if="p.evidencia" class="inline-flex items-center gap-1 text-tinta-tenue"><Paperclip :size="12" aria-hidden="true" />con evidencia</span>
-									<span v-else-if="p.resultado === 'Conforme' || p.resultado === 'Conforme parcialmente'" class="inline-flex items-center gap-1 font-semibold text-aviso"><Paperclip :size="12" aria-hidden="true" />sin evidencia</span>
+									<span v-else-if="p.sin_evidencia" class="inline-flex items-center gap-1 font-semibold text-aviso"><Paperclip :size="12" aria-hidden="true" />sin evidencia</span>
 									<span v-if="p.hallazgo" class="inline-flex items-center gap-1 text-tinta-tenue"><Flag :size="12" aria-hidden="true" />{{ p.hallazgo }}</span>
 									<span v-else-if="p.resultado === 'No conforme'" class="inline-flex items-center gap-1 font-semibold text-peligro"><Flag :size="12" aria-hidden="true" />sin hallazgo</span>
 								</span>

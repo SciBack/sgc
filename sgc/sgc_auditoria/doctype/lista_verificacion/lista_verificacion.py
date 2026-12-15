@@ -23,7 +23,11 @@ Reglas:
 3. Una lista de una auditoría cerrada no admite cambios: la auditoría ya
    concluyó y su expediente no se reescribe.
 4. `generar_hallazgos` crea un `Hallazgo Auditoria` por cada punto «No
-   conforme» u «Observación», una sola vez por punto (`Item Verificacion.hallazgo`).
+   conforme», «Conforme parcialmente» u «Observación», una sola vez por punto
+   (`Item Verificacion.hallazgo`).
+5. Desde la 1.17.0 la lista lleva su puntaje (`sgc.auditoria_puntaje`): puntos,
+   puntos posibles y cumplimiento, calculados en cada guardado. Completarla exige
+   una nota en cada punto parcial o no conforme: es lo que sustenta la nota.
 """
 
 import frappe
@@ -31,13 +35,18 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import nowdate
 
+from sgc import auditoria_puntaje
+
 AUDITORIA_CERRADA = "Cerrada"
 
 # Resultado del punto -> tipo del hallazgo generado. «No conforme» nace como no
 # conformidad MENOR: la gravedad la decide el auditor al completar el hallazgo,
 # no la lista, que solo sabe que el punto no se cumple.
+# Un punto que se cumple solo en parte deja una observación, como en la práctica de
+# la DPGC piloto (no cumple → no conformidad, parcial → observación).
 RESULTADO_A_TIPO = {
     "No conforme": "No conformidad menor",
+    "Conforme parcialmente": "Observacion",
     "Observacion": "Observacion",
 }
 
@@ -48,6 +57,7 @@ class ListaVerificacion(Document):
         self._validar_auditoria_abierta()
         self._validar_plantilla()
         self._validar_items()
+        self._calcular_puntaje()
         self._sellar_cierre()
         self._validar_cierre()
 
@@ -106,6 +116,12 @@ class ListaVerificacion(Document):
             if not item.orden:
                 item.orden = item.idx
 
+    def _calcular_puntaje(self):
+        puntos, posibles = auditoria_puntaje.puntaje(item.resultado for item in self.items)
+        self.puntos = puntos
+        self.puntos_posibles = posibles
+        self.cumplimiento = auditoria_puntaje.cumplimiento(puntos, posibles) or 0
+
     def _sellar_cierre(self):
         """Completar la lista ES el acto: lo firma quien lo ejecuta."""
         if self.estado == "Completada" and self._estado_anterior() != "Completada":
@@ -124,9 +140,19 @@ class ListaVerificacion(Document):
         if faltan:
             frappe.throw(
                 _("Faltan {0} punto(s) sin resultado (filas {1}). Marque cada uno como "
-                  "conforme, no conforme, observación o no aplica.").format(
+                  "conforme, conforme parcialmente, no conforme, observación o no aplica.").format(
                     len(faltan), ", ".join(str(n) for n in faltan)),
                 title=_("Lista incompleta"),
+            )
+        sin_nota = [
+            item.idx for item in self.items
+            if item.resultado in auditoria_puntaje.EXIGEN_NOTA and not (item.notas or "").strip()
+        ]
+        if sin_nota:
+            frappe.throw(
+                _("Escriba en «Notas» por qué no se cumple del todo en {0} punto(s) parcial(es) o no "
+                  "conforme(s) (filas {1}).").format(len(sin_nota), ", ".join(str(n) for n in sin_nota)),
+                title=_("Falta la nota del auditor"),
             )
 
     # ------------------------------------------------------------- plantillas
@@ -165,7 +191,7 @@ class ListaVerificacion(Document):
     # --------------------------------------------------------------- hallazgos
     @frappe.whitelist()
     def generar_hallazgos(self):
-        """Crea un Hallazgo Auditoria por cada punto No conforme u Observación.
+        """Crea un Hallazgo Auditoria por cada punto No conforme, parcial u Observación.
 
         Idempotente por punto: el que ya tiene hallazgo no genera otro, y se
         informa cuántos se saltaron. Los hallazgos se crean con los permisos de
@@ -192,6 +218,8 @@ class ListaVerificacion(Document):
                 continue
 
             descripcion = item.pregunta
+            if (item.notas or "").strip():
+                descripcion += "\n\n" + _("Nota del auditor: {0}").format(item.notas)
             if (item.evidencia_vista or "").strip():
                 descripcion += "\n\n" + _("Evidencia vista: {0}").format(item.evidencia_vista)
             hallazgo = frappe.get_doc({
