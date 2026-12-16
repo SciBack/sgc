@@ -60,7 +60,7 @@ AUDITORIA_SIN_CONGELAR = ("Planificada", None, "")
 
 # Lo que define un punto: congelado desde que la auditoría se ejecuta.
 CAMPOS_ESTRUCTURA = ("tipo", "codigo", "pregunta", "criterio", "documento_controlado",
-                     "evidencia_obligatoria", "sensible", "indicador", "sentido", "meta")
+                     "evidencia_obligatoria", "sensible", "indicador", "sentido", "valor_meta")
 # Lo que el auditor anota: lo único que se corrige en un punto devuelto.
 CAMPOS_TRABAJO = ("resultado", "valor_obtenido", "evidencia_vista", "evidencia", "notas")
 
@@ -207,7 +207,7 @@ class ListaVerificacion(Document):
             if not item.valor_obtenido and not item.resultado:
                 continue
             item.resultado = auditoria_puntaje.resultado_de_indicador(
-                item.valor_obtenido or 0, item.meta, item.sentido)
+                item.valor_obtenido or 0, item.valor_meta, item.sentido)
 
     def _calcular_puntaje(self):
         puntos, posibles = auditoria_puntaje.puntaje(

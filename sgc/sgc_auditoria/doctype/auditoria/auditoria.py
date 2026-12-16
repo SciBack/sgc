@@ -435,10 +435,10 @@ class Auditoria(Document):
                           "evidencia_obligatoria": r.evidencia_obligatoria, "sensible": r.sensible})
         for i in proc.indicadores:
             nombre = frappe.db.get_value("Indicador", i.indicador, "nombre")
-            meta = f"{i.sentido.lower()} {frappe.format(i.meta, {'fieldtype': 'Float'})}{(' ' + i.unidad) if i.unidad else ''}"
+            meta = f"{i.sentido.lower()} {frappe.format(i.valor_meta, {'fieldtype': 'Float'})}{(' ' + i.unidad) if i.unidad else ''}"
             items.append({"tipo": auditoria_puntaje.INDICADOR, "codigo": i.indicador,
                           "pregunta": _("{0}: ¿alcanza la meta ({1})?").format(nombre or i.indicador, meta),
-                          "indicador": i.indicador, "sentido": i.sentido, "meta": i.meta})
+                          "indicador": i.indicador, "sentido": i.sentido, "valor_meta": i.valor_meta})
         if not items:
             frappe.throw(_("La ficha de {0} no tiene registros de nivel «{1}» ni indicadores.").format(
                 proc.name, ambito), title=_("Ficha vacía para este ámbito"))

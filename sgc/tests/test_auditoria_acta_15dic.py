@@ -55,7 +55,7 @@ class IntegrationTestAuditoriaActa15Dic(IntegrationTestCase):
 				{"codigo": f"{codigo}-R02", "registro": "Acta de la comisión", "nivel_aplicacion": "Programa"},
 				{"codigo": f"{codigo}-R03", "registro": "Política institucional", "nivel_aplicacion": "Institucional"},
 			],
-			"indicadores": [{"indicador": self.indicador, "sentido": "Mayor o igual", "meta": 75, "unidad": "%"}],
+			"indicadores": [{"indicador": self.indicador, "sentido": "Mayor o igual", "valor_meta": 75, "unidad": "%"}],
 		}).insert(ignore_permissions=True)
 		frappe.db.set_value("Procedimiento", doc.name, "estado", estado, update_modified=False)
 		return doc.name
@@ -107,7 +107,7 @@ class IntegrationTestAuditoriaActa15Dic(IntegrationTestCase):
 		self.assertEqual([i.tipo for i in lista.items], ["Registro", "Registro", "Indicador"])
 		self.assertTrue(lista.items[0].evidencia_obligatoria)
 		self.assertIn("(responsable: Coordinación)", lista.items[0].pregunta)
-		self.assertEqual((lista.items[2].meta, lista.items[2].sentido), (75, "Mayor o igual"))
+		self.assertEqual((lista.items[2].valor_meta, lista.items[2].sentido), (75, "Mayor o igual"))
 
 	def test_una_ficha_sin_publicar_no_genera_lista(self):
 		self.procedimiento = self._procedimiento(estado="Borrador")

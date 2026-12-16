@@ -8,7 +8,7 @@
  "field_order": [
   "indicador",
   "sentido",
-  "meta",
+  "valor_meta",
   "unidad"
  ],
  "fields": [
@@ -32,7 +32,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "meta",
+   "fieldname": "valor_meta",
    "fieldtype": "Float",
    "label": "Meta",
    "in_list_view": 1,

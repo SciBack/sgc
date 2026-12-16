@@ -15,7 +15,7 @@
   "sensible",
   "indicador",
   "sentido",
-  "meta",
+  "valor_meta",
   "valor_obtenido",
   "resultado",
   "evidencia_vista",
@@ -101,7 +101,7 @@
    "depends_on": "eval:doc.tipo=='Indicador'"
   },
   {
-   "fieldname": "meta",
+   "fieldname": "valor_meta",
    "fieldtype": "Float",
    "label": "Meta",
    "read_only": 1,
