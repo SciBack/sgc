@@ -16,6 +16,13 @@ export const router = createRouter({
 			meta: { incrustado: true },
 		},
 		{ path: "/auditoria", name: "auditoria", component: () => import("./vistas/Auditoria.vue") },
+		// Antes que «/auditoria/:auditoria»: si no, «resumen» se leería como el nombre de una auditoría.
+		{
+			path: "/auditoria/resumen",
+			name: "auditoria-resumen",
+			component: () => import("./vistas/AuditoriaIncrustada.vue"),
+			meta: { incrustado: true },
+		},
 		{
 			path: "/auditoria/:auditoria",
 			name: "auditoria-detalle",
