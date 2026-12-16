@@ -52,6 +52,9 @@ class IntegrationTestProgramaAuditoria(IntegrationTestCase):
             "doctype": "Auditoria",
             "titulo": "Auditoría al proceso de admisión",
             "programa_auditoria": programa,
+            # 1.18.0: en un programa aprobado la auditoría nace con su auditor.
+            "equipo": [{"usuario": "Administrator", "rol": "Auditor lider",
+                        "independiente_del_area": 1}],
         }).insert(ignore_permissions=True)
         if estado:
             frappe.db.set_value("Auditoria", doc.name, "estado", estado,

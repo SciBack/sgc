@@ -26,6 +26,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, now_datetime, nowdate
 
+from sgc import huella
+
 
 class Evidencia(Document):
 	def before_insert(self):
@@ -67,7 +69,7 @@ class Evidencia(Document):
 		return f"EVD-{anio}-{maximo + 1:04d}"
 
 	def _sincronizar_metadatos_archivo(self):
-		"""Copia MIME, tamaño y hash desde el File adjunto (fuente única de verdad).
+		"""Copia MIME y tamaño desde el File adjunto y calcula la huella SHA-256 del archivo.
 
 		Frappe ya guardó el binario y calculó su content_hash al subirlo; aquí solo
 		lo reflejamos en la Evidencia para poder filtrar/reportar sin abrir el File.
@@ -87,7 +89,11 @@ class Evidencia(Document):
 			return
 
 		self.tamano = archivo_doc.file_size
-		self.hash_sha256 = archivo_doc.content_hash
+		# SHA-256 de los bytes (1.18.0), no el content_hash de Frappe, que es MD5. Solo se recalcula
+		# si cambió el archivo o falta la huella: leer el fichero en cada guardado sobra.
+		anterior = None if self.is_new() else self.get_doc_before_save()
+		if not self.hash_sha256 or len(self.hash_sha256) != 64 or not anterior or anterior.archivo != self.archivo:
+			self.hash_sha256 = huella.de_archivo(self.archivo)
 		if archivo_doc.file_type:
 			self.mime = archivo_doc.file_type.lower()
 

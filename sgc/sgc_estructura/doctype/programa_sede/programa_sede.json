@@ -11,6 +11,7 @@
   "programa",
   "sede",
   "escuela",
+  "modalidad",
   "licencia",
   "estado"
  ],
@@ -54,6 +55,15 @@
    "fetch_from": "programa.escuela",
    "fetch_if_empty": 1,
    "link_filters": "[[\"Unidad Organica\", \"tipo\", \"=\", \"Escuela\"]]"
+  },
+  {
+   "fieldname": "modalidad",
+   "fieldtype": "Select",
+   "label": "Modalidad",
+   "options": "\nPresencial\nSemipresencial\nA distancia",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Cómo se dicta el programa en esta sede. Un mismo programa puede dictarse en dos modalidades en la misma sede: cada una es un Programa Sede distinto y se audita por separado."
   },
   {
    "fieldname": "licencia",
@@ -123,7 +133,7 @@
    "link_fieldname": "programa_sede"
   }
  ],
- "modified": "2026-10-22 19:00:00.000000",
+ "modified": "2026-12-16 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Estructura",
  "name": "Programa Sede",

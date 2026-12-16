@@ -22,6 +22,7 @@ const proceso = ref<string | undefined>()
 const sede = ref<string | undefined>()
 const facultad = ref<string | undefined>()
 const estado = ref<string | undefined>()
+const modalidad = ref<string | undefined>()
 let pedido = 0
 
 async function cargar() {
@@ -34,6 +35,7 @@ async function cargar() {
 			sede: sede.value,
 			facultad: facultad.value,
 			estado: estado.value,
+			modalidad: modalidad.value,
 		})
 		if (este === pedido) datos.value = r
 	} catch (e) {
@@ -50,24 +52,29 @@ onMounted(() => {
 	cargar()
 })
 onBeforeUnmount(() => estrecha.removeEventListener("change", alCambiarAncho))
-watch([programaAuditoria, proceso, sede, facultad, estado], cargar)
+watch([programaAuditoria, proceso, sede, facultad, estado, modalidad], cargar)
 
 const auditorias = computed(() => datos.value?.auditorias ?? [])
-const evaluadas = computed(() => auditorias.value.filter((a) => a.posibles > 0))
+// Las anuladas no se ejecutan: se cuentan en su estado, pero no en el cumplimiento.
+const vigentes = computed(() => auditorias.value.filter((a) => a.estado !== "Anulada"))
+const evaluadas = computed(() => vigentes.value.filter((a) => a.posibles > 0))
 const hayFiltros = computed(() =>
-	Boolean(programaAuditoria.value || proceso.value || sede.value || facultad.value || estado.value),
+	Boolean(programaAuditoria.value || proceso.value || sede.value || facultad.value || estado.value || modalidad.value),
 )
 
 // Las cifras se recalculan sobre lo filtrado: suma de puntos, nunca promedio de porcentajes.
 const resumen = computed(() => {
 	const a = auditorias.value
-	const puntos = a.reduce((s, x) => s + x.puntos, 0)
-	const posibles = a.reduce((s, x) => s + x.posibles, 0)
+	const v = vigentes.value
+	const puntos = v.reduce((s, x) => s + x.puntos, 0)
+	const posibles = v.reduce((s, x) => s + x.posibles, 0)
 	const cuenta = (e: EstadoAuditoria) => a.filter((x) => x.estado === e).length
 	return {
 		total: a.length,
 		porEstado: ESTADOS.map((e) => ({ ...e, n: cuenta(e.valor) })),
-		terminadas: cuenta("Ejecutada") + cuenta("Informe emitido") + cuenta("Cerrada"),
+		terminadas: cuenta("Ejecutada") + cuenta("Verificada") + cuenta("Informe emitido") + cuenta("Cerrada"),
+		indicadoresConDato: v.reduce((s, x) => s + x.indicadores_con_dato, 0),
+		indicadoresEnMeta: v.reduce((s, x) => s + x.indicadores_en_meta, 0),
 		vencidas: a.filter((x) => x.vencida).length,
 		puntos,
 		posibles,
@@ -83,10 +90,15 @@ const nivel = computed(() => (datos.value ? nivelDe(resumen.value.cumplimiento, 
 const ESTADOS: { valor: EstadoAuditoria; nombre: string; relleno: string; nota: string }[] = [
 	{ valor: "Planificada", nombre: "Planificada", relleno: "bg-borde-fuerte", nota: "sin empezar" },
 	{ valor: "En ejecucion", nombre: "En ejecución", relleno: "bg-info", nota: "el auditor está evaluando" },
-	{ valor: "Ejecutada", nombre: "Ejecutada", relleno: "bg-relleno-aviso", nota: "falta emitir el informe" },
+	{ valor: "Ejecutada", nombre: "Ejecutada", relleno: "bg-relleno-aviso", nota: "la DPGC la verifica" },
+	{ valor: "Verificada", nombre: "Verificada", relleno: "bg-info", nota: "falta emitir el informe" },
 	{ valor: "Informe emitido", nombre: "Informe emitido", relleno: "bg-tinta-suave", nota: "falta aprobarlo y cerrar" },
 	{ valor: "Cerrada", nombre: "Cerrada", relleno: "bg-relleno-exito", nota: "resultado oficial" },
+	{ valor: "Anulada", nombre: "Anulada", relleno: "bg-borde", nota: "no se ejecuta" },
 ]
+
+// Cumplimiento por la dependencia dueña del proceso (la API suma puntos; aquí solo se ordena y pinta).
+const dependencias = computed(() => (datos.value?.por_dependencia ?? []).filter((d) => d.auditorias))
 
 const opciones = computed(() => {
 	const d = datos.value
@@ -137,7 +149,7 @@ const embudo = computed(() => {
 const maxEmbudo = computed(() => Math.max(1, ...embudo.value.map((p) => p.n)))
 
 function quitarFiltros() {
-	programaAuditoria.value = proceso.value = sede.value = facultad.value = estado.value = undefined
+	programaAuditoria.value = proceso.value = sede.value = facultad.value = estado.value = modalidad.value = undefined
 }
 const fecha = (iso: string | null) =>
 	iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("es-PE", { day: "numeric", month: "short" }) : "—"
@@ -187,6 +199,12 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
 				</USelect>
 			</label>
+			<label v-if="(datos?.filtros.modalidades?.length ?? 0) > 0" class="grid gap-1 text-xs font-semibold text-tinta-suave">
+				Modalidad
+				<USelect v-model="modalidad" :items="datos?.filtros.modalidades ?? []" placeholder="Todas" class="w-44" :disabled="!datos">
+					<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
+				</USelect>
+			</label>
 			<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
 				Estado
 				<USelect v-model="estado" :items="datos?.filtros.estados ?? []" placeholder="Todos" class="w-44" :disabled="!datos">
@@ -216,7 +234,7 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 					:icono="Chart"
 					etiqueta="Cumplimiento"
 					:valor="resumen.cumplimiento === null ? '—' : pct(resumen.cumplimiento)"
-					:nota="`${cifra(resumen.puntos)} de ${resumen.posibles} puntos · ${segun(resumen.oficiales, '1 oficial', `${resumen.oficiales} oficiales`, 'aún ninguna oficial')}`"
+					:nota="`${cifra(resumen.puntos)} de ${resumen.posibles} puntos · ${segun(resumen.oficiales, '1 oficial', `${resumen.oficiales} oficiales`, 'aún ninguna oficial')}${resumen.indicadoresConDato ? ` · ${resumen.indicadoresEnMeta} de ${resumen.indicadoresConDato} indicadores en meta` : ''}`"
 					:cargando="!datos"
 				/>
 				<Tarjeta :icono="Flag" etiqueta="Hallazgos" :valor="resumen.hallazgos" :nota="`${datos?.resumen.nc_sin_escalar ?? 0} no conformidades sin escalar`" :cargando="!datos" />
@@ -319,6 +337,40 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 				/>
 				<p v-else class="m-0 text-sm text-tinta-suave">Aparece en cuanto un auditor marque el primer punto de su lista.</p>
 			</Panel>
+
+				<!-- Cumplimiento por dependencia dueña del proceso -->
+				<Panel
+					v-if="dependencias.length"
+					id="titulo-dependencias"
+					class="mt-4"
+					titulo="Cumplimiento por dependencia"
+					:nota="`la unidad dueña del proceso auditado · suma de puntos · líneas: medio (${datos.umbrales.medio} %) y alto (${datos.umbrales.alto} %)`"
+				>
+					<ul class="m-0 grid list-none gap-3 p-0">
+						<li v-for="d in dependencias" :key="d.dependencia ?? 'sin'" class="grid gap-1.5">
+							<div class="flex items-baseline justify-between gap-3">
+								<span class="min-w-0 text-sm text-tinta">{{ d.nombre }}</span>
+								<span class="shrink-0 text-xs text-tinta-tenue tabular-nums">
+									<strong class="mr-1 text-sm text-tinta">{{ d.cumplimiento === null ? "—" : pct(d.cumplimiento) }}</strong>
+									{{ d.evaluadas }} de {{ d.auditorias }} evaluadas<template v-if="d.indicadores_con_dato"> · {{ d.indicadores_en_meta }} de {{ d.indicadores_con_dato }} indicadores en meta</template>
+								</span>
+							</div>
+							<div class="relative h-2.5 overflow-hidden rounded-full bg-superficie-3" aria-hidden="true">
+								<span
+									class="absolute inset-y-0 left-0"
+									:class="{
+										'bg-relleno-exito': nivelDe(d.cumplimiento, datos.umbrales) === 'Alto',
+										'bg-relleno-aviso': nivelDe(d.cumplimiento, datos.umbrales) === 'Medio',
+										'bg-relleno-peligro': nivelDe(d.cumplimiento, datos.umbrales) === 'Bajo',
+									}"
+									:style="{ width: `${d.cumplimiento ?? 0}%` }"
+								/>
+								<span class="absolute inset-y-0 w-px bg-tinta-tenue" :style="{ left: `${datos.umbrales.medio}%` }" />
+								<span class="absolute inset-y-0 w-px bg-tinta" :style="{ left: `${datos.umbrales.alto}%` }" />
+							</div>
+						</li>
+					</ul>
+				</Panel>
 
 				<!-- Mapa programas × registros -->
 				<Panel

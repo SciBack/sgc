@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-16 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "codigo",
+  "registro",
+  "responsable",
+  "nivel_aplicacion",
+  "evidencia_obligatoria",
+  "sensible"
+ ],
+ "fields": [
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "label": "Código",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "registro",
+   "fieldtype": "Data",
+   "label": "Registro",
+   "in_list_view": 1,
+   "columns": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "responsable",
+   "fieldtype": "Data",
+   "label": "Responsable (cargo)",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "nivel_aplicacion",
+   "fieldtype": "Select",
+   "label": "Nivel de aplicación",
+   "in_list_view": 1,
+   "columns": 1,
+   "options": "Programa\nSede\nInstitucional",
+   "default": "Programa",
+   "description": "Dónde se evalúa: en cada programa, una vez por sede o una vez para toda la institución."
+  },
+  {
+   "fieldname": "evidencia_obligatoria",
+   "fieldtype": "Check",
+   "label": "Evidencia obligatoria",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "sensible",
+   "fieldtype": "Check",
+   "label": "Sensible",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Contiene datos personales: la evidencia se revisa sin copiarla fuera del sistema."
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-16 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Procesos",
+ "name": "Registro Procedimiento",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

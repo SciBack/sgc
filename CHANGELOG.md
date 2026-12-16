@@ -9,6 +9,51 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.18.0] - 2026-12-16
+
+**Requiere migrar:** sí (campos y tablas nuevas, estados del flujo de auditoría, informe y formato de impresión,
+parche de datos).
+
+Las entregas comprometidas en el acta de la reunión con la DPGC del 15-dic-2026 (auditoría interna de procesos).
+
+### Añadido
+- **Ficha del procedimiento**: registros (código, responsable, nivel de aplicación programa/sede/institucional,
+  evidencia obligatoria, sensible) e indicadores con su meta, con **versión**. *Nueva version* sube el número; una
+  versión ya usada en una auditoría no cambia de contenido.
+- **Lista de verificación generada desde la ficha** (botón *Generar lista desde la ficha* en la auditoría
+  planificada): un punto por registro del nivel de la auditoría y uno por indicador, con la versión de la ficha.
+  La lista queda **congelada** al iniciar la auditoría: solo se anotan resultados.
+- **Indicadores contra su meta**: el auditor anota el valor obtenido y el sistema pone el resultado; no suman
+  puntos y la lista dice cuántos están en meta.
+- **Verificación del trabajo de campo** por la DPGC: «Ejecutada» pasa a «Verificada» con cinco puntos revisados y
+  el sello de quien verifica (que no es del equipo), o se **devuelve al auditor** con motivo y los puntos marcados;
+  solo los puntos devueltos se pueden corregir.
+- Estado **«Anulada»** con motivo; el programa se cierra con sus auditorías cerradas o anuladas.
+- **Fecha límite** de la auditoría con el estado del plazo de siempre (*Vencido* si pasa sin ejecutarse), recalculado
+  cada día.
+- **Reasignar auditor** (DPGC), con motivo en el historial.
+- **Independencia por escuela**: nadie audita la escuela o unidad a la que pertenece (campo *Unidad a la que
+  pertenece* en el usuario).
+- **Modalidad** en Programa-Sede (presencial, semipresencial, a distancia), visible en la auditoría y como filtro.
+- Informe **Consolidado de auditoría** (menú de Auditoría): por auditoría o agrupado por dependencia dueña del
+  proceso, sede, facultad o modalidad, sumando puntos; filtro *Solo resultados oficiales*.
+- Formato de impresión **Informe de Auditoria** con el **bloque de conformidad de dos firmas** (elaboró y aprobó),
+  que solo se imprimen cuando el acto ocurrió en el sistema; la imagen es la *Firma digitalizada* del usuario.
+- Tablero: panel **Cumplimiento por dependencia**, filtro de modalidad, estados nuevos, indicadores en meta y atajo
+  **Tablero de auditoría** en la portada del área. La API `sgc.api.v1.auditoria` solo añade claves.
+
+### Cambiado
+- «No aplica» exige una nota, como el parcial y el no conforme. Un punto con evidencia obligatoria que se da por
+  cumplido exige la evidencia registrada.
+- Un programa no se aprueba con auditorías sin auditor, ni admite auditorías nuevas sin él una vez aprobado.
+- *Marcar ejecutada* exige las listas completadas. *Emitir informe* sale de «Verificada».
+- El aviso de la auditoría va a la DPGC al quedar ejecutada (para verificarla) y al equipo al verificarse o anularse.
+- El botón *Ver en el tablero* aparece en toda auditoría guardada.
+
+### Corregido
+- **La huella de las evidencias era MD5**: `Evidencia.hash_sha256` guardaba el `content_hash` de Frappe. Ahora es el
+  SHA-256 de los bytes del archivo; el parche recalcula las existentes y la carga masiva compara con SHA-256.
+
 ## [1.17.0] - 2026-12-15
 
 **Requiere migrar:** sí (resultado nuevo y campos de puntaje en la lista de verificación, entrada de menú).

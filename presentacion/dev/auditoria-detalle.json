@@ -6629,5 +6629,12 @@
     "estado": "Cerrado"
    }
   ]
- }
+ },
+ "fecha_limite": null,
+ "estado_plazo": "En plazo",
+ "modalidad": "Presencial",
+ "dependencia": "UO-DIR-ACADEMICA",
+ "dependencia_nombre": "Dirección Académica",
+ "indicadores_con_dato": 0,
+ "indicadores_en_meta": 0
 }

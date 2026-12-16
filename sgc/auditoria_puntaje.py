@@ -1,4 +1,4 @@
-"""Puntaje de las listas de verificación de auditoría (1.17.0).
+"""Puntaje de las listas de verificación de auditoría (1.17.0; indicadores contra su meta desde la 1.18.0).
 
 Cada punto de la lista vale según su resultado: Conforme 1, Conforme parcialmente ½, No conforme 0. «No aplica»
 y lo que aún no tiene resultado quedan fuera del cálculo. El cumplimiento de un conjunto (una lista, una
@@ -22,10 +22,23 @@ NO_APLICA = "No aplica"
 
 PUNTOS = {CONFORME: 1.0, OBSERVACION: 1.0, PARCIAL: 0.5, NO_CONFORME: 0.0}
 
-# Los resultados que exigen decir por qué (la observación del auditor sustenta la nota).
-EXIGEN_NOTA = (PARCIAL, NO_CONFORME)
+# Los resultados que exigen decir por qué (la observación del auditor sustenta la nota). «No aplica» también:
+# sacar un punto del cálculo es una decisión del auditor y queda justificada (1.18.0).
+EXIGEN_NOTA = (PARCIAL, NO_CONFORME, NO_APLICA)
 # Los que afirman que el punto se cumple, total o parcialmente: se sostienen con evidencia.
 AFIRMAN = (CONFORME, PARCIAL, OBSERVACION)
+
+# Tipos de punto (1.18.0). Los registros y las preguntas suman al puntaje; los indicadores se miden aparte,
+# contra su meta: «X de Y indicadores en meta», como en la práctica de la DPGC.
+PREGUNTA = "Pregunta"
+REGISTRO = "Registro"
+INDICADOR = "Indicador"
+
+MAYOR_O_IGUAL = "Mayor o igual"
+MENOR_O_IGUAL = "Menor o igual"
+IGUAL = "Igual"
+# Tolerancia para «Igual»: un valor con decimales no debe fallar por redondeo.
+TOLERANCIA_IGUAL = 0.01
 
 ALTO = "Alto"
 MEDIO = "Medio"
@@ -33,13 +46,44 @@ BAJO = "Bajo"
 
 
 def puntaje(resultados):
-	"""(puntos, posibles) de una serie de resultados."""
+	"""(puntos, posibles) de una serie de resultados (de registros y preguntas, no de indicadores)."""
 	puntos = posibles = 0.0
 	for r in resultados:
 		if r in PUNTOS:
 			puntos += PUNTOS[r]
 			posibles += 1
 	return puntos, posibles
+
+
+def cumple_meta(valor, meta, sentido):
+	"""True/False si el valor alcanza la meta; None si falta el valor o la meta."""
+	if valor is None or meta is None:
+		return None
+	valor, meta = float(valor), float(meta)
+	if sentido == MENOR_O_IGUAL:
+		return valor <= meta
+	if sentido == IGUAL:
+		return abs(valor - meta) <= TOLERANCIA_IGUAL
+	return valor >= meta
+
+
+def resultado_de_indicador(valor, meta, sentido):
+	"""El resultado de un punto de tipo indicador según su valor: Conforme si alcanza la meta."""
+	cumple = cumple_meta(valor, meta, sentido)
+	if cumple is None:
+		return None
+	return CONFORME if cumple else NO_CONFORME
+
+
+def indicadores(filas):
+	"""(con_dato, en_meta) de los puntos de tipo indicador. «No aplica» y sin resultado quedan fuera."""
+	con_dato = en_meta = 0
+	for tipo, resultado in filas:
+		if tipo != INDICADOR or resultado not in (CONFORME, NO_CONFORME):
+			continue
+		con_dato += 1
+		en_meta += resultado == CONFORME
+	return con_dato, en_meta
 
 
 def cumplimiento(puntos, posibles):

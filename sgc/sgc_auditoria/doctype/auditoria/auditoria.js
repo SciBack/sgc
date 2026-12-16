@@ -43,9 +43,42 @@ frappe.ui.form.on("Auditoria", {
 // sin evidencia). Solo lee: se trabaja en la lista de verificación.
 frappe.ui.form.on("Auditoria", {
 	refresh(frm) {
-		if (frm.is_new() || frm.doc.estado === "Planificada") return;
+		if (frm.is_new()) return;
 		frm.add_custom_button(__("Ver en el tablero"), () => {
 			window.location.href = `/sgc/auditoria/${encodeURIComponent(frm.doc.name)}`;
 		});
+	},
+});
+
+// 1.18.0 (acta de la DPGC del 15-dic): la lista sale de la ficha del procedimiento, y la DPGC reasigna auditores.
+frappe.ui.form.on("Auditoria", {
+	refresh(frm) {
+		if (frm.is_new()) return;
+		if (frm.doc.estado === "Planificada" && frm.doc.procedimiento && frm.perm[0] && frm.perm[0].write) {
+			frm.add_custom_button(__("Generar lista desde la ficha"), () => {
+				frm.call("generar_lista_desde_procedimiento").then((r) => {
+					if (r.message) frappe.set_route("Form", "Lista Verificacion", r.message);
+				});
+			});
+		}
+		const coordina = frappe.user.has_role("DPGC") || frappe.user.has_role("System Manager");
+		if (coordina && ["Planificada", "En ejecucion"].includes(frm.doc.estado) && (frm.doc.equipo || []).length) {
+			frm.add_custom_button(__("Reasignar auditor"), () => {
+				const d = new frappe.ui.Dialog({
+					title: __("Reasignar auditor"),
+					fields: [
+						{ fieldname: "actual", fieldtype: "Select", label: __("Auditor que sale"), reqd: 1,
+							options: frm.doc.equipo.map((m) => m.usuario) },
+						{ fieldname: "nuevo", fieldtype: "Link", options: "User", label: __("Auditor que entra"), reqd: 1 },
+						{ fieldname: "motivo", fieldtype: "Small Text", label: __("Motivo"), reqd: 1 },
+					],
+					primary_action_label: __("Reasignar"),
+					primary_action(v) {
+						frm.call("reasignar_auditor", v).then(() => { d.hide(); frm.reload_doc(); });
+					},
+				});
+				d.show();
+			});
+		}
 	},
 });

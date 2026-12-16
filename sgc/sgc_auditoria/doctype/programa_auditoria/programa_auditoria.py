@@ -42,6 +42,7 @@ class ProgramaAuditoria(Document):
         self._sellar_aprobacion()
         self._validar_requisitos_por_estado()
         self._validar_cierre()
+        self._validar_auditores_al_aprobar()
 
     # ---------------------------------------------------------------- helpers
     def _generar_codigo(self) -> str:
@@ -88,12 +89,8 @@ class ProgramaAuditoria(Document):
         se ejecutó quedaba colgando de un programa cerrado, sin que nada lo
         dijera.
 
-        Concluida significa «Cerrada», el único estado final que tiene hoy una
-        auditoría: no existe «Cancelada» en su ciclo de vida. Así que una
-        auditoría planificada que se decide no hacer hay que borrarla para poder
-        cerrar el programa — burdo, pero preferible a cerrar en falso. Si esto
-        estorba en la práctica, lo que falta es un estado «Cancelada» en el 07,
-        no aflojar esta regla.
+        Concluida significa «Cerrada» o, desde la 1.18.0, «Anulada» (con su motivo): la
+        auditoría que se decide no hacer ya no hay que borrarla.
         """
         if self.estado != "Cerrado":
             return
@@ -102,7 +99,7 @@ class ProgramaAuditoria(Document):
             "Auditoria",
             filters={
                 "programa_auditoria": self.name,
-                "estado": ["!=", "Cerrada"],
+                "estado": ["not in", ["Cerrada", "Anulada"]],
             },
             fields=["name", "estado"],
         )
@@ -113,6 +110,23 @@ class ProgramaAuditoria(Document):
                     ", ".join(f"{a.name} — {a.estado}" for a in abiertas[:5]),
                 ),
                 title=_("Auditorías abiertas"),
+            )
+
+    def _validar_auditores_al_aprobar(self):
+        """Al aprobar el programa, cada auditoría tiene su auditor (acta de la DPGC, 15-dic-2026)."""
+        anterior = self.get_doc_before_save()
+        if self.estado != "Aprobado" or (anterior and anterior.estado == "Aprobado"):
+            return
+        auditorias = frappe.get_all("Auditoria", filters={"programa_auditoria": self.name,
+                                                          "estado": ["!=", "Anulada"]}, pluck="name")
+        con_equipo = set(frappe.get_all("Equipo Auditoria", filters={
+            "parenttype": "Auditoria", "parent": ["in", auditorias or [""]]}, pluck="parent"))
+        sin_auditor = [a for a in auditorias if a not in con_equipo]
+        if sin_auditor:
+            frappe.throw(
+                _("Asigne el auditor de {0} auditoría(s) antes de aprobar el programa: {1}.").format(
+                    len(sin_auditor), ", ".join(sin_auditor[:10]) + (" …" if len(sin_auditor) > 10 else "")),
+                title=_("Auditorías sin auditor"),
             )
 
     # ------------------------------------------------------------ validaciones

@@ -30,7 +30,11 @@
   "parciales": 19,
   "no_conformes": 24,
   "no_aplica": 8,
-  "pendientes": 128
+  "pendientes": 128,
+  "Verificada": 0,
+  "Anulada": 0,
+  "indicadores_con_dato": 0,
+  "indicadores_en_meta": 0
  },
  "auditorias": [
   {
@@ -72,7 +76,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-01",
+   "estado_plazo": "Vencido",
+   "modalidad": "Semipresencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-002",
@@ -113,7 +124,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-02",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-003",
@@ -154,7 +172,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-03",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-004",
@@ -195,7 +220,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-04",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-005",
@@ -236,7 +268,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-05",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-006",
@@ -277,7 +316,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-06",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-007",
@@ -318,7 +364,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-07",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-008",
@@ -359,7 +412,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-08",
+   "estado_plazo": "En plazo",
+   "modalidad": "Semipresencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-009",
@@ -400,7 +460,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-09",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-010",
@@ -441,7 +508,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-10",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-011",
@@ -482,7 +556,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-01",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-012",
@@ -523,7 +604,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-02",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-013",
@@ -564,7 +652,14 @@
     "PR-03-R01": "Pendiente",
     "PR-03-R02": "Pendiente",
     "PR-03-R03": "Pendiente"
-   }
+   },
+   "fecha_limite": "2026-12-03",
+   "estado_plazo": "Vencido",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-014",
@@ -605,7 +700,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-04",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-015",
@@ -646,7 +748,14 @@
     "PR-03-R01": "No aplica",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "No conforme"
-   }
+   },
+   "fecha_limite": "2026-12-05",
+   "estado_plazo": "En plazo",
+   "modalidad": "Semipresencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-016",
@@ -687,7 +796,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-06",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-017",
@@ -728,7 +844,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-07",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-018",
@@ -769,7 +892,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme parcialmente"
-   }
+   },
+   "fecha_limite": "2026-12-08",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-019",
@@ -810,7 +940,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-09",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-020",
@@ -851,7 +988,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-10",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-021",
@@ -892,7 +1036,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme parcialmente",
     "PR-03-R03": "Conforme parcialmente"
-   }
+   },
+   "fecha_limite": "2026-12-01",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-022",
@@ -933,7 +1084,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme parcialmente",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-02",
+   "estado_plazo": "En plazo",
+   "modalidad": "Semipresencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-023",
@@ -974,7 +1132,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme parcialmente"
-   }
+   },
+   "fecha_limite": "2026-12-03",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-024",
@@ -1015,7 +1180,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-04",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-025",
@@ -1056,7 +1228,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-05",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-026",
@@ -1097,7 +1276,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-06",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-027",
@@ -1138,7 +1324,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "No conforme",
     "PR-03-R03": "Conforme parcialmente"
-   }
+   },
+   "fecha_limite": "2026-12-07",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-028",
@@ -1179,7 +1372,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-08",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-029",
@@ -1220,7 +1420,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-09",
+   "estado_plazo": "En plazo",
+   "modalidad": "Semipresencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-030",
@@ -1261,7 +1468,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-10",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-031",
@@ -1302,7 +1516,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme"
-   }
+   },
+   "fecha_limite": "2026-12-01",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-GABINETE",
+   "dependencia_nombre": "Gabinete Pedagógico",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   },
   {
    "auditoria": "AUD-2026-032",
@@ -1343,7 +1564,14 @@
     "PR-03-R01": "Conforme",
     "PR-03-R02": "Conforme",
     "PR-03-R03": "Conforme parcialmente"
-   }
+   },
+   "fecha_limite": "2026-12-02",
+   "estado_plazo": "En plazo",
+   "modalidad": "Presencial",
+   "dependencia": "UO-DIR-ACADEMICA",
+   "dependencia_nombre": "Dirección Académica",
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
   }
  ],
  "registros": [
@@ -1585,7 +1813,11 @@
    },
    {
     "value": "Ejecutada",
-    "label": "Ejecutada"
+    "label": "Ejecutada (por verificar)"
+   },
+   {
+    "value": "Verificada",
+    "label": "Verificada"
    },
    {
     "value": "Informe emitido",
@@ -1594,7 +1826,47 @@
    {
     "value": "Cerrada",
     "label": "Cerrada"
+   },
+   {
+    "value": "Anulada",
+    "label": "Anulada"
+   }
+  ],
+  "modalidades": [
+   {
+    "value": "Presencial",
+    "label": "Presencial"
+   },
+   {
+    "value": "Semipresencial",
+    "label": "Semipresencial"
    }
   ]
- }
+ },
+ "por_dependencia": [
+  {
+   "dependencia": "UO-DIR-ACADEMICA",
+   "nombre": "Dirección Académica",
+   "auditorias": 21,
+   "evaluadas": 17,
+   "oficiales": 7,
+   "puntos": 141.5,
+   "posibles": 169.0,
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0,
+   "cumplimiento": 83.7278
+  },
+  {
+   "dependencia": "UO-GABINETE",
+   "nombre": "Gabinete Pedagógico",
+   "auditorias": 11,
+   "evaluadas": 8,
+   "oficiales": 3,
+   "puntos": 73.0,
+   "posibles": 79.0,
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0,
+   "cumplimiento": 92.4051
+  }
+ ]
 }

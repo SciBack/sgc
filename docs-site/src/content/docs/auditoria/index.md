@@ -61,13 +61,39 @@ El programa se imprime como **Plan Anual de Auditoría** desde el menú **Imprim
 | Estado | Quién actúa | Botón | Qué exige |
 |---|---|---|---|
 | Planificada | Auditor interno | *Iniciar auditoria* | El **equipo auditor**, independiente, y los **criterios** de auditoría |
-| En ejecución | Auditor interno | *Marcar ejecutada* | — |
-| Ejecutada | Auditor interno | *Emitir informe* o *Devolver a ejecucion* | El **informe** vinculado, que sea de esta auditoría |
+| Planificada o En ejecución | Dirección de calidad | *Anular* | El **motivo** de la anulación |
+| En ejecución | Auditor interno | *Marcar ejecutada* | Las **listas de verificación completadas** |
+| Ejecutada | Dirección de calidad | *Verificar* o *Devolver al auditor* | Los **cinco puntos** de la verificación, o el **motivo** de la devolución |
+| Verificada | Auditor interno | *Emitir informe* | El **informe** vinculado, que sea de esta auditoría |
 | Informe emitido | Dirección de calidad | *Cerrar auditoria* o *Reabrir* | El informe **aprobado** |
 
-**El equipo tiene que ser independiente:** al menos un miembro debe ser ajeno al área auditada, y
-el **responsable del proceso auditado no puede formar parte** del equipo. Quien cierra la
-auditoría no puede ser quien la creó.
+**El equipo tiene que ser independiente:** al menos un miembro debe ser ajeno al área auditada, el
+**responsable del proceso auditado no puede formar parte** del equipo y **nadie audita su propia
+escuela o unidad**: el sistema lo comprueba con la **Unidad a la que pertenece** de cada usuario (en su
+perfil, sección *Auditoría*). Quien cierra la auditoría no puede ser quien la creó.
+
+**El auditor es obligatorio en un programa aprobado:** el programa no se aprueba mientras alguna de
+sus auditorías no tenga auditor, y una auditoría nueva en un programa ya aprobado nace con él.
+
+**La fecha límite:** en la pestaña *Plan*, la **Fecha límite** es hasta cuándo tiene el auditor para
+ejecutarla. El sistema calcula el **Estado del plazo** cada día: *Por vencer* (faltan 7 días o menos),
+*Vencido* (pasó sin ejecutarla) o *Cerrado en plazo / fuera de plazo* al marcarla ejecutada.
+
+**Reasignar el auditor:** la dirección de calidad pulsa **Reasignar auditor**, elige quién sale y quién
+entra y escribe el motivo. Las listas del auditor que sale pasan al nuevo y el cambio queda en el
+historial.
+
+### La verificación del trabajo de campo
+
+Cuando el auditor la marca **Ejecutada**, la dirección de calidad la revisa antes del informe. En la
+pestaña **Verificación** marca los cinco puntos (evaluaciones, notas, evidencias, indicadores y
+hallazgos) y pulsa **Verificar**: el sistema sella quién y cuándo. No la verifica nadie del equipo
+auditor.
+
+Si algo no está bien, escribe el **Motivo de la devolución**, marca en la lista de verificación los
+puntos que hay que corregir (**Devuelto para corregir**) y pulsa **Devolver al auditor**. La lista vuelve
+a *En ejecución* y el auditor **solo puede cambiar los puntos devueltos**; al completarla de nuevo, las
+marcas se limpian. Si no se marca ningún punto, se reabren todas sus listas.
 
 ### La competencia del equipo
 
@@ -110,11 +136,22 @@ Es el documento de trabajo del auditor: una serie de puntos a comprobar, cada un
 
 - **Una lista sin auditoría es una plantilla:** guarda las preguntas que se repiten cada año. La
   dirección de calidad y su analista las mantienen.
+- **Desde la ficha del procedimiento:** si la auditoría indica el **Procedimiento** auditado, pulse
+  **Generar lista desde la ficha** (con la auditoría planificada). La lista trae un punto por cada
+  **registro** de la ficha del nivel de la auditoría (programa, sede o institucional) y uno por cada
+  **indicador** con su meta, y guarda la **versión de la ficha** con la que se generó. La ficha tiene que
+  estar publicada.
 - **Usar una plantilla:** ábrala y pulse **Usar en una auditoría**. Se crea una copia con los
   mismos puntos, enlazada a la auditoría que elija y con los resultados en blanco.
-- **Completarla:** cada punto necesita su pregunta y su resultado, y los puntos **parciales** o **no
-  conformes** necesitan además una **nota** que diga por qué. Si falta algo, el sistema dice qué filas.
-  Al completarla, el sistema sella quién lo hizo y cuándo.
+- **Congelada al iniciar:** desde que la auditoría está en ejecución, los puntos de su lista no cambian
+  ni se añaden o quitan. Solo se anotan resultados.
+- **Completarla:** cada punto necesita su pregunta y su resultado. Los puntos **parciales**, **no
+  conformes** y los que **no aplican** necesitan además una **nota** que diga por qué. Un punto con
+  **evidencia obligatoria** que se da por cumplido necesita la **evidencia registrada**. Si falta algo,
+  el sistema dice qué filas. Al completarla, el sistema sella quién lo hizo y cuándo.
+- **Los indicadores:** en un punto de tipo indicador se anota el **valor obtenido**; el sistema lo
+  compara con la meta y pone el resultado (conforme si la alcanza). Los indicadores **no suman puntos**:
+  la lista dice cuántos están en meta («2 de 3»).
 - **El puntaje:** cada punto conforme vale 1, uno parcial ½ y uno no conforme 0; una observación
   cuenta como conforme y «no aplica» no entra en la cuenta. La lista muestra sus **puntos**, los
   **puntos posibles** y el **cumplimiento** (puntos ÷ posibles). Lo calcula el sistema al guardar.
@@ -162,6 +199,11 @@ continua](../mejora-continua/). Una conformidad o una fortaleza no escalan.
 - **No lo aprueba** quien lo emitió, quien lo creó ni nadie del equipo auditor de esa auditoría.
 - **Lo aprobado es lo que se distribuye:** al aprobarse, el resumen, las conclusiones, el adjunto y
   los contadores quedan **congelados**.
+- **El PDF** (Imprimir) trae los datos de la auditoría, el resultado por lista, los hallazgos y el
+  **bloque de conformidad con dos firmas**: *Elaborado por* (quien lo envió a revisión) y *Aprobado por*
+  (quien lo aprobó), con la fecha que registró el sistema. Cada firma aparece solo cuando ese paso
+  ocurrió en el sistema; antes sale «Pendiente en el sistema». La imagen es la **Firma digitalizada** de
+  cada usuario (en su perfil, sección *Auditoría*).
 
 ## 7. Resultados de auditoría
 
@@ -169,11 +211,19 @@ El informe **Resultados de auditoría** reúne los hallazgos de todas las audito
 auditoría, tipo de hallazgo y proceso, y con **Solo no conformidades sin escalar** muestra las que
 todavía no pasaron a mejora continua: lo primero que revisar antes de cerrar.
 
-## 8. El tablero de auditoría
+## 8. Consolidado de auditoría
 
-**Tablero de auditoría** (menú del área, o **Ver en el tablero** en una auditoría ya iniciada) muestra
-en gráficos lo que dicen las listas de verificación. Se filtra por programa de auditoría, proceso, sede,
-facultad y estado, y solo enseña las auditorías que usted puede leer.
+El informe **Consolidado de auditoría** reúne el resultado de todas las auditorías: por auditoría o
+agrupado por **dependencia dueña del proceso**, sede, facultad o modalidad. Cada fila da los puntos, el
+cumplimiento (suma de puntos, no promedio), el nivel, los indicadores en meta y los hallazgos. Se filtra
+por programa de auditoría, periodo y proceso, y **Solo resultados oficiales** deja fuera lo preliminar.
+Se imprime y se exporta como cualquier informe.
+
+## 9. El tablero de auditoría
+
+**Tablero de auditoría** (atajo en la portada del área, menú del área, o **Ver en el tablero** en una
+auditoría) muestra en gráficos lo que dicen las listas de verificación. Se filtra por programa de
+auditoría, proceso, sede, facultad, modalidad y estado, y solo enseña las auditorías que usted puede leer.
 
 - **Las cifras:** auditorías del programa y cuántas terminaron, el **cumplimiento** del conjunto (la suma
   de los puntos entre la suma de los posibles, no un promedio de porcentajes), los hallazgos, las
@@ -185,7 +235,9 @@ facultad y estado, y solo enseña las auditorías que usted puede leer.
 - **Cumplimiento por auditoría** y **Programas × registros:** el ranking con los cortes medio y alto, y
   el resultado de cada punto en cada auditoría. El **asterisco** marca un resultado **preliminar**: es
   oficial cuando la auditoría se cierra o su informe se aprueba.
-- **Carga de los auditores** y la **lista de auditorías**, con las vencidas primero.
+- **Cumplimiento por dependencia:** el de cada unidad dueña de los procesos auditados, con los cortes.
+- **Carga de los auditores** y la **lista de auditorías**, con las vencidas primero. Las anuladas no
+  cuentan en el cumplimiento.
 
 Pulse una auditoría para ver su detalle: el cumplimiento en puntos, una casilla por punto y el recuadro
 **Antes de cerrar**. El tablero solo muestra: los resultados se registran en la lista de verificación.
@@ -202,6 +254,8 @@ sitio (`sgc_auditoria_umbral_alto` y `sgc_auditoria_umbral_medio`).
 | Iniciar la ejecución del programa | — | Sí |
 | Crear una auditoría | Sí | Sí |
 | Iniciar y ejecutar una auditoría | — | Sí |
+| Verificar o devolver una auditoría ejecutada | Sí, si no la auditó | — |
+| Anular una auditoría y reasignar su auditor | Sí | — |
 | Cerrar la auditoría y el programa | Sí, si no los creó | — |
 | Mantener plantillas de listas | Sí | — |
 | Completar listas y generar hallazgos | — | Sí |

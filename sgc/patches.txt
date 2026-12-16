@@ -28,3 +28,5 @@ sgc.patches.datos_nivel_bpm
 sgc.patches.fichas_completar_desde_el_sistema
 # 1.7.16: estado del plazo y fecha de cierre de los registros que ya existían.
 sgc.patches.plazos_registros_existentes
+# 1.18.0: entregas del acta de la DPGC del 15-dic (tipo de punto, plazo de la auditoría, huella SHA-256).
+sgc.patches.auditoria_entregas_acta_15dic

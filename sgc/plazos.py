@@ -46,6 +46,8 @@ CIERRES = {
 	"Accion Mejora": ACCION_CERRADA,
 	"Plan Mejora": ("Cerrado",),
 	"Tratamiento Riesgo": TRATAMIENTO_CERRADO,
+	# Una auditoría «se entrega» cuando el auditor la da por ejecutada (1.18.0): el plazo es el suyo.
+	"Auditoria": ("Ejecutada", "Verificada", "Informe emitido", "Cerrada", "Anulada"),
 }
 
 

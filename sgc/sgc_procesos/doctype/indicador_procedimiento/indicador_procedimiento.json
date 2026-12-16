@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-16 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "indicador",
+  "sentido",
+  "valor_meta",
+  "unidad"
+ ],
+ "fields": [
+  {
+   "fieldname": "indicador",
+   "fieldtype": "Link",
+   "label": "Indicador",
+   "options": "Indicador",
+   "in_list_view": 1,
+   "columns": 4,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sentido",
+   "fieldtype": "Select",
+   "label": "Se cumple si el valor es",
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "Mayor o igual\nMenor o igual\nIgual",
+   "default": "Mayor o igual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valor_meta",
+   "fieldtype": "Float",
+   "label": "Meta",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "unidad",
+   "fieldtype": "Data",
+   "label": "Unidad",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Por ejemplo «%», «días» o «estudiantes»."
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-16 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Procesos",
+ "name": "Indicador Procedimiento",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

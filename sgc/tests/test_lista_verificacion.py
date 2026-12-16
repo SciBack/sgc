@@ -129,8 +129,9 @@ class IntegrationTestListaVerificacion(IntegrationTestCase):
             lista.save(ignore_permissions=True)
 
     def test_completar_sella_quien_y_cuando(self):
-        lista = self._resultados(self._lista(self.auditoria), "Conforme", "Conforme",
-                                 "No aplica", "Conforme")
+        lista = self._lista(self.auditoria)
+        lista.items[2].notas = "El punto no corresponde a este ámbito."
+        lista = self._resultados(lista, "Conforme", "Conforme", "No aplica", "Conforme")
         lista.completada_por = "Guest"
         frappe.set_user(AUDITOR)
         self.addCleanup(frappe.set_user, "Administrator")
@@ -204,10 +205,12 @@ class IntegrationTestListaVerificacion(IntegrationTestCase):
         lista.estado = "Completada"
         with self.assertRaises(frappe.ValidationError) as ctx:
             lista.save(ignore_permissions=True)
-        self.assertIn("filas 2, 3", str(ctx.exception))
+        # Desde la 1.18.0 «No aplica» también se justifica.
+        self.assertIn("filas 2, 3, 4", str(ctx.exception))
         lista.reload()
         lista.items[1].notas = "Falta la firma de la comisión."
         lista.items[2].notas = "No se presentó."
+        lista.items[3].notas = "El programa no tiene esa actividad."
         lista.estado = "Completada"
         lista.save(ignore_permissions=True)
         self.assertEqual(lista.estado, "Completada")

@@ -146,7 +146,14 @@ export interface Detalle {
 
 /** Resultado de un punto de la lista de verificación. «Conforme parcialmente» vale medio punto (propuesta 1.17.0). */
 export type Resultado = "Conforme" | "Conforme parcialmente" | "No conforme" | "Observacion" | "No aplica" | "Pendiente"
-export type EstadoAuditoria = "Planificada" | "En ejecucion" | "Ejecutada" | "Informe emitido" | "Cerrada"
+export type EstadoAuditoria =
+	| "Planificada"
+	| "En ejecucion"
+	| "Ejecutada"
+	| "Verificada"
+	| "Informe emitido"
+	| "Cerrada"
+	| "Anulada"
 export type Nivel = "Alto" | "Medio" | "Bajo"
 
 /** Los cortes del cumplimiento los decide el servidor (configuración de la instancia), no la pantalla. */
@@ -189,6 +196,14 @@ export interface AuditoriaFila extends Conteos {
 	/** El resultado es oficial cuando el informe de la auditoría está aprobado; antes es preliminar. */
 	oficial: boolean
 	por_registro: Record<string, Resultado>
+	/** 1.18.0: plazo, modalidad, dependencia dueña del proceso e indicadores contra su meta. */
+	fecha_limite: string | null
+	estado_plazo: string | null
+	modalidad: string | null
+	dependencia: string | null
+	dependencia_nombre: string | null
+	indicadores_con_dato: number
+	indicadores_en_meta: number
 }
 
 export interface RegistroResumen extends Conteos {
@@ -205,9 +220,13 @@ export interface TableroAuditoria {
 		Planificada: number
 		"En ejecucion": number
 		Ejecutada: number
+		Verificada: number
 		"Informe emitido": number
 		Cerrada: number
+		Anulada: number
 		vencidas: number
+		indicadores_con_dato: number
+		indicadores_en_meta: number
 		evaluadas: number
 		puntos: number
 		posibles: number
@@ -238,7 +257,27 @@ export interface TableroAuditoria {
 		terminadas: number
 		vencidas: number
 	}[]
-	filtros: { programas_auditoria: Opcion[]; procesos: Opcion[]; sedes: Opcion[]; facultades: Opcion[]; estados: Opcion[] }
+	/** Cumplimiento por la unidad dueña del proceso auditado (suma de puntos). */
+	por_dependencia: {
+		dependencia: string | null
+		nombre: string
+		auditorias: number
+		evaluadas: number
+		oficiales: number
+		puntos: number
+		posibles: number
+		cumplimiento: number | null
+		indicadores_con_dato: number
+		indicadores_en_meta: number
+	}[]
+	filtros: {
+		programas_auditoria: Opcion[]
+		procesos: Opcion[]
+		sedes: Opcion[]
+		facultades: Opcion[]
+		modalidades: Opcion[]
+		estados: Opcion[]
+	}
 }
 
 export interface PuntoLista {
@@ -254,6 +293,10 @@ export interface PuntoLista {
 	sin_evidencia: boolean
 	hallazgo: string | null
 	lista: string
+	/** 1.18.0: Pregunta, Registro (de la ficha) o Indicador (se mide contra la meta; no suma puntos). */
+	tipo: "Pregunta" | "Registro" | "Indicador"
+	valor_obtenido: number | null
+	meta: number | null
 }
 
 export interface DetalleAuditoria extends Omit<AuditoriaFila, "por_registro"> {
@@ -294,7 +337,14 @@ export const api = {
 		leer<Tablero>("acreditacion.tablero", filtros),
 	detalle: (autoevaluacion: string) => leer<Detalle>("acreditacion.detalle", { autoevaluacion }),
 	auditorias: (
-		filtros: { programa_auditoria?: string; proceso?: string; sede?: string; facultad?: string; estado?: string } = {},
+		filtros: {
+			programa_auditoria?: string
+			proceso?: string
+			sede?: string
+			facultad?: string
+			estado?: string
+			modalidad?: string
+		} = {},
 	) => leer<TableroAuditoria>("auditoria.tablero", filtros),
 	auditoria: (auditoria: string) => leer<DetalleAuditoria>("auditoria.detalle", { auditoria }),
 }

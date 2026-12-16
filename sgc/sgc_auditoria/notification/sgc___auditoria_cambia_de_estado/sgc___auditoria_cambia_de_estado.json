@@ -12,10 +12,10 @@
  "event": "Value Change",
  "idx": 0,
  "is_standard": 1,
- "message": "{% set que_hacer = {\"Ejecutada\": \"Emita el informe de auditoría.\", \"Informe emitido\": \"Revise el informe y cierre la auditoría.\"} %}<p>La auditoría <b>{{ doc.name }}</b>{% if doc.titulo %} — {{ doc.titulo }}{% endif %} pasó al estado <b>{{ doc.estado }}</b>.</p>{% if que_hacer.get(doc.estado) %}<p>{{ que_hacer.get(doc.estado) }}</p>{% endif %}<p><a href=\"{{ frappe.utils.get_url_to_form(doc.doctype, doc.name) }}\">Abrir en el SGC</a></p>",
+ "message": "{% set que_hacer = {\"Ejecutada\": \"Verifique el trabajo de campo: márquela «Verificada» o devuélvala al auditor con el motivo.\", \"Verificada\": \"Emita el informe de auditoría.\", \"Informe emitido\": \"Revise el informe y cierre la auditoría.\", \"Anulada\": \"La auditoría no se ejecutará.\"} %}<p>La auditoría <b>{{ doc.name }}</b>{% if doc.titulo %} — {{ doc.titulo }}{% endif %} pasó al estado <b>{{ doc.estado }}</b>.</p>{% if que_hacer.get(doc.estado) %}<p>{{ que_hacer.get(doc.estado) }}</p>{% endif %}{% if doc.estado == \"En ejecucion\" and doc.motivo_devolucion %}<p>La DPGC la devolvió: {{ doc.motivo_devolucion | e }}</p>{% endif %}{% if doc.estado == \"Anulada\" and doc.motivo_anulacion %}<p>Motivo: {{ doc.motivo_anulacion | e }}</p>{% endif %}<p><a href=\"{{ frappe.utils.get_url_to_form(doc.doctype, doc.name) }}\">Abrir en el SGC</a></p>",
  "message_type": "HTML",
  "minutes_offset": 0,
- "modified": "2026-10-14 13:00:00.000000",
+ "modified": "2026-12-16 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "SGC - Auditoria cambia de estado",
@@ -23,15 +23,15 @@
  "owner": "Administrator",
  "recipients": [
   {
-   "condition": "doc.estado in (\"En ejecucion\", \"Ejecutada\", \"Cerrada\")",
+   "condition": "doc.estado in (\"En ejecucion\", \"Verificada\", \"Cerrada\", \"Anulada\")",
    "receiver_by_document_field": "usuario,equipo"
   },
   {
-   "condition": "doc.estado in (\"En ejecucion\", \"Ejecutada\", \"Cerrada\") and not doc.equipo",
+   "condition": "doc.estado in (\"En ejecucion\", \"Verificada\", \"Cerrada\", \"Anulada\") and not doc.equipo",
    "receiver_by_role": "Auditor Interno"
   },
   {
-   "condition": "doc.estado == \"Informe emitido\"",
+   "condition": "doc.estado in (\"Ejecutada\", \"Informe emitido\")",
    "receiver_by_role": "DPGC"
   }
  ],

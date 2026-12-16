@@ -15,12 +15,14 @@ from frappe.utils import getdate, today
 from sgc import auditoria_puntaje as ap
 from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones.avance_de_autoevaluaciones import _programas
 
-ESTADOS = ["Planificada", "En ejecucion", "Ejecutada", "Informe emitido", "Cerrada"]
+ESTADOS = ["Planificada", "En ejecucion", "Ejecutada", "Verificada", "Informe emitido", "Cerrada", "Anulada"]
 POR_EMPEZAR = ("Planificada", "En ejecucion")
-TERMINADAS = ("Ejecutada", "Informe emitido", "Cerrada")
+TERMINADAS = ("Ejecutada", "Verificada", "Informe emitido", "Cerrada")
+ANULADA = "Anulada"
+VENCIDO = "Vencido"
 INFORME_OFICIAL = ("Aprobado", "Distribuido")
 NC_EFICAZ = "Cerrada eficaz"
-ETIQUETA_ESTADO = {"En ejecucion": "En ejecución"}
+ETIQUETA_ESTADO = {"En ejecucion": "En ejecución", "Ejecutada": "Ejecutada (por verificar)"}
 PENDIENTE = "Pendiente"
 
 # «PM07-02-01-01-PR-R01 · Nombre del registro (responsable: …). ¿Pregunta?» → código, nombre y procedimiento.
@@ -28,19 +30,24 @@ _CODIGO = re.compile(r"^\s*(?P<codigo>[^\s·]+)\s*·\s*(?P<resto>.+)$", re.S)
 _REGISTRO = re.compile(r"^(?P<proc>.+)-R\d+$")
 
 
-def registro(pregunta, orden):
-	"""{codigo, nombre, procedimiento} de un punto. Sin código delante, «P<orden>» y la pregunta entera."""
+def registro(pregunta, orden, codigo=None, procedimiento=None):
+	"""{codigo, nombre, procedimiento} de un punto. Sin código delante, «P<orden>» y la pregunta entera.
+
+	Desde la 1.18.0 los puntos generados desde la ficha traen `codigo` y la lista su `procedimiento`: mandan
+	sobre lo que se lea del texto de la pregunta.
+	"""
 	pregunta = (pregunta or "").strip()
 	m = _CODIGO.match(pregunta)
 	if not m:
-		return {"codigo": f"P{orden or 0:02d}", "nombre": pregunta, "procedimiento": ""}
+		return {"codigo": codigo or f"P{orden or 0:02d}", "nombre": pregunta, "procedimiento": procedimiento or ""}
 	nombre = re.split(r"\s+\(responsable:|\.\s+¿", m["resto"], maxsplit=1)[0].strip().rstrip(".")
 	proc = _REGISTRO.match(m["codigo"])
-	return {"codigo": m["codigo"], "nombre": nombre, "procedimiento": proc["proc"] if proc else ""}
+	return {"codigo": codigo or m["codigo"], "nombre": nombre,
+			"procedimiento": procedimiento or (proc["proc"] if proc else "")}
 
 
 @frappe.whitelist(methods=["GET"])
-def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, estado=None):
+def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, estado=None, modalidad=None):
 	"""Las auditorías que el usuario puede leer, con su puntaje, y lo que se deriva de ellas.
 
 	Respuesta::
@@ -55,7 +62,16 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		                "no_aplica", "pendientes"}],
 		 "hallazgos": {"por_tipo", "total", "no_conformidades", "escalados", "acciones", "eficaces", "cerrados"},
 		 "auditores": [{"usuario", "nombre", "asignadas", "planificadas", "en_ejecucion", "terminadas", "vencidas"}],
-		 "filtros": {"programas_auditoria", "procesos", "sedes", "facultades", "estados": [{"value", "label"}]}}
+		 "por_dependencia": [{"dependencia", "nombre", "auditorias", "evaluadas", "oficiales", "puntos", "posibles",
+		                      "cumplimiento", "indicadores_con_dato", "indicadores_en_meta"}],
+		 "filtros": {"programas_auditoria", "procesos", "sedes", "facultades", "modalidades",
+		             "estados": [{"value", "label"}]}}
+
+	1.18.0: `vencida` es el estado del plazo de la auditoría («Vencido» con su fecha límite; sin fecha límite,
+	la regla anterior). Las anuladas no suman al cumplimiento. Los puntos de tipo indicador no suman puntos:
+	cuentan en `indicadores_con_dato` / `indicadores_en_meta`. `por_dependencia` agrupa por la unidad dueña del
+	proceso auditado. Cada fila añade "modalidad", "dependencia", "dependencia_nombre", "fecha_limite",
+	"estado_plazo", "indicadores_con_dato" e "indicadores_en_meta".
 
 	Cada `fila`: {"auditoria", "titulo", "programa", "programa_sede", "sede", "sede_nombre", "facultad",
 	"facultad_nombre", "proceso", "estado", "fecha_plan", "vencida", "lider", "lider_usuario", "puntos", "posibles",
@@ -78,17 +94,21 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		and (not estado or a.estado == estado)
 		and (not sede or (programas.get(a.programa_sede) or {}).get("sede") == sede)
 		and (not facultad or (programas.get(a.programa_sede) or {}).get("facultad") == facultad)
+		and (not modalidad or a.modalidad == modalidad)
 	]
 	filas, puntos_de, hallazgos = _filas(elegidas, programas)
 	registros = _registros(puntos_de)
 
 	todos_h = [h for hs in hallazgos.values() for h in hs]
 	resumen = {"auditorias": len(filas), **{e: sum(f["estado"] == e for f in filas) for e in ESTADOS}}
-	puntos = sum(f["puntos"] for f in filas)
-	posibles = sum(f["posibles"] for f in filas)
+	vigentes = [f for f in filas if f["estado"] != ANULADA]
+	puntos = sum(f["puntos"] for f in vigentes)
+	posibles = sum(f["posibles"] for f in vigentes)
 	resumen.update({
 		"vencidas": sum(f["vencida"] for f in filas),
-		"evaluadas": sum(1 for f in filas if f["posibles"]),
+		"evaluadas": sum(1 for f in vigentes if f["posibles"]),
+		"indicadores_con_dato": sum(f["indicadores_con_dato"] for f in vigentes),
+		"indicadores_en_meta": sum(f["indicadores_en_meta"] for f in vigentes),
 		"puntos": puntos,
 		"posibles": posibles,
 		"cumplimiento": ap.cumplimiento(puntos, posibles),
@@ -106,6 +126,7 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		"registros": registros,
 		"hallazgos": _embudo(todos_h),
 		"auditores": _auditores(filas),
+		"por_dependencia": _por_dependencia(vigentes),
 		"filtros": _filtros(todas, programas),
 	}
 
@@ -152,7 +173,7 @@ def _auditorias(filtros):
 	return frappe.get_list(
 		"Auditoria", filters=filtros, limit=0, order_by="fecha_plan asc, name asc",
 		fields=["name", "titulo", "estado", "programa_auditoria", "proceso", "programa_sede", "fecha_plan",
-				"fecha_fin", "informe", "periodo_academico"])
+				"fecha_fin", "informe", "periodo_academico", "modalidad", "fecha_compromiso", "estado_plazo"])
 
 
 def _filas(auditorias, programas):
@@ -162,6 +183,7 @@ def _filas(auditorias, programas):
 	hallazgos = _hallazgos(nombres)
 	informes = _informes_oficiales(nombres)
 	lideres = _lideres(nombres)
+	dependencias = _dependencias({a.proceso for a in auditorias})
 	sedes = _titulos("Unidad Organica", "nombre", {p.get("sede") for p in programas.values()})
 	facultades = _titulos("Unidad Organica", "nombre", {p.get("facultad") for p in programas.values()})
 	hoy = getdate(today())
@@ -169,9 +191,13 @@ def _filas(auditorias, programas):
 	for a in auditorias:
 		p = programas.get(a.programa_sede) or {}
 		puntos = puntos_de.get(a.name, [])
-		resultados = [x["resultado"] for x in puntos]
+		resultados = [x["resultado"] for x in puntos if x["tipo"] != ap.INDICADOR]
 		pts, posibles = ap.puntaje(resultados)
-		fecha_limite = a.fecha_fin or a.fecha_plan
+		con_dato, en_meta = ap.indicadores((x["tipo"], x["resultado"]) for x in puntos)
+		fecha_limite = a.fecha_compromiso or a.fecha_fin or a.fecha_plan
+		vencida = (a.estado_plazo == VENCIDO) if a.fecha_compromiso else bool(
+			a.estado in POR_EMPEZAR and fecha_limite and getdate(fecha_limite) < hoy)
+		dep = dependencias.get(a.proceso) or {}
 		lider = lideres.get(a.name) or {}
 		filas.append({
 			"auditoria": a.name,
@@ -185,7 +211,14 @@ def _filas(auditorias, programas):
 			"proceso": a.proceso,
 			"estado": a.estado,
 			"fecha_plan": str(a.fecha_plan) if a.fecha_plan else None,
-			"vencida": bool(a.estado in POR_EMPEZAR and fecha_limite and getdate(fecha_limite) < hoy),
+			"vencida": vencida,
+			"fecha_limite": str(fecha_limite) if fecha_limite else None,
+			"estado_plazo": a.estado_plazo,
+			"modalidad": a.modalidad,
+			"dependencia": dep.get("unidad"),
+			"dependencia_nombre": dep.get("nombre"),
+			"indicadores_con_dato": con_dato,
+			"indicadores_en_meta": en_meta,
 			"lider": lider.get("nombre"),
 			"lider_usuario": lider.get("usuario"),
 			"puntos": pts,
@@ -210,19 +243,20 @@ def _puntos(auditorias):
 	if not auditorias:
 		return {}
 	listas = frappe.get_list("Lista Verificacion", filters={"auditoria": ["in", auditorias]},
-							 fields=["name", "auditoria"], limit=0, order_by="creation asc")
+							 fields=["name", "auditoria", "procedimiento"], limit=0, order_by="creation asc")
 	de_lista = {l.name: l.auditoria for l in listas}
+	proc_de = {l.name: l.procedimiento for l in listas}
 	if not de_lista:
 		return {}
 	# Los puntos son filas hijas de listas que el usuario YA puede leer (get_list de arriba).
 	items = frappe.get_all(
 		"Item Verificacion", filters={"parenttype": "Lista Verificacion", "parent": ["in", list(de_lista)]},
 		fields=["parent", "idx", "orden", "pregunta", "resultado", "notas", "evidencia", "evidencia_vista",
-				"hallazgo"],
+				"hallazgo", "tipo", "codigo", "valor_obtenido", "valor_meta"],
 		order_by="parent asc, idx asc", limit=0)
 	salida = {}
 	for i in items:
-		reg = registro(i.pregunta, i.orden or i.idx)
+		reg = registro(i.pregunta, i.orden or i.idx, i.codigo, proc_de.get(i.parent))
 		resultado = i.resultado or PENDIENTE
 		salida.setdefault(de_lista[i.parent], []).append({
 			"orden": i.orden or i.idx,
@@ -234,6 +268,9 @@ def _puntos(auditorias):
 			"sin_evidencia": ap.sin_evidencia(resultado, i.evidencia, i.evidencia_vista),
 			"hallazgo": i.hallazgo or None,
 			"lista": i.parent,
+			"tipo": i.tipo or ap.PREGUNTA,
+			"valor_obtenido": i.valor_obtenido if i.tipo == ap.INDICADOR else None,
+			"meta": i.valor_meta if i.tipo == ap.INDICADOR else None,
 		})
 	return salida
 
@@ -278,6 +315,40 @@ def _lideres(auditorias):
 			elegido[m.parent] = m
 	nombres = _nombres({m.usuario for m in elegido.values()})
 	return {a: {"usuario": m.usuario, "nombre": nombres.get(m.usuario) or m.usuario} for a, m in elegido.items()}
+
+
+def _dependencias(procesos):
+	"""{proceso: {unidad, nombre}}: la unidad dueña de cada proceso (`Proceso.propietario_unidad`)."""
+	procesos = {p for p in procesos if p}
+	if not procesos:
+		return {}
+	try:
+		filas = frappe.get_list("Proceso", filters={"name": ["in", list(procesos)]},
+								fields=["name", "propietario_unidad"], limit=0)
+	except frappe.PermissionError:
+		return {}
+	nombres = _titulos("Unidad Organica", "nombre", {f.propietario_unidad for f in filas})
+	return {f.name: {"unidad": f.propietario_unidad, "nombre": nombres.get(f.propietario_unidad)}
+			for f in filas if f.propietario_unidad}
+
+
+def _por_dependencia(filas):
+	"""Cumplimiento por dependencia dueña del proceso: suma de puntos, nunca promedio de porcentajes."""
+	grupos = {}
+	for f in filas:
+		clave = f["dependencia"] or ""
+		g = grupos.setdefault(clave, {
+			"dependencia": f["dependencia"], "nombre": f["dependencia_nombre"] or f["dependencia"] or "Sin dependencia",
+			"auditorias": 0, "evaluadas": 0, "oficiales": 0, "puntos": 0.0, "posibles": 0.0,
+			"indicadores_con_dato": 0, "indicadores_en_meta": 0})
+		g["auditorias"] += 1
+		g["evaluadas"] += bool(f["posibles"])
+		g["oficiales"] += bool(f["oficial"])
+		for k in ("puntos", "posibles", "indicadores_con_dato", "indicadores_en_meta"):
+			g[k] += f[k]
+	for g in grupos.values():
+		g["cumplimiento"] = ap.cumplimiento(g["puntos"], g["posibles"])
+	return sorted(grupos.values(), key=lambda g: (g["cumplimiento"] is None, g["cumplimiento"] or 0, g["nombre"]))
 
 
 def _nombres(usuarios):
@@ -386,5 +457,6 @@ def _filtros(auditorias, programas):
 		"procesos": opciones(_titulos("Proceso", "proceso", {a.proceso for a in auditorias})),
 		"sedes": opciones(_titulos("Unidad Organica", "nombre", {p.get("sede") for p in programas.values()})),
 		"facultades": opciones(_titulos("Unidad Organica", "nombre", {p.get("facultad") for p in programas.values()})),
+		"modalidades": [{"value": m, "label": m} for m in sorted({a.modalidad for a in auditorias if a.modalidad})],
 		"estados": [{"value": e, "label": ETIQUETA_ESTADO.get(e, e)} for e in ESTADOS],
 	}

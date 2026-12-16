@@ -28,9 +28,10 @@ import zipfile
 
 import frappe
 from frappe import _
-from frappe.core.doctype.file.utils import get_content_hash
 from frappe.model.document import Document
 from frappe.utils import cint
+
+from sgc.huella import de_bytes as sha256
 
 EXTENSIONES = {
 	"pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "txt", "csv",
@@ -160,7 +161,7 @@ class CargaEvidencias(Document):
 				motivo = _("Omitido: supera el tamaño máximo")
 			else:
 				datos = zf.read(info)
-				huella = get_content_hash(datos)
+				huella = sha256(datos)
 				motivo = _("Omitido: ya cargado") if huella in existentes else None
 			if motivo:
 				self._fila(ruta, resultado=motivo)

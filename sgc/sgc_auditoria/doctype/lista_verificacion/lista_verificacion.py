@@ -27,7 +27,23 @@ Reglas:
    (`Item Verificacion.hallazgo`).
 5. Desde la 1.17.0 la lista lleva su puntaje (`sgc.auditoria_puntaje`): puntos,
    puntos posibles y cumplimiento, calculados en cada guardado. Completarla exige
-   una nota en cada punto parcial o no conforme: es lo que sustenta la nota.
+   una nota en cada punto parcial, no conforme o no aplica (1.18.0): es lo que
+   sustenta la nota o la exclusión.
+
+Desde la 1.18.0 (acta de la DPGC del 15-dic):
+
+6. La lista puede generarse desde la ficha de un procedimiento
+   (`Auditoria.generar_lista_desde_procedimiento`): puntos de tipo Registro e
+   Indicador con la versión de la ficha. Los indicadores no suman al puntaje: su
+   resultado sale de comparar el valor obtenido con la meta, y la lista dice
+   cuántos están en meta.
+7. Congelado: desde que la auditoría está en ejecución, los puntos (qué se
+   verifica, de dónde sale, su meta) no cambian ni se añaden o quitan; solo se
+   anotan resultados.
+8. Devolución: los puntos que la DPGC marca como devueltos son los únicos que se
+   pueden corregir; al completarla de nuevo, la marca se limpia.
+9. Un punto con «evidencia obligatoria» que se da por cumplido exige la evidencia
+   registrada.
 """
 
 import frappe
@@ -38,6 +54,15 @@ from frappe.utils import nowdate
 from sgc import auditoria_puntaje
 
 AUDITORIA_CERRADA = "Cerrada"
+AUDITORIA_ANULADA = "Anulada"
+# Estados de la auditoría en los que la lista ya está congelada.
+AUDITORIA_SIN_CONGELAR = ("Planificada", None, "")
+
+# Lo que define un punto: congelado desde que la auditoría se ejecuta.
+CAMPOS_ESTRUCTURA = ("tipo", "codigo", "pregunta", "criterio", "documento_controlado",
+                     "evidencia_obligatoria", "sensible", "indicador", "sentido", "valor_meta")
+# Lo que el auditor anota: lo único que se corrige en un punto devuelto.
+CAMPOS_TRABAJO = ("resultado", "valor_obtenido", "evidencia_vista", "evidencia", "notas")
 
 # Resultado del punto -> tipo del hallazgo generado. «No conforme» nace como no
 # conformidad MENOR: la gravedad la decide el auditor al completar el hallazgo,
@@ -57,6 +82,9 @@ class ListaVerificacion(Document):
         self._validar_auditoria_abierta()
         self._validar_plantilla()
         self._validar_items()
+        self._validar_congelada()
+        self._validar_devueltos()
+        self._resultado_de_indicadores()
         self._calcular_puntaje()
         self._sellar_cierre()
         self._validar_cierre()
@@ -87,14 +115,17 @@ class ListaVerificacion(Document):
             self.proceso = self.proceso or datos.get("proceso")
             self.unidad_organica = self.unidad_organica or datos.get("unidad_organica")
 
+    def _estado_auditoria(self):
+        return frappe.db.get_value("Auditoria", self.auditoria, "estado") if self.auditoria else None
+
     def _validar_auditoria_abierta(self):
         if not self.auditoria:
             return
-        estado = frappe.db.get_value("Auditoria", self.auditoria, "estado")
-        if estado == AUDITORIA_CERRADA:
+        estado = self._estado_auditoria()
+        if estado in (AUDITORIA_CERRADA, AUDITORIA_ANULADA):
             frappe.throw(
-                _("La auditoría {0} está cerrada: su lista de verificación ya no admite "
-                  "cambios.").format(self.auditoria),
+                _("La auditoría {0} está {1}: su lista de verificación ya no admite "
+                  "cambios.").format(self.auditoria, _("cerrada") if estado == AUDITORIA_CERRADA else _("anulada")),
                 title=_("Auditoría cerrada"),
             )
 
@@ -115,18 +146,88 @@ class ListaVerificacion(Document):
                 )
             if not item.orden:
                 item.orden = item.idx
+            if not item.tipo:
+                item.tipo = auditoria_puntaje.PREGUNTA
+
+    def _validar_congelada(self):
+        """Desde que la auditoría está en ejecución, qué se verifica ya no cambia (1.18.0)."""
+        if self.is_new() or self._es_plantilla() or self._estado_auditoria() in AUDITORIA_SIN_CONGELAR:
+            return
+        anterior = self.get_doc_before_save()
+        if not anterior:
+            return
+        antes = {f.name: f for f in anterior.items}
+        ahora = {f.name: f for f in self.items}
+        if set(antes) != set(ahora):
+            frappe.throw(
+                _("La auditoría ya está en ejecución: no se pueden añadir ni quitar puntos de su lista. "
+                  "Lo que se verifica quedó fijado al iniciarla."),
+                title=_("Lista congelada"),
+            )
+        for nombre, item in ahora.items():
+            cambiado = [c for c in CAMPOS_ESTRUCTURA if (item.get(c) or "") != (antes[nombre].get(c) or "")]
+            if cambiado:
+                frappe.throw(
+                    _("El punto {0} quedó fijado al iniciar la auditoría: no se puede cambiar {1}. "
+                      "Solo se anotan resultados.").format(item.idx, ", ".join(cambiado)),
+                    title=_("Lista congelada"),
+                )
+
+    def _validar_devueltos(self):
+        """Si la DPGC devolvió puntos, solo esos se corrigen (1.18.0)."""
+        anterior = None if self.is_new() else self.get_doc_before_save()
+        if not anterior or not any(i.devuelto for i in anterior.items):
+            return
+        if self._estado_auditoria() != "En ejecucion":
+            # Mientras la DPGC verifica (auditoría «Ejecutada») marca los puntos a devolver; la
+            # restricción es para la corrección del auditor, con la auditoría de vuelta en ejecución.
+            return
+        antes = {f.name: f for f in anterior.items}
+        for item in self.items:
+            previo = antes.get(item.name)
+            if not previo or previo.devuelto:
+                continue
+            if any((item.get(c) or "") != (previo.get(c) or "") for c in CAMPOS_TRABAJO):
+                frappe.throw(
+                    _("El punto {0} no fue devuelto: en esta corrección solo se cambian los puntos "
+                      "marcados como devueltos.").format(item.idx),
+                    title=_("Punto no devuelto"),
+                )
+
+    def _resultado_de_indicadores(self):
+        """El resultado de un indicador sale de su valor frente a la meta.
+
+        Un campo numérico vacío vale 0 en Frappe, así que un indicador solo se calcula si el
+        auditor anotó un valor distinto de 0 o ya le dio un resultado (para un 0 real basta con
+        marcar cualquier resultado: se recalcula con el valor). «No aplica» se respeta.
+        """
+        for item in self.items:
+            if item.tipo != auditoria_puntaje.INDICADOR or item.resultado == auditoria_puntaje.NO_APLICA:
+                continue
+            if not item.valor_obtenido and not item.resultado:
+                continue
+            item.resultado = auditoria_puntaje.resultado_de_indicador(
+                item.valor_obtenido or 0, item.valor_meta, item.sentido)
 
     def _calcular_puntaje(self):
-        puntos, posibles = auditoria_puntaje.puntaje(item.resultado for item in self.items)
+        puntos, posibles = auditoria_puntaje.puntaje(
+            item.resultado for item in self.items if item.tipo != auditoria_puntaje.INDICADOR)
         self.puntos = puntos
         self.puntos_posibles = posibles
         self.cumplimiento = auditoria_puntaje.cumplimiento(puntos, posibles) or 0
+        con_dato, en_meta = auditoria_puntaje.indicadores((i.tipo, i.resultado) for i in self.items)
+        self.indicadores_con_dato = con_dato
+        self.indicadores_en_meta = en_meta
+        self.cumplimiento_indicadores = auditoria_puntaje.cumplimiento(en_meta, con_dato) or 0
 
     def _sellar_cierre(self):
         """Completar la lista ES el acto: lo firma quien lo ejecuta."""
         if self.estado == "Completada" and self._estado_anterior() != "Completada":
             self.completada_por = frappe.session.user
             self.fecha_completada = nowdate()
+            # Corregido lo devuelto, la marca ya no tiene objeto.
+            for item in self.items:
+                item.devuelto = 0
         elif self.estado != "Completada":
             self.completada_por = None
             self.fecha_completada = None
@@ -150,9 +251,20 @@ class ListaVerificacion(Document):
         ]
         if sin_nota:
             frappe.throw(
-                _("Escriba en «Notas» por qué no se cumple del todo en {0} punto(s) parcial(es) o no "
-                  "conforme(s) (filas {1}).").format(len(sin_nota), ", ".join(str(n) for n in sin_nota)),
+                _("Escriba en «Notas» por qué en {0} punto(s) parcial(es), no conforme(s) o que no "
+                  "aplican (filas {1}).").format(len(sin_nota), ", ".join(str(n) for n in sin_nota)),
                 title=_("Falta la nota del auditor"),
+            )
+        sin_evidencia = [
+            item.idx for item in self.items
+            if item.evidencia_obligatoria and item.resultado in auditoria_puntaje.AFIRMAN and not item.evidencia
+        ]
+        if sin_evidencia:
+            frappe.throw(
+                _("{0} punto(s) exigen la evidencia registrada para darse por cumplidos (filas {1}). "
+                  "Enlace la evidencia en «Evidencia registrada».").format(
+                    len(sin_evidencia), ", ".join(str(n) for n in sin_evidencia)),
+                title=_("Falta la evidencia"),
             )
 
     # ------------------------------------------------------------- plantillas
@@ -175,12 +287,12 @@ class ListaVerificacion(Document):
             "proceso": self.proceso or datos.proceso,
             "unidad_organica": self.unidad_organica or datos.unidad_organica,
             "plantilla_origen": self.name,
+            "procedimiento": self.procedimiento,
+            "version_procedimiento": self.version_procedimiento,
             "items": [
                 {
                     "orden": item.orden,
-                    "pregunta": item.pregunta,
-                    "criterio": item.criterio,
-                    "documento_controlado": item.documento_controlado,
+                    **{c: item.get(c) for c in CAMPOS_ESTRUCTURA},
                 }
                 for item in self.items
             ],
