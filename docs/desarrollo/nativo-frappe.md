@@ -36,7 +36,7 @@ el gráfico nativo de Frappe no servía para lo que la dirección de calidad mir
 `tests/test_politica_nativa.py` (solo en esa portada y solo ese bloque).
 
 **Misma excepción en Auditoría (16-dic-2026, pedido de Alberto):** la portada de Auditoría incrusta el tablero de
-auditoría en corto (`/sgc/auditoria/resumen`: cifras, estado del programa y cumplimiento por auditoría) con el
+auditoría completo como portada (`/sgc/auditoria/resumen`, la vista del tablero sin cabecera) con el
 Custom HTML Block «SGC - Tablero de auditoría», con las mismas reglas: un `iframe` del propio sitio y el script del
 alto. El test vigila los dos bloques, cada uno en su portada.
 
