@@ -189,3 +189,49 @@ class InformeAuditoria(Document):
         ncs = [n for n in frappe.get_all("Hallazgo Auditoria", filters={"auditoria": self.auditoria},
                                          pluck="no_conformidad") if n]
         self.n_acciones_mejora = frappe.db.count("Accion Mejora", {"no_conformidad": ["in", ncs]}) if ncs else 0
+
+    # ------------------------------------------------------------------ impresión (1.18.0)
+    @frappe.whitelist()
+    def datos_impresion(self):
+        """Lo que imprime el formato «Informe de Auditoria»: auditoría, resultados por lista, hallazgos y firmas.
+
+        Bloque de conformidad de dos firmas (acta de la DPGC, 15-dic-2026): elaboró quien lo envió a revisión y
+        aprobó quien lo aprobó, ambos sellados por el sistema. Una firma solo se imprime si el acto ocurrió en el
+        sistema: el informe sin aprobar sale con el espacio «Pendiente de aprobación», nunca con una firma.
+        La imagen es la «Firma digitalizada» del usuario (`User.sgc_firma`).
+        """
+        self.check_permission("read")
+        auditoria = frappe.get_doc("Auditoria", self.auditoria) if self.auditoria else None
+        listas = frappe.get_all(
+            "Lista Verificacion", filters={"auditoria": self.auditoria},
+            fields=["name", "titulo", "procedimiento", "version_procedimiento", "puntos", "puntos_posibles",
+                    "cumplimiento", "indicadores_con_dato", "indicadores_en_meta"],
+            order_by="creation asc",
+        ) if self.auditoria else []
+        puntos = sum(l.puntos or 0 for l in listas)
+        posibles = sum(l.puntos_posibles or 0 for l in listas)
+        hallazgos = frappe.get_all(
+            "Hallazgo Auditoria", filters={"auditoria": self.auditoria},
+            fields=["name", "tipo", "descripcion", "estado", "no_conformidad"], order_by="creation asc",
+        ) if self.auditoria else []
+
+        def firma(usuario, fecha, ocurrio):
+            if not (usuario and ocurrio):
+                return None
+            datos = frappe.db.get_value("User", usuario, ["full_name", "sgc_firma"], as_dict=True) or {}
+            return {"nombre": datos.get("full_name") or usuario, "fecha": fecha, "imagen": datos.get("sgc_firma")}
+
+        from sgc import auditoria_puntaje as ap
+
+        return {
+            "auditoria": auditoria.as_dict() if auditoria else {},
+            "listas": listas,
+            "puntos": puntos,
+            "posibles": posibles,
+            "cumplimiento": ap.cumplimiento(puntos, posibles),
+            "indicadores_con_dato": sum(l.indicadores_con_dato or 0 for l in listas),
+            "indicadores_en_meta": sum(l.indicadores_en_meta or 0 for l in listas),
+            "hallazgos": hallazgos,
+            "elaboro": firma(self.emitido_por, self.fecha_emision, self.estado != "Borrador"),
+            "aprobo": firma(self.aprobado_por, self.fecha_aprobacion, self.estado in ("Aprobado", "Distribuido")),
+        }

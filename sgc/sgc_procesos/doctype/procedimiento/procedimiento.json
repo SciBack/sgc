@@ -9,11 +9,16 @@
  "field_order": [
   "codigo",
   "titulo",
+  "version",
   "proceso",
   "documento_controlado",
   "diagrama_flujo",
   "visor_bpmn",
-  "estado"
+  "estado",
+  "sec_registros",
+  "registros",
+  "sec_indicadores",
+  "indicadores"
  ],
  "fields": [
   {
@@ -29,6 +34,14 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Título"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "label": "Versión de la ficha",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Súbala al cambiar registros o indicadores de una ficha que ya se usó en una auditoría: lo auditado se conserva con su versión."
   },
   {
    "fieldname": "proceso",
@@ -67,6 +80,29 @@
    "no_copy": 1,
    "options": "Borrador\nEn revisión\nAprobado\nPublicado\nObsoleto",
    "read_only": 1
+  },
+  {
+   "fieldname": "sec_registros",
+   "fieldtype": "Section Break",
+   "label": "Ficha: registros",
+   "description": "Los registros que el procedimiento debe producir. Con ellos se genera la lista de verificación de una auditoría."
+  },
+  {
+   "fieldname": "registros",
+   "fieldtype": "Table",
+   "label": "Registros",
+   "options": "Registro Procedimiento"
+  },
+  {
+   "fieldname": "sec_indicadores",
+   "fieldtype": "Section Break",
+   "label": "Ficha: indicadores"
+  },
+  {
+   "fieldname": "indicadores",
+   "fieldtype": "Table",
+   "label": "Indicadores",
+   "options": "Indicador Procedimiento"
   }
  ],
  "grid_page_length": 50,
@@ -78,7 +114,7 @@
    "link_fieldname": "procedimiento"
   }
  ],
- "modified": "2026-10-14 23:00:00.000000",
+ "modified": "2026-12-16 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Procesos",
  "name": "Procedimiento",

@@ -245,12 +245,14 @@ class IntegrationTestNotificacionesTransicion(IntegrationTestCase):
         return doc
 
     def test_auditoria_avisa_al_equipo_y_el_informe_a_dpgc(self):
-        for estado in ("En ejecucion", "Ejecutada", "Cerrada"):
+        for estado in ("En ejecucion", "Verificada", "Cerrada", "Anulada"):
             with self.subTest(estado=estado):
                 self.assertEqual(self._nuestros(R_AUDITORIA, self._auditoria(estado)), self._p("auditor-equipo"))
 
-        informe = self._nuestros(R_AUDITORIA, self._auditoria("Informe emitido"))
-        self.assertEqual(informe, self._p("dpgc"))
+        # 1.18.0: «Ejecutada» espera la verificación de la DPGC, como el informe emitido.
+        for estado in ("Ejecutada", "Informe emitido"):
+            with self.subTest(estado=estado):
+                self.assertEqual(self._nuestros(R_AUDITORIA, self._auditoria(estado)), self._p("dpgc"))
 
     def test_auditoria_sin_equipo_avisa_a_los_auditores(self):
         self.assertIn(self.persona["auditor"], self._para(R_AUDITORIA, self._auditoria("En ejecucion", equipo=False)))

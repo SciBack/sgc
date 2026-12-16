@@ -23,10 +23,12 @@ CLAVES_FILA = {
 	"auditoria", "titulo", "programa", "programa_sede", "sede", "sede_nombre", "facultad", "facultad_nombre",
 	"proceso", "estado", "fecha_plan", "vencida", "lider", "lider_usuario", "puntos", "posibles", "cumplimiento",
 	"conformes", "parciales", "no_conformes", "no_aplica", "pendientes", "hallazgos", "sin_hallazgo", "sin_evidencia",
-	"oficial", "por_registro",
+	"oficial", "por_registro", "fecha_limite", "estado_plazo", "modalidad", "dependencia", "dependencia_nombre",
+	"indicadores_con_dato", "indicadores_en_meta",
 }
 CLAVES_RESUMEN = {
-	"auditorias", "Planificada", "En ejecucion", "Ejecutada", "Informe emitido", "Cerrada", "vencidas", "evaluadas",
+	"auditorias", "Planificada", "En ejecucion", "Ejecutada", "Verificada", "Informe emitido", "Cerrada", "Anulada",
+	"vencidas", "evaluadas", "indicadores_con_dato", "indicadores_en_meta",
 	"puntos", "posibles", "cumplimiento", "hallazgos", "hallazgos_abiertos", "nc_sin_escalar", "sin_hallazgo",
 	"sin_evidencia", "conformes", "parciales", "no_conformes", "no_aplica", "pendientes",
 }
@@ -72,10 +74,11 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 	def test_tablero_respeta_el_contrato(self):
 		r = self._tablero()
 		self.assertEqual(set(r), {"umbrales", "programa_auditoria", "resumen", "auditorias", "registros", "hallazgos",
-								  "auditores", "filtros"})
+								  "auditores", "por_dependencia", "filtros"})
 		self.assertEqual(set(r["resumen"]), CLAVES_RESUMEN)
 		self.assertEqual(set(r["umbrales"]), {"alto", "medio"})
-		self.assertEqual(set(r["filtros"]), {"programas_auditoria", "procesos", "sedes", "facultades", "estados"})
+		self.assertEqual(set(r["filtros"]), {"programas_auditoria", "procesos", "sedes", "facultades", "modalidades",
+											 "estados"})
 		self.assertEqual(set(r["hallazgos"]), {"por_tipo", "total", "no_conformidades", "escalados", "acciones",
 											   "eficaces", "cerrados"})
 		self.assertEqual(len(r["auditorias"]), 2)

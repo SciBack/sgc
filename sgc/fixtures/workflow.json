@@ -899,7 +899,7 @@
   "document_type": "Auditoria",
   "enable_action_confirmation": 0,
   "is_active": 1,
-  "modified": "2026-10-13 19:40:38.523749",
+  "modified": "2026-12-16 09:00:00.000000",
   "name": "Auditoria SGC",
   "override_status": 0,
   "send_email_alert": 0,
@@ -933,7 +933,7 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "Auditor Interno",
+    "allow_edit": "DPGC",
     "avoid_status_override": 0,
     "doc_status": "0",
     "evaluate_as_expression": 0,
@@ -942,6 +942,20 @@
     "next_action_email_template": null,
     "send_email": 1,
     "state": "Ejecutada",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Auditor Interno",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "Verificada",
     "update_field": null,
     "update_value": null,
     "workflow_builder_id": null
@@ -973,6 +987,20 @@
     "update_field": null,
     "update_value": null,
     "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "DPGC",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "Anulada",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
    }
   ],
   "transitions": [
@@ -999,17 +1027,6 @@
     "workflow_builder_id": null
    },
    {
-    "action": "Emitir informe",
-    "allow_self_approval": 1,
-    "allowed": "Auditor Interno",
-    "condition": null,
-    "next_state": "Informe emitido",
-    "send_email_to_creator": 0,
-    "state": "Ejecutada",
-    "transition_tasks": null,
-    "workflow_builder_id": null
-   },
-   {
     "action": "Devolver a ejecucion",
     "allow_self_approval": 1,
     "allowed": "Auditor Interno",
@@ -1017,6 +1034,39 @@
     "next_state": "En ejecucion",
     "send_email_to_creator": 0,
     "state": "Ejecutada",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Verificar",
+    "allow_self_approval": 0,
+    "allowed": "DPGC",
+    "condition": null,
+    "next_state": "Verificada",
+    "send_email_to_creator": 0,
+    "state": "Ejecutada",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Devolver al auditor",
+    "allow_self_approval": 1,
+    "allowed": "DPGC",
+    "condition": null,
+    "next_state": "En ejecucion",
+    "send_email_to_creator": 0,
+    "state": "Ejecutada",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Emitir informe",
+    "allow_self_approval": 1,
+    "allowed": "Auditor Interno",
+    "condition": null,
+    "next_state": "Informe emitido",
+    "send_email_to_creator": 0,
+    "state": "Verificada",
     "transition_tasks": null,
     "workflow_builder_id": null
    },
@@ -1039,6 +1089,28 @@
     "next_state": "Ejecutada",
     "send_email_to_creator": 0,
     "state": "Informe emitido",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Anular",
+    "allow_self_approval": 1,
+    "allowed": "DPGC",
+    "condition": null,
+    "next_state": "Anulada",
+    "send_email_to_creator": 0,
+    "state": "Planificada",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Anular",
+    "allow_self_approval": 1,
+    "allowed": "DPGC",
+    "condition": null,
+    "next_state": "Anulada",
+    "send_email_to_creator": 0,
+    "state": "En ejecucion",
     "transition_tasks": null,
     "workflow_builder_id": null
    }

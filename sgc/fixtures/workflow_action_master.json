@@ -376,5 +376,19 @@
   "modified": "2026-07-04 19:54:25.108354",
   "name": "Nueva version",
   "workflow_action_name": "Nueva version"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-16 09:00:00.000000",
+  "name": "Devolver al auditor",
+  "workflow_action_name": "Devolver al auditor"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-16 09:00:00.000000",
+  "name": "Anular",
+  "workflow_action_name": "Anular"
  }
 ]

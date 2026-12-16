@@ -5,7 +5,21 @@
 Cada auditoría concreta cuelga (opcionalmente) de un Programa Auditoria y
 recorre el ciclo de vida del Select `estado`:
 
-    Planificada -> En ejecucion -> Ejecutada -> Informe emitido -> Cerrada
+    Planificada -> En ejecucion -> Ejecutada -> Verificada -> Informe emitido -> Cerrada
+                 (Planificada / En ejecucion) -> Anulada
+
+Desde la 1.18.0 (acta de la DPGC del 15-dic-2026):
+
+- **Verificación del trabajo de campo.** «Ejecutada» es «pendiente de verificar»: la DPGC
+  revisa cinco puntos y la da por «Verificada» (no puede verificar quien la auditó), o la
+  devuelve al auditor con un motivo y los puntos de la lista que debe corregir.
+- **Anulada**, con motivo: no se ejecuta ni cuenta en los resultados.
+- **Plazo**: `fecha_compromiso` (fecha límite) y el estado del plazo de `sgc/plazos.py`;
+  «Vencido» si pasa sin ejecutarse. La tarea diaria lo recalcula.
+- **Auditor obligatorio** en las auditorías de un programa aprobado, y **independencia por
+  escuela**: nadie audita la escuela (o la unidad) a la que pertenece.
+- **Reasignar** el auditor (DPGC), con motivo en el historial.
+- **Lista desde la ficha del procedimiento** (`generar_lista_desde_procedimiento`).
 
 El código lo genera Frappe de forma nativa (autoname `format:AUD-{YYYY}-{###}`),
 así que aquí NO se autogenera.
@@ -33,7 +47,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import formatdate, getdate, nowdate
 
-from sgc import competencias, tareas
+from sgc import auditoria_puntaje, competencias, plazos, tareas
 from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import informe_aprobado
 
 # Orden del ciclo de vida (coincide con el Workflow "Auditoria SGC").
@@ -41,19 +55,32 @@ ORDEN = {
     "Planificada": 0,
     "En ejecucion": 1,
     "Ejecutada": 2,
-    "Informe emitido": 3,
-    "Cerrada": 4,
+    "Verificada": 3,
+    "Informe emitido": 4,
+    "Cerrada": 5,
 }
+ANULADA = "Anulada"
+# Lo que la DPGC revisa antes de dar la auditoría por verificada.
+PUNTOS_VERIFICACION = ("verif_evaluaciones", "verif_observaciones", "verif_evidencias",
+                       "verif_indicadores", "verif_hallazgos")
+ROLES_COORDINACION = ("DPGC", "System Manager")
+PROGRAMA_EN_MARCHA = ("Aprobado", "En ejecucion")
 
 
 class Auditoria(Document):
     def validate(self):
         self._validar_requisitos_por_estado()
+        self._validar_transicion()
+        self._validar_auditor_obligatorio()
         self._validar_independencia_real()
+        self._validar_independencia_escuela()
         self._sellar_actividades()
+        plazos.aplicar(self)
 
     def on_update(self):
         self._sincronizar_tareas()
+        if self.flags.get("devuelta"):
+            self._reabrir_listas()
 
     # ------------------------------------------------ plan de actividades (#35)
     def _sellar_actividades(self):
@@ -119,6 +146,8 @@ class Auditoria(Document):
         return anterior.estado if anterior else None
 
     def _validar_requisitos_por_estado(self):
+        if self.estado == ANULADA:
+            return
         nivel = ORDEN.get(self.estado, 0)
 
         # A partir de "En ejecucion": equipo auditor + criterios + independencia.
@@ -154,7 +183,7 @@ class Auditoria(Document):
 
         # A partir de "Informe emitido": debe existir el informe vinculado y ser
         # de esta misma auditoría (el informe consolida los hallazgos).
-        if nivel >= 3:
+        if nivel >= ORDEN["Informe emitido"]:
             if not self.informe:
                 frappe.throw(
                     _("Vincule el informe de auditoría antes de darlo por emitido.")
@@ -168,7 +197,7 @@ class Auditoria(Document):
                 )
 
         # "Cerrada": no se cierra una auditoría sin informe emitido.
-        if nivel >= 4 and not self.informe:
+        if nivel >= ORDEN["Cerrada"] and not self.informe:
             frappe.throw(_("No se puede cerrar una auditoría sin informe emitido."))
 
         # ...ni con el informe sin aprobar (#37, ISO 19011 §6.5). Solo al PASAR a
@@ -213,3 +242,222 @@ class Auditoria(Document):
                   "parte del equipo que lo audita.").format(responsable, self.proceso),
                 title=_("El equipo no es independiente"),
             )
+
+    # ---------------------------------------- verificación, devolución y anulación
+    def _validar_transicion(self):
+        """Lo que exige cada paso nuevo del flujo (1.18.0). Solo al cambiar de estado."""
+        antes = self._estado_anterior()
+        if antes == self.estado:
+            return
+        if antes == "En ejecucion" and self.estado == "Ejecutada":
+            self._validar_listas_completadas()
+            self.motivo_devolucion = None
+            for campo in PUNTOS_VERIFICACION:
+                self.set(campo, 0)
+        elif antes == "Ejecutada" and self.estado == "Verificada":
+            self._validar_verificacion()
+        elif antes == "Ejecutada" and self.estado == "En ejecucion":
+            self._validar_devolucion()
+        elif self.estado == ANULADA:
+            self._validar_anulacion()
+
+    def _validar_listas_completadas(self):
+        abiertas = frappe.get_all(
+            "Lista Verificacion",
+            filters={"auditoria": self.name, "estado": ["!=", "Completada"]},
+            pluck="name",
+        )
+        if abiertas:
+            frappe.throw(
+                _("Complete las listas de verificación antes de darla por ejecutada: {0}.").format(
+                    ", ".join(abiertas)),
+                title=_("Listas sin completar"),
+            )
+
+    def _validar_verificacion(self):
+        faltan = [self.meta.get_label(c) for c in PUNTOS_VERIFICACION if not self.get(c)]
+        if faltan:
+            frappe.throw(
+                _("Para verificarla revise y marque los {0} puntos de la verificación. Faltan: {1}.").format(
+                    len(PUNTOS_VERIFICACION), "; ".join(faltan)),
+                title=_("Verificación incompleta"),
+            )
+        usuario = frappe.session.user
+        if any(m.usuario == usuario for m in self.equipo):
+            frappe.throw(_("Usted forma parte del equipo auditor: la verificación la hace otra persona."),
+                         title=_("No puede verificar su propia auditoría"))
+        self.verificado_por = usuario
+        self.fecha_verificacion = nowdate()
+
+    def _validar_devolucion(self):
+        if not (self.motivo_devolucion or "").strip():
+            frappe.throw(_("Escriba el motivo de la devolución: el auditor necesita saber qué corregir."),
+                         title=_("Falta el motivo"))
+        self.devoluciones = (self.devoluciones or 0) + 1
+        self.verificado_por = None
+        self.fecha_verificacion = None
+        for campo in PUNTOS_VERIFICACION:
+            self.set(campo, 0)
+        self.flags.devuelta = True
+
+    def _reabrir_listas(self):
+        """La devolución reabre las listas con puntos devueltos; si no se marcó ninguno, todas."""
+        listas = frappe.get_all("Lista Verificacion", filters={"auditoria": self.name}, pluck="name")
+        con_devueltos = set(frappe.get_all(
+            "Item Verificacion",
+            filters={"parenttype": "Lista Verificacion", "parent": ["in", listas or [""]], "devuelto": 1},
+            pluck="parent",
+        ))
+        for nombre in listas:
+            if con_devueltos and nombre not in con_devueltos:
+                continue
+            lista = frappe.get_doc("Lista Verificacion", nombre)
+            if lista.estado == "Completada":
+                lista.estado = "En ejecucion"
+                lista.save(ignore_permissions=True)
+        self.add_comment("Comment", _("Devuelta al auditor: {0}").format(self.motivo_devolucion))
+
+    def _validar_anulacion(self):
+        if not (self.motivo_anulacion or "").strip():
+            frappe.throw(_("Escriba el motivo de la anulación."), title=_("Falta el motivo"))
+        self.anulada_por = frappe.session.user
+        self.fecha_anulacion = nowdate()
+
+    # ---------------------------------------------------------- auditor e independencia
+    def _validar_auditor_obligatorio(self):
+        """La auditoría de un programa aprobado tiene auditor (acta de la DPGC, 15-dic)."""
+        if self.estado == ANULADA or self.equipo or not self.programa_auditoria:
+            return
+        estado_programa = frappe.db.get_value("Programa Auditoria", self.programa_auditoria, "estado")
+        if estado_programa in PROGRAMA_EN_MARCHA:
+            frappe.throw(
+                _("El programa {0} ya está aprobado: asigne el auditor en «Equipo auditor».").format(
+                    self.programa_auditoria),
+                title=_("Falta el auditor"),
+            )
+
+    def _unidad_auditada(self):
+        """La escuela (o unidad) del ámbito auditado: la del programa-sede o la unidad orgánica."""
+        if self.programa_sede:
+            escuela = frappe.db.get_value("Programa Sede", self.programa_sede, "escuela")
+            if escuela:
+                return escuela
+        return self.unidad_organica
+
+    def _validar_independencia_escuela(self):
+        """Nadie audita la escuela o unidad a la que pertenece (ISO 19011 §5.5.2; RN-25 de la DPGC).
+
+        La pertenencia es el campo «Unidad a la que pertenece» de cada usuario (`sgc_unidad_organica`).
+        Pertenecer a la unidad auditada o a una que cuelga de ella cuenta igual. Si el usuario no lo
+        tiene, no hay dato que comprobar: sigue valiendo lo declarado en «Independiente del área».
+        """
+        if self.estado == ANULADA or not self.equipo:
+            return
+        unidad = self._unidad_auditada()
+        if not unidad:
+            return
+        rango = frappe.db.get_value("Unidad Organica", unidad, ["lft", "rgt"], as_dict=True)
+        if not rango:
+            return
+        for miembro in self.equipo:
+            propia = frappe.db.get_value("User", miembro.usuario, "sgc_unidad_organica") if miembro.usuario else None
+            if not propia:
+                continue
+            suya = frappe.db.get_value("Unidad Organica", propia, ["lft", "rgt"], as_dict=True)
+            if suya and rango.lft <= suya.lft and suya.rgt <= rango.rgt:
+                frappe.throw(
+                    _("{0} pertenece a {1}, que es la unidad auditada: no puede auditarla.").format(
+                        miembro.usuario, propia),
+                    title=_("El equipo no es independiente"),
+                )
+
+    @frappe.whitelist()
+    def reasignar_auditor(self, actual, nuevo, motivo):
+        """Cambia un auditor por otro (DPGC). Queda en el historial con su motivo."""
+        if not set(frappe.get_roles()) & set(ROLES_COORDINACION):
+            frappe.throw(_("Reasignar auditores es de la DPGC."), frappe.PermissionError)
+        if self.estado not in ("Planificada", "En ejecucion"):
+            frappe.throw(_("Solo se reasigna una auditoría planificada o en ejecución."))
+        if not (motivo or "").strip():
+            frappe.throw(_("Escriba el motivo de la reasignación."), title=_("Falta el motivo"))
+        if not frappe.db.exists("User", nuevo):
+            frappe.throw(_("El usuario {0} no existe.").format(nuevo))
+        filas = [m for m in self.equipo if m.usuario == actual]
+        if not filas:
+            frappe.throw(_("{0} no está en el equipo auditor.").format(actual))
+        for fila in filas:
+            fila.usuario = nuevo
+        self.save()
+        for lista in frappe.get_all("Lista Verificacion",
+                                    filters={"auditoria": self.name, "auditor": actual}, pluck="name"):
+            frappe.db.set_value("Lista Verificacion", lista, "auditor", nuevo)
+        self.add_comment("Comment", _("Auditor reasignado: {0} → {1}. Motivo: {2}").format(actual, nuevo, motivo))
+        return self.name
+
+    # ------------------------------------------------- lista desde la ficha del procedimiento
+    def _ambito(self):
+        if self.programa_sede:
+            return "Programa"
+        if self.unidad_organica and frappe.db.get_value("Unidad Organica", self.unidad_organica, "tipo") == "Sede":
+            return "Sede"
+        return "Institucional"
+
+    @frappe.whitelist()
+    def generar_lista_desde_procedimiento(self):
+        """Crea la lista de verificación con los registros e indicadores de la ficha del procedimiento.
+
+        Toma los registros del nivel de aplicación de esta auditoría (programa, sede o institucional) y
+        todos los indicadores, con la versión de la ficha. La lista queda congelada al iniciar la auditoría.
+        """
+        self.check_permission("write")
+        if not self.procedimiento:
+            frappe.throw(_("Indique el procedimiento que se audita."), title=_("Falta el procedimiento"))
+        if self.estado != "Planificada":
+            frappe.throw(_("La lista se genera antes de iniciar la auditoría: después queda congelada."))
+        proc = frappe.get_doc("Procedimiento", self.procedimiento)
+        if proc.estado != "Publicado":
+            frappe.throw(_("La ficha del procedimiento {0} no está publicada ({1}): se audita la versión "
+                           "vigente.").format(proc.name, proc.estado), title=_("Ficha sin publicar"))
+        ya = frappe.db.exists("Lista Verificacion", {"auditoria": self.name, "procedimiento": proc.name})
+        if ya:
+            frappe.throw(_("Esta auditoría ya tiene la lista {0} de ese procedimiento.").format(ya))
+
+        ambito = self._ambito()
+        items = []
+        for r in proc.registros:
+            if (r.nivel_aplicacion or "Programa") != ambito:
+                continue
+            pregunta = f"{r.codigo} · {r.registro}"
+            if r.responsable:
+                pregunta += f" (responsable: {r.responsable})"
+            pregunta += ". " + _("¿Existe el registro y cumple lo que establece el procedimiento?")
+            items.append({"tipo": auditoria_puntaje.REGISTRO, "codigo": r.codigo, "pregunta": pregunta,
+                          "evidencia_obligatoria": r.evidencia_obligatoria, "sensible": r.sensible})
+        for i in proc.indicadores:
+            nombre = frappe.db.get_value("Indicador", i.indicador, "nombre")
+            meta = f"{i.sentido.lower()} {frappe.format(i.meta, {'fieldtype': 'Float'})}{(' ' + i.unidad) if i.unidad else ''}"
+            items.append({"tipo": auditoria_puntaje.INDICADOR, "codigo": i.indicador,
+                          "pregunta": _("{0}: ¿alcanza la meta ({1})?").format(nombre or i.indicador, meta),
+                          "indicador": i.indicador, "sentido": i.sentido, "meta": i.meta})
+        if not items:
+            frappe.throw(_("La ficha de {0} no tiene registros de nivel «{1}» ni indicadores.").format(
+                proc.name, ambito), title=_("Ficha vacía para este ámbito"))
+        for n, item in enumerate(items, 1):
+            item["orden"] = n
+
+        auditor = next((m.usuario for m in self.equipo if m.rol == "Auditor lider"), None) or (
+            self.equipo[0].usuario if self.equipo else None)
+        lista = frappe.get_doc({
+            "doctype": "Lista Verificacion",
+            "titulo": f"{proc.codigo} · {proc.titulo}"[:140],
+            "auditoria": self.name,
+            "estado": "Borrador",
+            "proceso": self.proceso or proc.proceso,
+            "unidad_organica": self.unidad_organica,
+            "auditor": auditor,
+            "procedimiento": proc.name,
+            "version_procedimiento": proc.version or "1",
+            "items": items,
+        }).insert()
+        return lista.name
+

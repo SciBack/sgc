@@ -21,6 +21,8 @@
   "col_ambito",
   "programa_sede",
   "periodo_academico",
+  "modalidad",
+  "procedimiento",
   "sec_objetivo",
   "objetivo",
   "alcance",
@@ -32,11 +34,32 @@
   "tab_plan",
   "sec_fechas",
   "fecha_plan",
+  "fecha_compromiso",
+  "estado_plazo",
+  "dias_retraso",
+  "fecha_cierre",
   "col_fechas",
   "fecha_inicio",
   "fecha_fin",
   "sec_actividades",
-  "actividades"
+  "actividades",
+  "tab_verificacion",
+  "sec_verificacion",
+  "verif_evaluaciones",
+  "verif_observaciones",
+  "verif_evidencias",
+  "verif_indicadores",
+  "verif_hallazgos",
+  "col_verificacion",
+  "verificado_por",
+  "fecha_verificacion",
+  "motivo_devolucion",
+  "devoluciones",
+  "sec_anulacion",
+  "motivo_anulacion",
+  "col_anulacion",
+  "anulada_por",
+  "fecha_anulacion"
  ],
  "fields": [
   {
@@ -81,7 +104,7 @@
    "in_standard_filter": 1,
    "label": "Estado",
    "no_copy": 1,
-   "options": "Planificada\nEn ejecucion\nEjecutada\nInforme emitido\nCerrada",
+   "options": "Planificada\nEn ejecucion\nEjecutada\nVerificada\nInforme emitido\nCerrada\nAnulada",
    "read_only": 1
   },
   {
@@ -126,6 +149,21 @@
    "in_standard_filter": 1,
    "label": "Periodo académico",
    "options": "Periodo Academico"
+  },
+  {
+   "fieldname": "modalidad",
+   "fieldtype": "Data",
+   "label": "Modalidad",
+   "read_only": 1,
+   "fetch_from": "programa_sede.modalidad",
+   "in_standard_filter": 0
+  },
+  {
+   "fieldname": "procedimiento",
+   "fieldtype": "Link",
+   "label": "Procedimiento",
+   "options": "Procedimiento",
+   "description": "Si la auditoría verifica un procedimiento, su ficha (registros e indicadores) genera la lista de verificación."
   },
   {
    "fieldname": "sec_objetivo",
@@ -186,6 +224,39 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "fecha_compromiso",
+   "fieldtype": "Date",
+   "label": "Fecha límite",
+   "in_list_view": 1,
+   "description": "Hasta cuándo tiene el auditor para ejecutarla. Pasada esta fecha sin ejecutar, la auditoría queda «Vencido»."
+  },
+  {
+   "default": "Sin plazo",
+   "fieldname": "estado_plazo",
+   "fieldtype": "Select",
+   "label": "Estado del plazo",
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "options": "Sin plazo\nEn plazo\nPor vencer\nVencido\nCerrado en plazo\nCerrado fuera de plazo",
+   "description": "Lo calcula el sistema con la fecha límite: «Vencido» si pasó sin ejecutarla. «Por vencer»: faltan 7 días o menos."
+  },
+  {
+   "fieldname": "dias_retraso",
+   "fieldtype": "Int",
+   "label": "Días de retraso",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fecha_cierre",
+   "fieldtype": "Date",
+   "label": "Fecha de entrega",
+   "no_copy": 1,
+   "read_only": 1,
+   "description": "La pone el sistema cuando el auditor la da por ejecutada."
+  },
+  {
    "fieldname": "col_fechas",
    "fieldtype": "Column Break"
   },
@@ -210,6 +281,112 @@
    "fieldtype": "Table",
    "label": "Plan de actividades",
    "options": "Actividad Auditoria"
+  },
+  {
+   "fieldname": "tab_verificacion",
+   "fieldtype": "Tab Break",
+   "label": "Verificación"
+  },
+  {
+   "fieldname": "sec_verificacion",
+   "fieldtype": "Section Break",
+   "label": "Verificación del trabajo de campo",
+   "description": "La DPGC revisa la auditoría ejecutada antes del informe. Marque los cinco puntos para «Verificar»; si algo falla, escriba el motivo, marque en la lista los puntos a corregir y use «Devolver al auditor»."
+  },
+  {
+   "fieldname": "verif_evaluaciones",
+   "fieldtype": "Check",
+   "label": "Todos los puntos están evaluados",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "verif_observaciones",
+   "fieldtype": "Check",
+   "label": "Las notas sustentan cada parcial, no conforme y no aplica",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "verif_evidencias",
+   "fieldtype": "Check",
+   "label": "Las evidencias corresponden a lo evaluado",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "verif_indicadores",
+   "fieldtype": "Check",
+   "label": "Los valores de los indicadores son correctos",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "verif_hallazgos",
+   "fieldtype": "Check",
+   "label": "Los hallazgos están levantados",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "col_verificacion",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verificado_por",
+   "fieldtype": "Link",
+   "label": "Verificada por",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fecha_verificacion",
+   "fieldtype": "Date",
+   "label": "Fecha de verificación",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "motivo_devolucion",
+   "fieldtype": "Small Text",
+   "label": "Motivo de la devolución",
+   "no_copy": 1,
+   "description": "Obligatorio para devolver la auditoría al auditor. Queda en el historial."
+  },
+  {
+   "fieldname": "devoluciones",
+   "fieldtype": "Int",
+   "label": "Veces devuelta",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_anulacion",
+   "fieldtype": "Section Break",
+   "label": "Anulación",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "motivo_anulacion",
+   "fieldtype": "Small Text",
+   "label": "Motivo de la anulación",
+   "no_copy": 1,
+   "description": "Obligatorio para anular. Una auditoría anulada no se ejecuta ni cuenta en los resultados."
+  },
+  {
+   "fieldname": "col_anulacion",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "anulada_por",
+   "fieldtype": "Link",
+   "label": "Anulada por",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fecha_anulacion",
+   "fieldtype": "Date",
+   "label": "Fecha de anulación",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,
@@ -231,7 +408,7 @@
    "link_fieldname": "auditoria"
   }
  ],
- "modified": "2026-10-22 08:56:31.000000",
+ "modified": "2026-12-16 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Auditoria",
@@ -243,60 +420,71 @@
    "export": 1,
    "read": 1,
    "role": "DPGC",
-   "write": 1
+   "write": 1,
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
    "role": "Analista de Calidad (DPGC)",
-   "write": 1
+   "write": 1,
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Coordinador de Calidad de Facultad"
+   "role": "Coordinador de Calidad de Facultad",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Responsable de Calidad de Programa"
+   "role": "Responsable de Calidad de Programa",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Miembro de Comité de Calidad"
+   "role": "Miembro de Comité de Calidad",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Dueño de Proceso"
+   "role": "Dueño de Proceso",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Data Steward"
+   "role": "Data Steward",
+   "report": 1
   },
   {
    "create": 1,
    "export": 1,
    "read": 1,
    "role": "Auditor Interno",
-   "write": 1
+   "write": 1,
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Rectorado/VR (lectura)"
+   "role": "Rectorado/VR (lectura)",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Responsable de Sede"
+   "role": "Responsable de Sede",
+   "report": 1
   },
   {
    "export": 1,
    "read": 1,
-   "role": "Decano/Director (lectura)"
+   "role": "Decano/Director (lectura)",
+   "report": 1
   },
   {
    "email": 1,
@@ -304,7 +492,8 @@
    "print": 1,
    "read": 1,
    "role": "System Manager",
-   "share": 1
+   "share": 1,
+   "report": 1
   }
  ],
  "row_format": "Dynamic",
