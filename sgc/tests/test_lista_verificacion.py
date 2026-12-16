@@ -13,6 +13,10 @@
   Hallazgos
     - uno por punto No conforme u Observación, ninguno por Conforme o No aplica
     - el tipo corresponde al resultado; la segunda pasada no duplica
+  Puntaje (1.17.0)
+    - conforme 1, parcial ½, no conforme 0; «no aplica» y lo pendiente fuera
+    - completar exige nota en los puntos parciales y no conformes
+    - un punto parcial deja una observación
   Auditoría cerrada
     - la lista no admite cambios, altas, borrado ni generar hallazgos
 
@@ -181,6 +185,42 @@ class IntegrationTestListaVerificacion(IntegrationTestCase):
         plantilla = self._lista()
         with self.assertRaises(frappe.ValidationError):
             plantilla.generar_hallazgos()
+
+    # -- puntaje (1.17.0) ---------------------------------------------------------------
+    def test_el_puntaje_suma_puntos_y_deja_fuera_no_aplica(self):
+        lista = self._resultados(self._lista(self.auditoria), "Conforme", "Conforme parcialmente",
+                                 "No conforme", "No aplica")
+        self.assertEqual(lista.puntos, 1.5)
+        self.assertEqual(lista.puntos_posibles, 3)
+        self.assertAlmostEqual(lista.cumplimiento, 50.0)
+
+    def test_sin_resultados_el_cumplimiento_es_cero(self):
+        lista = self._lista(self.auditoria)
+        self.assertEqual((lista.puntos, lista.puntos_posibles, lista.cumplimiento), (0, 0, 0))
+
+    def test_completar_exige_nota_en_parciales_y_no_conformes(self):
+        lista = self._resultados(self._lista(self.auditoria), "Conforme", "Conforme parcialmente",
+                                 "No conforme", "No aplica")
+        lista.estado = "Completada"
+        with self.assertRaises(frappe.ValidationError) as ctx:
+            lista.save(ignore_permissions=True)
+        self.assertIn("filas 2, 3", str(ctx.exception))
+        lista.reload()
+        lista.items[1].notas = "Falta la firma de la comisión."
+        lista.items[2].notas = "No se presentó."
+        lista.estado = "Completada"
+        lista.save(ignore_permissions=True)
+        self.assertEqual(lista.estado, "Completada")
+
+    def test_un_punto_parcial_deja_una_observacion_con_la_nota(self):
+        lista = self._lista(self.auditoria)
+        lista.items[0].notas = "Presentado sin la firma de la comisión."
+        lista = self._resultados(lista, "Conforme parcialmente", "Conforme", "Conforme", "Conforme")
+        creados = lista.generar_hallazgos()["creados"]
+        self.assertEqual(len(creados), 1)
+        hallazgo = frappe.get_doc("Hallazgo Auditoria", creados[0])
+        self.assertEqual(hallazgo.tipo, "Observacion")
+        self.assertIn("sin la firma de la comisión", hallazgo.descripcion)
 
     # -- auditoría cerrada ------------------------------------------------------------
     def test_con_la_auditoria_cerrada_no_se_modifica(self):

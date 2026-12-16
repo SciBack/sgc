@@ -9,6 +9,27 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.17.0] - 2026-12-15
+
+**Requiere migrar:** sí (resultado nuevo y campos de puntaje en la lista de verificación, entrada de menú).
+
+### Añadido
+- **Tablero de auditoría** en `/sgc/auditoria` (menú de Auditoría y botón «Ver en el tablero» en cada auditoría
+  iniciada), al estilo del de acreditación: cumplimiento del programa, estado de las auditorías, registros que más
+  fallan, del hallazgo a la mejora, ranking por auditoría con los cortes medio y alto, mapa programas × registros,
+  carga de los auditores y la lista con las vencidas primero. Cada auditoría tiene su vista con el cumplimiento en
+  puntos, el sello preliminar u oficial y una casilla por punto. API de solo lectura `sgc.api.v1.auditoria`
+  (`tablero`, `detalle`) con los permisos de quien llama.
+- **Resultado «Conforme parcialmente»** en los puntos de la lista de verificación, y **puntaje** de la lista:
+  conforme 1, parcial ½, no conforme 0 (la observación cuenta como conforme; «no aplica» fuera). La lista guarda sus
+  puntos, los posibles y el cumplimiento. Cortes en `site_config`: `sgc_auditoria_umbral_alto` (90) y
+  `sgc_auditoria_umbral_medio` (70).
+
+### Cambiado
+- Completar una lista exige una **nota** en cada punto parcial o no conforme.
+- **Generar hallazgos** también crea una observación por cada punto parcial, y lleva la nota del auditor a la
+  descripción del hallazgo.
+
 ## [1.16.0] - 2026-12-15
 
 **Requiere migrar:** sí (pestaña y tabla nuevas en Proceso, informe y entrada de menú).

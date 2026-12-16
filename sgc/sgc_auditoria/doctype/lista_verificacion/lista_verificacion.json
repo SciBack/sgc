@@ -17,6 +17,11 @@
   "plantilla_origen",
   "section_break_items",
   "items",
+  "section_break_puntaje",
+  "puntos",
+  "puntos_posibles",
+  "column_break_puntaje",
+  "cumplimiento",
   "section_break_cierre",
   "completada_por",
   "column_break_cierre",
@@ -96,6 +101,39 @@
    "options": "Item Verificacion"
   },
   {
+   "fieldname": "section_break_puntaje",
+   "fieldtype": "Section Break",
+   "label": "Puntaje"
+  },
+  {
+   "fieldname": "puntos",
+   "fieldtype": "Float",
+   "label": "Puntos",
+   "read_only": 1,
+   "precision": "1",
+   "description": "Conforme 1, parcial ½, no conforme 0. Lo calcula el sistema."
+  },
+  {
+   "fieldname": "puntos_posibles",
+   "fieldtype": "Float",
+   "label": "Puntos posibles",
+   "read_only": 1,
+   "precision": "1",
+   "description": "Puntos con resultado, sin contar «No aplica»."
+  },
+  {
+   "fieldname": "column_break_puntaje",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cumplimiento",
+   "fieldtype": "Percent",
+   "label": "Cumplimiento",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Puntos ÷ puntos posibles."
+  },
+  {
    "fieldname": "section_break_cierre",
    "fieldtype": "Section Break",
    "label": "Cierre"
@@ -121,7 +159,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-10-13 19:41:00.919989",
+ "modified": "2026-12-15 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Lista Verificacion",

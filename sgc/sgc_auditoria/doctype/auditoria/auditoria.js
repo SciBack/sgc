@@ -37,3 +37,15 @@ frappe.ui.form.on("Auditoria", {
 		});
 	},
 });
+
+// Esta auditoría en el tablero de la capa de presentación (/sgc/auditoria/<nombre>, 1.17.0): cumplimiento en
+// puntos, una casilla por punto de la lista y lo que falta antes de cerrar (no conformes sin hallazgo, conformes
+// sin evidencia). Solo lee: se trabaja en la lista de verificación.
+frappe.ui.form.on("Auditoria", {
+	refresh(frm) {
+		if (frm.is_new() || frm.doc.estado === "Planificada") return;
+		frm.add_custom_button(__("Ver en el tablero"), () => {
+			window.location.href = `/sgc/auditoria/${encodeURIComponent(frm.doc.name)}`;
+		});
+	},
+});

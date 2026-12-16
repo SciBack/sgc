@@ -72,6 +72,11 @@ class IntegrationTestModulosPorArea(IntegrationTestCase):
 		self.assertIn(("Tablero de acreditación", "URL", "/sgc/acreditacion"), destinos)
 		self.assertNotIn("Avance de Autoevaluaciones", [d for _e, _t, d in destinos])
 
+	def test_el_tablero_de_auditoria_esta_en_su_menu(self):
+		"""1.17.0: el tablero de auditoría se abre desde el menú del área, junto a las auditorías."""
+		destinos = escritorio.destinos(escritorio.menus()["SGC Auditoria"])
+		self.assertIn(("Tablero de auditoría", "URL", "/sgc/auditoria"), destinos)
+
 	def test_cada_pantalla_tiene_nombre_en_el_menu(self):
 		for _modulo, etiqueta, destino in _destinos():
 			self.assertTrue(etiqueta, destino)

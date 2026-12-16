@@ -15,6 +15,13 @@ export const router = createRouter({
 			component: () => import("./vistas/RankingIncrustado.vue"),
 			meta: { incrustado: true },
 		},
+		{ path: "/auditoria", name: "auditoria", component: () => import("./vistas/Auditoria.vue") },
+		{
+			path: "/auditoria/:auditoria",
+			name: "auditoria-detalle",
+			component: () => import("./vistas/AuditoriaDetalle.vue"),
+			props: true,
+		},
 		{
 			path: "/acreditacion/:autoevaluacion",
 			name: "autoevaluacion",
