@@ -23,7 +23,7 @@ MARCAS = re.compile(r"upeu|universidad peruana uni[oó]n|juliaca|tarapoto", re.I
 FIXTURES_DE_CONFIGURACION = {
 	"Role", "Role Profile", "Workflow", "Workflow State", "Workflow Action Master", "Custom DocPerm",
 	"Module Profile",
-	"Custom HTML Block",  # solo el ranking de la portada de Acreditación (excepción de nativo-frappe.md)
+	"Custom HTML Block",  # el ranking de Acreditación y el tablero de Auditoría (excepción de nativo-frappe.md)
 }
 
 

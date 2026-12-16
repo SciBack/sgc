@@ -309,8 +309,9 @@ fixtures = [
 		"Tratamiento Riesgo SGC",
 	]]]},
 	{"dt": "Custom DocPerm", "filters": [["parent", "=", "Version"], ["role", "in", _ROLES_SGC]]},
-	# El ranking de programas en la portada de Acreditación: excepción documentada en docs/desarrollo/nativo-frappe.md.
-	{"dt": "Custom HTML Block", "filters": [["name", "in", ["SGC - Ranking de programas"]]]},
+	# El ranking de programas (Acreditación) y el tablero de auditoría (Auditoría) en sus portadas: excepción
+	# documentada en docs/desarrollo/nativo-frappe.md.
+	{"dt": "Custom HTML Block", "filters": [["name", "in", ["SGC - Ranking de programas", "SGC - Tablero de auditoría"]]]},
 ]
 
 # Installation

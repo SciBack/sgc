@@ -9,6 +9,20 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.18.1] - 2026-12-16
+
+**Requiere migrar:** sí (portada de Auditoría y bloque HTML nuevo).
+
+### Cambiado
+- **El tablero de auditoría, dentro de la portada de Auditoría** (antes solo un atajo que lo abría en otra pestaña):
+  bajo «Cómo va la auditoría» salen las auditorías, el cumplimiento, las vencidas y las que esperan verificación, el
+  estado del programa y las diez auditorías con menor cumplimiento. Es la vista `/sgc/auditoria/resumen` de la capa
+  de presentación, incrustada con el Custom HTML Block «SGC - Tablero de auditoría» (misma excepción que el ranking
+  de Acreditación, `docs/desarrollo/nativo-frappe.md`). Sigue el enlace al tablero completo.
+
+### Corregido
+- La portada de Auditoría tenía dos bloques con el mismo id (`b16`).
+
 ## [1.18.0] - 2026-12-16
 
 **Requiere migrar:** sí (campos y tablas nuevas, estados del flujo de auditoría, informe y formato de impresión,

@@ -35,6 +35,11 @@ el gráfico nativo de Frappe no servía para lo que la dirección de calidad mir
 `iframe` del propio sitio y un script que ajusta su alto; los datos y permisos son los de la API v1. Lo vigila
 `tests/test_politica_nativa.py` (solo en esa portada y solo ese bloque).
 
+**Misma excepción en Auditoría (16-dic-2026, pedido de Alberto):** la portada de Auditoría incrusta el tablero de
+auditoría en corto (`/sgc/auditoria/resumen`: cifras, estado del programa y cumplimiento por auditoría) con el
+Custom HTML Block «SGC - Tablero de auditoría», con las mismas reglas: un `iframe` del propio sitio y el script del
+alto. El test vigila los dos bloques, cada uno en su portada.
+
 **Al cambiar un fichero estándar, sube su `modified`.** El `migrate` solo reimporta una portada,
 un menú, una guía, una cifra o un gráfico si el `modified` del fichero es posterior al de la base;
 si no, lo salta en silencio. Pasó en la 1.7.13: los DocTypes y los filtros nuevos entraron, pero

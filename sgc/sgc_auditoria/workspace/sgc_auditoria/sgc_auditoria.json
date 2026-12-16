@@ -6,9 +6,15 @@
    "label": "Hallazgos de auditoría por tipo"
   }
  ],
- "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h3\\\"><b>Auditoría</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"paragraph\", \"data\": {\"text\": \"El programa anual, las auditorías internas, sus hallazgos e informes (ISO 19011).\", \"col\": 12}}, {\"id\": \"09364ea053\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"SGC - Guía de Auditoría\", \"col\": 12}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tablero de auditoría\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Lo que te toca</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Mis tareas\", \"col\": 12}}, {\"id\": \"b05\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Pendientes del área</b></span>\", \"col\": 12}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Programas por aprobar\", \"col\": 4}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Auditorías en ejecución\", \"col\": 4}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Informes por aprobar\", \"col\": 4}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hallazgos abiertos\", \"col\": 4}}, {\"id\": \"b12\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Estado del área</b></span>\", \"col\": 12}}, {\"id\": \"b13\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hallazgos de auditoría abiertos\", \"col\": 4}}, {\"id\": \"b14\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hallazgos de auditoría por tipo\", \"col\": 6}}, {\"id\": \"b15\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Recientes</b></span>\", \"col\": 12}}, {\"id\": \"b16\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Últimas auditorías\", \"col\": 6}}]",
+ "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h3\\\"><b>Auditoría</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"paragraph\", \"data\": {\"text\": \"El programa anual, las auditorías internas, sus hallazgos e informes (ISO 19011).\", \"col\": 12}}, {\"id\": \"aud-tab-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cómo va la auditoría</b></span>\", \"col\": 12}}, {\"id\": \"aud-tab-g\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Tablero de auditoría\", \"col\": 12}}, {\"id\": \"09364ea053\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"SGC - Guía de Auditoría\", \"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Lo que te toca</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Mis tareas\", \"col\": 12}}, {\"id\": \"b05\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Pendientes del área</b></span>\", \"col\": 12}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Programas por aprobar\", \"col\": 4}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Auditorías en ejecución\", \"col\": 4}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Informes por aprobar\", \"col\": 4}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hallazgos abiertos\", \"col\": 4}}, {\"id\": \"b12\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Estado del área</b></span>\", \"col\": 12}}, {\"id\": \"b13\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hallazgos de auditoría abiertos\", \"col\": 4}}, {\"id\": \"b14\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hallazgos de auditoría por tipo\", \"col\": 6}}, {\"id\": \"b15\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Recientes</b></span>\", \"col\": 12}}, {\"id\": \"b17\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Últimas auditorías\", \"col\": 6}}]",
  "creation": "2026-10-14 04:11:37.387440",
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "custom_block_name": "SGC - Tablero de auditoría",
+   "label": "Tablero de auditoría",
+   "doctype": "Workspace Custom Block"
+  }
+ ],
  "docstatus": 0,
  "doctype": "Workspace",
  "hide_custom": 0,
@@ -19,7 +25,7 @@
  "label": "SGC Auditoria",
  "link_type": "DocType",
  "links": [],
- "modified": "2026-12-16 09:00:00.000000",
+ "modified": "2026-12-16 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "SGC Auditoria",
@@ -49,15 +55,6 @@
  "roles": [],
  "sequence_id": 7.0,
  "shortcuts": [
-  {
-   "color": "Blue",
-   "doc_view": "",
-   "doctype": "Workspace Shortcut",
-   "format": "{}",
-   "label": "Tablero de auditoría",
-   "type": "URL",
-   "url": "/sgc/auditoria"
-  },
   {
    "color": "Orange",
    "doc_view": "",
