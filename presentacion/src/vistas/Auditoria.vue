@@ -3,7 +3,7 @@
 // los cortes los decide el servidor; cada cifra lleva a su lista en el Desk.
 import { Activity, ArrowDown2, Calendar, Chart, Danger, Flag, Paperclip, Refresh, TaskSquare, Timer } from "reicon-vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
-import { useRouter } from "vue-router"
+import { useRoute, useRouter } from "vue-router"
 import { api, ErrorApi, type EstadoAuditoria, type TableroAuditoria } from "../api"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
@@ -14,6 +14,20 @@ import { etiquetaAuditoria, mapaRegistros, nivelDe, rankingCumplimiento } from "
 import { segun } from "../texto"
 
 const router = useRouter()
+// Incrustado en la portada de Auditoría del Desk (iframe): sin título propio, el detalle se abre en otra pestaña
+// y avisa su alto a la portada.
+const incrustado = Boolean(useRoute().meta.incrustado)
+const raiz = ref<HTMLElement | null>(null)
+let observador: ResizeObserver | null = null
+function avisarAlto() {
+	if (window.parent !== window && raiz.value) {
+		window.parent.postMessage({ sgcAltura: raiz.value.scrollHeight }, window.location.origin)
+	}
+}
+function abrirAuditoria(nombre: string) {
+	if (incrustado) window.open(`/sgc/auditoria/${encodeURIComponent(nombre)}`, "_blank", "noopener")
+	else router.push({ name: "auditoria-detalle", params: { auditoria: nombre } })
+}
 const datos = ref<TableroAuditoria | null>(null)
 const error = ref<string | null>(null)
 const colores = shallowRef<Colores | null>(null)
@@ -47,11 +61,18 @@ const estrecha = window.matchMedia("(max-width: 640px)")
 const compacto = ref(estrecha.matches)
 const alCambiarAncho = () => (compacto.value = estrecha.matches)
 onMounted(() => {
+	if (incrustado && raiz.value) {
+		observador = new ResizeObserver(avisarAlto)
+		observador.observe(raiz.value)
+	}
 	colores.value = leerColores()
 	estrecha.addEventListener("change", alCambiarAncho)
 	cargar()
 })
-onBeforeUnmount(() => estrecha.removeEventListener("change", alCambiarAncho))
+onBeforeUnmount(() => {
+	estrecha.removeEventListener("change", alCambiarAncho)
+	observador?.disconnect()
+})
 watch([programaAuditoria, proceso, sede, facultad, estado, modalidad], cargar)
 
 const auditorias = computed(() => datos.value?.auditorias ?? [])
@@ -113,13 +134,13 @@ const altoFilas = (n: number) => `${Math.max(12, n * 2.1 + 3)}rem`
 const rankingOrdenado = computed(() => [...evaluadas.value].sort((a, b) => (b.cumplimiento ?? 0) - (a.cumplimiento ?? 0)))
 function abrir(i: number) {
 	const a = rankingOrdenado.value[i]
-	if (a) router.push({ name: "auditoria-detalle", params: { auditoria: a.auditoria } })
+	if (a) abrirAuditoria(a.auditoria)
 }
 function abrirCelda(_i: number, valor: unknown) {
 	const fila = (valor as number[])[1]
 	const orden = [...evaluadas.value].sort((a, b) => (b.cumplimiento ?? -1) - (a.cumplimiento ?? -1))
 	const a = orden[fila]
-	if (a) router.push({ name: "auditoria-detalle", params: { auditoria: a.auditoria } })
+	if (a) abrirAuditoria(a.auditoria)
 }
 
 // Los registros que más fallan en el conjunto: un registro que falla en muchos programas es del proceso.
@@ -157,8 +178,8 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 </script>
 
 <template>
-	<section aria-labelledby="titulo-tablero">
-		<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+	<section ref="raiz" aria-labelledby="titulo-tablero" :class="incrustado ? 'bg-fondo p-1' : ''">
+		<div v-if="!incrustado" class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
 			<div class="min-w-0">
 				<p class="mb-1 text-xs font-bold uppercase tracking-widest text-tinta-tenue">Auditoría interna</p>
 				<h1 id="titulo-tablero" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta sm:text-3xl">
@@ -429,6 +450,7 @@ const COLOR_NIVEL = { Alto: "text-exito", Medio: "text-aviso", Bajo: "text-pelig
 								>
 									<RouterLink
 										:to="{ name: 'auditoria-detalle', params: { auditoria: a.auditoria } }"
+										:target="incrustado ? '_blank' : undefined"
 										class="fila grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-control px-2 py-2 no-underline"
 									>
 										<span class="min-w-0">

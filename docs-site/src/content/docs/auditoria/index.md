@@ -221,12 +221,7 @@ Se imprime y se exporta como cualquier informe.
 
 ## 9. El tablero de auditoría
 
-**En la portada del área**, bajo «Cómo va la auditoría», se ve el tablero en corto: auditorías, cumplimiento,
-vencidas y por verificar, el estado del programa y las diez auditorías con menor cumplimiento (pulse una para
-abrirla). **Abrir el tablero completo** lleva al tablero entero.
-
-**Tablero de auditoría** (enlace bajo el resumen de la portada, menú del área, o **Ver en el tablero** en una
-auditoría) muestra en gráficos lo que dicen las listas de verificación. Se filtra por programa de
+**La portada del área es el tablero de auditoría.** Al entrar a Auditoría se ve en gráficos lo que dicen las listas de verificación. Se filtra por programa de
 auditoría, proceso, sede, facultad, modalidad y estado, y solo enseña las auditorías que usted puede leer.
 
 - **Las cifras:** auditorías del programa y cuántas terminaron, el **cumplimiento** del conjunto (la suma

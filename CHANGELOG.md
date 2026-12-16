@@ -9,6 +9,15 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.18.2] - 2026-12-16
+
+**Requiere migrar:** sí (portada y menú de Auditoría).
+
+### Cambiado
+- **La portada de Auditoría es el tablero de auditoría completo** (filtros, cifras, estado, registros que más fallan,
+  ranking, dependencias, mapa, auditores y lista). En la 1.18.1 solo había un resumen y el tablero vivía aparte; sale
+  la entrada «Tablero de auditoría» del menú. El detalle de cada auditoría se abre en otra pestaña.
+
 ## [1.18.1] - 2026-12-16
 
 **Requiere migrar:** sí (portada de Auditoría y bloque HTML nuevo).
