@@ -113,3 +113,26 @@ def umbrales():
 		"alto": float(conf.get("sgc_auditoria_umbral_alto", 90)),
 		"medio": float(conf.get("sgc_auditoria_umbral_medio", 70)),
 	}
+
+
+# 1.19.0: indicadores con variables, como las fichas de la DPGC (100 · V1 / V2).
+VALOR_DIRECTO = "Valor directo"
+COCIENTE = "Porcentaje (V1/V2)"
+
+
+def valor_de_cociente(calculo, v1, v2):
+	"""100 · V1 / V2 con dos decimales; None si no es un cociente o falta el denominador (V2 = 0)."""
+	if calculo != COCIENTE or not v2:
+		return None
+	return round(100 * float(v1 or 0) / float(v2), 2)
+
+
+def nota_minima():
+	"""Caracteres mínimos de la nota del auditor en un punto parcial, no conforme o que no aplica.
+
+	`sgc_auditoria_nota_minima` en site_config; 0 (o ausente) = basta con que haya nota.
+	"""
+	import frappe
+
+	return int((frappe.conf or {}).get("sgc_auditoria_nota_minima") or 0)
+

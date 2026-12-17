@@ -159,7 +159,8 @@ devuelve a borrador con la versión siguiente.
 
 **La ficha del procedimiento (registros e indicadores):** en el procedimiento se listan los
 **registros** que debe producir (código, nombre, responsable, nivel de aplicación —programa, sede o
-institucional—, si exige evidencia y si es sensible) y sus **indicadores** con la meta. Con esa ficha se
+institucional—, si exige evidencia y si es sensible) y sus **indicadores** con la meta, su nivel de aplicación y
+cómo se calcula: **valor directo** o **Porcentaje (V1/V2)**, con lo que cuenta cada variable. Con esa ficha se
 genera la lista de verificación de una auditoría ([manual de Auditoría](../auditoria/)). Una versión ya
 usada en una auditoría no cambia de contenido: *Nueva version* abre la siguiente (1, 2, 3…) y lo
 auditado conserva la suya.

@@ -15,7 +15,8 @@ from frappe.model.document import Document
 
 # Lo que define el contenido de la ficha: si cambia, es otra versión.
 CAMPOS_REGISTRO = ("codigo", "registro", "responsable", "nivel_aplicacion", "evidencia_obligatoria", "sensible")
-CAMPOS_INDICADOR = ("indicador", "sentido", "valor_meta", "unidad")
+CAMPOS_INDICADOR = ("indicador", "sentido", "valor_meta", "unidad", "nivel_aplicacion", "calculo", "variable_1",
+					"variable_2")
 
 
 def huella_ficha(doc):

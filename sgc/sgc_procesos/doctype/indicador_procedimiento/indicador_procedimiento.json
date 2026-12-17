@@ -9,7 +9,11 @@
   "indicador",
   "sentido",
   "valor_meta",
-  "unidad"
+  "unidad",
+  "nivel_aplicacion",
+  "calculo",
+  "variable_1",
+  "variable_2"
  ],
  "fields": [
   {
@@ -46,12 +50,44 @@
    "in_list_view": 1,
    "columns": 2,
    "description": "Por ejemplo «%», «días» o «estudiantes»."
+  },
+  {
+   "fieldname": "nivel_aplicacion",
+   "fieldtype": "Select",
+   "label": "Nivel de aplicación",
+   "in_list_view": 1,
+   "columns": 1,
+   "options": "Programa\nSede\nInstitucional",
+   "default": "Programa",
+   "description": "Dónde se evalúa: en cada programa, una vez por sede o una vez para toda la institución."
+  },
+  {
+   "fieldname": "calculo",
+   "fieldtype": "Select",
+   "label": "Cálculo",
+   "options": "Valor directo\nPorcentaje (V1/V2)",
+   "default": "Valor directo",
+   "in_list_view": 1,
+   "description": "Porcentaje (V1/V2): el auditor anota V1 y V2 y el sistema calcula 100 · V1 / V2."
+  },
+  {
+   "fieldname": "variable_1",
+   "fieldtype": "Data",
+   "label": "V1 (numerador)",
+   "depends_on": "eval:doc.calculo==\"Porcentaje (V1/V2)\"",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "variable_2",
+   "fieldtype": "Data",
+   "label": "V2 (denominador)",
+   "depends_on": "eval:doc.calculo==\"Porcentaje (V1/V2)\""
   }
  ],
  "grid_page_length": 50,
  "istable": 1,
  "links": [],
- "modified": "2026-12-16 09:00:00.000000",
+ "modified": "2026-12-17 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Procesos",
  "name": "Indicador Procedimiento",

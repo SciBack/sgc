@@ -52,6 +52,15 @@ registrarlos y la pestaña **Resumen** para verlos.
 
 El programa se imprime como **Plan Anual de Auditoría** desde el menú **Imprimir**.
 
+### Programar auditorías en bloque
+
+En un programa que no esté cerrado, **Programar auditorías** crea de una vez una auditoría por cada
+**procedimiento** y cada **programa-sede** (o cada **sede**, para lo que se audita por sede) que elija, con el
+**auditor líder** y la **fecha límite**. Primero muestra lo que se crearía; al confirmar, cada auditoría nace
+«Planificada», con su procedimiento y su **lista generada desde la ficha**. Lo que ya estaba programado en el
+programa no se repite, y una auditoría que no se puede crear (por ejemplo, porque el auditor pertenece a esa
+escuela) se informa sin detener las demás.
+
 ## 3. La auditoría
 
 **Crear:** **Auditorías → + Agregar**.
@@ -146,11 +155,14 @@ Es el documento de trabajo del auditor: una serie de puntos a comprobar, cada un
 - **Congelada al iniciar:** desde que la auditoría está en ejecución, los puntos de su lista no cambian
   ni se añaden o quitan. Solo se anotan resultados.
 - **Completarla:** cada punto necesita su pregunta y su resultado. Los puntos **parciales**, **no
-  conformes** y los que **no aplican** necesitan además una **nota** que diga por qué. Un punto con
+  conformes** y los que **no aplican** necesitan además una **nota** que diga por qué (la institución puede
+  exigir un mínimo de caracteres, `sgc_auditoria_nota_minima`). Un punto con
   **evidencia obligatoria** que se da por cumplido necesita la **evidencia registrada**. Si falta algo,
   el sistema dice qué filas. Al completarla, el sistema sella quién lo hizo y cuándo.
 - **Los indicadores:** en un punto de tipo indicador se anota el **valor obtenido**; el sistema lo
-  compara con la meta y pone el resultado (conforme si la alcanza). Los indicadores **no suman puntos**:
+  compara con la meta y pone el resultado (conforme si la alcanza). Si la ficha lo calcula como
+  **Porcentaje (V1/V2)**, se anotan **V1** y **V2** (cada uno dice qué cuenta) y el sistema calcula el valor
+  (100 · V1 / V2); con V2 en 0 no hay dato y el resultado lo pone el auditor. Los indicadores **no suman puntos**:
   la lista dice cuántos están en meta («2 de 3»).
 - **El puntaje:** cada punto conforme vale 1, uno parcial ½ y uno no conforme 0; una observación
   cuenta como conforme y «no aplica» no entra en la cuenta. La lista muestra sus **puntos**, los

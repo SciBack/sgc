@@ -51,3 +51,11 @@ class TestAuditoriaPuntaje(unittest.TestCase):
 		self.assertFalse(ap.sin_evidencia("Conforme", None, "Acta vista en archivo"))
 		self.assertFalse(ap.sin_evidencia("No conforme"))
 		self.assertFalse(ap.sin_evidencia("No aplica"))
+
+	def test_cociente_por_cien_como_las_fichas_de_la_dpgc(self):
+		"""1.19.0: 100 · V1 / V2 con dos decimales; sin V2 no hay dato; el valor directo no se calcula."""
+		self.assertEqual(ap.valor_de_cociente(ap.COCIENTE, 3, 4), 75.0)
+		self.assertEqual(ap.valor_de_cociente(ap.COCIENTE, 2, 3), 66.67)
+		self.assertEqual(ap.valor_de_cociente(ap.COCIENTE, 0, 5), 0.0)
+		self.assertIsNone(ap.valor_de_cociente(ap.COCIENTE, 3, 0))
+		self.assertIsNone(ap.valor_de_cociente(ap.VALOR_DIRECTO, 3, 4))

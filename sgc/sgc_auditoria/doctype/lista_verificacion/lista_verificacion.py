@@ -60,9 +60,11 @@ AUDITORIA_SIN_CONGELAR = ("Planificada", None, "")
 
 # Lo que define un punto: congelado desde que la auditoría se ejecuta.
 CAMPOS_ESTRUCTURA = ("tipo", "codigo", "pregunta", "criterio", "documento_controlado",
-                     "evidencia_obligatoria", "sensible", "indicador", "sentido", "valor_meta")
+                     "evidencia_obligatoria", "sensible", "indicador", "sentido", "valor_meta",
+                     "calculo", "variable_1", "variable_2")
 # Lo que el auditor anota: lo único que se corrige en un punto devuelto.
-CAMPOS_TRABAJO = ("resultado", "valor_obtenido", "evidencia_vista", "evidencia", "notas")
+CAMPOS_TRABAJO = ("resultado", "valor_obtenido", "valor_v1", "valor_v2", "evidencia_vista", "evidencia",
+                  "notas")
 
 # Resultado del punto -> tipo del hallazgo generado. «No conforme» nace como no
 # conformidad MENOR: la gravedad la decide el auditor al completar el hallazgo,
@@ -204,6 +206,14 @@ class ListaVerificacion(Document):
         for item in self.items:
             if item.tipo != auditoria_puntaje.INDICADOR or item.resultado == auditoria_puntaje.NO_APLICA:
                 continue
+            # 1.19.0: «Porcentaje (V1/V2)» se calcula de V1 y V2, como la ficha. Sin V2 (0) no hay dato: el
+            # resultado lo pone el auditor (p. ej. «No aplica» con su nota).
+            if item.calculo == auditoria_puntaje.COCIENTE:
+                valor = auditoria_puntaje.valor_de_cociente(item.calculo, item.valor_v1, item.valor_v2)
+                if valor is not None:
+                    item.valor_obtenido = valor
+                    item.resultado = auditoria_puntaje.resultado_de_indicador(valor, item.valor_meta, item.sentido)
+                continue
             if not item.valor_obtenido and not item.resultado:
                 continue
             item.resultado = auditoria_puntaje.resultado_de_indicador(
@@ -245,14 +255,17 @@ class ListaVerificacion(Document):
                     len(faltan), ", ".join(str(n) for n in faltan)),
                 title=_("Lista incompleta"),
             )
+        minimo = auditoria_puntaje.nota_minima()
         sin_nota = [
             item.idx for item in self.items
-            if item.resultado in auditoria_puntaje.EXIGEN_NOTA and not (item.notas or "").strip()
+            if item.resultado in auditoria_puntaje.EXIGEN_NOTA and len((item.notas or "").strip()) < max(minimo, 1)
         ]
         if sin_nota:
             frappe.throw(
                 _("Escriba en «Notas» por qué en {0} punto(s) parcial(es), no conforme(s) o que no "
-                  "aplican (filas {1}).").format(len(sin_nota), ", ".join(str(n) for n in sin_nota)),
+                  "aplican (filas {1}){2}.").format(
+                    len(sin_nota), ", ".join(str(n) for n in sin_nota),
+                    _(": al menos {0} caracteres").format(minimo) if minimo > 1 else ""),
                 title=_("Falta la nota del auditor"),
             )
         sin_evidencia = [
