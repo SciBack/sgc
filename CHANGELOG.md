@@ -9,6 +9,14 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.19.1] - 2026-12-17
+
+**Requiere migrar:** sí (tipo de un campo).
+
+### Corregido
+- El nombre de un registro de la ficha del procedimiento admite texto largo: algunas fichas de la DPGC describen el
+  registro con lo que hay que revisar (hasta ~360 caracteres) y el campo cortaba en 140.
+
 ## [1.19.0] - 2026-12-17
 
 **Requiere migrar:** sí (campos nuevos en la ficha del procedimiento y en los puntos de la lista).
