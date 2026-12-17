@@ -18,9 +18,9 @@ público de procesos: ya no hay que pedirle a nadie que lo copie a otra web.
 
 1. Abra el navegador **con su correo institucional personal ya abierto**, no el de cargo. Si en ese
    navegador usa otra cuenta, abra una ventana de incógnito o un perfil distinto.
-2. Vaya a la dirección del sistema y pulse **el botón de inicio de sesión institucional**, debajo
-   del formulario. Si su cuenta ya está abierta, entra directo; si no, le pedirá el mismo usuario y
-   contraseña de su correo.
+2. Vaya a la dirección del sistema y pulse **el botón de inicio de sesión institucional**: es la
+   única forma de entrar, no hay usuario ni contraseña propios del sistema. Si su cuenta ya está
+   abierta, entra directo; si no, le pedirá el usuario y la contraseña de su correo.
 3. Si no recuerda la contraseña de su correo, la recupera la mesa de ayuda, no el sistema de
    calidad.
 
@@ -41,8 +41,9 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 
 | Entrada | Qué es |
 |---|---|
-| **Portada del área** | Lo pendiente del área: fichas en revisión, procedimientos por aprobar, procesos sin responsable |
+| **Portada del área** | Lo que le toca: los procesos a su cargo, los que no tienen responsable, los procedimientos y las fichas en revisión |
 | **Mapa de procesos** | Todo el área en un solo sitio: los procesos, sus procedimientos y sus fichas |
+| **Cobertura de requisitos** | Qué proceso responde por cada requisito de un marco (SUNEDU, SINEACE…) y cuáles quedan sin proceso |
 
 ### El mapa de procesos: todo desde un solo sitio
 
@@ -101,7 +102,7 @@ En cada fila:
 
 Un requisito se anota una sola vez por proceso. Lo editan quienes editan el proceso.
 
-Para verlo al revés, abra **Procesos → Cobertura de requisitos** y elija un marco: una fila por
+Para verlo al revés, abra **Cobertura de requisitos** en el menú del área y elija un marco: una fila por
 requisito, con el proceso que responde, los de apoyo y su estado.
 
 | Estado | Qué significa |
