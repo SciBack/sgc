@@ -146,6 +146,65 @@ class ProgramaAuditoria(Document):
 
     # ------------------------------------------------------------ impresión
     @frappe.whitelist()
+    def programar_auditorias(self, procedimientos, programas_sede=None, sedes=None, auditor=None,
+                             fecha_limite=None, simular=1):
+        """Alta masiva: una auditoría por procedimiento por programa-sede (o por sede), con su lista.
+
+        Como la programación masiva de la DPGC: cada auditoría nace en «Planificada» con el procedimiento,
+        el ámbito, el auditor líder (si se indica), la fecha límite y la lista generada desde la ficha
+        publicada. Lo que ya está programado en este programa (mismo procedimiento y ámbito, sin anular)
+        no se repite. `simular=1` solo devuelve lo que se crearía.
+        """
+        self.check_permission("write")
+        frappe.has_permission("Auditoria", "create", throw=True)
+        if self.estado == "Cerrado":
+            frappe.throw(_("El programa {0} está cerrado.").format(self.name))
+        procedimientos = frappe.parse_json(procedimientos) if isinstance(procedimientos, str) else procedimientos
+        programas_sede = _lista(programas_sede)
+        sedes = _lista(sedes)
+        if not procedimientos or not (programas_sede or sedes):
+            frappe.throw(_("Elija al menos un procedimiento y un programa-sede o una sede."))
+        ambitos = [("programa_sede", ps) for ps in programas_sede] + [("unidad_organica", s) for s in sedes]
+        filas = []
+        for codigo in procedimientos:
+            proc = frappe.db.get_value("Procedimiento", codigo, ["name", "codigo", "titulo", "proceso", "estado"],
+                                       as_dict=True)
+            if not proc:
+                frappe.throw(_("No existe el procedimiento {0}.").format(codigo))
+            for campo, valor in ambitos:
+                ya = frappe.db.get_value("Auditoria", {"programa_auditoria": self.name, "procedimiento": proc.name,
+                                                       campo: valor, "estado": ["!=", "Anulada"]}, "name")
+                filas.append({"procedimiento": proc.name, "campo": campo, "ambito": valor, "ya": ya,
+                              "titulo": f"{proc.codigo} · {_nombre_ambito(campo, valor)}"[:140],
+                              "proceso": proc.proceso, "publicado": proc.estado == "Publicado"})
+        if frappe.utils.cint(simular):
+            return {"filas": filas, "nuevas": sum(1 for f in filas if not f["ya"]),
+                    "sin_ficha": sorted({f["procedimiento"] for f in filas if not f["publicado"]})}
+
+        from sgc.sgc_auditoria.doctype.auditoria.auditoria import crear_lista_desde_ficha
+
+        creadas, omitidas = [], []
+        for f in filas:
+            if f["ya"]:
+                omitidas.append({**f, "motivo": _("ya programada ({0})").format(f["ya"])})
+                continue
+            frappe.db.savepoint("sgc_programar")
+            try:
+                aud = frappe.get_doc({
+                    "doctype": "Auditoria", "titulo": f["titulo"], "programa_auditoria": self.name,
+                    "periodo_academico": self.periodo_academico, "proceso": f["proceso"],
+                    "procedimiento": f["procedimiento"], f["campo"]: f["ambito"], "fecha_compromiso": fecha_limite,
+                    "equipo": [{"usuario": auditor, "rol": "Auditor lider", "independiente_del_area": 1}] if auditor else [],
+                }).insert()
+                lista = crear_lista_desde_ficha(aud) if f["publicado"] else None
+                creadas.append({"auditoria": aud.name, "lista": lista, **f})
+            except frappe.ValidationError as e:
+                frappe.db.rollback(save_point="sgc_programar")
+                frappe.clear_messages()
+                omitidas.append({**f, "motivo": frappe.utils.strip_html(str(e))})
+        return {"creadas": creadas, "omitidas": omitidas}
+
+    @frappe.whitelist()
     def datos_programa(self):
         """Todo lo que el plan anual necesita para imprimirse, resuelto en Python.
 
@@ -207,3 +266,19 @@ class ProgramaAuditoria(Document):
             # tiene que decirlo en vez de mostrar una tabla vacía sin explicación.
             "total": len(auditorias),
         }
+
+
+def _lista(valor):
+    if not valor:
+        return []
+    return frappe.parse_json(valor) if isinstance(valor, str) else list(valor)
+
+
+def _nombre_ambito(campo, valor):
+    if campo == "programa_sede":
+        ps = frappe.db.get_value("Programa Sede", valor, ["programa", "sede"], as_dict=True) or {}
+        programa = frappe.db.get_value("Programa", ps.get("programa"), "nombre") if ps.get("programa") else None
+        sede = frappe.db.get_value("Unidad Organica", ps.get("sede"), "nombre") if ps.get("sede") else None
+        return " - ".join(x for x in (programa, sede) if x) or valor
+    return frappe.db.get_value("Unidad Organica", valor, "nombre") or valor
+

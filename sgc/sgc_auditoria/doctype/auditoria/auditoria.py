@@ -407,57 +407,66 @@ class Auditoria(Document):
         """Crea la lista de verificación con los registros e indicadores de la ficha del procedimiento.
 
         Toma los registros del nivel de aplicación de esta auditoría (programa, sede o institucional) y
-        todos los indicadores, con la versión de la ficha. La lista queda congelada al iniciar la auditoría.
+        los indicadores del mismo nivel, con la versión de la ficha. La lista queda congelada al iniciar.
         """
         self.check_permission("write")
-        if not self.procedimiento:
-            frappe.throw(_("Indique el procedimiento que se audita."), title=_("Falta el procedimiento"))
-        if self.estado != "Planificada":
-            frappe.throw(_("La lista se genera antes de iniciar la auditoría: después queda congelada."))
-        proc = frappe.get_doc("Procedimiento", self.procedimiento)
-        if proc.estado != "Publicado":
-            frappe.throw(_("La ficha del procedimiento {0} no está publicada ({1}): se audita la versión "
-                           "vigente.").format(proc.name, proc.estado), title=_("Ficha sin publicar"))
-        ya = frappe.db.exists("Lista Verificacion", {"auditoria": self.name, "procedimiento": proc.name})
-        if ya:
-            frappe.throw(_("Esta auditoría ya tiene la lista {0} de ese procedimiento.").format(ya))
+        return crear_lista_desde_ficha(self)
 
-        ambito = self._ambito()
-        items = []
-        for r in proc.registros:
-            if (r.nivel_aplicacion or "Programa") != ambito:
-                continue
-            pregunta = f"{r.codigo} · {r.registro}"
-            if r.responsable:
-                pregunta += f" (responsable: {r.responsable})"
-            pregunta += ". " + _("¿Existe el registro y cumple lo que establece el procedimiento?")
-            items.append({"tipo": auditoria_puntaje.REGISTRO, "codigo": r.codigo, "pregunta": pregunta,
-                          "evidencia_obligatoria": r.evidencia_obligatoria, "sensible": r.sensible})
-        for i in proc.indicadores:
-            nombre = frappe.db.get_value("Indicador", i.indicador, "nombre")
-            meta = f"{i.sentido.lower()} {frappe.format(i.valor_meta, {'fieldtype': 'Float'})}{(' ' + i.unidad) if i.unidad else ''}"
-            items.append({"tipo": auditoria_puntaje.INDICADOR, "codigo": i.indicador,
-                          "pregunta": _("{0}: ¿alcanza la meta ({1})?").format(nombre or i.indicador, meta),
-                          "indicador": i.indicador, "sentido": i.sentido, "valor_meta": i.valor_meta})
-        if not items:
-            frappe.throw(_("La ficha de {0} no tiene registros de nivel «{1}» ni indicadores.").format(
-                proc.name, ambito), title=_("Ficha vacía para este ámbito"))
-        for n, item in enumerate(items, 1):
-            item["orden"] = n
 
-        auditor = next((m.usuario for m in self.equipo if m.rol == "Auditor lider"), None) or (
-            self.equipo[0].usuario if self.equipo else None)
-        lista = frappe.get_doc({
-            "doctype": "Lista Verificacion",
-            "titulo": f"{proc.codigo} · {proc.titulo}"[:140],
-            "auditoria": self.name,
-            "estado": "Borrador",
-            "proceso": self.proceso or proc.proceso,
-            "unidad_organica": self.unidad_organica,
-            "auditor": auditor,
-            "procedimiento": proc.name,
-            "version_procedimiento": proc.version or "1",
-            "items": items,
-        }).insert()
-        return lista.name
 
+def crear_lista_desde_ficha(aud):
+    """La lista de verificación de una auditoría desde la ficha de su procedimiento (sin comprobar permisos)."""
+    if not aud.procedimiento:
+        frappe.throw(_("Indique el procedimiento que se audita."), title=_("Falta el procedimiento"))
+    if aud.estado != "Planificada":
+        frappe.throw(_("La lista se genera antes de iniciar la auditoría: después queda congelada."))
+    proc = frappe.get_doc("Procedimiento", aud.procedimiento)
+    if proc.estado != "Publicado":
+        frappe.throw(_("La ficha del procedimiento {0} no está publicada ({1}): se audita la versión "
+                       "vigente.").format(proc.name, proc.estado), title=_("Ficha sin publicar"))
+    ya = frappe.db.exists("Lista Verificacion", {"auditoria": aud.name, "procedimiento": proc.name})
+    if ya:
+        frappe.throw(_("Esta auditoría ya tiene la lista {0} de ese procedimiento.").format(ya))
+
+    ambito = aud._ambito()
+    items = []
+    for r in proc.registros:
+        if (r.nivel_aplicacion or "Programa") != ambito:
+            continue
+        pregunta = f"{r.codigo} · {r.registro}"
+        if r.responsable:
+            pregunta += f" (responsable: {r.responsable})"
+        pregunta += ". " + _("¿Existe el registro y cumple lo que establece el procedimiento?")
+        items.append({"tipo": auditoria_puntaje.REGISTRO, "codigo": r.codigo, "pregunta": pregunta,
+                      "evidencia_obligatoria": r.evidencia_obligatoria, "sensible": r.sensible})
+    for i in proc.indicadores:
+        if (i.nivel_aplicacion or "Programa") != ambito:
+            continue
+        nombre = frappe.db.get_value("Indicador", i.indicador, "nombre")
+        meta = f"{i.sentido.lower()} {frappe.format(i.valor_meta, {'fieldtype': 'Float'})}{(' ' + i.unidad) if i.unidad else ''}"
+        items.append({"tipo": auditoria_puntaje.INDICADOR, "codigo": i.indicador,
+                      "pregunta": _("{0}: ¿alcanza la meta ({1})?").format(nombre or i.indicador, meta),
+                      "indicador": i.indicador, "sentido": i.sentido, "valor_meta": i.valor_meta,
+                      "calculo": i.calculo or auditoria_puntaje.VALOR_DIRECTO,
+                      "variable_1": i.variable_1, "variable_2": i.variable_2})
+    if not items:
+        frappe.throw(_("La ficha de {0} no tiene registros de nivel «{1}» ni indicadores.").format(
+            proc.name, ambito), title=_("Ficha vacía para este ámbito"))
+    for n, item in enumerate(items, 1):
+        item["orden"] = n
+
+    auditor = next((m.usuario for m in aud.equipo if m.rol == "Auditor lider"), None) or (
+        aud.equipo[0].usuario if aud.equipo else None)
+    lista = frappe.get_doc({
+        "doctype": "Lista Verificacion",
+        "titulo": f"{proc.codigo} · {proc.titulo}"[:140],
+        "auditoria": aud.name,
+        "estado": "Borrador",
+        "proceso": aud.proceso or proc.proceso,
+        "unidad_organica": aud.unidad_organica,
+        "auditor": auditor,
+        "procedimiento": proc.name,
+        "version_procedimiento": proc.version or "1",
+        "items": items,
+    }).insert()
+    return lista.name

@@ -9,6 +9,21 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.19.0] - 2026-12-17
+
+**Requiere migrar:** sí (campos nuevos en la ficha del procedimiento y en los puntos de la lista).
+
+Lo que faltaba del sistema de auditoría de la DPGC para dejar de usarlo y trabajar en el SGC.
+
+### Añadido
+- **Programar auditorías** en el programa de auditoría: alta masiva procedimiento por programa-sede (o por sede),
+  con auditor líder y fecha límite; vista previa, sin repetir lo ya programado, y cada auditoría nace con su lista
+  generada desde la ficha.
+- Indicadores de la ficha con **nivel de aplicación** (programa, sede o institucional: la lista solo trae los del
+  ámbito auditado) y **cálculo «Porcentaje (V1/V2)»**: el auditor anota V1 y V2 y el sistema calcula el valor y el
+  resultado frente a la meta.
+- **Nota mínima del auditor** configurable (`sgc_auditoria_nota_minima`, por defecto basta con que haya nota).
+
 ## [1.18.2] - 2026-12-16
 
 **Requiere migrar:** sí (portada y menú de Auditoría).
