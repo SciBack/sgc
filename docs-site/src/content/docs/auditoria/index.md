@@ -254,7 +254,38 @@ por modalidad. Mientras no haya ninguna, el bloque lo dice.
 **La bandeja** reúne las auditorías en **Por atender**, **En verificación**, **Cerradas** y **Todas**, con
 búsqueda, periodo y (para la DPGC) auditor. Cada fila dice el procedimiento, el ámbito, el plazo («Faltan
 5 d», «Vence hoy», «Vencida hace 3 d»), el estado y el botón del siguiente paso. **Iniciar** y **Continuar**
-abren la auditoría, donde están sus pasos; **Ver** abre su detalle.
+abren la **pantalla de ejecución**; **Ver** abre su detalle.
+
+### La pantalla de ejecución
+
+Es donde el auditor hace el trabajo de campo, punto por punto, sin pasar por el formulario de la lista.
+
+- **Arriba, fija:** la auditoría, su estado, el plazo («Faltan 5 d»), el equipo, el **avance** («12 de 40») y
+  el botón **Finalizar auditoría**, que solo se activa cuando no falta nada (al pasar el ratón dice cuántos
+  elementos faltan). Si la DPGC la devolvió, un aviso dice el motivo y qué puntos se corrigen: los demás quedan
+  en solo lectura.
+- **Iniciar auditoría** (si aún no empezó) pide confirmación: desde ese momento los puntos de la ficha quedan
+  fijados y solo se anotan resultados.
+- **Registros** e **Indicadores**, cada uno con su **índice** a la izquierda y los filtros **Todos**,
+  **Pendientes**, **Con observación** y **Sin evidencia**. Cada punto se abre como una tarjeta:
+  - En un registro se elige **Cumple**, **Cumple parcialmente**, **No cumple** o **No aplica** (también con las
+    teclas 1 a 4). Parcial, no cumple y no aplica exigen la **observación** (la pantalla cuenta los caracteres
+    y dice el mínimo de la institución).
+  - En un indicador se anotan **V1** y **V2** (o el valor, si es directo): la pantalla muestra el valor
+    calculado y si cumple la meta. Si no hay dato o está fuera del periodo, se marca y se explica.
+  - La **evidencia**: lo que vio el auditor y, si hace falta, el archivo o el enlace (queda registrado como
+    evidencia del SGC y enlazado al punto).
+  - **Guardar evaluación** o **Guardar y siguiente**, que abre el siguiente punto pendiente. Lo no guardado se
+    marca y el navegador avisa antes de cerrar la página.
+- **Hallazgos:** los puntos parciales o no conformes salen **precargados**; **Crear hallazgos desde todos los
+  precargados** los registra de una vez (no cumple → no conformidad menor, parcial → observación) y se pueden
+  **agregar** hallazgos y oportunidades de mejora propios.
+- **Resumen y finalización:** cumplimiento de registros (suma de puntos), indicadores en meta, avance, y la
+  lista de lo que falta con un enlace a cada punto. **Finalizar** completa las listas y deja la auditoría
+  **Finalizada**, a la espera de la verificación de la DPGC.
+
+Las reglas son las mismas del resto del SGC: si algo no se puede guardar (falta la nota, la evidencia
+obligatoria, el punto no fue devuelto…), la tarjeta muestra el mensaje y no se guarda.
 
 Los días del aviso «por vencer» (3 por defecto) los fija la institución en `sgc_auditoria_dias_aviso`.
 

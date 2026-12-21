@@ -9,6 +9,28 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.21.0] - 2026-12-21
+
+**Requiere migrar:** sí (el Auditor Interno puede crear evidencias).
+
+La pantalla de ejecución de la auditoría, como en el sistema de auditoría de la DPGC (segunda entrega).
+
+### Añadido
+- **Pantalla de ejecución** en `/sgc/auditoria/<auditoría>/ejecutar`, a la que llevan **Iniciar** y
+  **Continuar** del inicio y de la bandeja: barra fija con estado, plazo, equipo, avance y **Finalizar**
+  (desactivado mientras falte algo); aviso de devolución con los puntos a corregir; pestañas **Registros**,
+  **Indicadores**, **Hallazgos** y **Resumen y finalización**; índice con filtros (pendientes, con observación,
+  sin evidencia); tarjeta por punto con Cumple / Cumple parcialmente / No cumple / No aplica (teclas 1 a 4),
+  observación con contador, V1/V2 con el valor calculado frente a la meta, evidencia (archivo o enlace) y
+  **Guardar y siguiente**; hallazgos precargados de los puntos parciales o no conformes; aviso de cambios sin
+  guardar.
+- API `sgc.api.v1.ejecucion`: `ejecucion` (GET) y `iniciar`, `guardar_punto`, `registrar_evidencia`,
+  `generar_hallazgos`, `crear_hallazgo` y `finalizar` (POST). Las escrituras pasan por el núcleo (`save()` de la
+  lista y `apply_workflow`): las reglas de la lista y del flujo no cambian.
+
+### Cambiado
+- **Evidencia:** el rol «Auditor Interno» puede crearla (para enlazar la evidencia de un punto).
+
 ## [1.20.0] - 2026-12-21
 
 **Requiere migrar:** no (pantallas y lecturas nuevas; `actualizar.sh` migra igual).

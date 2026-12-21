@@ -382,6 +382,69 @@ export interface Bandeja {
 	auditorias: FilaBandeja[]
 }
 
+// ---- Ejecución de una auditoría (1.21.0): sgc.api.v1.ejecucion ----
+export interface PuntoEjecucion {
+	lista: string
+	fila: string
+	procedimiento: string
+	orden: number
+	tipo: "Registro" | "Indicador" | "Pregunta"
+	codigo: string
+	nombre: string
+	pregunta: string
+	resultado: "" | Exclude<Resultado, "Pendiente">
+	notas: string
+	evidencia_vista: string
+	evidencia: { nombre: string; titulo: string; url: string | null } | null
+	evidencia_obligatoria: boolean
+	sensible: boolean
+	devuelto: boolean
+	editable: boolean
+	hallazgo: string | null
+	calculo: "Valor directo" | "Porcentaje (V1/V2)" | "" | null
+	variable_1: string | null
+	valor_v1: number | null
+	variable_2: string | null
+	valor_v2: number | null
+	valor_obtenido: number | null
+	meta: number | null
+	sentido: "Mayor o igual" | "Menor o igual" | "Igual" | "" | null
+}
+
+export interface Ejecucion {
+	auditoria: {
+		nombre: string
+		titulo: string
+		programa: string
+		sede: string | null
+		modalidad: string | null
+		periodo: string | null
+		proceso: string | null
+		procedimientos: string[]
+		estado: EstadoAuditoria
+		fecha_limite: string | null
+		dias: number | null
+		devuelta: boolean
+		motivo_devolucion: string | null
+		equipo: { nombre: string; rol: string }[]
+	}
+	puede: { iniciar: boolean; editar: boolean; finalizar: boolean }
+	nota_minima: number
+	umbrales: UmbralesAuditoria
+	puntos: PuntoEjecucion[]
+	hallazgos: { hallazgo: string; tipo: string; descripcion: string | null; estado: string; codigo: string | null }[]
+	resumen: {
+		puntos: number
+		posibles: number
+		cumplimiento: number | null
+		indicadores_con_dato: number
+		indicadores_en_meta: number
+		evaluados: number
+		total: number
+	}
+	pendientes: { lista: string; fila: string; codigo: string; motivo: string }[]
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -405,6 +468,61 @@ async function leer<T>(metodo: string, parametros: Record<string, string | undef
 	return ((await respuesta.json()) as { message: T }).message
 }
 
+/** El token CSRF que sgc/www/sgc pone en la página (se lee al escribir, no al importar). */
+const csrf = () => (window as unknown as { sgc_boot?: { csrf_token?: string } }).sgc_boot?.csrf_token ?? ""
+
+// Escrituras: POST con el token CSRF de la sesión del Desk. El servidor decide las reglas y devuelve su mensaje.
+async function escribir<T>(metodo: string, datos: Record<string, unknown>): Promise<T> {
+	const respuesta = await fetch(`/api/method/sgc.api.v1.${metodo}`, {
+		method: "POST",
+		headers: { Accept: "application/json", "Content-Type": "application/json", "X-Frappe-CSRF-Token": csrf() },
+		credentials: "same-origin",
+		body: JSON.stringify(datos),
+	})
+	if (!respuesta.ok) throw new ErrorApi(await mensajeDeError(respuesta), respuesta.status)
+	return ((await respuesta.json()) as { message: T }).message
+}
+
+/** El texto que Frappe manda con `frappe.throw` (en `_server_messages`), sin el HTML. */
+async function mensajeDeError(respuesta: Response): Promise<string> {
+	try {
+		const cuerpo = (await respuesta.json()) as { _server_messages?: string; exception?: string }
+		if (cuerpo._server_messages) {
+			const lista = JSON.parse(cuerpo._server_messages) as string[]
+			const textos = lista.map((m) => {
+				try {
+					return (JSON.parse(m) as { message?: string }).message ?? m
+				} catch {
+					return m
+				}
+			})
+			const limpio = textos.join(" ").replace(/<[^>]+>/g, "").trim()
+			if (limpio) return limpio
+		}
+	} catch {
+		/* sin cuerpo legible */
+	}
+	if (respuesta.status === 403) return "No tiene permiso para hacer esto."
+	return "El servidor no pudo guardar el cambio."
+}
+
+/** Sube un archivo con el `frappe.handler.upload_file` nativo de Frappe (privado) y devuelve su URL. */
+async function subirArchivo(archivo: File, doctype: string, nombre: string): Promise<string> {
+	const datos = new FormData()
+	datos.append("file", archivo, archivo.name)
+	datos.append("is_private", "1")
+	datos.append("doctype", doctype)
+	datos.append("docname", nombre)
+	const respuesta = await fetch("/api/method/frappe.handler.upload_file", {
+		method: "POST",
+		headers: { Accept: "application/json", "X-Frappe-CSRF-Token": csrf() },
+		credentials: "same-origin",
+		body: datos,
+	})
+	if (!respuesta.ok) throw new ErrorApi(await mensajeDeError(respuesta), respuesta.status)
+	return ((await respuesta.json()) as { message: { file_url: string } }).message.file_url
+}
+
 export const api = {
 	tablero: (filtros: { periodo?: string; sede?: string; facultad?: string; estandar?: string } = {}) =>
 		leer<Tablero>("acreditacion.tablero", filtros),
@@ -422,6 +540,19 @@ export const api = {
 	auditoria: (auditoria: string) => leer<DetalleAuditoria>("auditoria.detalle", { auditoria }),
 	inicioAuditoria: (filtros: { periodo?: string; programa?: string; modalidad?: string } = {}) =>
 		leer<InicioAuditoria>("auditoria.inicio", filtros),
+	ejecucion: (auditoria: string) => leer<Ejecucion>("ejecucion.ejecucion", { auditoria }),
+	iniciar: (auditoria: string) => escribir<Ejecucion>("ejecucion.iniciar", { auditoria }),
+	finalizar: (auditoria: string) => escribir<Ejecucion>("ejecucion.finalizar", { auditoria }),
+	guardarPunto: (lista: string, fila: string, valores: Record<string, string | number | null>) =>
+		escribir<Ejecucion>("ejecucion.guardar_punto", { lista, fila, ...valores }),
+	registrarEvidencia: async (lista: string, fila: string, titulo: string, archivo: File | null, enlace: string) => {
+		const url = archivo ? await subirArchivo(archivo, "Lista Verificacion", lista) : null
+		return escribir<Ejecucion>("ejecucion.registrar_evidencia", { lista, fila, titulo, archivo: url, enlace: enlace || null })
+	},
+	generarHallazgos: (auditoria: string) =>
+		escribir<{ creados: number; ejecucion: Ejecucion }>("ejecucion.generar_hallazgos", { auditoria }),
+	crearHallazgo: (auditoria: string, tipo: string, descripcion: string) =>
+		escribir<Ejecucion>("ejecucion.crear_hallazgo", { auditoria, tipo, descripcion }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
@@ -431,6 +562,7 @@ export const enDesk = {
 	autoevaluacion: (nombre: string) => `/desk/autoevaluacion/${encodeURIComponent(nombre)}`,
 	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
 	hallazgos: "/desk/hallazgo-auditoria",
+	hallazgo: (nombre: string) => `/desk/hallazgo-auditoria/${encodeURIComponent(nombre)}`,
 	informe: (nombre: string) => `/desk/informe-auditoria/${encodeURIComponent(nombre)}`,
 	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,
 	informePorEstandar: (nombre: string) =>
