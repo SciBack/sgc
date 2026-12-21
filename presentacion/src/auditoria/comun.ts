@@ -1,7 +1,7 @@
 // Piezas compartidas del inicio y la bandeja de auditoría (1.20.0): textos de plazo y estado, y cómo se abre
 // cada cosa cuando la vista va incrustada en la portada del Desk (iframe) o suelta en /sgc.
 import { onBeforeUnmount, onMounted, type Ref } from "vue"
-import { type Accion, enDesk, type EstadoAuditoria, type Grupo } from "../api"
+import type { Accion, EstadoAuditoria, Grupo } from "../api"
 
 export const NOMBRE_ESTADO: Record<EstadoAuditoria, string> = {
 	Planificada: "Programada",
@@ -61,10 +61,10 @@ export function irAlDesk(ruta: string) {
 	destino.location.href = ruta
 }
 
-/** El botón de cada fila. Iniciar y continuar llevan a la auditoría en el Desk, donde están los pasos del flujo
- * (la pantalla de ejecución llega en la siguiente entrega); ver abre su detalle. */
+/** El botón de cada fila. Iniciar y continuar llevan a la pantalla de ejecución (1.21.0), en la ventana entera aunque
+ * se pulse en la portada; ver abre su detalle. */
 export function abrirAuditoria(nombre: string, accion: Accion, incrustado: boolean) {
-	if (accion !== "Ver") return irAlDesk(enDesk.auditoria(nombre))
+	if (accion !== "Ver") return irAlDesk(`/sgc/auditoria/${encodeURIComponent(nombre)}/ejecutar`)
 	const ruta = `/sgc/auditoria/${encodeURIComponent(nombre)}`
 	if (incrustado) window.open(ruta, "_blank", "noopener")
 	else window.location.href = ruta
