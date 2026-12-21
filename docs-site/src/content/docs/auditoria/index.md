@@ -284,10 +284,34 @@ Es donde el auditor hace el trabajo de campo, punto por punto, sin pasar por el 
   lista de lo que falta con un enlace a cada punto. **Finalizar** completa las listas y deja la auditoría
   **Finalizada**, a la espera de la verificación de la DPGC.
 
+Cuando la DPGC verifica la auditoría, la pantalla muestra el bloque **Informe de auditoría**: el auditor escribe
+las conclusiones y pulsa **Enviar el informe a la DPGC** (los hallazgos se cuentan solos). Si la DPGC lo
+devuelve, ve qué hay que corregir y lo reenvía desde ahí.
+
 Las reglas son las mismas del resto del SGC: si algo no se puede guardar (falta la nota, la evidencia
 obligatoria, el punto no fue devuelto…), la tarjeta muestra el mensaje y no se guarda.
 
 Los días del aviso «por vencer» (3 por defecto) los fija la institución en `sgc_auditoria_dias_aviso`.
+
+### Verificación y cierre (DPGC)
+
+El botón **Verificación y cierre** del inicio (y las cifras Finalizadas, Verificadas y Cerradas) abre la pantalla
+de la DPGC con los **tres pasos**:
+
+1. **Verificar.** En **Pendientes de verificación**, **Verificar** abre los cinco puntos de la verificación; con
+   los cinco marcados, **Marcar conforme**. Si algo no está bien, **Devolver**: el motivo, los puntos que el
+   auditor debe corregir (solo esos se podrán cambiar; sin marcar ninguno, todos) y, si hace falta, un nuevo
+   plazo. Las devueltas se siguen en **Devueltas**. Quien forma parte del equipo no puede verificar su propia
+   auditoría.
+2. **Aprobar el informe.** En **Verificadas**, cada fila dice en qué está: esperando el informe del auditor,
+   informe por aprobar o devuelto. **Revisar informe** muestra las conclusiones (y el enlace al informe completo
+   y su PDF) para **aprobarlo** o **devolverlo** con lo que hay que corregir. Lo aprueba alguien independiente del
+   equipo y de quien lo emitió.
+3. **Cerrar.** Con el informe aprobado aparece **Cerrar auditoría**: queda en solo lectura y su resultado pasa a
+   ser oficial. Mientras el informe está emitido se puede **Reabrir** con una justificación.
+
+**Revisar** abre el detalle de la auditoría con su cumplimiento (marcado *Preliminar* hasta que el informe se
+aprueba).
 
 ### El tablero en gráficos
 

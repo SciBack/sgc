@@ -49,6 +49,11 @@ const hoy = computed(() => {
 })
 const primerNombre = computed(() => (datos.value?.usuario.nombre ?? "").split(" ")[0])
 
+/** La verificación y el cierre de la DPGC (1.22.0), en la pestaña del grupo. */
+function verificacion(grupo: "pendientes" | "verificadas" | "cerradas") {
+	router.push({ name: incrustado ? "auditoria-verificacion-portada" : "auditoria-verificacion", query: { grupo } })
+}
+
 function bandeja(grupo: Grupo | "todas", mias = false) {
 	const query: Record<string, string> = { grupo }
 	if (mias) query.mias = "1"
@@ -167,6 +172,7 @@ const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x
 							</USelect>
 						</label>
 						<UButton v-if="hayFiltros" color="neutral" variant="ghost" label="Quitar filtros" @click="periodo = programa = modalidad = undefined" />
+						<UButton class="ml-auto" label="Verificación y cierre" @click="verificacion('pendientes')" />
 					</div>
 				</div>
 
@@ -179,15 +185,15 @@ const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x
 						borde="border-l-info"
 						@abrir="bandeja('atender')"
 					/>
-					<CifraEstado etiqueta="Finalizadas" :valor="n('Ejecutada')" nota="esperan verificación" borde="border-l-relleno-aviso" @abrir="bandeja('verificacion')" />
+					<CifraEstado etiqueta="Finalizadas" :valor="n('Ejecutada')" nota="esperan verificación" borde="border-l-relleno-aviso" @abrir="verificacion('pendientes')" />
 					<CifraEstado
 						etiqueta="Verificadas"
 						:valor="n('Verificada') + n('Informe emitido')"
 						:nota="n('Informe emitido') ? `${n('Informe emitido')} con el informe emitido` : 'falta el informe'"
 						borde="border-l-info"
-						@abrir="bandeja('verificacion')"
+						@abrir="verificacion('verificadas')"
 					/>
-					<CifraEstado etiqueta="Cerradas" :valor="n('Cerrada')" nota="resultado oficial" borde="border-l-relleno-exito" @abrir="bandeja('cerradas')" />
+					<CifraEstado etiqueta="Cerradas" :valor="n('Cerrada')" nota="resultado oficial" borde="border-l-relleno-exito" @abrir="verificacion('cerradas')" />
 					<CifraEstado
 						etiqueta="Vencidas"
 						:valor="d.vencidas"

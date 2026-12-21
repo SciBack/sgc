@@ -104,7 +104,10 @@ async function cargar() {
 		error.value = e instanceof ErrorApi ? e.message : "No se pudo cargar la auditoría."
 	}
 }
-onMounted(cargar)
+onMounted(async () => {
+	await cargar()
+	prepararConclusiones()
+})
 
 const puntos = computed(() => datos.value?.puntos ?? [])
 const registros = computed(() => puntos.value.filter((p) => p.tipo !== "Indicador"))
@@ -298,6 +301,30 @@ async function crearHallazgo() {
 	}
 }
 
+// Informe (1.22.0): el auditor lo envía a la DPGC cuando su auditoría está verificada.
+const conclusiones = ref("")
+const ESTADO_INFORME: Record<string, string> = {
+	Borrador: "Devuelto para corregir",
+	"En revision": "En revisión de la DPGC",
+	Aprobado: "Aprobado",
+	Distribuido: "Aprobado y distribuido",
+}
+async function enviarInforme() {
+	ocupado.value = true
+	aviso.value = null
+	try {
+		aplicar(await api.enviarInforme(props.auditoria, conclusiones.value))
+		aviso.value = { tono: "exito", texto: "Informe enviado a la DPGC para su aprobación." }
+	} catch (e) {
+		aviso.value = { tono: "peligro", texto: e instanceof ErrorApi ? e.message : "No se pudo enviar el informe." }
+	} finally {
+		ocupado.value = false
+	}
+}
+function prepararConclusiones() {
+	if (!conclusiones.value) conclusiones.value = datos.value?.informe?.conclusiones ?? ""
+}
+
 // Cambios sin guardar: el navegador avisa al cerrar o recargar la pestaña.
 function alSalir(ev: BeforeUnloadEvent) {
 	if (!haySucios.value) return
@@ -410,6 +437,34 @@ const porcentaje = (v: number | null | undefined) =>
 					Puntos señalados (los demás están bloqueados):
 					{{ puntos.filter((p) => p.devuelto).map((p) => p.codigo).join(", ") || "—" }}
 				</p>
+			</div>
+
+			<!-- Informe de la auditoría verificada (1.22.0) -->
+			<div v-if="datos.puede.enviar_informe || datos.informe" class="rounded-panel border border-borde bg-superficie p-5">
+				<div class="flex flex-wrap items-center gap-2">
+					<p class="m-0 font-bold text-tinta">Informe de auditoría</p>
+					<span v-if="datos.informe" class="rounded-full bg-superficie-3 px-2 py-0.5 text-xs font-semibold text-tinta-suave">
+						{{ ESTADO_INFORME[datos.informe.estado] ?? datos.informe.estado }}
+					</span>
+					<a
+						v-if="datos.informe"
+						:href="`/desk/informe-auditoria/${encodeURIComponent(datos.informe.nombre)}`"
+						target="_blank"
+						rel="noopener"
+						class="font-mono text-xs text-accion underline"
+					>{{ datos.informe.nombre }}</a>
+				</div>
+				<p v-if="datos.informe?.observaciones && datos.informe.estado === 'Borrador'" class="m-0 mt-2 rounded-control bg-relleno-aviso/10 p-3 text-sm text-aviso">
+					La DPGC pide corregir: {{ datos.informe.observaciones }}
+				</p>
+				<template v-if="datos.puede.enviar_informe">
+					<p class="m-0 mt-1 text-sm text-tinta-suave">
+						La DPGC verificó la auditoría. Escriba las conclusiones y envíe el informe: los hallazgos se cuentan solos.
+					</p>
+					<textarea v-model="conclusiones" rows="5" class="mt-3 w-full rounded-control border border-borde bg-superficie px-3 py-2 text-sm" aria-label="Conclusiones del informe" />
+					<UButton class="mt-3" label="Enviar el informe a la DPGC" :loading="ocupado" :disabled="!conclusiones.trim()" @click="enviarInforme" />
+				</template>
+				<p v-else-if="datos.informe" class="m-0 mt-2 whitespace-pre-line text-sm text-tinta">{{ datos.informe.conclusiones }}</p>
 			</div>
 
 			<!-- Sin iniciar -->

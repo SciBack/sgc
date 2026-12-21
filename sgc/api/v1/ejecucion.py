@@ -28,6 +28,8 @@ from sgc.api.v1.auditoria import registro
 LISTA = "Lista Verificacion"
 INICIAR = "Iniciar auditoria"
 FINALIZAR = "Marcar ejecutada"
+EMITIR = "Emitir informe"
+ENVIAR_INFORME = "Enviar a revision"
 EN_EJECUCION = "En ejecucion"
 COMPLETADA = "Completada"
 TIPOS_HALLAZGO = ("No conformidad mayor", "No conformidad menor", "Observacion", "Oportunidad de mejora")
@@ -50,7 +52,10 @@ def ejecucion(auditoria):
 		 "puntos": [punto], "hallazgos": [{"hallazgo", "tipo", "descripcion", "estado", "codigo"}],
 		 "resumen": {"puntos", "posibles", "cumplimiento", "indicadores_con_dato", "indicadores_en_meta",
 		             "evaluados", "total"},
-		 "pendientes": [{"lista", "fila", "codigo", "motivo"}]}
+		 "pendientes": [{"lista", "fila", "codigo", "motivo"}],
+		 "informe": {"nombre", "estado", "conclusiones", "observaciones"} | None}
+
+	1.22.0: `puede.enviar_informe` y `informe` (el informe de la auditoría verificada que el auditor envía a la DPGC).
 
 	Cada `punto`: {"lista", "fila", "procedimiento", "orden", "tipo", "codigo", "nombre", "pregunta", "resultado",
 	"notas", "evidencia_vista", "evidencia": {"nombre", "titulo", "url"} | None, "evidencia_obligatoria",
@@ -77,7 +82,9 @@ def ejecucion(auditoria):
 			"iniciar": INICIAR in acciones,
 			"editar": any(p["editable"] for p in puntos),
 			"finalizar": FINALIZAR in acciones,
+			"enviar_informe": _puede_enviar_informe(aud, acciones),
 		},
+		"informe": _informe(aud.informe),
 		"nota_minima": ap.nota_minima(),
 		"umbrales": ap.umbrales(),
 		"puntos": puntos,
@@ -272,6 +279,54 @@ def crear_hallazgo(auditoria, tipo, descripcion):
 	frappe.get_doc({"doctype": "Hallazgo Auditoria", "auditoria": auditoria, "tipo": tipo,
 					"descripcion": descripcion.strip(), "proceso": aud.proceso,
 					"unidad_organica": aud.unidad_organica}).insert()
+	return ejecucion(auditoria)
+
+
+# ------------------------------------------------------------------------------------ informe (1.22.0)
+def _informe(nombre):
+	if not nombre:
+		return None
+	try:
+		i = frappe.get_doc("Informe Auditoria", nombre)
+		i.check_permission("read")
+	except (frappe.PermissionError, frappe.DoesNotExistError):
+		return None
+	return {"nombre": i.name, "estado": i.estado, "conclusiones": i.conclusiones or "",
+			"observaciones": i.observaciones_revision or ""}
+
+
+def _puede_enviar_informe(aud, acciones):
+	"""Verificada (aún sin emitir) o con el informe devuelto a borrador, y con permiso de crear o editar el informe."""
+	if aud.estado == "Verificada":
+		return EMITIR in acciones and frappe.has_permission("Informe Auditoria", "create")
+	if aud.estado == "Informe emitido" and aud.informe:
+		return frappe.db.get_value("Informe Auditoria", aud.informe, "estado") == "Borrador" and frappe.has_permission(
+			"Informe Auditoria", "write", aud.informe)
+	return False
+
+
+@frappe.whitelist(methods=["POST"])
+def enviar_informe(auditoria, conclusiones):
+	"""El auditor envía a la DPGC el informe de su auditoría verificada: crea (o corrige, si se lo devolvieron) el
+	`Informe Auditoria` con sus conclusiones, lo pasa a revisión y emite la auditoría. Las reglas (informe no vacío,
+	quién puede) son las del flujo."""
+	aud = frappe.get_doc("Auditoria", auditoria)
+	aud.check_permission("read")
+	if aud.estado not in ("Verificada", "Informe emitido"):
+		frappe.throw(_("El informe se envía cuando la DPGC verificó la auditoría."), title=_("Auditoría sin verificar"))
+	informe = frappe.get_doc("Informe Auditoria", aud.informe) if aud.informe else None
+	if informe and informe.estado != "Borrador":
+		frappe.throw(_("El informe {0} ya está {1}.").format(informe.name, informe.estado.lower()))
+	if informe:
+		informe.conclusiones = conclusiones
+		informe.save()
+	else:
+		informe = frappe.get_doc({"doctype": "Informe Auditoria", "auditoria": auditoria,
+								  "conclusiones": conclusiones}).insert()
+	apply_workflow(frappe.get_doc("Informe Auditoria", informe.name), ENVIAR_INFORME)
+	aud = frappe.get_doc("Auditoria", auditoria)
+	if aud.estado == "Verificada":
+		apply_workflow(aud, EMITIR)
 	return ejecucion(auditoria)
 
 

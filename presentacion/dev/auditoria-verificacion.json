@@ -1,0 +1,229 @@
+{
+ "dpgc": true,
+ "periodos": [
+  "2026-II"
+ ],
+ "puntos": [
+  {
+   "campo": "verif_evaluaciones",
+   "etiqueta": "Todos los puntos están evaluados"
+  },
+  {
+   "campo": "verif_observaciones",
+   "etiqueta": "Las notas sustentan cada parcial, no conforme y no aplica"
+  },
+  {
+   "campo": "verif_evidencias",
+   "etiqueta": "Las evidencias corresponden a lo evaluado"
+  },
+  {
+   "campo": "verif_indicadores",
+   "etiqueta": "Los valores de los indicadores son correctos"
+  },
+  {
+   "campo": "verif_hallazgos",
+   "etiqueta": "Los hallazgos están levantados"
+  }
+ ],
+ "auditorias": [
+  {
+   "auditoria": "AUD-DEMO-001",
+   "titulo": "Perfil de egreso · Programa de ejemplo A",
+   "programa": "Programa de ejemplo A",
+   "sede_nombre": "Sede Centro",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor A",
+   "lider_usuario": "Auditor A",
+   "fecha_limite": "2026-12-10",
+   "estado": "Ejecutada",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "pendientes",
+   "paso": null,
+   "verificado_por": null,
+   "acciones": [
+    "verificar",
+    "devolver"
+   ],
+   "informe": null,
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-002",
+   "titulo": "Perfil de egreso · Programa de ejemplo B",
+   "programa": "Programa de ejemplo B",
+   "sede_nombre": "Sede Norte",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor B",
+   "lider_usuario": "Auditor B",
+   "fecha_limite": "2026-12-10",
+   "estado": "Ejecutada",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "pendientes",
+   "paso": null,
+   "verificado_por": null,
+   "acciones": [
+    "verificar",
+    "devolver"
+   ],
+   "informe": null,
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-003",
+   "titulo": "Perfil de egreso · Programa de ejemplo C",
+   "programa": "Programa de ejemplo C",
+   "sede_nombre": "Sede Centro",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor C",
+   "lider_usuario": "Auditor C",
+   "fecha_limite": "2026-12-10",
+   "estado": "Verificada",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "verificadas",
+   "paso": "esperando_informe",
+   "verificado_por": "Coordinadora DPGC",
+   "acciones": [],
+   "informe": null,
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-004",
+   "titulo": "Perfil de egreso · Programa de ejemplo D",
+   "programa": "Programa de ejemplo D",
+   "sede_nombre": "Sede Sur",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor D",
+   "lider_usuario": "Auditor D",
+   "fecha_limite": "2026-12-10",
+   "estado": "Informe emitido",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "verificadas",
+   "paso": "aprobar_informe",
+   "verificado_por": "Coordinadora DPGC",
+   "acciones": [
+    "reabrir",
+    "aprobar_informe",
+    "devolver_informe"
+   ],
+   "informe": {
+    "nombre": "IAU-DEMO-4",
+    "estado": "En revision",
+    "conclusiones": "La escuela cumple los registros del procedimiento; se levantaron dos observaciones.",
+    "resumen": null,
+    "observaciones": null
+   },
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-005",
+   "titulo": "Perfil de egreso · Programa de ejemplo E",
+   "programa": "Programa de ejemplo E",
+   "sede_nombre": "Sede Centro",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor E",
+   "lider_usuario": "Auditor E",
+   "fecha_limite": "2026-12-10",
+   "estado": "Informe emitido",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "verificadas",
+   "paso": "cerrar",
+   "verificado_por": "Coordinadora DPGC",
+   "acciones": [
+    "cerrar",
+    "reabrir"
+   ],
+   "informe": {
+    "nombre": "IAU-DEMO-5",
+    "estado": "Aprobado",
+    "conclusiones": "Cumplimiento alto.",
+    "resumen": null,
+    "observaciones": null
+   },
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-006",
+   "titulo": "Perfil de egreso · Programa de ejemplo F",
+   "programa": "Programa de ejemplo F",
+   "sede_nombre": "Sede Centro",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor F",
+   "lider_usuario": "Auditor F",
+   "fecha_limite": "2026-12-10",
+   "estado": "En ejecucion",
+   "devuelta": true,
+   "motivo_devolucion": "Falta sustentar los dos registros marcados como parciales.",
+   "grupo": "devueltas",
+   "paso": null,
+   "verificado_por": null,
+   "acciones": [],
+   "informe": null,
+   "dias": -11
+  },
+  {
+   "auditoria": "AUD-DEMO-007",
+   "titulo": "Perfil de egreso · Programa de ejemplo G",
+   "programa": "Programa de ejemplo G",
+   "sede_nombre": "Sede Norte",
+   "modalidad": "Presencial",
+   "periodo": "2026-II",
+   "procedimientos": [
+    "PR-EGRESO-01",
+    "PR-EGRESO-02"
+   ],
+   "lider": "Auditor G",
+   "lider_usuario": "Auditor G",
+   "fecha_limite": "2026-12-10",
+   "estado": "Cerrada",
+   "devuelta": false,
+   "motivo_devolucion": null,
+   "grupo": "cerradas",
+   "paso": null,
+   "verificado_por": "Coordinadora DPGC",
+   "acciones": [],
+   "informe": {
+    "nombre": "IAU-DEMO-7",
+    "estado": "Aprobado",
+    "conclusiones": "Sin hallazgos.",
+    "resumen": null,
+    "observaciones": null
+   },
+   "dias": -11
+  }
+ ]
+}
