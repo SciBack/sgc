@@ -17,7 +17,9 @@ from frappe.utils import add_days, today
 from sgc.api.v1 import ejecucion as api
 from sgc.tests import factories
 
-CLAVES = {"auditoria", "puede", "nota_minima", "umbrales", "puntos", "hallazgos", "resumen", "pendientes"}
+CLAVES = {
+	"auditoria", "puede", "nota_minima", "umbrales", "puntos", "hallazgos", "resumen", "pendientes", "informe",
+}
 CLAVES_PUNTO = {
 	"lista", "fila", "procedimiento", "orden", "tipo", "codigo", "nombre", "pregunta", "resultado", "notas",
 	"evidencia_vista", "evidencia", "evidencia_obligatoria", "sensible", "devuelto", "editable", "hallazgo", "calculo",
@@ -58,6 +60,8 @@ class IntegrationTestApiV1Ejecucion(IntegrationTestCase):
 		for p in e["puntos"]:
 			self.assertEqual(set(p), CLAVES_PUNTO)
 		self.assertEqual(e["auditoria"]["estado"], "Planificada")
+		self.assertIsNone(e["informe"])
+		self.assertFalse(e["puede"]["enviar_informe"])
 		self.assertTrue(e["puede"]["iniciar"])
 		self.assertFalse(e["puede"]["editar"])  # sin iniciar no se evalúa
 		self.assertEqual(self._punto(e, "TEJE-PR-01-R01")["nombre"], "Calendario anual")
