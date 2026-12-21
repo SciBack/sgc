@@ -89,6 +89,9 @@ class IntegrationTestAvisoLatido(IntegrationTestCase):
 
     def _sembrar(self, horas):
         for tipo in self.tipos:
+            # Las Cron no dejan Scheduled Job Log: su marca es `last_execution` (1.20.0).
+            frappe.db.set_value("Scheduled Job Type", tipo, "last_execution",
+                                add_to_date(now_datetime(), hours=-horas), update_modified=False)
             log = frappe.get_doc(doctype="Scheduled Job Log", scheduled_job_type=tipo, status="Complete").insert(
                 ignore_permissions=True
             )

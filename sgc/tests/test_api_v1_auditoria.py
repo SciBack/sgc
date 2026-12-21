@@ -162,6 +162,12 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 
 
 	# ------------------------------------------------------------------ inicio por perfil y bandeja (1.20.0)
+	def _alertas(self):
+		"""Las alertas de estas dos auditorías (el inicio corta en 8 y la base trae las de otras pruebas)."""
+		mias = {self.auditoria, self.vencida}
+		filas = [f for f in api.bandeja()["auditorias"] if f["auditoria"] in mias]
+		return api._alertas(filas, mias, ["dpgc", "auditor"], api.dias_aviso())
+
 	def test_inicio_muestra_un_panel_por_perfil(self):
 		r = api.inicio()
 		self.assertEqual(set(r), {"usuario", "hoy", "dias_aviso", "umbrales", "alertas", "dpgc", "auditor", "calidad"})
@@ -192,7 +198,7 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 
 	def test_alertas_de_plazo_y_de_verificacion(self):
 		frappe.db.set_value("Auditoria", self.auditoria, "fecha_plan", today(), update_modified=False)
-		alertas = {a["auditoria"]: a for a in api.inicio()["alertas"]}
+		alertas = {a["auditoria"]: a for a in self._alertas()}
 		self.assertEqual(alertas[self.vencida]["tipo"], "Vencida")
 		self.assertEqual(alertas[self.auditoria]["tipo"], "Por vencer")
 		self.assertIn("vence hoy", alertas[self.auditoria]["texto"])
@@ -200,11 +206,10 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 	def test_una_devuelta_avisa_al_auditor_con_su_motivo(self):
 		frappe.db.set_value("Auditoria", self.auditoria, {"devoluciones": 1, "motivo_devolucion": "Falta evidencia"},
 							update_modified=False)
-		r = api.inicio()
-		alerta = next(a for a in r["alertas"] if a["auditoria"] == self.auditoria)
+		alerta = next(a for a in self._alertas() if a["auditoria"] == self.auditoria)
 		self.assertEqual(alerta["tipo"], "Devuelta")
 		self.assertIn("Falta evidencia", alerta["texto"])
-		self.assertEqual(r["dpgc"]["devueltas"], 1)
+		self.assertGreaterEqual(api.inicio()["dpgc"]["devueltas"], 1)
 
 	def test_bandeja_da_grupo_plazo_y_verbo(self):
 		filas = {f["auditoria"]: f for f in api.bandeja()["auditorias"]}
@@ -213,7 +218,7 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 		self.assertEqual((en_curso["grupo"], en_curso["accion"]), ("atender", "Continuar"))
 		self.assertEqual(vencida["dias"], -3)
 		self.assertTrue(en_curso["mia"])
-		self.assertEqual(en_curso["procedimientos"], [])
+		self.assertEqual(en_curso["procedimientos"], ["TAPI-PR-01", "TAPI-PR-02"])  # leídos de las preguntas
 		self.assertNotIn("por_registro", en_curso)
 		frappe.db.set_value("Auditoria", self.auditoria, "estado", "Ejecutada", update_modified=False)
 		f = next(x for x in api.bandeja()["auditorias"] if x["auditoria"] == self.auditoria)
