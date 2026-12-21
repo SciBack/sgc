@@ -8,7 +8,9 @@
   auditoría sin empezar con la fecha pasada sale vencida; los filtros acotan.
 - detalle: un punto por fila de la lista con su código y nombre leídos de la pregunta; respeta el permiso.
 - registro(): cómo se lee el código de una pregunta.
-- Los dos métodos solo aceptan GET.
+- inicio (1.20.0): un panel por perfil; las alertas de plazo; la verificación por auditor; los resultados solo
+  cuentan lo oficial. bandeja: grupo, plazo y el verbo del botón según el equipo.
+- Los métodos solo aceptan GET.
 """
 
 import frappe
@@ -25,6 +27,7 @@ CLAVES_FILA = {
 	"conformes", "parciales", "no_conformes", "no_aplica", "pendientes", "hallazgos", "sin_hallazgo", "sin_evidencia",
 	"oficial", "por_registro", "fecha_limite", "estado_plazo", "modalidad", "dependencia", "dependencia_nombre",
 	"indicadores_con_dato", "indicadores_en_meta",
+	"periodo", "dias", "devuelta", "motivo_devolucion", "procedimientos",
 }
 CLAVES_RESUMEN = {
 	"auditorias", "Planificada", "En ejecucion", "Ejecutada", "Verificada", "Informe emitido", "Cerrada", "Anulada",
@@ -153,5 +156,76 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 	def test_solo_lectura_por_get(self):
 		from frappe import allowed_http_methods_for_whitelisted_func as metodos
 
-		for nombre in ("sgc.api.v1.auditoria.tablero", "sgc.api.v1.auditoria.detalle"):
+		for nombre in ("sgc.api.v1.auditoria.tablero", "sgc.api.v1.auditoria.detalle", "sgc.api.v1.auditoria.inicio",
+					   "sgc.api.v1.auditoria.bandeja"):
 			self.assertEqual(metodos[frappe.get_attr(nombre)], ["GET"], nombre)
+
+
+	# ------------------------------------------------------------------ inicio por perfil y bandeja (1.20.0)
+	def _alertas(self):
+		"""Las alertas de estas dos auditorías (el inicio corta en 8 y la base trae las de otras pruebas)."""
+		mias = {self.auditoria, self.vencida}
+		filas = [f for f in api.bandeja()["auditorias"] if f["auditoria"] in mias]
+		return api._alertas(filas, mias, ["dpgc", "auditor"], api.dias_aviso())
+
+	def test_inicio_muestra_un_panel_por_perfil(self):
+		r = api.inicio()
+		self.assertEqual(set(r), {"usuario", "hoy", "dias_aviso", "umbrales", "alertas", "dpgc", "auditor", "calidad"})
+		self.assertIn("dpgc", r["usuario"]["perfiles"])  # Administrator es System Manager
+		self.assertEqual(api.perfiles(["Auditor Interno", "DPGC", "Miembro de Comité de Calidad"]),
+						 ["dpgc", "auditor", "calidad"])
+		self.assertEqual(api.perfiles(["Auditor Interno"]), ["auditor"])
+		self.assertEqual(api.perfiles([]), [])
+
+	def test_inicio_de_la_dpgc_cuenta_estados_plazos_y_verificacion(self):
+		frappe.db.set_value("Auditoria", self.auditoria, "estado", "Ejecutada", update_modified=False)
+		d = api.inicio()["dpgc"]
+		self.assertEqual(set(d), {"por_estado", "vencidas", "devueltas", "por_vencer", "verificacion", "resultados",
+								  "seguimiento", "filtros"})
+		self.assertGreaterEqual(d["por_estado"]["Ejecutada"], 1)
+		self.assertGreaterEqual(d["vencidas"], 1)
+		yo = next(u for u in d["verificacion"] if u["usuario"] == "Administrator")
+		self.assertGreaterEqual(yo["finalizadas"], 1)
+		# Los resultados solo cuentan lo oficial: una auditoría ejecutada aún no suma.
+		self.assertNotIn(self.auditoria, [g["nombre"] for g in d["resultados"]["por_programa"]])
+
+	def test_los_resultados_solo_suman_lo_oficial(self):
+		frappe.db.set_value("Auditoria", self.auditoria, "estado", "Cerrada", update_modified=False)
+		res = api.inicio(programa=frappe.db.get_value("Programa", self.ps.programa, "nombre"))["dpgc"]["resultados"]
+		self.assertEqual((res["auditorias"], res["puntos"], res["posibles"], res["cumplimiento"]), (1, 1.5, 3, 50.0))
+		self.assertEqual(res["no_conformes"], 1)
+		self.assertEqual(res["por_programa"][0]["cumplimiento"], 50.0)
+
+	def test_alertas_de_plazo_y_de_verificacion(self):
+		frappe.db.set_value("Auditoria", self.auditoria, "fecha_plan", today(), update_modified=False)
+		alertas = {a["auditoria"]: a for a in self._alertas()}
+		self.assertEqual(alertas[self.vencida]["tipo"], "Vencida")
+		self.assertEqual(alertas[self.auditoria]["tipo"], "Por vencer")
+		self.assertIn("vence hoy", alertas[self.auditoria]["texto"])
+
+	def test_una_devuelta_avisa_al_auditor_con_su_motivo(self):
+		frappe.db.set_value("Auditoria", self.auditoria, {"devoluciones": 1, "motivo_devolucion": "Falta evidencia"},
+							update_modified=False)
+		alerta = next(a for a in self._alertas() if a["auditoria"] == self.auditoria)
+		self.assertEqual(alerta["tipo"], "Devuelta")
+		self.assertIn("Falta evidencia", alerta["texto"])
+		self.assertGreaterEqual(api.inicio()["dpgc"]["devueltas"], 1)
+
+	def test_bandeja_da_grupo_plazo_y_verbo(self):
+		filas = {f["auditoria"]: f for f in api.bandeja()["auditorias"]}
+		vencida, en_curso = filas[self.vencida], filas[self.auditoria]
+		self.assertEqual((vencida["grupo"], vencida["accion"]), ("atender", "Iniciar"))
+		self.assertEqual((en_curso["grupo"], en_curso["accion"]), ("atender", "Continuar"))
+		self.assertEqual(vencida["dias"], -3)
+		self.assertTrue(en_curso["mia"])
+		self.assertEqual(en_curso["procedimientos"], ["TAPI-PR-01", "TAPI-PR-02"])  # leídos de las preguntas
+		self.assertNotIn("por_registro", en_curso)
+		frappe.db.set_value("Auditoria", self.auditoria, "estado", "Ejecutada", update_modified=False)
+		f = next(x for x in api.bandeja()["auditorias"] if x["auditoria"] == self.auditoria)
+		self.assertEqual((f["grupo"], f["accion"]), ("verificacion", "Ver"))
+
+	def test_bandeja_solo_mias_y_ver_para_quien_no_audita(self):
+		frappe.db.delete("Equipo Auditoria", {"parent": self.vencida})
+		filas = {f["auditoria"]: f for f in api.bandeja()["auditorias"]}
+		self.assertEqual(filas[self.vencida]["accion"], "Ver")
+		self.assertNotIn(self.vencida, [f["auditoria"] for f in api.bandeja(solo_mias=1)["auditorias"]])

@@ -29,7 +29,7 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 
 | Entrada | Qué es |
 |---|---|
-| **Portada del área** | Programas por aprobar, auditorías en ejecución, informes por aprobar y hallazgos abiertos |
+| **Portada del área** | Su inicio de auditoría: alertas y el panel de su perfil (ver la sección 9) |
 | **Programas de auditoría** | El plan anual: qué se audita y cuándo |
 | **Auditorías** | Cada auditoría, con su equipo, criterios y plan de actividades |
 | **Tablero de auditoría** | El avance del programa y el cumplimiento de cada auditoría en gráficos (se abre en otra pestaña) |
@@ -231,10 +231,38 @@ cumplimiento (suma de puntos, no promedio), el nivel, los indicadores en meta y 
 por programa de auditoría, periodo y proceso, y **Solo resultados oficiales** deja fuera lo preliminar.
 Se imprime y se exporta como cualquier informe.
 
-## 9. El tablero de auditoría
+## 9. El inicio de Auditoría y la bandeja
 
-**La portada del área es el tablero de auditoría.** Al entrar a Auditoría se ve en gráficos lo que dicen las listas de verificación. Se filtra por programa de
-auditoría, proceso, sede, facultad, modalidad y estado, y solo enseña las auditorías que usted puede leer.
+**La portada del área es su inicio de auditoría**, según su perfil: saluda, muestra las **alertas** del día
+(auditorías por vencer, vencidas, devueltas para corregir y, para la DPGC, las finalizadas que esperan
+verificación) y un panel por perfil. Si tiene varios perfiles, se elige con las pestañas **DPGC**,
+**Auditor** y **Responsable de calidad**. Las alertas desaparecen solas cuando se atiende lo que piden.
+
+- **DPGC — Panel de control.** Se filtra por periodo, programa de estudios y modalidad. Seis cifras:
+  programadas, en ejecución (con las devueltas), finalizadas (esperan verificación), verificadas, cerradas
+  y vencidas; pulse una para abrir la bandeja con ese grupo. Debajo: las **auditorías por vencer**, la
+  **verificación por auditor** (cuántas finalizó cada uno y cuántas ya verificó la DPGC), los **resultados**
+  y el **seguimiento** de los hallazgos.
+- **Auditor — Mi panel.** Asignadas, en ejecución, devueltas y vencidas, y los **próximos plazos** con el
+  botón del siguiente paso: **Iniciar**, **Continuar** o **Ver**.
+- **Responsable de calidad.** Los informes aprobados de su programa, sus resultados y su seguimiento.
+
+**Los resultados solo cuentan lo oficial:** las auditorías cerradas o con el informe aprobado, con el mismo
+cálculo que los informes (suma de puntos, no promedio de porcentajes), por programa, por tipo de proceso y
+por modalidad. Mientras no haya ninguna, el bloque lo dice.
+
+**La bandeja** reúne las auditorías en **Por atender**, **En verificación**, **Cerradas** y **Todas**, con
+búsqueda, periodo y (para la DPGC) auditor. Cada fila dice el procedimiento, el ámbito, el plazo («Faltan
+5 d», «Vence hoy», «Vencida hace 3 d»), el estado y el botón del siguiente paso. **Iniciar** y **Continuar**
+abren la auditoría, donde están sus pasos; **Ver** abre su detalle.
+
+Los días del aviso «por vencer» (3 por defecto) los fija la institución en `sgc_auditoria_dias_aviso`.
+
+### El tablero en gráficos
+
+En `/sgc/auditoria` sigue el tablero con gráficos de lo que dicen las listas de verificación. Se filtra por
+programa de auditoría, proceso, sede, facultad, modalidad y estado, y solo enseña las auditorías que usted
+puede leer.
 
 - **Las cifras:** auditorías del programa y cuántas terminaron, el **cumplimiento** del conjunto (la suma
   de los puntos entre la suma de los posibles, no un promedio de porcentajes), los hallazgos, las

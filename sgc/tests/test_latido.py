@@ -89,6 +89,9 @@ class IntegrationTestAvisoLatido(IntegrationTestCase):
 
     def _sembrar(self, horas):
         for tipo in self.tipos:
+            # Las Cron no dejan Scheduled Job Log: su marca es `last_execution` (1.20.0).
+            frappe.db.set_value("Scheduled Job Type", tipo, "last_execution",
+                                add_to_date(now_datetime(), hours=-horas), update_modified=False)
             log = frappe.get_doc(doctype="Scheduled Job Log", scheduled_job_type=tipo, status="Complete").insert(
                 ignore_permissions=True
             )
@@ -106,7 +109,9 @@ class IntegrationTestAvisoLatido(IntegrationTestCase):
         resultado = latido.comprobar()
 
         self.assertTrue(resultado["alerta"])
-        self.assertTrue(all(f["atrasada"] for f in resultado["tareas"]))
+        # Atrasadas todas las que se esperan a diario; una Cron semanal a las 72 h aún no (1.20.0).
+        self.assertTrue(all(f["atrasada"] for f in resultado["tareas"] if f["limite"] < 72))
+        self.assertFalse(any(f["atrasada"] for f in resultado["tareas"] if f["limite"] > 72))
         hallazgo = next((h for h in verificar() if h.codigo == "scheduler-parado"), None)
         self.assertIsNotNone(hallazgo)
         self.assertEqual(hallazgo.nivel, AVISO)

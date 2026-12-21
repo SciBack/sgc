@@ -17,6 +17,13 @@ function datosDemo(): Plugin {
 		apply: "serve",
 		configureServer(server) {
 			server.middlewares.use((req, res, next) => {
+				// 1.20.0: inicio por perfil y bandeja, con datos anonimizados (dev/auditoria-inicio.json, -bandeja.json).
+				const ib = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.auditoria\.(inicio|bandeja)/)
+				if (ib) {
+					res.setHeader("Content-Type", "application/json")
+					res.end(readFileSync(new URL(`./dev/auditoria-${ib[1]}.json`, import.meta.url), "utf-8").replace(/^/, '{"message":').concat("}"))
+					return
+				}
 				const a = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.auditoria\.(tablero|detalle)/)
 				if (a) {
 					const leidos = JSON.parse(readFileSync(new URL(`./dev/auditoria-${a[1]}.json`, import.meta.url), "utf-8"))
