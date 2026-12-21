@@ -30,7 +30,8 @@
  "puede": {
   "iniciar": true,
   "editar": false,
-  "finalizar": false
+  "finalizar": false,
+  "enviar_informe": false
  },
  "nota_minima": 20,
  "umbrales": {
@@ -314,5 +315,6 @@
    "codigo": "PR-EGRESO-02-I01",
    "motivo": "Sin evaluar"
   }
- ]
+ ],
+ "informe": null
 }

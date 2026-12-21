@@ -87,6 +87,30 @@ async function ejecucionEnDemo(metodo: string, req: import("node:http").Incoming
 	return recalcular(e)
 }
 
+// 1.22.0: verificación y cierre en memoria (dev/auditoria-verificacion.json): cada acción mueve la fila de grupo como
+// lo haría el flujo, solo para ver la pantalla.
+let verificacionDemo: Demo = null
+async function verificacionEnDemo(metodo: string, req: import("node:http").IncomingMessage): Promise<Demo> {
+	verificacionDemo ??= JSON.parse(readFileSync(new URL("./dev/auditoria-verificacion.json", import.meta.url), "utf-8"))
+	const v = verificacionDemo
+	if (metodo === "verificacion") return v
+	const b = await cuerpo(req)
+	const f = v.auditorias.find((x: Demo) => x.auditoria === b.auditoria || x.informe?.nombre === b.informe)
+	const poner = (estado: string, grupo: string, paso: string | null, acciones: string[]) =>
+		Object.assign(f, { estado, grupo, paso, acciones, devuelta: grupo === "devueltas" })
+	if (metodo === "verificar") poner("Verificada", "verificadas", "esperando_informe", [])
+	else if (metodo === "devolver") Object.assign(poner("En ejecucion", "devueltas", null, []), { motivo_devolucion: b.motivo })
+	else if (metodo === "aprobar_informe") {
+		f.informe.estado = "Aprobado"
+		poner("Informe emitido", "verificadas", "cerrar", ["cerrar", "reabrir"])
+	} else if (metodo === "devolver_informe") {
+		f.informe.estado = "Borrador"
+		poner("Informe emitido", "verificadas", "informe_devuelto", ["reabrir"])
+	} else if (metodo === "cerrar") poner("Cerrada", "cerradas", null, [])
+	else if (metodo === "reabrir") poner("Ejecutada", "pendientes", null, ["verificar", "devolver"])
+	return { ok: true }
+}
+
 // `vite --mode demo`: responde la API con datos inventados (dev/) para ver la capa sin un Frappe detrás.
 // Solo en desarrollo; la compilación no lo lleva.
 function datosDemo(): Plugin {
@@ -95,6 +119,12 @@ function datosDemo(): Plugin {
 		apply: "serve",
 		configureServer(server) {
 			server.middlewares.use(async (req, res, next) => {
+				const ve = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.verificacion\.(\w+)/)
+				if (ve) {
+					res.setHeader("Content-Type", "application/json")
+					res.end(JSON.stringify({ message: await verificacionEnDemo(ve[1], req) }))
+					return
+				}
 				const ej = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.ejecucion\.(\w+)/)
 				if (ej) {
 					res.setHeader("Content-Type", "application/json")

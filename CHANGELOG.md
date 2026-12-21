@@ -9,6 +9,28 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.22.0] - 2026-12-21
+
+**Requiere migrar:** no (pantallas y métodos nuevos; `actualizar.sh` migra igual).
+
+Verificación y cierre de auditorías como en el sistema de auditoría de la DPGC (tercera entrega).
+
+### Añadido
+- **Verificación y cierre** en `/sgc/auditoria/verificacion` (botón en el inicio de la DPGC; las cifras
+  Finalizadas, Verificadas y Cerradas abren su pestaña): los tres pasos del SGC (verificar, aprobar el informe,
+  cerrar), pestañas **Pendientes de verificación**, **Verificadas**, **Devueltas** y **Cerradas**, y un panel
+  lateral por acción: **verificar** con los cinco puntos y un comentario, **devolver** con el motivo, los puntos a
+  corregir y un nuevo plazo opcional, **revisar el informe** (aprobarlo o devolverlo con observaciones),
+  **cerrar** y **reabrir** con justificación. Cada fila ofrece solo lo que el flujo permite a quien la mira;
+  «Cerrar» aparece con el informe aprobado.
+- **Informe desde la pantalla de ejecución:** verificada la auditoría, el auditor escribe las conclusiones y
+  **envía el informe a la DPGC** (crea el informe, lo pasa a revisión y emite la auditoría); si se lo devuelven,
+  ve las observaciones y lo reenvía.
+- API `sgc.api.v1.verificacion` (`verificacion` por GET; `verificar`, `devolver`, `aprobar_informe`,
+  `devolver_informe`, `cerrar` y `reabrir` por POST) y `sgc.api.v1.ejecucion.enviar_informe`: todo por
+  `apply_workflow`, con las reglas del flujo (verificador fuera del equipo, motivo, aprobador independiente,
+  informe aprobado para cerrar).
+
 ## [1.21.0] - 2026-12-21
 
 **Requiere migrar:** sí (el Auditor Interno puede crear evidencias).

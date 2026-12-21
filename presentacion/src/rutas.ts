@@ -32,6 +32,14 @@ export const router = createRouter({
 			component: () => import("./vistas/AuditoriaBandeja.vue"),
 			meta: { incrustado: true },
 		},
+		// 1.22.0: verificación y cierre de la DPGC (pestañas por grupo, panel lateral por acción).
+		{ path: "/auditoria/verificacion", name: "auditoria-verificacion", component: () => import("./vistas/AuditoriaVerificacion.vue") },
+		{
+			path: "/auditoria/resumen/verificacion",
+			name: "auditoria-verificacion-portada",
+			component: () => import("./vistas/AuditoriaVerificacion.vue"),
+			meta: { incrustado: true },
+		},
 		// 1.21.0: la ejecución de una auditoría (registros, indicadores, hallazgos y finalización), como en el sistema
 		// de la DPGC. «Iniciar» y «Continuar» del inicio y la bandeja llevan aquí.
 		{

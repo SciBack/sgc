@@ -428,7 +428,7 @@ export interface Ejecucion {
 		motivo_devolucion: string | null
 		equipo: { nombre: string; rol: string }[]
 	}
-	puede: { iniciar: boolean; editar: boolean; finalizar: boolean }
+	puede: { iniciar: boolean; editar: boolean; finalizar: boolean; enviar_informe: boolean }
 	nota_minima: number
 	umbrales: UmbralesAuditoria
 	puntos: PuntoEjecucion[]
@@ -443,6 +443,25 @@ export interface Ejecucion {
 		total: number
 	}
 	pendientes: { lista: string; fila: string; codigo: string; motivo: string }[]
+	/** 1.22.0: el informe de la auditoría verificada. */
+	informe: { nombre: string; estado: string; conclusiones: string; observaciones: string } | null
+}
+
+// ---- Verificación y cierre (1.22.0): sgc.api.v1.verificacion ----
+export type GrupoVerificacion = "pendientes" | "verificadas" | "devueltas" | "cerradas"
+export type AccionVerificacion = "verificar" | "devolver" | "aprobar_informe" | "devolver_informe" | "cerrar" | "reabrir"
+export interface FilaVerificacion extends AuditoriaFila {
+	grupo: GrupoVerificacion
+	paso: "esperando_informe" | "informe_devuelto" | "aprobar_informe" | "cerrar" | null
+	verificado_por: string | null
+	informe: { nombre: string; estado: string; conclusiones: string | null; resumen: string | null; observaciones: string | null } | null
+	acciones: AccionVerificacion[]
+}
+export interface Verificacion {
+	dpgc: boolean
+	puntos: { campo: string; etiqueta: string }[]
+	periodos: string[]
+	auditorias: FilaVerificacion[]
 }
 
 export class ErrorApi extends Error {
@@ -553,6 +572,18 @@ export const api = {
 		escribir<{ creados: number; ejecucion: Ejecucion }>("ejecucion.generar_hallazgos", { auditoria }),
 	crearHallazgo: (auditoria: string, tipo: string, descripcion: string) =>
 		escribir<Ejecucion>("ejecucion.crear_hallazgo", { auditoria, tipo, descripcion }),
+	enviarInforme: (auditoria: string, conclusiones: string) =>
+		escribir<Ejecucion>("ejecucion.enviar_informe", { auditoria, conclusiones }),
+	verificacion: () => leer<Verificacion>("verificacion.verificacion"),
+	verificar: (auditoria: string, puntos: string[], comentario: string) =>
+		escribir<{ ok: boolean }>("verificacion.verificar", { auditoria, puntos, comentario }),
+	devolver: (auditoria: string, motivo: string, puntos: string[], plazo: string | null) =>
+		escribir<{ ok: boolean }>("verificacion.devolver", { auditoria, motivo, puntos, plazo }),
+	aprobarInforme: (informe: string) => escribir<{ ok: boolean }>("verificacion.aprobar_informe", { informe }),
+	devolverInforme: (informe: string, observaciones: string) =>
+		escribir<{ ok: boolean }>("verificacion.devolver_informe", { informe, observaciones }),
+	cerrar: (auditoria: string) => escribir<{ ok: boolean }>("verificacion.cerrar", { auditoria }),
+	reabrir: (auditoria: string, motivo: string) => escribir<{ ok: boolean }>("verificacion.reabrir", { auditoria, motivo }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
