@@ -9,6 +9,31 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.20.0] - 2026-12-21
+
+**Requiere migrar:** no (pantallas y lecturas nuevas; `actualizar.sh` migra igual).
+
+El inicio de Auditoría como lo usa la DPGC en su sistema de auditoría (primera entrega para que lo deje).
+
+### Añadido
+- **Inicio de Auditoría por perfil** en la portada del área: saludo, **alertas** (por vencer, vencidas, devueltas
+  con su motivo, finalizadas que esperan verificación) y un panel por perfil, con pestañas si hay varios:
+  - **DPGC:** filtros periodo, programa y modalidad; seis cifras por estado que abren la bandeja filtrada;
+    auditorías por vencer; verificación por auditor; resultados oficiales por programa, tipo de proceso y
+    modalidad; seguimiento de hallazgos.
+  - **Auditor:** asignadas, en ejecución, devueltas y vencidas, y los próximos plazos con Iniciar/Continuar/Ver.
+  - **Responsable de calidad:** informes aprobados de su programa, resultados y seguimiento.
+- **Bandeja de auditorías** con los grupos Por atender, En verificación, Cerradas y Todas, búsqueda, periodo,
+  auditor (DPGC), plazo («Faltan N d», «Vencida hace N d») y el botón del siguiente paso.
+- API `sgc.api.v1.auditoria.inicio` y `.bandeja` (solo lectura, con los permisos de quien llama). Cada fila del
+  tablero añade `periodo`, `dias`, `devuelta`, `motivo_devolucion` y `procedimientos`.
+- Parámetro `sgc_auditoria_dias_aviso` (3 por defecto): días del aviso «por vencer».
+
+### Corregido
+- **Falsa alarma «las tareas programadas no están corriendo»** con las tareas Cron: Frappe no deja registro de
+  ellas, así que salían como «nunca ha terminado bien». Ahora se lee su última ejecución, y una Cron semanal
+  (p. ej. el aviso de los lunes) se espera cada semana, no cada día.
+
 ## [1.19.1] - 2026-12-17
 
 **Requiere migrar:** sí (tipo de un campo).

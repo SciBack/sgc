@@ -183,6 +183,7 @@ export interface AuditoriaFila extends Conteos {
 	fecha_plan: string | null
 	vencida: boolean
 	lider: string | null
+	lider_usuario: string | null
 	/** Puntos: Conforme 1, parcial 0,5, No conforme 0; «No aplica» y lo pendiente no cuentan. */
 	puntos: number
 	posibles: number
@@ -204,6 +205,12 @@ export interface AuditoriaFila extends Conteos {
 	dependencia_nombre: string | null
 	indicadores_con_dato: number
 	indicadores_en_meta: number
+	/** 1.20.0: periodo, días hasta la fecha límite (negativo: vencida), devolución y procedimientos auditados. */
+	periodo: string | null
+	dias: number | null
+	devuelta: boolean
+	motivo_devolucion: string | null
+	procedimientos: string[]
 }
 
 export interface RegistroResumen extends Conteos {
@@ -309,6 +316,72 @@ export interface DetalleAuditoria extends Omit<AuditoriaFila, "por_registro"> {
 	hallazgos_lista: { hallazgo: string; tipo: string; registro: string | null; estado: string; no_conformidad: string | null }[]
 }
 
+// ---- Inicio por perfil y bandeja de auditoría (1.20.0) ----
+export type Perfil = "dpgc" | "auditor" | "calidad"
+export type Grupo = "atender" | "verificacion" | "cerradas" | "otras"
+export type Accion = "Iniciar" | "Continuar" | "Ver"
+
+export interface FilaBandeja extends Omit<AuditoriaFila, "por_registro"> {
+	accion: Accion
+	grupo: Grupo
+	mia?: boolean
+}
+
+export interface GrupoResultado {
+	nombre: string
+	auditorias: number
+	puntos: number
+	posibles: number
+	cumplimiento: number | null
+	indicadores_con_dato: number
+	indicadores_en_meta: number
+}
+
+export interface Resultados extends GrupoResultado {
+	no_conformes: number
+	por_programa: GrupoResultado[]
+	por_tipo: GrupoResultado[]
+	por_modalidad: GrupoResultado[]
+}
+
+export interface Seguimiento {
+	total: number
+	por_estado: Record<string, number>
+	nc_abiertas: number
+}
+
+export interface InicioAuditoria {
+	usuario: { nombre: string; perfiles: Perfil[] }
+	hoy: string
+	dias_aviso: number
+	umbrales: UmbralesAuditoria
+	alertas: { tipo: "Devuelta" | "Vencida" | "Por vencer" | "Finalizada"; auditoria: string; texto: string }[]
+	dpgc: {
+		por_estado: Record<EstadoAuditoria, number>
+		vencidas: number
+		devueltas: number
+		por_vencer: FilaBandeja[]
+		verificacion: { usuario: string; nombre: string; finalizadas: number; verificadas: number }[]
+		resultados: Resultados
+		seguimiento: Seguimiento
+		filtros: { periodos: string[]; programas: string[]; modalidades: string[] }
+	} | null
+	auditor: { asignadas: number; en_ejecucion: number; devueltas: number; vencidas: number; plazos: FilaBandeja[] } | null
+	calidad: {
+		informes: { informe: string; auditoria: string; titulo: string; estado: string; fecha: string | null }[]
+		resultados: Resultados
+		seguimiento: Seguimiento
+	} | null
+}
+
+export interface Bandeja {
+	hoy: string
+	dias_aviso: number
+	dpgc: boolean
+	solo_mias: boolean
+	auditorias: FilaBandeja[]
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -347,6 +420,9 @@ export const api = {
 		} = {},
 	) => leer<TableroAuditoria>("auditoria.tablero", filtros),
 	auditoria: (auditoria: string) => leer<DetalleAuditoria>("auditoria.detalle", { auditoria }),
+	inicioAuditoria: (filtros: { periodo?: string; programa?: string; modalidad?: string } = {}) =>
+		leer<InicioAuditoria>("auditoria.inicio", filtros),
+	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
 // Enlaces al Desk: todo lo que hace la capa también se hace allí (regla 4 de la política).
@@ -354,6 +430,8 @@ export const enDesk = {
 	inicio: "/desk/sgc",
 	autoevaluacion: (nombre: string) => `/desk/autoevaluacion/${encodeURIComponent(nombre)}`,
 	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
+	hallazgos: "/desk/hallazgo-auditoria",
+	informe: (nombre: string) => `/desk/informe-auditoria/${encodeURIComponent(nombre)}`,
 	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,
 	informePorEstandar: (nombre: string) =>
 		`/desk/query-report/Avance por Estandar?autoevaluacion=${encodeURIComponent(nombre)}`,

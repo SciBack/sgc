@@ -10,7 +10,7 @@ Contrato (v1). Cambiar la forma de una respuesta exige una v2; añadir claves no
 import re
 
 import frappe
-from frappe.utils import getdate, today
+from frappe.utils import cint, getdate, today
 
 from sgc import auditoria_puntaje as ap
 from sgc.sgc_acreditacion.report.avance_de_autoevaluaciones.avance_de_autoevaluaciones import _programas
@@ -168,12 +168,282 @@ def detalle(auditoria):
 	}
 
 
+# ------------------------------------------------------------------- inicio por perfil y bandeja (1.20.0)
+# El inicio de la auditoría como lo usa la DPGC: un panel por perfil (DPGC, auditor, responsable de calidad),
+# alertas de plazo y una bandeja con grupos. Todo con los permisos del usuario: la API no amplía lo que ve.
+ROLES_DPGC = ("DPGC", "System Manager")
+ROL_AUDITOR = "Auditor Interno"
+ROL_CALIDAD = "Miembro de Comité de Calidad"
+ABIERTAS = ("Planificada", "En ejecucion")
+VERIFICADAS = ("Verificada", "Informe emitido", "Cerrada")
+GRUPOS = {
+	"atender": ("Planificada", "En ejecucion"),
+	"verificacion": ("Ejecutada", "Verificada", "Informe emitido"),
+	"cerradas": ("Cerrada",),
+}
+MAX_ALERTAS = 8
+
+
+def dias_aviso():
+	"""Días antes de la fecha límite en que una auditoría abierta avisa «por vencer» (`sgc_auditoria_dias_aviso`)."""
+	return int((frappe.conf or {}).get("sgc_auditoria_dias_aviso") or 3)
+
+
+def grupo_de(fila):
+	"""«atender», «verificacion», «cerradas» u «otras» (anuladas): los grupos de la bandeja."""
+	if fila["vencida"] and fila["estado"] in ABIERTAS:
+		return "atender"
+	return next((g for g, estados in GRUPOS.items() if fila["estado"] in estados), "otras")
+
+
+def accion_de(fila, mia):
+	"""El verbo del botón de la fila: el auditor del equipo inicia o continúa; los demás, ven."""
+	if mia and fila["estado"] == "Planificada":
+		return "Iniciar"
+	if mia and fila["estado"] == "En ejecucion":
+		return "Continuar"
+	return "Ver"
+
+
+def perfiles(roles):
+	"""Los paneles del inicio, en el orden de la DPGC: DPGC > Auditor > Responsable de calidad."""
+	salida = []
+	if any(r in roles for r in ROLES_DPGC):
+		salida.append("dpgc")
+	if ROL_AUDITOR in roles:
+		salida.append("auditor")
+	if ROL_CALIDAD in roles:
+		salida.append("calidad")
+	return salida
+
+
+@frappe.whitelist(methods=["GET"])
+def inicio(periodo=None, programa=None, modalidad=None):
+	"""El inicio de Auditoría según los perfiles de quien entra. Los filtros solo afectan al panel de la DPGC.
+
+	Respuesta::
+
+		{"usuario": {"nombre", "perfiles": ["dpgc" | "auditor" | "calidad"]}, "hoy", "dias_aviso", "umbrales",
+		 "alertas": [{"tipo", "auditoria", "texto"}],
+		 "dpgc": {"por_estado": {estado: n}, "vencidas", "devueltas", "por_vencer": [fila],
+		          "verificacion": [{"usuario", "nombre", "finalizadas", "verificadas"}],
+		          "resultados": resultados, "seguimiento": seguimiento,
+		          "filtros": {"periodos", "programas", "modalidades"}} | None,
+		 "auditor": {"asignadas", "en_ejecucion", "devueltas", "vencidas", "plazos": [fila]} | None,
+		 "calidad": {"informes": [{"informe", "auditoria", "titulo", "estado", "fecha"}],
+		             "resultados": resultados, "seguimiento": seguimiento} | None}
+
+	`resultados` cuenta solo las auditorías con resultado oficial (cerradas o con el informe aprobado), igual
+	que los informes: {"auditorias", "puntos", "posibles", "cumplimiento", "indicadores_con_dato",
+	"indicadores_en_meta", "no_conformes", "por_programa", "por_tipo", "por_modalidad"}; cada grupo
+	{"nombre", "auditorias", "puntos", "posibles", "cumplimiento", "indicadores_con_dato", "indicadores_en_meta"}.
+	Cada `fila` es la del tablero más "accion" y "grupo".
+	"""
+	usuario = frappe.session.user
+	mis_perfiles = perfiles(frappe.get_roles(usuario))
+	todas = _auditorias({})
+	programas = _programas({a.programa_sede for a in todas if a.programa_sede})
+	filas, _puntos_de, _hallazgos_de = _filas(todas, programas)
+	mias = _mias(usuario, [f["auditoria"] for f in filas])
+	for f in filas:
+		f["accion"] = accion_de(f, f["auditoria"] in mias)
+		f["grupo"] = grupo_de(f)
+	niveles = _niveles({f["proceso"] for f in filas})
+	aviso = dias_aviso()
+
+	dpgc = auditor = calidad = None
+	if "dpgc" in mis_perfiles:
+		elegidas = [
+			f for f in filas
+			if (not periodo or f["periodo"] == periodo)
+			and (not programa or f["programa"] == programa)
+			and (not modalidad or f["modalidad"] == modalidad)
+		]
+		dpgc = {
+			"por_estado": {e: sum(f["estado"] == e for f in elegidas) for e in ESTADOS},
+			"vencidas": sum(f["vencida"] for f in elegidas),
+			"devueltas": sum(f["devuelta"] for f in elegidas),
+			"por_vencer": _por_vencer(elegidas, aviso),
+			"verificacion": _verificacion(elegidas),
+			"resultados": _resultados(elegidas, niveles),
+			"seguimiento": _seguimiento([f["auditoria"] for f in elegidas]),
+			"filtros": {
+				"periodos": sorted({f["periodo"] for f in filas if f["periodo"]}, reverse=True),
+				"programas": sorted({f["programa"] for f in filas if f["programa"]}),
+				"modalidades": sorted({f["modalidad"] for f in filas if f["modalidad"]}),
+			},
+		}
+	if "auditor" in mis_perfiles:
+		propias = [f for f in filas if f["auditoria"] in mias and f["estado"] != ANULADA]
+		auditor = {
+			"asignadas": len(propias),
+			"en_ejecucion": sum(f["estado"] == "En ejecucion" for f in propias),
+			"devueltas": sum(f["devuelta"] for f in propias),
+			"vencidas": sum(f["vencida"] for f in propias),
+			"plazos": sorted((f for f in propias if f["estado"] in ABIERTAS),
+							 key=lambda f: (f["dias"] is None, f["dias"] or 0, f["auditoria"])),
+		}
+	if "calidad" in mis_perfiles:
+		calidad = {
+			"informes": _informes_publicados([f["auditoria"] for f in filas]),
+			"resultados": _resultados(filas, niveles),
+			"seguimiento": _seguimiento([f["auditoria"] for f in filas]),
+		}
+	return {
+		"usuario": {"nombre": _nombres({usuario}).get(usuario) or usuario, "perfiles": mis_perfiles},
+		"hoy": str(getdate(today())),
+		"dias_aviso": aviso,
+		"umbrales": ap.umbrales(),
+		"alertas": _alertas(filas, mias, mis_perfiles, aviso),
+		"dpgc": dpgc,
+		"auditor": auditor,
+		"calidad": calidad,
+	}
+
+
+@frappe.whitelist(methods=["GET"])
+def bandeja(solo_mias=None):
+	"""Las auditorías que el usuario puede leer, con su grupo, su plazo y el verbo de su botón.
+
+	Respuesta: {"hoy", "dias_aviso", "dpgc": bool, "solo_mias": bool, "auditorias": [fila]}; cada `fila` es la del
+	tablero (sin `por_registro`) más "accion", "grupo" y "mia". Con `solo_mias`, o si quien llama es auditor sin el
+	perfil de la DPGC, solo aquellas en cuyo equipo está.
+	"""
+	usuario = frappe.session.user
+	mis_perfiles = perfiles(frappe.get_roles(usuario))
+	# Como en el sistema de la DPGC, el auditor ve en su bandeja solo las suyas aunque su rol lea todas.
+	solo = cint(solo_mias) or ("auditor" in mis_perfiles and "dpgc" not in mis_perfiles)
+	todas = _auditorias({})
+	programas = _programas({a.programa_sede for a in todas if a.programa_sede})
+	filas, _p, _h = _filas(todas, programas)
+	mias = _mias(usuario, [f["auditoria"] for f in filas])
+	salida = []
+	for f in filas:
+		mia = f["auditoria"] in mias
+		if solo and not mia:
+			continue
+		f.pop("por_registro", None)
+		salida.append({**f, "mia": mia, "accion": accion_de(f, mia), "grupo": grupo_de(f)})
+	return {"hoy": str(getdate(today())), "dias_aviso": dias_aviso(), "dpgc": "dpgc" in mis_perfiles,
+			"solo_mias": bool(solo), "auditorias": salida}
+
+
+def _mias(usuario, auditorias):
+	"""Las auditorías en cuyo equipo está el usuario."""
+	if not auditorias:
+		return set()
+	return set(frappe.get_all("Equipo Auditoria", pluck="parent", limit=0, filters={
+		"parenttype": "Auditoria", "parent": ["in", auditorias], "usuario": usuario}))
+
+
+def _niveles(procesos):
+	"""{proceso: nivel} (Estratégico, Clave, Soporte): el «tipo de proceso» de los resultados."""
+	return _titulos("Proceso", "nivel", procesos)
+
+
+def _por_vencer(filas, aviso):
+	return sorted((f for f in filas if f["estado"] in ABIERTAS and f["dias"] is not None and 0 <= f["dias"] <= aviso),
+				  key=lambda f: (f["dias"], f["auditoria"]))
+
+
+def _verificacion(filas):
+	"""Por auditor líder: cuántas finalizó y cuántas ya verificó la DPGC."""
+	salida = {}
+	for f in filas:
+		if not f["lider_usuario"] or f["estado"] not in TERMINADAS:
+			continue
+		u = salida.setdefault(f["lider_usuario"], {"usuario": f["lider_usuario"], "nombre": f["lider"],
+												   "finalizadas": 0, "verificadas": 0})
+		u["finalizadas"] += 1
+		u["verificadas"] += f["estado"] in VERIFICADAS
+	return sorted(salida.values(), key=lambda u: (u["nombre"] or ""))
+
+
+def _grupo(nombre, filas):
+	puntos = sum(f["puntos"] for f in filas)
+	posibles = sum(f["posibles"] for f in filas)
+	return {"nombre": nombre, "auditorias": len(filas), "puntos": puntos, "posibles": posibles,
+			"cumplimiento": ap.cumplimiento(puntos, posibles),
+			"indicadores_con_dato": sum(f["indicadores_con_dato"] for f in filas),
+			"indicadores_en_meta": sum(f["indicadores_en_meta"] for f in filas)}
+
+
+def _agrupar(filas, clave, sin):
+	grupos = {}
+	for f in filas:
+		grupos.setdefault(clave(f) or sin, []).append(f)
+	return sorted((_grupo(n, fs) for n, fs in grupos.items()),
+				  key=lambda g: (g["cumplimiento"] is None, -(g["cumplimiento"] or 0), g["nombre"]))
+
+
+def _resultados(filas, niveles):
+	"""Solo lo oficial (cerradas o con el informe aprobado): suma de puntos, nunca promedio de porcentajes."""
+	oficiales = [f for f in filas if f["oficial"] and f["estado"] != ANULADA]
+	return {
+		**_grupo("Total", oficiales),
+		"no_conformes": sum(f["no_conformes"] for f in oficiales),
+		"por_programa": _agrupar(oficiales, lambda f: f["programa"], "Sin programa"),
+		"por_tipo": _agrupar(oficiales, lambda f: niveles.get(f["proceso"]), "Sin tipo"),
+		"por_modalidad": _agrupar(oficiales, lambda f: f["modalidad"], "Sin modalidad"),
+	}
+
+
+def _seguimiento(auditorias):
+	"""Los hallazgos de esas auditorías por estado, y las no conformidades a las que escalaron sin cerrar."""
+	hallazgos = [h for hs in _hallazgos(auditorias).values() for h in hs]
+	por_estado = {}
+	for h in hallazgos:
+		por_estado[h.estado] = por_estado.get(h.estado, 0) + 1
+	return {"total": len(hallazgos), "por_estado": por_estado,
+			"nc_abiertas": sum(1 for h in hallazgos if h.no_conformidad and h.estado != "Cerrado")}
+
+
+def _informes_publicados(auditorias):
+	if not auditorias:
+		return []
+	try:
+		filas = frappe.get_list(
+			"Informe Auditoria", limit=0, order_by="fecha_aprobacion desc",
+			filters={"auditoria": ["in", auditorias], "estado": ["in", INFORME_OFICIAL]},
+			fields=["name", "auditoria", "estado", "fecha_aprobacion", "fecha_distribucion"])
+	except frappe.PermissionError:
+		return []
+	titulos = _titulos("Auditoria", "titulo", {i.auditoria for i in filas})
+	return [{"informe": i.name, "auditoria": i.auditoria, "titulo": titulos.get(i.auditoria) or i.auditoria,
+			 "estado": i.estado, "fecha": str(i.fecha_distribucion or i.fecha_aprobacion or "") or None}
+			for i in filas]
+
+
+def _alertas(filas, mias, mis_perfiles, aviso):
+	"""Lo que pide atención hoy, como las alertas del sistema de la DPGC; desaparece al atenderse."""
+	salida = []
+	dpgc = "dpgc" in mis_perfiles
+	for f in sorted(filas, key=lambda f: (f["dias"] is None, f["dias"] or 0)):
+		if f["auditoria"] not in mias and not dpgc:
+			continue
+		nombre = f"{f['auditoria']} · {f['programa']}"
+		if f["devuelta"] and f["auditoria"] in mias:
+			salida.append({"tipo": "Devuelta", "auditoria": f["auditoria"],
+						   "texto": f"{nombre} fue devuelta: {f['motivo_devolucion']}"})
+		elif f["estado"] in ABIERTAS and f["vencida"]:
+			salida.append({"tipo": "Vencida", "auditoria": f["auditoria"],
+						   "texto": f"{nombre} venció hace {-(f['dias'] or 0)} día(s)"})
+		elif f["estado"] in ABIERTAS and f["dias"] is not None and 0 <= f["dias"] <= aviso:
+			salida.append({"tipo": "Por vencer", "auditoria": f["auditoria"],
+						   "texto": f"{nombre} vence hoy" if f["dias"] == 0 else f"{nombre} vence en {f['dias']} día(s)"})
+		elif dpgc and f["estado"] == "Ejecutada":
+			salida.append({"tipo": "Finalizada", "auditoria": f["auditoria"],
+						   "texto": f"{nombre} fue finalizada y espera verificación"})
+	return salida[:MAX_ALERTAS]
+
+
 # ----------------------------------------------------------------------------------------------------- lecturas
 def _auditorias(filtros):
 	return frappe.get_list(
 		"Auditoria", filters=filtros, limit=0, order_by="fecha_plan asc, name asc",
 		fields=["name", "titulo", "estado", "programa_auditoria", "proceso", "programa_sede", "fecha_plan",
-				"fecha_fin", "informe", "periodo_academico", "modalidad", "fecha_compromiso", "estado_plazo"])
+				"fecha_fin", "informe", "periodo_academico", "modalidad", "fecha_compromiso", "estado_plazo",
+				"devoluciones", "motivo_devolucion", "procedimiento"])
 
 
 def _filas(auditorias, programas):
@@ -234,6 +504,13 @@ def _filas(auditorias, programas):
 			"sin_evidencia": sum(1 for x in puntos if x["sin_evidencia"]),
 			"oficial": a.estado == "Cerrada" or a.name in informes,
 			"por_registro": {x["codigo"]: x["resultado"] for x in puntos},
+			# 1.20.0 (inicio por perfil y bandeja).
+			"periodo": a.periodo_academico,
+			"dias": (getdate(fecha_limite) - hoy).days if fecha_limite else None,
+			"devuelta": a.estado == "En ejecucion" and bool(a.devoluciones),
+			"motivo_devolucion": a.motivo_devolucion if a.estado == "En ejecucion" and a.devoluciones else None,
+			"procedimientos": sorted({x["procedimiento"] for x in puntos if x["procedimiento"]}
+									 or ({a.procedimiento} if a.procedimiento else set())),
 		})
 	return filas, puntos_de, hallazgos
 

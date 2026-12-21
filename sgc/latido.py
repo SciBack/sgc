@@ -34,8 +34,8 @@ CLAVE_UMBRAL = "sgc_scheduler_umbral_horas"
 
 # Horas entre dos ejecuciones normales, por frecuencia de `Scheduled Job Type`.
 # Una tarea semanal no está «atrasada» a las 48 h; el umbral se suma a lo que
-# de todos modos tarda en tocarle. Las Cron se tratan como diarias: es lo
-# conservador sin interpretar la expresión.
+# de todos modos tarda en tocarle. Las Cron toman el periodo de su expresión
+# (`periodo_cron`): una del lunes a las 8:00 es semanal, no diaria.
 _PERIODO_HORAS = {
 	"All": 0,
 	"Hourly": 1,
@@ -50,15 +50,30 @@ _PERIODO_HORAS = {
 _CLAVE_REGISTRADO = "sgc:latido:registrado"
 
 
-def periodo_horas(frecuencia):
-	"""Horas entre ejecuciones de una frecuencia de Frappe («Daily Long» → 24)."""
+def periodo_cron(cron_format):
+	"""Horas entre ejecuciones de una expresión cron: mensual si fija el día del mes, semanal si fija el día de la
+	semana, diaria en otro caso (lo conservador). «0 8 * * 1» → 168."""
+	campos = (cron_format or "").split()
+	if len(campos) != 5:
+		return 24
+	if campos[2] != "*":
+		return 24 * 31
+	if campos[4] != "*":
+		return 24 * 7
+	return 24
+
+
+def periodo_horas(frecuencia, cron_format=None):
+	"""Horas entre ejecuciones de una frecuencia de Frappe («Daily Long» → 24; «Cron» según su expresión)."""
 	base = (frecuencia or "").split(" ")[0]
+	if base == "Cron":
+		return periodo_cron(cron_format)
 	return _PERIODO_HORAS.get(base, 24)
 
 
-def umbral_tarea(umbral, frecuencia):
+def umbral_tarea(umbral, frecuencia, cron_format=None):
 	"""Horas sin completar a partir de las cuales una tarea se da por atrasada."""
-	return umbral + max(0, periodo_horas(frecuencia) - 24)
+	return umbral + max(0, periodo_horas(frecuencia, cron_format) - 24)
 
 
 def horas_desde(momento, ahora):
@@ -79,12 +94,17 @@ def evaluar(tareas, ahora, umbral, scheduler_apagado=False):
 
 	Una tarea que nunca ha completado cuenta desde que se dio de alta: una
 	instalación recién hecha tiene margen, una que lleva días sin estrenarse no.
+
+	Las tareas sin registro (`create_log` = 0: Frappe no crea `Scheduled Job Log`
+	para las Cron ni las «All») traen en `ultima_ok` su `last_execution`: lo único
+	que Frappe deja de ellas. Dice que el scheduler las corrió, no si terminaron
+	bien; antes de la 1.20.0 salían siempre como «nunca ha terminado bien».
 	"""
 	filas = []
 	for t in tareas:
 		referencia = t["ultima_ok"] or t["alta"]
 		horas = horas_desde(referencia, ahora)
-		limite = umbral_tarea(umbral, t.get("frecuencia"))
+		limite = umbral_tarea(umbral, t.get("frecuencia"), t.get("cron"))
 		atrasada = horas > limite
 		filas.append(
 			{
@@ -143,11 +163,17 @@ def _tareas():
 	tipos = frappe.get_all(
 		"Scheduled Job Type",
 		filters={"method": ["like", "sgc.%"]},
-		fields=["name", "method", "frequency", "stopped", "creation"],
+		fields=["name", "method", "frequency", "stopped", "creation", "create_log", "last_execution", "cron_format"],
 		limit=0,
 	)
 	tareas = []
 	for tipo in tipos:
+		if not tipo.create_log:
+			# Sin registro (Cron, All): Frappe solo deja `last_execution` (scheduled_job_type.py, update_scheduler_log).
+			tareas.append({"metodo": tipo.method, "frecuencia": tipo.frequency, "cron": tipo.cron_format,
+						   "detenida": tipo.stopped, "alta": tipo.creation, "ultima_ok": tipo.last_execution,
+						   "ultimo_estado": "Sin registro"})
+			continue
 		ultima_ok = frappe.db.get_value(
 			"Scheduled Job Log",
 			{"scheduled_job_type": tipo.name, "status": "Complete"},
@@ -164,6 +190,7 @@ def _tareas():
 			{
 				"metodo": tipo.method,
 				"frecuencia": tipo.frequency,
+				"cron": tipo.cron_format,
 				"detenida": tipo.stopped,
 				"alta": tipo.creation,
 				"ultima_ok": ultima_ok,

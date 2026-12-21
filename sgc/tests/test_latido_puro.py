@@ -109,6 +109,21 @@ class TestFrecuencias(unittest.TestCase):
         self.assertEqual(latido.umbral_tarea(48, "Daily"), 48)
         self.assertEqual(latido.umbral_tarea(48, "Hourly"), 48)
 
+    def test_una_cron_toma_el_periodo_de_su_expresion(self):
+        # 1.20.0: «0 8 * * 1» (los lunes) es semanal; antes se trataba como diaria y avisaba en falso.
+        self.assertEqual(latido.periodo_horas("Cron", "0 8 * * 1"), 168)
+        self.assertEqual(latido.periodo_horas("Cron", "0 3 1 * *"), 24 * 31)
+        self.assertEqual(latido.periodo_horas("Cron", "*/15 * * * *"), 24)
+        self.assertEqual(latido.periodo_horas("Cron", "no es cron"), 24)
+
+    def test_una_cron_semanal_que_corrio_el_lunes_no_avisa_el_jueves(self):
+        t = {**tarea(horas=24 * 3, frecuencia="Cron", estado="Sin registro"), "cron": "0 8 * * 1"}
+        self.assertFalse(latido.evaluar([t], AHORA, 48)["alerta"])
+
+    def test_una_cron_semanal_parada_dos_semanas_avisa(self):
+        t = {**tarea(horas=24 * 14, frecuencia="Cron", estado="Sin registro"), "cron": "0 8 * * 1"}
+        self.assertTrue(latido.evaluar([t], AHORA, 48)["alerta"])
+
 
 if __name__ == "__main__":
     unittest.main()

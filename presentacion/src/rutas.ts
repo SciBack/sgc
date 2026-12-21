@@ -16,12 +16,20 @@ export const router = createRouter({
 			meta: { incrustado: true },
 		},
 		{ path: "/auditoria", name: "auditoria", component: () => import("./vistas/Auditoria.vue") },
-		// El tablero completo, incrustado como portada de Auditoría. Antes que «/auditoria/:auditoria»: si no, «resumen» se
-		// leería como el nombre de una auditoría.
+		// Todas antes que «/auditoria/:auditoria»: si no, «inicio», «bandeja» o «resumen» se leerían como el nombre de una
+		// auditoría. 1.20.0: la portada de Auditoría (iframe en «/auditoria/resumen») es el inicio por perfil de la DPGC.
+		{ path: "/auditoria/inicio", name: "auditoria-inicio", component: () => import("./vistas/AuditoriaInicio.vue") },
+		{ path: "/auditoria/bandeja", name: "auditoria-bandeja", component: () => import("./vistas/AuditoriaBandeja.vue") },
 		{
 			path: "/auditoria/resumen",
 			name: "auditoria-resumen",
-			component: () => import("./vistas/Auditoria.vue"),
+			component: () => import("./vistas/AuditoriaInicio.vue"),
+			meta: { incrustado: true },
+		},
+		{
+			path: "/auditoria/resumen/bandeja",
+			name: "auditoria-bandeja-portada",
+			component: () => import("./vistas/AuditoriaBandeja.vue"),
 			meta: { incrustado: true },
 		},
 		{
