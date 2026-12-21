@@ -125,6 +125,17 @@ function datosDemo(): Plugin {
 					res.end(JSON.stringify({ message: await verificacionEnDemo(ve[1], req) }))
 					return
 				}
+				// 1.23.0: resultados por proceso y carga de los auditores, anonimizados (dev/auditoria-resultados.json, -carga.json).
+				const re = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.resultados\.(por_proceso|carga)/)
+				if (re) {
+					const q = new URL(req.url ?? "", "http://demo").searchParams
+					const archivo = re[1] === "carga" ? "carga" : "resultados"
+					const leidos = JSON.parse(readFileSync(new URL(`./dev/auditoria-${archivo}.json`, import.meta.url), "utf-8"))
+					const clave = re[1] === "carga" ? (q.get("periodo") ?? "2026-II") : (q.get("proceso") ?? "")
+					res.setHeader("Content-Type", "application/json")
+					res.end(JSON.stringify({ message: leidos[clave] ?? leidos[re[1] === "carga" ? "2026-II" : ""] }))
+					return
+				}
 				const ej = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.ejecucion\.(\w+)/)
 				if (ej) {
 					res.setHeader("Content-Type", "application/json")

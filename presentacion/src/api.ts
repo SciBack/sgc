@@ -464,6 +464,67 @@ export interface Verificacion {
 	auditorias: FilaVerificacion[]
 }
 
+// ---- Resultados por proceso y carga de los auditores (1.23.0): sgc.api.v1.resultados ----
+export interface ResultadoAuditoria {
+	auditoria: string
+	etiqueta: string
+	programa: string
+	sede_nombre: string | null
+	estado: EstadoAuditoria
+	oficial: boolean
+	periodo: string | null
+	fecha_fin: string | null
+	puntos: number
+	posibles: number
+	cumplimiento: number | null
+	conformes: number
+	parciales: number
+	no_conformes: number
+	no_aplica: number
+	indicadores_con_dato: number
+	indicadores_en_meta: number
+}
+export interface IndicadorPorGrupo {
+	codigo: string
+	nombre: string
+	meta: number | null
+	por_auditoria: Record<string, { valor: number | null; resultado: Resultado | null }>
+}
+export interface ResultadosProceso {
+	umbrales: UmbralesAuditoria
+	filtros: { tipos: string[]; procesos: { value: string; label: string; tipo: string | null }[]; periodos: string[] }
+	proceso: { codigo: string; nombre: string; tipo: string | null } | null
+	agrupado_por: "campus" | "programa"
+	resumen: {
+		auditorias: number
+		oficiales: number
+		puntos: number
+		posibles: number
+		cumplimiento: number | null
+		indicadores_con_dato: number
+		indicadores_en_meta: number
+	}
+	auditorias: ResultadoAuditoria[]
+	indicadores: IndicadorPorGrupo[]
+}
+export interface CargaAuditor {
+	usuario: string
+	nombre: string
+	unidad: string | null
+	total: number
+	pendientes: number
+	en_curso: number
+	devueltas: number
+	finalizadas: number
+	vencidas: number
+}
+export interface Carga {
+	dpgc: boolean
+	periodo: string | null
+	periodos: string[]
+	auditores: CargaAuditor[]
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -584,6 +645,9 @@ export const api = {
 		escribir<{ ok: boolean }>("verificacion.devolver_informe", { informe, observaciones }),
 	cerrar: (auditoria: string) => escribir<{ ok: boolean }>("verificacion.cerrar", { auditoria }),
 	reabrir: (auditoria: string, motivo: string) => escribir<{ ok: boolean }>("verificacion.reabrir", { auditoria, motivo }),
+	resultadosPorProceso: (proceso?: string, periodo?: string) =>
+		leer<ResultadosProceso>("resultados.por_proceso", { proceso, periodo }),
+	carga: (periodo?: string) => leer<Carga>("resultados.carga", { periodo }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 

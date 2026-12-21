@@ -54,6 +54,10 @@ function verificacion(grupo: "pendientes" | "verificadas" | "cerradas") {
 	router.push({ name: incrustado ? "auditoria-verificacion-portada" : "auditoria-verificacion", query: { grupo } })
 }
 
+function irA(vista: "resultados" | "carga") {
+	router.push({ name: incrustado ? `auditoria-${vista}-portada` : `auditoria-${vista}` })
+}
+
 function bandeja(grupo: Grupo | "todas", mias = false) {
 	const query: Record<string, string> = { grupo }
 	if (mias) query.mias = "1"
@@ -172,7 +176,11 @@ const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x
 							</USelect>
 						</label>
 						<UButton v-if="hayFiltros" color="neutral" variant="ghost" label="Quitar filtros" @click="periodo = programa = modalidad = undefined" />
-						<UButton class="ml-auto" label="Verificación y cierre" @click="verificacion('pendientes')" />
+						<div class="ml-auto flex flex-wrap gap-2">
+							<UButton color="neutral" variant="outline" label="Resultados por proceso" @click="irA('resultados')" />
+							<UButton color="neutral" variant="outline" label="Carga de auditores" @click="irA('carga')" />
+							<UButton label="Verificación y cierre" @click="verificacion('pendientes')" />
+						</div>
 					</div>
 				</div>
 

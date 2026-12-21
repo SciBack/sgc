@@ -40,6 +40,21 @@ export const router = createRouter({
 			component: () => import("./vistas/AuditoriaVerificacion.vue"),
 			meta: { incrustado: true },
 		},
+		// 1.23.0: resultados por proceso (por programa o por campus) y carga de los auditores.
+		{ path: "/auditoria/resultados", name: "auditoria-resultados", component: () => import("./vistas/AuditoriaResultados.vue") },
+		{
+			path: "/auditoria/resumen/resultados",
+			name: "auditoria-resultados-portada",
+			component: () => import("./vistas/AuditoriaResultados.vue"),
+			meta: { incrustado: true },
+		},
+		{ path: "/auditoria/carga", name: "auditoria-carga", component: () => import("./vistas/AuditoriaCarga.vue") },
+		{
+			path: "/auditoria/resumen/carga",
+			name: "auditoria-carga-portada",
+			component: () => import("./vistas/AuditoriaCarga.vue"),
+			meta: { incrustado: true },
+		},
 		// 1.21.0: la ejecución de una auditoría (registros, indicadores, hallazgos y finalización), como en el sistema
 		// de la DPGC. «Iniciar» y «Continuar» del inicio y la bandeja llevan aquí.
 		{

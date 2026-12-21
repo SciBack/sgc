@@ -9,6 +9,24 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.23.0] - 2026-12-21
+
+**Requiere migrar:** no (pantallas y métodos de lectura nuevos; `actualizar.sh` migra igual).
+
+Resultados por proceso y carga de los auditores, como en el sistema de auditoría de la DPGC (cuarta entrega).
+
+### Añadido
+- **Resultados por proceso** en `/sgc/auditoria/resultados` (botón en el inicio de la DPGC): se elige el tipo de
+  proceso, el proceso y el periodo, y se ven el cumplimiento del proceso (suma de puntos de sus auditorías, no
+  promedio de porcentajes), cuántas auditorías tiene y cuántos indicadores alcanzan su meta; el cumplimiento de cada
+  auditoría terminada **por programa o por campus** con las líneas de los cortes; los **indicadores del proceso en cada
+  programa o campus** frente a su meta; y el detalle de cada auditoría con su sello Oficial o Preliminar. Los procesos
+  que se auditan por campus (auditorías sin programa) se agrupan por lo que dice el título tras «·».
+- **Carga de los auditores** en `/sgc/auditoria/carga` (botón en el inicio de la DPGC): por periodo, cuántas
+  auditorías tiene cada miembro de un equipo (pendientes, en curso con las devueltas, finalizadas, vencidas) y una
+  barra para comparar; la DPGC ve también a los auditores sin auditorías.
+- API de solo lectura `sgc.api.v1.resultados` (`por_proceso`, `carga`), con los permisos de quien llama.
+
 ## [1.22.0] - 2026-12-21
 
 **Requiere migrar:** no (pantallas y métodos nuevos; `actualizar.sh` migra igual).

@@ -1,0 +1,87 @@
+{
+ "2026-II": {
+  "dpgc": true,
+  "periodo": "2026-II",
+  "periodos": [
+   "2026-II",
+   "2026-I"
+  ],
+  "auditores": [
+   {
+    "usuario": "auditor0@ejemplo.edu",
+    "nombre": "Auditor Uno",
+    "unidad": "Facultad de Ingeniería",
+    "total": 8,
+    "pendientes": 8,
+    "en_curso": 0,
+    "devueltas": 0,
+    "finalizadas": 0,
+    "vencidas": 8
+   },
+   {
+    "usuario": "auditor1@ejemplo.edu",
+    "nombre": "Auditora Dos",
+    "unidad": null,
+    "total": 8,
+    "pendientes": 5,
+    "en_curso": 1,
+    "devueltas": 0,
+    "finalizadas": 2,
+    "vencidas": 5
+   },
+   {
+    "usuario": "auditor2@ejemplo.edu",
+    "nombre": "Auditor Tres",
+    "unidad": "Escuela de Posgrado",
+    "total": 5,
+    "pendientes": 2,
+    "en_curso": 1,
+    "devueltas": 1,
+    "finalizadas": 2,
+    "vencidas": 1
+   },
+   {
+    "usuario": "auditor3@ejemplo.edu",
+    "nombre": "Auditora Cuatro",
+    "unidad": null,
+    "total": 5,
+    "pendientes": 4,
+    "en_curso": 0,
+    "devueltas": 0,
+    "finalizadas": 1,
+    "vencidas": 0
+   },
+   {
+    "usuario": "auditor4@ejemplo.edu",
+    "nombre": "Auditor Cinco",
+    "unidad": "Facultad de Ciencias de la Salud",
+    "total": 3,
+    "pendientes": 0,
+    "en_curso": 1,
+    "devueltas": 0,
+    "finalizadas": 2,
+    "vencidas": 0
+   },
+   {
+    "usuario": "auditor5@ejemplo.edu",
+    "nombre": "Auditora Seis",
+    "unidad": null,
+    "total": 0,
+    "pendientes": 0,
+    "en_curso": 0,
+    "devueltas": 0,
+    "finalizadas": 0,
+    "vencidas": 0
+   }
+  ]
+ },
+ "2026-I": {
+  "dpgc": true,
+  "periodo": "2026-I",
+  "periodos": [
+   "2026-II",
+   "2026-I"
+  ],
+  "auditores": []
+ }
+}
