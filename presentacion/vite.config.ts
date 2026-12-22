@@ -13,6 +13,8 @@ const SALIDA = fileURLToPath(new URL("../sgc/public/presentacion", import.meta.u
 // guardar (cálculo V1/V2 contra la meta, puntaje, lo que falta para finalizar) solo para ver la pantalla funcionar.
 // biome-ignore lint/suspicious/noExplicitAny: datos de demostración
 type Demo = any
+// Carpeta de los datos de la demo. `SGC_DEMO_DIR` permite mirar otros (p. ej. los de una instancia) sin meterlos en el repo.
+const DEMO = process.env.SGC_DEMO_DIR ? `file://${process.env.SGC_DEMO_DIR.replace(/\/?$/, "/")}` : new URL("./dev/", import.meta.url).href
 let ejecucionDemo: Demo = null
 function cuerpo(req: import("node:http").IncomingMessage): Promise<Record<string, unknown>> {
 	return new Promise((ok) => {
@@ -146,12 +148,12 @@ function datosDemo(): Plugin {
 				const ib = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.auditoria\.(inicio|bandeja)/)
 				if (ib) {
 					res.setHeader("Content-Type", "application/json")
-					res.end(readFileSync(new URL(`./dev/auditoria-${ib[1]}.json`, import.meta.url), "utf-8").replace(/^/, '{"message":').concat("}"))
+					res.end(readFileSync(new URL(`auditoria-${ib[1]}.json`, DEMO), "utf-8").replace(/^/, '{"message":').concat("}"))
 					return
 				}
 				const a = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.auditoria\.(tablero|detalle)/)
 				if (a) {
-					const leidos = JSON.parse(readFileSync(new URL(`./dev/auditoria-${a[1]}.json`, import.meta.url), "utf-8"))
+					const leidos = JSON.parse(readFileSync(new URL(`auditoria-${a[1]}.json`, DEMO), "utf-8"))
 					const q = new URL(req.url ?? "", "http://demo").searchParams
 					let datos = leidos
 					if (a[1] === "detalle") datos = leidos[q.get("auditoria") ?? ""] ?? null

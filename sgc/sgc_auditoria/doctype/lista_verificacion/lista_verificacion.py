@@ -36,7 +36,9 @@ Desde la 1.18.0 (acta de la DPGC del 15-dic):
    (`Auditoria.generar_lista_desde_procedimiento`): puntos de tipo Registro e
    Indicador con la versión de la ficha. Los indicadores no suman al puntaje: su
    resultado sale de comparar el valor obtenido con la meta, y la lista dice
-   cuántos están en meta.
+   cuántos están en meta. Si el procedimiento tiene plantilla propia (`plantilla_de`,
+   1.24.0), «Programar auditorías» usa la plantilla: es el instrumento con el que audita
+   la institución.
 7. Congelado: desde que la auditoría está en ejecución, los puntos (qué se
    verifica, de dónde sale, su meta) no cambian ni se añaden o quitan; solo se
    anotan resultados.
@@ -76,6 +78,15 @@ RESULTADO_A_TIPO = {
     "Conforme parcialmente": "Observacion",
     "Observacion": "Observacion",
 }
+
+
+def plantilla_de(procedimiento):
+    """La plantilla con la que se audita un procedimiento (1.24.0), o None si se audita con su ficha.
+
+    Es la lista sin auditoría que declara ese procedimiento; si hay varias, la última creada.
+    """
+    return frappe.db.get_value("Lista Verificacion", {"auditoria": ["is", "not set"], "procedimiento": procedimiento},
+                               "name", order_by="creation desc")
 
 
 class ListaVerificacion(Document):
@@ -292,6 +303,11 @@ class ListaVerificacion(Document):
             frappe.throw(_("La auditoría {0} no existe.").format(auditoria))
 
         datos = frappe.db.get_value("Auditoria", auditoria, ["proceso", "unidad_organica"], as_dict=True)
+        # La lista es de quien audita, no de quien la prepara (1.24.0): el líder del equipo, si ya hay equipo.
+        equipo = frappe.get_all("Equipo Auditoria", filters={"parenttype": "Auditoria", "parent": auditoria},
+                                fields=["usuario", "rol"], order_by="idx asc", limit=0)
+        auditor = next((m.usuario for m in equipo if m.rol == "Auditor lider"), None) or (
+            equipo[0].usuario if equipo else None)
         nueva = frappe.get_doc({
             "doctype": self.doctype,
             "titulo": self.titulo,
@@ -299,6 +315,7 @@ class ListaVerificacion(Document):
             "estado": "Borrador",
             "proceso": self.proceso or datos.proceso,
             "unidad_organica": self.unidad_organica or datos.unidad_organica,
+            "auditor": auditor,
             "plantilla_origen": self.name,
             "procedimiento": self.procedimiento,
             "version_procedimiento": self.version_procedimiento,

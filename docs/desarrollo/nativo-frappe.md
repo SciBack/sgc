@@ -40,6 +40,12 @@ auditoría completo como portada (`/sgc/auditoria/resumen`, la vista del tablero
 Custom HTML Block «SGC - Tablero de auditoría», con las mismas reglas: un `iframe` del propio sitio y el script del
 alto. El test vigila los dos bloques, cada uno en su portada.
 
+**Ancho de la portada de Auditoría (22-dic-2026, pedido de Alberto):** Frappe limita las portadas a 900 px
+(`--page-max-width`) y el ancho completo es una preferencia de cada usuario, no de la portada. El script del bloque de
+Auditoría cambia el `max-width` de la columna que lo contiene mientras está a la vista y lo devuelve al salir, porque
+todas las portadas comparten esa columna. Es lo único del Desk que toca, no carga CSS ni JS global y, si Frappe cambia
+esa clase, la portada vuelve a 900 px sin romperse. No se extiende a otras portadas sin decidirlo.
+
 **Al cambiar un fichero estándar, sube su `modified`.** El `migrate` solo reimporta una portada,
 un menú, una guía, una cifra o un gráfico si el `modified` del fichero es posterior al de la base;
 si no, lo salta en silencio. Pasó en la 1.7.13: los DocTypes y los filtros nuevos entraron, pero

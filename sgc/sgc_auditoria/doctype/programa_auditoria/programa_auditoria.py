@@ -151,9 +151,9 @@ class ProgramaAuditoria(Document):
         """Alta masiva: una auditoría por procedimiento por programa-sede (o por sede), con su lista.
 
         Como la programación masiva de la DPGC: cada auditoría nace en «Planificada» con el procedimiento,
-        el ámbito, el auditor líder (si se indica), la fecha límite y la lista generada desde la ficha
-        publicada. Lo que ya está programado en este programa (mismo procedimiento y ámbito, sin anular)
-        no se repite. `simular=1` solo devuelve lo que se crearía.
+        el ámbito, el auditor líder (si se indica), la fecha límite y su lista: la de la plantilla del
+        procedimiento si tiene una (1.24.0), o la generada desde la ficha publicada. Lo que ya está programado
+        en este programa (mismo procedimiento y ámbito, sin anular) no se repite. `simular=1` solo devuelve lo que se crearía.
         """
         self.check_permission("write")
         frappe.has_permission("Auditoria", "create", throw=True)
@@ -164,8 +164,12 @@ class ProgramaAuditoria(Document):
         sedes = _lista(sedes)
         if not procedimientos or not (programas_sede or sedes):
             frappe.throw(_("Elija al menos un procedimiento y un programa-sede o una sede."))
+        from sgc.sgc_auditoria.doctype.auditoria.auditoria import crear_lista_desde_ficha
+        from sgc.sgc_auditoria.doctype.lista_verificacion.lista_verificacion import plantilla_de
+
         ambitos = [("programa_sede", ps) for ps in programas_sede] + [("unidad_organica", s) for s in sedes]
         filas = []
+        plantillas = {codigo: plantilla_de(codigo) for codigo in procedimientos}
         for codigo in procedimientos:
             proc = frappe.db.get_value("Procedimiento", codigo, ["name", "codigo", "titulo", "proceso", "estado"],
                                        as_dict=True)
@@ -176,12 +180,14 @@ class ProgramaAuditoria(Document):
                                                        campo: valor, "estado": ["!=", "Anulada"]}, "name")
                 filas.append({"procedimiento": proc.name, "campo": campo, "ambito": valor, "ya": ya,
                               "titulo": f"{proc.codigo} · {_nombre_ambito(campo, valor)}"[:140],
-                              "proceso": proc.proceso, "publicado": proc.estado == "Publicado"})
+                              "proceso": proc.proceso, "publicado": proc.estado == "Publicado",
+                              "plantilla": plantillas[codigo]})
         if frappe.utils.cint(simular):
             return {"filas": filas, "nuevas": sum(1 for f in filas if not f["ya"]),
-                    "sin_ficha": sorted({f["procedimiento"] for f in filas if not f["publicado"]})}
-
-        from sgc.sgc_auditoria.doctype.auditoria.auditoria import crear_lista_desde_ficha
+                    "sin_ficha": sorted({f["procedimiento"] for f in filas if not (f["publicado"] or f["plantilla"])}),
+                    "plantillas": [{"procedimiento": c, "plantilla": p,
+                                    "titulo": frappe.db.get_value("Lista Verificacion", p, "titulo")}
+                                   for c, p in plantillas.items() if p]}
 
         creadas, omitidas = [], []
         for f in filas:
@@ -196,7 +202,10 @@ class ProgramaAuditoria(Document):
                     "procedimiento": f["procedimiento"], f["campo"]: f["ambito"], "fecha_compromiso": fecha_limite,
                     "equipo": [{"usuario": auditor, "rol": "Auditor lider", "independiente_del_area": 1}] if auditor else [],
                 }).insert()
-                lista = crear_lista_desde_ficha(aud) if f["publicado"] else None
+                if f["plantilla"]:
+                    lista = frappe.get_doc("Lista Verificacion", f["plantilla"]).usar_en_auditoria(aud.name)
+                else:
+                    lista = crear_lista_desde_ficha(aud) if f["publicado"] else None
                 creadas.append({"auditoria": aud.name, "lista": lista, **f})
             except frappe.ValidationError as e:
                 frappe.db.rollback(save_point="sgc_programar")

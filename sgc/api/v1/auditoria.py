@@ -58,8 +58,8 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		             "hallazgos", "hallazgos_abiertos", "nc_sin_escalar", "sin_hallazgo", "sin_evidencia",
 		             "conformes", "parciales", "no_conformes", "no_aplica", "pendientes"},
 		 "auditorias": [fila],
-		 "registros": [{"codigo", "procedimiento", "nombre", "conformes", "parciales", "no_conformes",
-		                "no_aplica", "pendientes"}],
+		 "registros": [{"codigo", "procedimiento", "nombre", "tipo", "conformes", "observaciones", "parciales",
+		                "no_conformes", "no_aplica", "pendientes"}],
 		 "hallazgos": {"por_tipo", "total", "no_conformidades", "escalados", "acciones", "eficaces", "cerrados"},
 		 "auditores": [{"usuario", "nombre", "asignadas", "planificadas", "en_ejecucion", "terminadas", "vencidas"}],
 		 "por_dependencia": [{"dependencia", "nombre", "auditorias", "evaluadas", "oficiales", "puntos", "posibles",
@@ -72,6 +72,9 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 	cuentan en `indicadores_con_dato` / `indicadores_en_meta`. `por_dependencia` agrupa por la unidad dueña del
 	proceso auditado. Cada fila añade "modalidad", "dependencia", "dependencia_nombre", "fecha_limite",
 	"estado_plazo", "indicadores_con_dato" e "indicadores_en_meta".
+
+	1.24.0: cada registro trae su "tipo" y sus "observaciones" (incluidas en "conformes"), y una auditoría sin
+	programa toma la sede de su unidad orgánica cuando esta es una sede (las que se auditan por campus).
 
 	Cada `fila`: {"auditoria", "titulo", "programa", "programa_sede", "sede", "sede_nombre", "facultad",
 	"facultad_nombre", "proceso", "estado", "fecha_plan", "vencida", "lider", "lider_usuario", "puntos", "posibles",
@@ -88,11 +91,12 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		filtros["proceso"] = proceso
 	todas = _auditorias({})
 	programas = _programas({a.programa_sede for a in todas if a.programa_sede})
+	campus = _campus(todas)
 	elegidas = [
 		a for a in todas
 		if all(a.get(k) == v for k, v in filtros.items())
 		and (not estado or a.estado == estado)
-		and (not sede or (programas.get(a.programa_sede) or {}).get("sede") == sede)
+		and (not sede or ((programas.get(a.programa_sede) or {}).get("sede") or campus.get(a.name)) == sede)
 		and (not facultad or (programas.get(a.programa_sede) or {}).get("facultad") == facultad)
 		and (not modalidad or a.modalidad == modalidad)
 	]
@@ -127,7 +131,7 @@ def tablero(programa_auditoria=None, proceso=None, sede=None, facultad=None, est
 		"hallazgos": _embudo(todos_h),
 		"auditores": _auditores(filas),
 		"por_dependencia": _por_dependencia(vigentes),
-		"filtros": _filtros(todas, programas),
+		"filtros": _filtros(todas, programas, campus),
 	}
 
 
@@ -443,7 +447,17 @@ def _auditorias(filtros):
 		"Auditoria", filters=filtros, limit=0, order_by="fecha_plan asc, name asc",
 		fields=["name", "titulo", "estado", "programa_auditoria", "proceso", "programa_sede", "fecha_plan",
 				"fecha_fin", "informe", "periodo_academico", "modalidad", "fecha_compromiso", "estado_plazo",
-				"devoluciones", "motivo_devolucion", "procedimiento"])
+				"devoluciones", "motivo_devolucion", "procedimiento", "unidad_organica"])
+
+
+def _campus(auditorias):
+	"""{auditoría: sede} de las que se auditan por campus: sin programa y con una sede como unidad."""
+	unidades = {a.get("unidad_organica") for a in auditorias if not a.programa_sede and a.get("unidad_organica")}
+	if not unidades:
+		return {}
+	sedes = set(frappe.get_all("Unidad Organica", filters={"name": ["in", list(unidades)], "tipo": "Sede"},
+							   pluck="name", limit=0))
+	return {a.name: a.unidad_organica for a in auditorias if not a.programa_sede and a.get("unidad_organica") in sedes}
 
 
 def _filas(auditorias, programas):
@@ -454,12 +468,14 @@ def _filas(auditorias, programas):
 	informes = _informes_oficiales(nombres)
 	lideres = _lideres(nombres)
 	dependencias = _dependencias({a.proceso for a in auditorias})
-	sedes = _titulos("Unidad Organica", "nombre", {p.get("sede") for p in programas.values()})
+	campus = _campus(auditorias)
+	sedes = _titulos("Unidad Organica", "nombre", {p.get("sede") for p in programas.values()} | set(campus.values()))
 	facultades = _titulos("Unidad Organica", "nombre", {p.get("facultad") for p in programas.values()})
 	hoy = getdate(today())
 	filas = []
 	for a in auditorias:
 		p = programas.get(a.programa_sede) or {}
+		sede = p.get("sede") or campus.get(a.name)
 		puntos = puntos_de.get(a.name, [])
 		resultados = [x["resultado"] for x in puntos if x["tipo"] != ap.INDICADOR]
 		pts, posibles = ap.puntaje(resultados)
@@ -474,8 +490,8 @@ def _filas(auditorias, programas):
 			"titulo": a.titulo or a.name,
 			"programa": p.get("nombre") or a.titulo or a.name,
 			"programa_sede": a.programa_sede,
-			"sede": p.get("sede"),
-			"sede_nombre": sedes.get(p.get("sede")) or p.get("sede"),
+			"sede": sede,
+			"sede_nombre": sedes.get(sede) or sede,
 			"facultad": p.get("facultad"),
 			"facultad_nombre": facultades.get(p.get("facultad")) or p.get("facultad"),
 			"proceso": a.proceso,
@@ -655,10 +671,12 @@ def _registros(puntos_de):
 			if x["codigo"] not in salida:
 				orden.append((x["orden"], x["codigo"]))
 				salida[x["codigo"]] = {"codigo": x["codigo"], "procedimiento": x["procedimiento"], "nombre": x["nombre"],
-									   "conformes": 0, "parciales": 0, "no_conformes": 0, "no_aplica": 0, "pendientes": 0}
+									   "tipo": x["tipo"], "conformes": 0, "observaciones": 0, "parciales": 0, "no_conformes": 0, "no_aplica": 0, "pendientes": 0}
 			clave = {ap.CONFORME: "conformes", ap.OBSERVACION: "conformes", ap.PARCIAL: "parciales",
 					 ap.NO_CONFORME: "no_conformes", ap.NO_APLICA: "no_aplica"}.get(x["resultado"], "pendientes")
 			salida[x["codigo"]][clave] += 1
+			# 1.24.0: una observación es un punto conforme (vale 1), pero se cuenta aparte: es donde se puede mejorar.
+			salida[x["codigo"]]["observaciones"] += x["resultado"] == ap.OBSERVACION
 	return [salida[c] for _o, c in sorted(orden)]
 
 
@@ -724,7 +742,7 @@ def _programa_auditoria(elegido, auditorias):
 			"estado": p[0].estado} if p else None
 
 
-def _filtros(auditorias, programas):
+def _filtros(auditorias, programas, campus):
 	def opciones(titulos):
 		return sorted(({"value": k, "label": v or k} for k, v in titulos.items() if k), key=lambda x: x["label"])
 
@@ -732,7 +750,8 @@ def _filtros(auditorias, programas):
 		"programas_auditoria": opciones(_titulos("Programa Auditoria", "titulo",
 												 {a.programa_auditoria for a in auditorias})),
 		"procesos": opciones(_titulos("Proceso", "proceso", {a.proceso for a in auditorias})),
-		"sedes": opciones(_titulos("Unidad Organica", "nombre", {p.get("sede") for p in programas.values()})),
+		"sedes": opciones(_titulos("Unidad Organica", "nombre",
+								   {p.get("sede") for p in programas.values()} | set(campus.values()))),
 		"facultades": opciones(_titulos("Unidad Organica", "nombre", {p.get("facultad") for p in programas.values()})),
 		"modalidades": [{"value": m, "label": m} for m in sorted({a.modalidad for a in auditorias if a.modalidad})],
 		"estados": [{"value": e, "label": ETIQUETA_ESTADO.get(e, e)} for e in ESTADOS],

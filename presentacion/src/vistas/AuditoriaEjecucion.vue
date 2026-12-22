@@ -510,7 +510,7 @@ const porcentaje = (v: number | null | undefined) =>
 								:key="f.valor"
 								type="button"
 								class="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors duration-150"
-								:class="filtro === f.valor ? 'border-accion bg-accion text-accion-texto' : 'border-borde text-tinta-suave hover:border-borde-fuerte'"
+								:class="filtro === f.valor ? 'border-accion bg-accion text-tinta' : 'border-borde text-tinta-suave hover:border-borde-fuerte'"
 								:aria-pressed="filtro === f.valor"
 								@click="filtro = f.valor"
 							>

@@ -2,14 +2,14 @@
 // Carga de los auditores (1.23.0), como la pantalla de la DPGC en su sistema de auditoría: cuántas auditorías tiene
 // cada auditor en el periodo, por estado, con las vencidas destacadas y una barra para comparar a simple vista. La
 // DPGC ve también a los auditores sin auditorías en el periodo, para repartir la carga.
-import { ArrowDown2, ArrowLeft, Danger, Refresh } from "reicon-vue"
+import { ArrowDown2, Danger, Refresh } from "reicon-vue"
 import { computed, onMounted, ref, watch } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { useRoute } from "vue-router"
 import { api, type Carga, ErrorApi } from "../api"
 import { usarAltoEnPortada } from "../auditoria/comun"
+import NavAuditoria from "../componentes/NavAuditoria.vue"
 
 const ruta = useRoute()
-const router = useRouter()
 const incrustado = Boolean(ruta.meta.incrustado)
 const raiz = ref<HTMLElement | null>(null)
 usarAltoEnPortada(raiz, incrustado)
@@ -38,17 +38,12 @@ const totales = computed(() => {
 	const a = datos.value?.auditores ?? []
 	return { auditores: a.filter((x) => x.total).length, sin: a.filter((x) => !x.total).length, vencidas: a.reduce((s, x) => s + x.vencidas, 0) }
 })
-function volver() {
-	router.push({ name: incrustado ? "auditoria-resumen" : "auditoria-inicio" })
-}
 </script>
 
 <template>
-	<section ref="raiz" aria-labelledby="titulo-carga" class="grid gap-4" :class="incrustado ? 'bg-fondo p-1' : ''">
+	<section ref="raiz" aria-labelledby="titulo-carga" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
+		<NavAuditoria />
 		<div>
-			<UButton color="neutral" variant="ghost" size="sm" label="Inicio de auditoría" class="-ml-2" @click="volver">
-				<template #leading><ArrowLeft :size="16" aria-hidden="true" /></template>
-			</UButton>
 			<h1 id="titulo-carga" class="m-0 text-2xl font-bold text-tinta">Carga de los auditores</h1>
 			<p class="m-0 text-sm text-tinta-suave">Distribución de las auditorías por auditor en el periodo, con las vencidas destacadas.</p>
 		</div>

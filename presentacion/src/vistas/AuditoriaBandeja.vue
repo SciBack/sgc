@@ -2,15 +2,15 @@
 // Bandeja de auditorías (1.20.0), como la del sistema de la DPGC: grupos Por atender / En verificación / Cerradas /
 // Todas, búsqueda, periodo y auditor, y un botón por fila con el siguiente paso. El servidor decide qué filas ve
 // cada uno; la DPGC ve todas y el auditor las suyas.
-import { ArrowDown2, ArrowLeft, Danger, Refresh, SearchNormal } from "reicon-vue"
+import { ArrowDown2, Danger, Refresh, SearchNormal } from "reicon-vue"
 import { computed, onMounted, ref, watch } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { useRoute } from "vue-router"
 import { api, type Bandeja, ErrorApi, type FilaBandeja, type Grupo } from "../api"
 import { abrirAuditoria, fechaCorta, GRUPOS, plazoCorto, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
+import NavAuditoria from "../componentes/NavAuditoria.vue"
 
 const ruta = useRoute()
-const router = useRouter()
 const incrustado = Boolean(ruta.meta.incrustado)
 const raiz = ref<HTMLElement | null>(null)
 usarAltoEnPortada(raiz, incrustado)
@@ -69,18 +69,13 @@ const visibles = computed(() => filas.value.slice((pagina.value - 1) * POR_PAGIN
 const soloMias = computed(() => datos.value?.solo_mias ?? pideMias)
 const abiertas = new Set(["Planificada", "En ejecucion"])
 
-function volver() {
-	router.push({ name: incrustado ? "auditoria-resumen" : "auditoria-inicio" })
-}
 </script>
 
 <template>
-	<section ref="raiz" aria-labelledby="titulo-bandeja" class="grid gap-4" :class="incrustado ? 'bg-fondo p-1' : ''">
+	<section ref="raiz" aria-labelledby="titulo-bandeja" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
+		<NavAuditoria />
 		<div>
-			<UButton color="neutral" variant="ghost" size="sm" label="Inicio de auditoría" class="-ml-2" @click="volver">
-				<template #leading><ArrowLeft :size="16" aria-hidden="true" /></template>
-			</UButton>
-			<h1 id="titulo-bandeja" class="m-0 mt-1 font-display text-2xl font-bold tracking-tight text-tinta">
+			<h1 id="titulo-bandeja" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta">
 				{{ soloMias || !datos?.dpgc ? "Mis auditorías" : "Todas las auditorías" }}
 			</h1>
 			<p class="m-0 mt-1 text-sm text-tinta-suave">
@@ -99,7 +94,7 @@ function volver() {
 					:key="g.valor"
 					type="button"
 					class="grupo inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold"
-					:class="grupo === g.valor ? 'border-accion bg-accion text-accion-texto' : 'border-borde bg-superficie text-tinta-suave'"
+					:class="grupo === g.valor ? 'border-accion bg-accion text-tinta' : 'border-borde bg-superficie text-tinta-suave'"
 					:aria-pressed="grupo === g.valor"
 					@click="grupo = g.valor"
 				>

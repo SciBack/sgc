@@ -3,15 +3,15 @@
 // aprobar el informe, cerrar), pestañas Pendientes de verificación / Verificadas / Devueltas / Cerradas, una acción
 // principal por fila y un panel lateral para verificar (los cinco puntos), devolver (motivo y puntos a corregir),
 // revisar el informe y reabrir. Lo que cada fila ofrece lo decide el flujo del servidor (`acciones`).
-import { ArrowDown2, ArrowLeft, Danger, Lock, Refresh, TickCircle } from "reicon-vue"
+import { ArrowDown2, Danger, Lock, Refresh, TickCircle } from "reicon-vue"
 import { computed, onMounted, reactive, ref } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { useRoute } from "vue-router"
 import { api, type Ejecucion, ErrorApi, type FilaVerificacion, type GrupoVerificacion, type Verificacion } from "../api"
-import { fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
+import { fechaCorta, usarAltoEnPortada, usarPerfilAuditoria } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
+import NavAuditoria from "../componentes/NavAuditoria.vue"
 
 const ruta = useRoute()
-const router = useRouter()
 const incrustado = Boolean(ruta.meta.incrustado)
 const raiz = ref<HTMLElement | null>(null)
 usarAltoEnPortada(raiz, incrustado)
@@ -82,6 +82,7 @@ async function abrirDevolver(f: FilaVerificacion) {
 }
 const etiquetaPunto = (campo: string) => datos.value?.puntos.find((p) => p.campo === campo)?.etiqueta ?? campo
 
+const perfil = usarPerfilAuditoria()
 async function ejecutar(fn: () => Promise<unknown>, texto: string) {
 	ocupado.value = true
 	aviso.value = null
@@ -90,6 +91,7 @@ async function ejecutar(fn: () => Promise<unknown>, texto: string) {
 		aviso.value = { tono: "exito", texto }
 		panel.value = null
 		await cargar()
+		perfil.cargar(true) // el menú cuenta las que faltan verificar
 	} catch (e) {
 		aviso.value = { tono: "peligro", texto: e instanceof ErrorApi ? e.message : "No se pudo completar la acción." }
 	} finally {
@@ -127,18 +129,13 @@ function revisar(f: FilaVerificacion) {
 	if (incrustado) window.open(r, "_blank", "noopener")
 	else window.location.href = r
 }
-function volver() {
-	router.push({ name: incrustado ? "auditoria-resumen" : "auditoria-inicio" })
-}
 const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => ({ label: p, value: p })))
 </script>
 
 <template>
-	<section ref="raiz" aria-labelledby="titulo-verificacion" class="grid gap-4" :class="incrustado ? 'bg-fondo p-1' : ''">
+	<section ref="raiz" aria-labelledby="titulo-verificacion" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
+		<NavAuditoria />
 		<div>
-			<UButton color="neutral" variant="ghost" size="sm" label="Inicio de auditoría" class="-ml-2" @click="volver">
-				<template #leading><ArrowLeft :size="16" aria-hidden="true" /></template>
-			</UButton>
 			<h1 id="titulo-verificacion" class="m-0 text-2xl font-bold text-tinta">Verificación y cierre</h1>
 			<p class="m-0 text-sm text-tinta-suave">Verifique, devuelva y cierre las auditorías finalizadas.</p>
 		</div>
@@ -163,7 +160,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 			<ol class="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
 				<li v-for="p in PASOS" :key="p.n" class="rounded-panel border border-borde bg-superficie p-4">
 					<div class="mb-1 flex items-center gap-2">
-						<span class="grid size-6 shrink-0 place-items-center rounded-full bg-accion text-xs font-bold text-accion-texto" aria-hidden="true">{{ p.n }}</span>
+						<span class="grid size-6 shrink-0 place-items-center rounded-full bg-accion text-xs font-bold text-tinta" aria-hidden="true">{{ p.n }}</span>
 						<span class="font-bold text-tinta">{{ p.titulo }}</span>
 					</div>
 					<p class="m-0 text-sm text-tinta-suave">{{ p.texto }}</p>

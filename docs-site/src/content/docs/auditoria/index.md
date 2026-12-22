@@ -29,10 +29,9 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 
 | Entrada | Qué es |
 |---|---|
-| **Portada del área** | Su inicio de auditoría: alertas y el panel de su perfil (ver la sección 9) |
+| **Portada del área** | Su inicio de auditoría: el resumen de todo el módulo o el panel de su perfil (ver la sección 9) |
 | **Programas de auditoría** | El plan anual: qué se audita y cuándo |
 | **Auditorías** | Cada auditoría, con su equipo, criterios y plan de actividades |
-| **Tablero de auditoría** | El avance del programa y el cumplimiento de cada auditoría en gráficos (se abre en otra pestaña) |
 | **Listas de verificación** | Los puntos a comprobar en cada auditoría, y las plantillas reutilizables |
 | **Competencias** | Lo que se exige para auditar (y para otras funciones), su vigencia y el rol del equipo que habilita |
 | **Calificaciones del personal** | Quién está calificado en cada competencia, hasta cuándo y con qué sustento |
@@ -57,7 +56,9 @@ El programa se imprime como **Plan Anual de Auditoría** desde el menú **Imprim
 En un programa que no esté cerrado, **Programar auditorías** crea de una vez una auditoría por cada
 **procedimiento** y cada **programa-sede** (o cada **sede**, para lo que se audita por sede) que elija, con el
 **auditor líder** y la **fecha límite**. Primero muestra lo que se crearía; al confirmar, cada auditoría nace
-«Planificada», con su procedimiento y su **lista generada desde la ficha**. Lo que ya estaba programado en el
+«Planificada», con su procedimiento y su **lista de verificación**, a nombre del auditor líder. La lista sale de la
+**plantilla del procedimiento**, si la hay (una lista sin auditoría que tenga ese procedimiento; si hay varias, la más
+reciente), y si no, de su **ficha**. La vista previa dice cuál se va a usar. Lo que ya estaba programado en el
 programa no se repite, y una auditoría que no se puede crear (por ejemplo, porque el auditor pertenece a esa
 escuela) se informa sin detener las demás.
 
@@ -233,21 +234,28 @@ Se imprime y se exporta como cualquier informe.
 
 ## 9. El inicio de Auditoría y la bandeja
 
-**La portada del área es su inicio de auditoría**, según su perfil: saluda, muestra las **alertas** del día
-(auditorías por vencer, vencidas, devueltas para corregir y, para la DPGC, las finalizadas que esperan
-verificación) y un panel por perfil. Si tiene varios perfiles, se elige con las pestañas **DPGC**,
-**Auditor** y **Responsable de calidad**. Las alertas desaparecen solas cuando se atiende lo que piden.
+**La portada del área es su inicio de auditoría.** Arriba está el **menú del módulo**, que acompaña a todas sus
+pantallas; **Programación**, **Informes** y **Hallazgos** abren las listas del SGC. Debajo, un panel por perfil: si
+tiene varios, se elige con las pestañas **DPGC**, **Auditor** y **Responsable de calidad**. El auditor y el
+responsable de calidad ven además sus **alertas** del día, que desaparecen cuando se atiende lo que piden.
 
-- **DPGC — Panel de control.** Se filtra por periodo, programa de estudios y modalidad. Seis cifras:
-  programadas, en ejecución (con las devueltas), finalizadas (esperan verificación), verificadas, cerradas
-  y vencidas; pulse una para abrir la bandeja con ese grupo. Debajo: las **auditorías por vencer**, la
-  **verificación por auditor** (cuántas finalizó cada uno y cuántas ya verificó la DPGC), los **resultados**
-  y el **seguimiento** de los hallazgos.
+- **DPGC — Resumen del módulo.** **Pulse un estado o una barra y todo lo demás se filtra**; púlselo otra vez (o el
+  filtro que aparece arriba) para soltarlo, y **Ver todo** para quitarlos todos. También se filtra por proceso y
+  periodo. De arriba abajo:
+  - El **cumplimiento** (suma de puntos, no promedio de porcentajes), los indicadores en meta y cómo salieron los
+    registros. El sello dice si el resultado es **oficial** o **preliminar**: es oficial con el informe aprobado.
+  - **Avance del programa**: cuántas auditorías hay en cada paso, de programada a cerrada.
+  - **Pide atención**: lo que frena el cierre (vencidas, devueltas, por verificar, sin informe, no conformes sin
+    hallazgo…), con el botón que lleva a resolverlo.
+  - **Cumplimiento** por facultad, campus, programa o modalidad, el más bajo primero, con los cortes medio y alto.
+  - **Dónde se falla**: los registros con más auditorías no conformes u observadas.
+  - **Indicadores frente a su meta**: en cuántas auditorías se alcanza cada uno.
+  - **Verificación por auditor**, el **seguimiento** de los hallazgos y la lista de **auditorías**.
 - **Auditor — Mi panel.** Asignadas, en ejecución, devueltas y vencidas, y los **próximos plazos** con el
   botón del siguiente paso: **Iniciar**, **Continuar** o **Ver**.
 - **Responsable de calidad.** Los informes aprobados de su programa, sus resultados y su seguimiento.
 
-**Los resultados solo cuentan lo oficial:** las auditorías cerradas o con el informe aprobado, con el mismo
+**Los resultados del responsable de calidad solo cuentan lo oficial:** las auditorías cerradas o con el informe aprobado, con el mismo
 cálculo que los informes (suma de puntos, no promedio de porcentajes), por programa, por tipo de proceso y
 por modalidad. Mientras no haya ninguna, el bloque lo dice.
 
@@ -295,8 +303,7 @@ Los días del aviso «por vencer» (3 por defecto) los fija la institución en `
 
 ### Verificación y cierre (DPGC)
 
-El botón **Verificación y cierre** del inicio (y las cifras Finalizadas, Verificadas y Cerradas) abre la pantalla
-de la DPGC con los **tres pasos**:
+**Verificación y cierre**, en el menú del módulo, abre la pantalla de la DPGC con los **tres pasos**:
 
 1. **Verificar.** En **Pendientes de verificación**, **Verificar** abre los cinco puntos de la verificación; con
    los cinco marcados, **Marcar conforme**. Si algo no está bien, **Devolver**: el motivo, los puntos que el
@@ -315,7 +322,7 @@ aprueba).
 
 ### Resultados por proceso (DPGC)
 
-El botón **Resultados por proceso** del inicio abre los resultados de las auditorías de un proceso. Elija el **tipo
+**Resultados por proceso**, en el menú del módulo, abre los resultados de las auditorías de un proceso. Elija el **tipo
 de proceso** (estratégico, clave o de soporte), el **proceso** y, si quiere, el **periodo**:
 
 - **Cumplimiento del proceso**: suma los puntos de todas sus auditorías terminadas (no es un promedio de

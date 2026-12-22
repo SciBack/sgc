@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// Inicio de Auditoría por perfil (1.20.0), como el sistema de auditoría de la DPGC: saludo, alertas y un panel
-// por perfil (DPGC > Auditor > Responsable de calidad). Solo lee; qué ve cada uno lo deciden sus permisos.
-import { ArrowDown2, Clock, Danger, Notification, Refresh, UserTick } from "reicon-vue"
-import { computed, onMounted, ref, watch } from "vue"
+// Inicio de Auditoría por perfil (1.20.0), como el sistema de auditoría de la DPGC: saludo, las pantallas del módulo
+// y un panel por perfil (DPGC > Auditor > Responsable de calidad); el de la DPGC es el resumen interactivo (1.24.0). Solo lee; qué ve cada uno lo deciden sus permisos.
+import { Danger, Notification, Refresh } from "reicon-vue"
+import { computed, onMounted, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { api, enDesk, ErrorApi, type FilaBandeja, type Grupo, type InicioAuditoria, type Perfil } from "../api"
-import { abrirAuditoria, fechaCorta, irAlDesk, plazoLargo, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
+import { abrirAuditoria, anotarPerfilAuditoria, fechaCorta, irAlDesk, plazoLargo, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
 import CifraEstado from "../componentes/CifraEstado.vue"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
+import NavAuditoria from "../componentes/NavAuditoria.vue"
 import Panel from "../componentes/Panel.vue"
+import ResumenAuditoria from "../componentes/ResumenAuditoria.vue"
 import ResultadosAuditoria from "../componentes/ResultadosAuditoria.vue"
 import SeguimientoAuditoria from "../componentes/SeguimientoAuditoria.vue"
 
@@ -20,23 +22,21 @@ usarAltoEnPortada(raiz, incrustado)
 
 const datos = ref<InicioAuditoria | null>(null)
 const error = ref<string | null>(null)
-const periodo = ref<string | undefined>()
-const programa = ref<string | undefined>()
-const modalidad = ref<string | undefined>()
 let pedido = 0
 
 async function cargar() {
 	const este = ++pedido
 	error.value = null
 	try {
-		const r = await api.inicioAuditoria({ periodo: periodo.value, programa: programa.value, modalidad: modalidad.value })
-		if (este === pedido) datos.value = r
+		const r = await api.inicioAuditoria()
+		if (este !== pedido) return
+		datos.value = r
+		anotarPerfilAuditoria(r)
 	} catch (e) {
 		if (este === pedido) error.value = e instanceof ErrorApi ? e.message : "No se pudo cargar el inicio de auditoría."
 	}
 }
 onMounted(cargar)
-watch([periodo, programa, modalidad], cargar)
 
 const PANELES: Record<Perfil, string> = { dpgc: "DPGC", auditor: "Auditor", calidad: "Responsable de calidad" }
 const elegido = ref<Perfil | null>(null)
@@ -49,19 +49,9 @@ const hoy = computed(() => {
 })
 const primerNombre = computed(() => (datos.value?.usuario.nombre ?? "").split(" ")[0])
 
-/** La verificación y el cierre de la DPGC (1.22.0), en la pestaña del grupo. */
-function verificacion(grupo: "pendientes" | "verificadas" | "cerradas") {
-	router.push({ name: incrustado ? "auditoria-verificacion-portada" : "auditoria-verificacion", query: { grupo } })
-}
-
-function irA(vista: "resultados" | "carga") {
-	router.push({ name: incrustado ? `auditoria-${vista}-portada` : `auditoria-${vista}` })
-}
-
 function bandeja(grupo: Grupo | "todas", mias = false) {
 	const query: Record<string, string> = { grupo }
 	if (mias) query.mias = "1"
-	if (periodo.value) query.periodo = periodo.value
 	router.push({ name: incrustado ? "auditoria-bandeja-portada" : "auditoria-bandeja", query })
 }
 const abrir = (f: FilaBandeja) => abrirAuditoria(f.auditoria, f.accion, incrustado)
@@ -69,26 +59,24 @@ function verAuditoria(nombre: string) {
 	abrirAuditoria(nombre, "Ver", incrustado)
 }
 
-const d = computed(() => datos.value?.dpgc ?? null)
-const n = (e: keyof NonNullable<InicioAuditoria["dpgc"]>["por_estado"]) => d.value?.por_estado[e] ?? 0
-
 const TONO_ALERTA = {
 	Vencida: "bg-relleno-peligro/20 text-peligro",
 	Devuelta: "bg-relleno-aviso/25 text-aviso",
 	"Por vencer": "bg-relleno-aviso/25 text-aviso",
 	Finalizada: "bg-info/15 text-info",
 } as const
-const hayFiltros = computed(() => Boolean(periodo.value || programa.value || modalidad.value))
-const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x, label: x }))
 </script>
 
 <template>
-	<section ref="raiz" aria-labelledby="titulo-inicio" class="grid gap-6" :class="incrustado ? 'bg-fondo p-1' : ''">
-		<header>
-			<h1 id="titulo-inicio" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta">
-				Bienvenido(a){{ primerNombre ? `, ${primerNombre}` : "" }}
-			</h1>
-			<p class="m-0 mt-1 text-sm text-tinta-suave">{{ hoy }}</p>
+	<section ref="raiz" aria-labelledby="titulo-inicio" class="grid gap-6" :class="incrustado ? 'bg-superficie p-1' : ''">
+		<header class="grid gap-4">
+			<div>
+				<h1 id="titulo-inicio" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta">
+					Bienvenido(a){{ primerNombre ? `, ${primerNombre}` : "" }}
+				</h1>
+				<p class="m-0 mt-1 text-sm text-tinta-suave">{{ hoy }}</p>
+			</div>
+			<NavAuditoria con-datos />
 		</header>
 
 		<div
@@ -104,8 +92,27 @@ const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x
 		</div>
 
 		<template v-else>
-			<!-- Alertas -->
-			<Panel id="titulo-alertas" titulo="Alertas" nota="plazos, devoluciones y auditorías que esperan verificación · desaparecen al atenderse">
+			<!-- Un panel por perfil; con varios, pestañas -->
+			<div v-if="perfiles.length > 1" role="tablist" aria-label="Paneles por perfil" class="flex gap-1 border-b border-borde">
+				<button
+					v-for="p in perfiles"
+					:key="p"
+					role="tab"
+					type="button"
+					:aria-selected="activo === p"
+					class="pestana -mb-px border-b-2 px-4 py-2 text-sm font-semibold"
+					:class="activo === p ? 'border-accion text-tinta' : 'border-transparent text-tinta-suave'"
+					@click="elegido = p"
+				>
+					{{ PANELES[p] }}
+				</button>
+			</div>
+			<p v-else-if="datos && !perfiles.length" class="m-0 text-sm text-tinta-suave">
+				Su cuenta no tiene un perfil de auditoría (DPGC, auditor interno o responsable de calidad).
+			</p>
+
+			<!-- Alertas: a la DPGC se las resume «Pide atención» -->
+			<Panel v-if="activo !== 'dpgc'" id="titulo-alertas" titulo="Alertas" nota="plazos, devoluciones y auditorías que esperan verificación · desaparecen al atenderse">
 				<template #accion>
 					<span
 						v-if="datos?.alertas.length"
@@ -133,120 +140,8 @@ const opciones = (xs: string[] | undefined) => (xs ?? []).map((x) => ({ value: x
 				</ul>
 			</Panel>
 
-			<!-- Un panel por perfil; con varios, pestañas -->
-			<div v-if="perfiles.length > 1" role="tablist" aria-label="Paneles por perfil" class="flex gap-1 border-b border-borde">
-				<button
-					v-for="p in perfiles"
-					:key="p"
-					role="tab"
-					type="button"
-					:aria-selected="activo === p"
-					class="pestana -mb-px border-b-2 px-4 py-2 text-sm font-semibold"
-					:class="activo === p ? 'border-accion text-tinta' : 'border-transparent text-tinta-suave'"
-					@click="elegido = p"
-				>
-					{{ PANELES[p] }}
-				</button>
-			</div>
-			<p v-else-if="datos && !perfiles.length" class="m-0 text-sm text-tinta-suave">
-				Su cuenta no tiene un perfil de auditoría (DPGC, auditor interno o responsable de calidad).
-			</p>
-
-			<!-- Panel de la DPGC -->
-			<div v-if="activo === 'dpgc' && d" class="grid gap-4">
-				<div class="flex flex-wrap items-end justify-between gap-3">
-					<h2 class="m-0 font-display text-xl font-bold tracking-tight text-tinta">Panel de control</h2>
-					<div class="flex flex-wrap items-end gap-3" role="search" aria-label="Filtrar el panel">
-						<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
-							Periodo
-							<USelect v-model="periodo" :items="opciones(d.filtros.periodos)" placeholder="Todos" class="w-40">
-								<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
-							</USelect>
-						</label>
-						<label class="grid gap-1 text-xs font-semibold text-tinta-suave">
-							Programa de estudios
-							<USelect v-model="programa" :items="opciones(d.filtros.programas)" placeholder="Todos" class="w-64 max-w-full">
-								<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
-							</USelect>
-						</label>
-						<label v-if="d.filtros.modalidades.length" class="grid gap-1 text-xs font-semibold text-tinta-suave">
-							Modalidad
-							<USelect v-model="modalidad" :items="opciones(d.filtros.modalidades)" placeholder="Todas" class="w-40">
-								<template #trailing><ArrowDown2 :size="16" aria-hidden="true" /></template>
-							</USelect>
-						</label>
-						<UButton v-if="hayFiltros" color="neutral" variant="ghost" label="Quitar filtros" @click="periodo = programa = modalidad = undefined" />
-						<div class="ml-auto flex flex-wrap gap-2">
-							<UButton color="neutral" variant="outline" label="Resultados por proceso" @click="irA('resultados')" />
-							<UButton color="neutral" variant="outline" label="Carga de auditores" @click="irA('carga')" />
-							<UButton label="Verificación y cierre" @click="verificacion('pendientes')" />
-						</div>
-					</div>
-				</div>
-
-				<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-					<CifraEstado etiqueta="Programadas" :valor="n('Planificada')" nota="sin iniciar" borde="border-l-borde-fuerte" @abrir="bandeja('atender')" />
-					<CifraEstado
-						etiqueta="En ejecución"
-						:valor="n('En ejecucion')"
-						:nota="d.devueltas ? `incluye ${d.devueltas} devuelta(s) para corrección` : 'el auditor está evaluando'"
-						borde="border-l-info"
-						@abrir="bandeja('atender')"
-					/>
-					<CifraEstado etiqueta="Finalizadas" :valor="n('Ejecutada')" nota="esperan verificación" borde="border-l-relleno-aviso" @abrir="verificacion('pendientes')" />
-					<CifraEstado
-						etiqueta="Verificadas"
-						:valor="n('Verificada') + n('Informe emitido')"
-						:nota="n('Informe emitido') ? `${n('Informe emitido')} con el informe emitido` : 'falta el informe'"
-						borde="border-l-info"
-						@abrir="verificacion('verificadas')"
-					/>
-					<CifraEstado etiqueta="Cerradas" :valor="n('Cerrada')" nota="resultado oficial" borde="border-l-relleno-exito" @abrir="verificacion('cerradas')" />
-					<CifraEstado
-						etiqueta="Vencidas"
-						:valor="d.vencidas"
-						nota="pasó su fecha límite"
-						:borde="d.vencidas ? 'border-l-relleno-peligro' : 'border-l-borde'"
-						:alerta="d.vencidas > 0"
-						@abrir="bandeja('atender')"
-					/>
-				</div>
-
-				<div class="grid gap-4 lg:grid-cols-2">
-					<Panel id="titulo-por-vencer" titulo="Auditorías por vencer" :nota="`las que vencen en los próximos ${datos?.dias_aviso} días`">
-						<template #accion><Clock :size="18" class="text-tinta-tenue" aria-hidden="true" /></template>
-						<p v-if="!d.por_vencer.length" class="m-0 text-sm text-tinta-suave">Ninguna auditoría vence en los próximos días.</p>
-						<ul v-else class="m-0 grid list-none gap-1 p-0">
-							<li v-for="f in d.por_vencer" :key="f.auditoria">
-								<button type="button" class="fila w-full rounded-control px-2 py-1.5 text-left text-sm text-tinta" @click="verAuditoria(f.auditoria)">
-									<strong>{{ plazoLargo(f.dias) }}</strong> · {{ f.procedimientos.join(", ") || f.auditoria }} · {{ f.programa }}
-									<span class="text-tinta-tenue">({{ fechaCorta(f.fecha_limite) }})</span>
-								</button>
-							</li>
-						</ul>
-					</Panel>
-					<Panel id="titulo-verificacion" titulo="Verificación por auditor" nota="auditorías finalizadas que la DPGC ya verificó">
-						<template #accion><UserTick :size="18" class="text-tinta-tenue" aria-hidden="true" /></template>
-						<p v-if="!d.verificacion.length" class="m-0 text-sm text-tinta-suave">
-							Aparece cuando los auditores finalicen sus auditorías.
-						</p>
-						<ul v-else class="m-0 grid list-none gap-3 p-0">
-							<li v-for="u in d.verificacion" :key="u.usuario" class="grid gap-1.5">
-								<div class="flex justify-between gap-3 text-sm">
-									<span class="min-w-0 truncate text-tinta">{{ u.nombre }}</span>
-									<strong class="tabular-nums text-tinta">{{ u.verificadas }} / {{ u.finalizadas }}</strong>
-								</div>
-								<div class="h-2 overflow-hidden rounded-full bg-superficie-3" aria-hidden="true">
-									<span class="block h-full bg-info" :style="{ width: `${(100 * u.verificadas) / u.finalizadas}%` }" />
-								</div>
-							</li>
-						</ul>
-					</Panel>
-				</div>
-
-				<ResultadosAuditoria :resultados="d.resultados" :umbrales="datos!.umbrales" />
-				<SeguimientoAuditoria :seguimiento="d.seguimiento" @ver="irAlDesk(enDesk.hallazgos)" />
-			</div>
+			<!-- Panel de la DPGC: el resumen del módulo (1.24.0) -->
+			<ResumenAuditoria v-if="activo === 'dpgc' && datos?.dpgc" :inicio="datos" />
 
 			<!-- Panel del auditor -->
 			<div v-else-if="activo === 'auditor' && datos?.auditor" class="grid gap-4">
