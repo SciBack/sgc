@@ -22,6 +22,7 @@ on:
       - deploy/Dockerfile.overlay
       - deploy/construir_imagen.sh
       - deploy/smoke_imagen.sh
+      - deploy/subir_imagen.sh
       - deploy/imagen.env
       - deploy/frappe.version
   workflow_dispatch:
@@ -111,7 +112,7 @@ jobs:
         run: |
           RAMA="rama-$(echo "$GITHUB_REF_NAME" | tr '/' '-' | tr -cd 'a-zA-Z0-9._-')"
           docker tag sgc-frappe:candidata "$IMAGEN:$RAMA"
-          docker push "$IMAGEN:$RAMA"
+          deploy/subir_imagen.sh "$IMAGEN:$RAMA"
           echo "### Imagen de rama: \`$IMAGEN:$RAMA\` (no es una versión publicada)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar
@@ -120,7 +121,7 @@ jobs:
           CORTO="${GITHUB_SHA:0:7}"
           for etiqueta in "$VERSION" "sha-$CORTO"; do
             docker tag sgc-frappe:candidata "$IMAGEN:$etiqueta"
-            docker push "$IMAGEN:$etiqueta"
+            deploy/subir_imagen.sh "$IMAGEN:$etiqueta"
           done
           DIGEST="$(docker image inspect "$IMAGEN:$VERSION" --format '{{index .RepoDigests 0}}')"
           {

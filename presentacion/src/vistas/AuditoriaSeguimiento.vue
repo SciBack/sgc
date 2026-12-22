@@ -235,7 +235,7 @@ const personas = computed(() => {
 					{{ datos.esperan_informe }} {{ segun(datos.esperan_informe, "hallazgo espera", "hallazgos esperan") }} que se apruebe el informe de su auditoría para entrar aquí.
 				</p>
 				<p v-if="datos.revisa && datos.sin_hallazgo" class="m-0">
-					{{ datos.sin_hallazgo }} {{ segun(datos.sin_hallazgo, "punto no conforme no tiene", "puntos no conformes no tienen") }} hallazgo: no se le puede dar seguimiento a lo que no se registró.
+					{{ datos.sin_hallazgo }} {{ segun(datos.sin_hallazgo, "punto no conforme o fuera de meta no tiene", "puntos no conformes o fuera de meta no tienen") }} hallazgo registrado, y sin él no entran al seguimiento.
 					<a :href="enDesk.hallazgos" target="_top" class="text-accion underline">Hallazgos</a>
 				</p>
 			</div>
