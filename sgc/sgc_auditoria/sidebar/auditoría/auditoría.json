@@ -62,13 +62,29 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
+   "label": "Programación",
+   "link_to": "SGC Auditoria Programacion",
+   "link_type": "Workspace",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 4
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
    "label": "Auditorías",
    "link_to": "SGC Auditoria Bandeja",
    "link_type": "Workspace",
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 4
+   "idx": 5
   },
   {
    "added": 0,
@@ -84,7 +100,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 5
+   "idx": 6
   },
   {
    "added": 0,
@@ -100,7 +116,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 6
+   "idx": 7
   },
   {
    "added": 0,
@@ -110,13 +126,13 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Hallazgos de auditoría",
-   "link_to": "Hallazgo Auditoria",
-   "link_type": "DocType",
+   "label": "Seguimiento de acciones",
+   "link_to": "SGC Auditoria Seguimiento",
+   "link_type": "Workspace",
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 7
+   "idx": 8
   },
   {
    "added": 0,
@@ -132,7 +148,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 8
+   "idx": 9
   },
   {
    "added": 0,
@@ -148,7 +164,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 9
+   "idx": 10
   },
   {
    "added": 0,
@@ -164,7 +180,23 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 10
+   "idx": 11
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Historial de auditorías",
+   "link_to": "SGC Auditoria Historial",
+   "link_type": "Workspace",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 12
   },
   {
    "added": 0,
@@ -180,7 +212,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 11
+   "idx": 13
   },
   {
    "added": 0,
@@ -196,7 +228,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 12
+   "idx": 14
   },
   {
    "added": 0,
@@ -212,7 +244,23 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 13
+   "idx": 15
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Hallazgos de auditoría",
+   "link_to": "Hallazgo Auditoria",
+   "link_type": "DocType",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 16
   },
   {
    "added": 0,
@@ -228,7 +276,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 14
+   "idx": 17
   },
   {
    "added": 0,
@@ -244,7 +292,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 15
+   "idx": 18
   },
   {
    "added": 0,
@@ -260,7 +308,7 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 16
+   "idx": 19
   },
   {
    "added": 0,
@@ -276,10 +324,10 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link",
-   "idx": 17
+   "idx": 20
   }
  ],
- "modified": "2026-12-22 16:00:00.000000",
+ "modified": "2026-12-22 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Auditoría",

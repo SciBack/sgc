@@ -89,11 +89,13 @@ export function usarAltoEnPortada(raiz: Ref<HTMLElement | null>, incrustado: boo
 
 // Las pantallas del módulo (1.25.0). En el Desk cada una es una entrada del menú de Auditoría (una portada que la
 // incrusta): ir a otra es abrir su entrada, para que el menú marque siempre dónde se está.
-export type VistaAuditoria = "bandeja" | "verificacion" | "informes"
+export type VistaAuditoria = "programacion" | "bandeja" | "verificacion" | "informes" | "seguimiento"
 const PORTADA: Record<VistaAuditoria, string> = {
+	programacion: "sgc-auditoria-programacion",
 	bandeja: "sgc-auditoria-bandeja",
 	verificacion: "sgc-auditoria-verificacion",
 	informes: "sgc-auditoria-informes",
+	seguimiento: "sgc-auditoria-seguimiento",
 }
 const CLAVE = "sgc.auditoria.consulta"
 type Desk = Window & { frappe?: { set_route?: (...partes: string[]) => void } }
@@ -119,3 +121,6 @@ export function consultaDeVista(ruta: RouteLocationNormalizedLoaded, vista: Vist
 	const dejada = JSON.parse(guardada) as { vista: VistaAuditoria; consulta: Record<string, string> }
 	return dejada.vista === vista ? dejada.consulta : ruta.query
 }
+
+/** El tipo de hallazgo como se escribe: el valor guardado de «Observación» no lleva tilde. */
+export const nombreTipoHallazgo = (tipo: string) => (tipo === "Observacion" ? "Observación" : tipo)

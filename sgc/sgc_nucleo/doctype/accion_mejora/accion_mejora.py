@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import strip_html
+from frappe.utils import nowdate, strip_html
 
 from sgc import plazos, tareas
 from sgc.naming import codigo_anual
@@ -37,11 +37,37 @@ class AccionMejora(Document):
 
     def validate(self):
         anterior = self.get_doc_before_save()
+        self._heredar_no_conformidad()
         self._validar_causa()
         self._exigir_lo_de_cada_etapa(anterior)
+        self._sellar_presentacion(anterior)
         self._sellar_verificacion(anterior)
         self._fijar_avance(anterior)
         plazos.aplicar(self)
+
+    def _heredar_no_conformidad(self):
+        """La acción de un hallazgo de auditoría que escaló trabaja sobre esa misma no conformidad (1.26.0)."""
+        if self.hallazgo_auditoria and not self.no_conformidad:
+            self.no_conformidad = frappe.db.get_value(
+                "Hallazgo Auditoria", self.hallazgo_auditoria, "no_conformidad"
+            )
+
+    def _sellar_presentacion(self, anterior):
+        """Cuándo la presentó el responsable, y qué le observaron (1.26.0).
+
+        `fecha_presentacion` la pone el sistema al ENTRAR en «Ejecutada»: con ella se sabe si llegó a tiempo
+        aunque la verificación tarde. «Observar» la devuelve al responsable y exige decir qué falta; no es lo
+        mismo que «Verificar no eficaz», que afirma que la acción se hizo y no funcionó (ISO 9001 §10.2.1 e).
+        """
+        antes = anterior.estado if anterior else None
+        if self.estado == "Ejecutada" and antes != "Ejecutada":
+            self.fecha_presentacion = nowdate()
+            self.observacion_revision = None
+        elif anterior and self.estado == "Ejecutada":
+            self.fecha_presentacion = anterior.fecha_presentacion
+        elif antes == "Ejecutada" and self.estado == "En ejecucion" and not (self.observacion_revision or "").strip():
+            frappe.throw(_("Escriba en «Observación de la revisión» qué falta: el responsable necesita saber qué corregir."),
+                         title=_("Falta la observación"))
 
     def _validar_causa(self):
         """La causa que ataca la acción es una de SU no conformidad (#34).

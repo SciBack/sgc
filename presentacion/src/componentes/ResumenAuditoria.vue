@@ -119,7 +119,7 @@ const pasos = computed(() => {
 
 // ------------------------------------------------------------------------------------------------- lo que pide atención
 interface Aviso { clave: string; n: number; texto: string; accion: string; icono: Component; tono: string; ir: () => void }
-const irA = (vista: "verificacion" | "bandeja" | "informes", query: Record<string, string>) =>
+const irA = (vista: "verificacion" | "bandeja" | "informes" | "seguimiento", query: Record<string, string>) =>
 	abrirVista(router, vista, query, incrustado)
 const avisos = computed<Aviso[]>(() => {
 	const fs = filas.value
@@ -347,7 +347,7 @@ const campus = (a: AuditoriaFila) => a.sede_nombre?.replace(/^Sede\s+/i, "") ?? 
 			</Panel>
 		</div>
 
-		<SeguimientoAuditoria v-if="inicio.dpgc" :seguimiento="inicio.dpgc.seguimiento" @ver="irAlDesk(enDesk.hallazgos)" />
+		<SeguimientoAuditoria v-if="inicio.dpgc" :seguimiento="inicio.dpgc.seguimiento" @ver="irA('seguimiento', {})" />
 
 		<Panel id="titulo-lista" :titulo="`Auditorías (${lista.length})`" nota="el cumplimiento más bajo primero; cambia con los filtros">
 			<template #accion>

@@ -1,0 +1,45 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"aud-historial\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Historial de auditorías\", \"col\": 12}}]",
+ "creation": "2026-12-22 20:00:00.000000",
+ "custom_blocks": [
+  {
+   "custom_block_name": "SGC - Historial de auditorías",
+   "label": "Historial de auditorías",
+   "doctype": "Workspace Custom Block"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "SGC Auditoria Historial",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-22 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Auditoria",
+ "name": "SGC Auditoria Historial",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "role": "DPGC"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 7.8,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "SGC Auditoria Historial",
+ "type": "Workspace"
+}

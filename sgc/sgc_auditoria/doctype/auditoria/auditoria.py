@@ -258,6 +258,8 @@ class Auditoria(Document):
             self._validar_verificacion()
         elif antes == "Ejecutada" and self.estado == "En ejecucion":
             self._validar_devolucion()
+        elif antes == "Informe emitido" and self.estado == "Cerrada":
+            self._exigir_ajeno(_("la cierra"))
         elif self.estado == ANULADA:
             self._validar_anulacion()
 
@@ -282,12 +284,19 @@ class Auditoria(Document):
                     len(PUNTOS_VERIFICACION), "; ".join(faltan)),
                 title=_("Verificación incompleta"),
             )
-        usuario = frappe.session.user
-        if any(m.usuario == usuario for m in self.equipo):
-            frappe.throw(_("Usted forma parte del equipo auditor: la verificación la hace otra persona."),
-                         title=_("No puede verificar su propia auditoría"))
-        self.verificado_por = usuario
+        self._exigir_ajeno(_("la verifica"))
+        self.verificado_por = frappe.session.user
         self.fecha_verificacion = nowdate()
+
+    def _exigir_ajeno(self, acto):
+        """Verificar y cerrar lo hace quien no auditó: ni está en el equipo ni completó una de sus listas (sello del
+        sistema: salir del equipo a última hora no lo borra). Por eso el flujo permite que lo haga quien PROGRAMÓ la
+        auditoría: `allow_self_approval` solo mira quién creó el registro, y programar no es auditar (1.26.0)."""
+        usuario = frappe.session.user
+        if any(m.usuario == usuario for m in self.equipo) or frappe.db.exists(
+                "Lista Verificacion", {"auditoria": self.name, "completada_por": usuario}):
+            frappe.throw(_("Usted forma parte del equipo auditor o completó sus listas: {0} otra persona.").format(acto),
+                         title=_("No puede revisar su propia auditoría"))
 
     def _validar_devolucion(self):
         if not (self.motivo_devolucion or "").strip():

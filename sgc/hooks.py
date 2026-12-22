@@ -314,6 +314,7 @@ fixtures = [
 	{"dt": "Custom HTML Block", "filters": [["name", "in", [
 		"SGC - Ranking de programas", "SGC - Tablero de auditoría", "SGC - Auditorías", "SGC - Verificación y cierre",
 		"SGC - Informes de auditoría", "SGC - Resultados por proceso", "SGC - Carga de auditores",
+		"SGC - Programación", "SGC - Seguimiento de acciones", "SGC - Historial de auditorías",
 	]]]},
 ]
 

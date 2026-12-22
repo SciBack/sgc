@@ -42,7 +42,8 @@ alto. El test vigila los dos bloques, cada uno en su portada.
 
 **Las pantallas de Auditoría son entradas del menú (22-dic-2026, pedido de Alberto):** tener las pantallas en pestañas
 dentro de la portada parecía «un sub sistema aparte», con otro menú y nombres repetidos. Cada pantalla es ahora una
-portada estándar (`SGC Auditoria Bandeja`, `… Verificacion`, `… Informes`, `… Resultados`, `… Carga`) con un solo
+portada estándar (`SGC Auditoria Bandeja`, `… Verificacion`, `… Informes`, `… Resultados`, `… Carga` y, desde la
+1.26.0, `… Programacion`, `… Seguimiento` e `… Historial`) con un solo
 bloque que la incrusta, y su entrada en el Sidebar del área; las de la dirección de calidad llevan sus `roles`, y Frappe
 quita la entrada a quien no los tiene. **Una pantalla nueva de la capa va así: portada, bloque y entrada en el menú;
 nunca un menú propio dentro de la vista.** El test vigila que cada bloque esté solo en su portada.
