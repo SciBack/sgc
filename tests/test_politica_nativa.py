@@ -215,6 +215,10 @@ class TestPoliticaNativa(unittest.TestCase):
 				self.assertIn(f'src="{esperados[b["name"]]}"', b["html"])
 				self.assertNotIn("://", b["html"])  # solo rutas del propio sitio
 				self.assertNotRegex(b["script"], r"frappe\.|document\.(body|head)|\$\(")
+				# Lo único del Desk que se toca: el ancho de la columna de Auditoría, y se devuelve (22-dic-2026).
+				ancho = b["name"] == "SGC - Tablero de auditoría"
+				self.assertEqual(re.findall(r"closest\(([^)]*)\)", b["script"]), ['".layout-main"'] if ancho else [])
+				self.assertEqual("maxWidth" in b["script"], ancho)
 
 
 	def test_esperan_mi_decision_filtra_estados_que_existen(self):

@@ -9,6 +9,35 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.24.0] - 2026-12-22
+
+**Requiere migrar:** sí (cambian la portada de Auditoría y su bloque).
+
+La portada de Auditoría resume todo el módulo a lo ancho de la pantalla, con gráficos que se filtran entre sí, y las
+auditorías se programan con el formato propio de la institución.
+
+### Añadido
+- **Resumen interactivo** en la portada de Auditoría (panel de la DPGC): el cumplimiento con cuántos puntos de cuántos
+  y cuántos indicadores en meta, cómo salieron los registros, en qué paso está cada auditoría, lo que pide atención con
+  su botón, el cumplimiento por facultad, campus, programa o modalidad, los registros en que más se falla, los
+  indicadores frente a su meta, la verificación por auditor y la lista de auditorías. Pulsar un estado o una barra
+  filtra todo lo demás; pulsarlo otra vez lo suelta. Incluye lo que aún no tiene el informe aprobado, con su sello
+  **Preliminar**.
+- **Menú del módulo** en todas sus pantallas: inicio, auditorías, verificación y cierre (con cuántas esperan),
+  resultados por proceso, carga de auditores, programación, informes y hallazgos.
+- **Programar auditorías usa la plantilla del procedimiento** si existe (una lista de verificación sin auditoría con ese
+  procedimiento; la más reciente), y si no, la ficha. La vista previa dice cuál se va a usar.
+- API v1 `auditoria.tablero`: cada registro trae su `tipo` y sus `observaciones`; una auditoría sin programa toma la sede
+  de su unidad orgánica si es una sede.
+
+### Cambiado
+- La portada de Auditoría ocupa el ancho de la pantalla (las portadas de Frappe miden 900 px) y ya no repite debajo las
+  cifras y el gráfico que muestra el resumen.
+- Al usar una plantilla en una auditoría, la lista nace asignada al **auditor líder**.
+
+### Corregido
+- Texto naranja sobre fondo naranja en los filtros de la bandeja y la ejecución y en los pasos de la verificación.
+
 ## [1.23.0] - 2026-12-21
 
 **Requiere migrar:** no (pantallas y métodos de lectura nuevos; `actualizar.sh` migra igual).

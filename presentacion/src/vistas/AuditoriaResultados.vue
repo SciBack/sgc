@@ -3,12 +3,13 @@
 // y el proceso (y, si se quiere, el periodo) y se ven el cumplimiento de cada auditoría terminada por programa o por
 // campus, los indicadores del proceso en cada grupo y el detalle. El cumplimiento del proceso suma puntos (lo calcula
 // el servidor): no es un promedio de porcentajes. Cada auditoría lleva su sello Oficial o Preliminar.
-import { ArrowDown2, ArrowLeft, ChartBar, CloseCircle, Danger, MinusCircle, Ranking, Refresh, TickCircle } from "reicon-vue"
+import { ArrowDown2, ChartBar, CloseCircle, Danger, MinusCircle, Ranking, Refresh, TickCircle } from "reicon-vue"
 import { computed, onMounted, ref, shallowRef, watch } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { useRoute } from "vue-router"
 import { api, ErrorApi, type ResultadoAuditoria, type ResultadosProceso } from "../api"
 import { fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
+import NavAuditoria from "../componentes/NavAuditoria.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
@@ -17,7 +18,6 @@ import Grafico from "../graficos/Grafico.vue"
 import { colorDeNivel, nivelDe, rankingCumplimiento } from "../graficos/opciones-auditoria"
 
 const ruta = useRoute()
-const router = useRouter()
 const incrustado = Boolean(ruta.meta.incrustado)
 const raiz = ref<HTMLElement | null>(null)
 usarAltoEnPortada(raiz, incrustado)
@@ -76,18 +76,13 @@ function abrirDesdeGrafico(i: number) {
 	const ordenadas = [...evaluadas.value].sort((a, b) => (b.cumplimiento ?? 0) - (a.cumplimiento ?? 0))
 	if (ordenadas[i]) abrir(ordenadas[i])
 }
-function volver() {
-	router.push({ name: incrustado ? "auditoria-resumen" : "auditoria-inicio" })
-}
 const valor = (v: number | null) => (v === null ? "—" : cifra(v))
 </script>
 
 <template>
-	<section ref="raiz" aria-labelledby="titulo-resultados" class="grid gap-4" :class="incrustado ? 'bg-fondo p-1' : ''">
+	<section ref="raiz" aria-labelledby="titulo-resultados" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
+		<NavAuditoria />
 		<div>
-			<UButton color="neutral" variant="ghost" size="sm" label="Inicio de auditoría" class="-ml-2" @click="volver">
-				<template #leading><ArrowLeft :size="16" aria-hidden="true" /></template>
-			</UButton>
 			<h1 id="titulo-resultados" class="m-0 text-2xl font-bold text-tinta">Resultados por proceso</h1>
 			<p class="m-0 text-sm text-tinta-suave">Elija el tipo de proceso y el proceso para ver los resultados de sus auditorías.</p>
 		</div>

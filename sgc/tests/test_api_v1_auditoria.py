@@ -123,6 +123,28 @@ class IntegrationTestApiV1Auditoria(IntegrationTestCase):
 		self.assertEqual(registros[0]["procedimiento"], "TAPI-PR-01")
 		self.assertEqual(registros[1]["parciales"], 1)
 
+	def test_las_observaciones_se_cuentan_aparte_sin_dejar_de_ser_conformes(self):
+		"""1.24.0: la portada distingue lo conforme de lo observado; el puntaje no cambia (las dos valen 1)."""
+		self.lista.reload()
+		antes = next(x for x in self._tablero()["auditorias"] if x["auditoria"] == self.auditoria)["puntos"]
+		self.lista.items[0].resultado = "Observacion"
+		self.lista.items[0].notas = "Falta publicar el anexo del calendario."
+		self.lista.save(ignore_permissions=True)
+		r = self._tablero()
+		self.assertEqual((r["registros"][0]["conformes"], r["registros"][0]["observaciones"]), (1, 1))
+		self.assertEqual(r["registros"][1]["observaciones"], 0)
+		self.assertTrue(all(x["tipo"] for x in r["registros"]))
+		self.assertEqual(next(x for x in r["auditorias"] if x["auditoria"] == self.auditoria)["puntos"], antes)
+
+	def test_una_auditoria_por_campus_toma_la_sede_de_su_unidad(self):
+		"""1.24.0: sin programa, la unidad orgánica dice el campus si es una sede; y el filtro por sede la encuentra."""
+		campus = self._auditoria("Planificada", add_days(today(), 20))
+		frappe.db.set_value("Auditoria", campus, {"programa_sede": None, "unidad_organica": self.ps.sede},
+							update_modified=False)
+		r = self._tablero(sede=self.ps.sede)
+		self.assertEqual(next(x for x in r["auditorias"] if x["auditoria"] == campus)["sede"], self.ps.sede)
+		self.assertIn(self.ps.sede, [x["value"] for x in r["filtros"]["sedes"]])
+
 	def test_los_filtros_acotan(self):
 		self.assertEqual([x["auditoria"] for x in self._tablero(estado="Planificada")["auditorias"]], [self.vencida])
 		self.assertEqual(len(self._tablero(sede=self.ps.sede)["auditorias"]), 2)

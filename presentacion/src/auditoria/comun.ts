@@ -1,7 +1,7 @@
 // Piezas compartidas del inicio y la bandeja de auditoría (1.20.0): textos de plazo y estado, y cómo se abre
 // cada cosa cuando la vista va incrustada en la portada del Desk (iframe) o suelta en /sgc.
-import { onBeforeUnmount, onMounted, type Ref } from "vue"
-import type { Accion, EstadoAuditoria, Grupo } from "../api"
+import { computed, onBeforeUnmount, onMounted, type Ref, ref } from "vue"
+import { type Accion, api, type EstadoAuditoria, type Grupo, type InicioAuditoria } from "../api"
 
 export const NOMBRE_ESTADO: Record<EstadoAuditoria, string> = {
 	Planificada: "Programada",
@@ -81,4 +81,25 @@ export function usarAltoEnPortada(raiz: Ref<HTMLElement | null>, incrustado: boo
 		observador.observe(raiz.value)
 	})
 	onBeforeUnmount(() => observador?.disconnect())
+}
+
+// Quién mira y cuántas esperan verificación: lo que necesita el menú del módulo (1.24.0). Lo anota el inicio, que ya lo
+// trae; las demás pantallas lo piden una vez.
+const perfil = ref<{ dpgc: boolean; porVerificar: number } | null>(null)
+export function anotarPerfilAuditoria(r: InicioAuditoria) {
+	perfil.value = { dpgc: r.usuario.perfiles.includes("dpgc"), porVerificar: r.dpgc?.por_estado.Ejecutada ?? 0 }
+}
+export function usarPerfilAuditoria() {
+	return {
+		dpgc: computed(() => perfil.value?.dpgc ?? false),
+		porVerificar: computed(() => perfil.value?.porVerificar ?? 0),
+		async cargar(denuevo = false) {
+			if (perfil.value && !denuevo) return
+			try {
+				anotarPerfilAuditoria(await api.inicioAuditoria())
+			} catch {
+				// Sin perfil el menú enseña solo lo que ve cualquiera; el error lo cuenta cada pantalla.
+			}
+		},
+	}
 }

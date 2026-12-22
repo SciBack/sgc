@@ -17,7 +17,7 @@ function dialogo(frm) {
 			{
 				fieldname: "procedimientos", fieldtype: "MultiSelectList", label: __("Procedimientos"), reqd: 1,
 				get_data: (txt) => frappe.db.get_link_options("Procedimiento", txt),
-				description: __("Cada auditoría nace con la lista generada desde la ficha publicada."),
+				description: __("Cada auditoría nace con su lista: la de la plantilla del procedimiento, si tiene una, o la de su ficha publicada."),
 			},
 			{
 				fieldname: "programas_sede", fieldtype: "MultiSelectList", label: __("Programas-sede"),
@@ -44,7 +44,10 @@ function llamar(frm, d, v, simular) {
 			const ya = r.filas.length - r.nuevas;
 			let html = `<p>${__("Se crearán {0} auditoría(s)", [r.nuevas])}${ya ? __("; {0} ya estaban programadas y no se repiten", [ya]) : ""}.</p>`;
 			if (r.sin_ficha.length) {
-				html += `<p class="text-warning">${__("Sin ficha publicada (nacen sin lista): {0}", [r.sin_ficha.map(frappe.utils.escape_html).join(", ")])}</p>`;
+				html += `<p class="text-warning">${__("Sin ficha publicada ni plantilla (nacen sin lista): {0}", [r.sin_ficha.map(frappe.utils.escape_html).join(", ")])}</p>`;
+			}
+			if (r.plantillas.length) {
+				html += `<p>${__("Con plantilla propia, no con la ficha:")}</p><ul>${r.plantillas.map((p) => `<li>${frappe.utils.escape_html(p.titulo)} (${frappe.utils.escape_html(p.plantilla)})</li>`).join("")}</ul>`;
 			}
 			html += `<ul>${r.filas.slice(0, 30).map((f) => `<li>${frappe.utils.escape_html(f.titulo)}${f.ya ? ` · <i>${__("ya programada")}</i>` : ""}</li>`).join("")}</ul>`;
 			if (r.filas.length > 30) html += `<p>${__("… y {0} más", [r.filas.length - 30])}</p>`;

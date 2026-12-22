@@ -53,6 +53,32 @@ class IntegrationTestAuditoriaFlujosDpgc(IntegrationTestCase):
 		otra = self._programar()
 		self.assertEqual((len(otra["creadas"]), len(otra["omitidas"])), (0, 2))
 
+	def test_programar_usa_la_plantilla_del_procedimiento_y_no_su_ficha(self):
+		"""1.24.0: el instrumento con el que audita la institución manda sobre los registros de la ficha."""
+		plantilla = frappe.get_doc({
+			"doctype": "Lista Verificacion", "titulo": "Formato TFD", "procedimiento": self.procedimiento,
+			"version_procedimiento": "TFD-F01", "items": [{"codigo": "F01-1.1", "tipo": "Registro", "pregunta": "¿Hay comisión?"}],
+		}).insert(ignore_permissions=True)
+		vista = self._programar(simular=1)
+		self.assertEqual([(p["procedimiento"], p["plantilla"]) for p in vista["plantillas"]],
+						 [(self.procedimiento, plantilla.name)])
+		creadas = self._programar()["creadas"]
+		self.assertEqual(len(creadas), 2)
+		for c in creadas:
+			lista = frappe.get_doc("Lista Verificacion", c["lista"])
+			self.assertEqual((lista.auditoria, lista.plantilla_origen), (c["auditoria"], plantilla.name))
+			self.assertEqual([i.codigo for i in lista.items], ["F01-1.1"])
+
+	def test_la_lista_de_la_plantilla_es_del_auditor_lider(self):
+		lider = frappe.get_doc({"doctype": "User", "email": f"{PREFIJO.lower()}-lider@example.com", "first_name": "Líder",
+								"send_welcome_email": 0}).insert(ignore_permissions=True).name
+		plantilla = frappe.get_doc({"doctype": "Lista Verificacion", "titulo": "Formato", "items": [{"pregunta": "¿Se cumple?"}],
+									}).insert(ignore_permissions=True)
+		aud = frappe.get_doc({"doctype": "Auditoria", "titulo": "Con equipo",
+							  "equipo": [{"usuario": lider, "rol": "Auditor lider"}]}).insert(ignore_permissions=True)
+		lista = frappe.get_doc("Lista Verificacion", plantilla.usar_en_auditoria(aud.name))
+		self.assertEqual(lista.auditor, lider)
+
 	def test_el_indicador_se_calcula_de_v1_y_v2(self):
 		lista = frappe.get_doc("Lista Verificacion", self._programar()["creadas"][0]["lista"])
 		ind = next(i for i in lista.items if i.tipo == "Indicador")

@@ -217,6 +217,9 @@ export interface RegistroResumen extends Conteos {
 	codigo: string
 	procedimiento: string
 	nombre: string
+	/** 1.24.0: «Registro», «Indicador» o «Pregunta»; las observaciones van también dentro de `conformes`. */
+	tipo?: string
+	observaciones?: number
 }
 
 export interface TableroAuditoria {
@@ -657,6 +660,8 @@ export const enDesk = {
 	autoevaluacion: (nombre: string) => `/desk/autoevaluacion/${encodeURIComponent(nombre)}`,
 	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
 	hallazgos: "/desk/hallazgo-auditoria",
+	programasDeAuditoria: "/desk/programa-auditoria",
+	informesDeAuditoria: "/desk/informe-auditoria",
 	hallazgo: (nombre: string) => `/desk/hallazgo-auditoria/${encodeURIComponent(nombre)}`,
 	informe: (nombre: string) => `/desk/informe-auditoria/${encodeURIComponent(nombre)}`,
 	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,
