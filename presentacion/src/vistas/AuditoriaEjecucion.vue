@@ -365,7 +365,7 @@ const porcentaje = (v: number | null | undefined) =>
 			<header class="sticky top-0 z-10 -mx-1 rounded-panel border border-borde bg-superficie/95 p-4 backdrop-blur">
 				<div class="flex flex-wrap items-start justify-between gap-4">
 					<div class="min-w-0 flex-[1_1_380px]">
-						<a href="/sgc/auditoria/bandeja" class="inline-flex items-center gap-1 text-xs text-tinta-tenue hover:text-accion">
+						<a href="/desk/sgc-auditoria-bandeja" class="inline-flex items-center gap-1 text-xs text-tinta-tenue hover:text-accion">
 							<ArrowLeft :size="14" aria-hidden="true" /> Bandeja de auditorías
 						</a>
 						<span class="text-xs text-tinta-tenue"> › {{ aud.nombre }}</span>

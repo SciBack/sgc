@@ -6,9 +6,8 @@ import { ArrowDown2, Danger, Refresh, SearchNormal } from "reicon-vue"
 import { computed, onMounted, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { api, type Bandeja, ErrorApi, type FilaBandeja, type Grupo } from "../api"
-import { abrirAuditoria, fechaCorta, GRUPOS, plazoCorto, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
+import { abrirAuditoria, consultaDeVista, fechaCorta, GRUPOS, plazoCorto, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
-import NavAuditoria from "../componentes/NavAuditoria.vue"
 
 const ruta = useRoute()
 const incrustado = Boolean(ruta.meta.incrustado)
@@ -17,10 +16,11 @@ usarAltoEnPortada(raiz, incrustado)
 
 const POR_PAGINA = 20
 const valido = (g: unknown): g is Grupo | "todas" => GRUPOS.some((x) => x.valor === g)
-const grupo = ref<Grupo | "todas">(valido(ruta.query.grupo) ? ruta.query.grupo : "atender")
-const pideMias = ruta.query.mias === "1"
+const consulta = consultaDeVista(ruta, "bandeja")
+const grupo = ref<Grupo | "todas">(valido(consulta.grupo) ? consulta.grupo : "atender")
+const pideMias = consulta.mias === "1"
 const busqueda = ref("")
-const periodo = ref<string | undefined>(typeof ruta.query.periodo === "string" ? ruta.query.periodo : undefined)
+const periodo = ref<string | undefined>(typeof consulta.periodo === "string" ? consulta.periodo : undefined)
 const auditor = ref<string | undefined>()
 const pagina = ref(1)
 
@@ -34,7 +34,11 @@ async function cargar() {
 		error.value = e instanceof ErrorApi ? e.message : "No se pudo cargar la bandeja."
 	}
 }
-onMounted(cargar)
+onMounted(async () => {
+	await cargar()
+	// La DPGC entra a todas; el auditor, a lo que tiene por atender.
+	if (!valido(consulta.grupo) && datos.value?.dpgc) grupo.value = "todas"
+})
 watch([grupo, busqueda, periodo, auditor], () => (pagina.value = 1))
 
 const todas = computed(() => datos.value?.auditorias ?? [])
@@ -73,7 +77,6 @@ const abiertas = new Set(["Planificada", "En ejecucion"])
 
 <template>
 	<section ref="raiz" aria-labelledby="titulo-bandeja" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
-		<NavAuditoria />
 		<div>
 			<h1 id="titulo-bandeja" class="m-0 font-display text-2xl font-bold tracking-tight text-tinta">
 				{{ soloMias || !datos?.dpgc ? "Mis auditorías" : "Todas las auditorías" }}

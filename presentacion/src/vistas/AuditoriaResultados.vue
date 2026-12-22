@@ -9,7 +9,6 @@ import { useRoute } from "vue-router"
 import { api, ErrorApi, type ResultadoAuditoria, type ResultadosProceso } from "../api"
 import { fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
-import NavAuditoria from "../componentes/NavAuditoria.vue"
 import Panel from "../componentes/Panel.vue"
 import Tarjeta from "../componentes/Tarjeta.vue"
 import { type Colores, leerColores } from "../graficos/echarts"
@@ -81,9 +80,8 @@ const valor = (v: number | null) => (v === null ? "—" : cifra(v))
 
 <template>
 	<section ref="raiz" aria-labelledby="titulo-resultados" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
-		<NavAuditoria />
 		<div>
-			<h1 id="titulo-resultados" class="m-0 text-2xl font-bold text-tinta">Resultados por proceso</h1>
+			<h1 id="titulo-resultados" class="m-0 text-2xl font-bold text-tinta" :class="incrustado ? 'sr-only' : ''">Resultados por proceso</h1>
 			<p class="m-0 text-sm text-tinta-suave">Elija el tipo de proceso y el proceso para ver los resultados de sus auditorías.</p>
 		</div>
 

@@ -18,6 +18,7 @@
   "sec_contenido",
   "resumen_ejecutivo",
   "conclusiones",
+  "recomendaciones",
   "sec_resultados",
   "n_nc_mayores",
   "n_nc_menores",
@@ -113,6 +114,12 @@
    "fieldname": "conclusiones",
    "fieldtype": "Text",
    "label": "Conclusiones"
+  },
+  {
+   "description": "Qué debería hacer el área auditada, a partir de los hallazgos.",
+   "fieldname": "recomendaciones",
+   "fieldtype": "Text",
+   "label": "Recomendaciones"
   },
   {
    "fieldname": "sec_resultados",
@@ -244,7 +251,7 @@
    "link_fieldname": "informe"
   }
  ],
- "modified": "2026-12-16 09:00:00.000000",
+ "modified": "2026-12-22 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Informe Auditoria",

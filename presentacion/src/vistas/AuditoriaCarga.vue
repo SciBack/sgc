@@ -7,7 +7,6 @@ import { computed, onMounted, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { api, type Carga, ErrorApi } from "../api"
 import { usarAltoEnPortada } from "../auditoria/comun"
-import NavAuditoria from "../componentes/NavAuditoria.vue"
 
 const ruta = useRoute()
 const incrustado = Boolean(ruta.meta.incrustado)
@@ -42,9 +41,8 @@ const totales = computed(() => {
 
 <template>
 	<section ref="raiz" aria-labelledby="titulo-carga" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
-		<NavAuditoria />
 		<div>
-			<h1 id="titulo-carga" class="m-0 text-2xl font-bold text-tinta">Carga de los auditores</h1>
+			<h1 id="titulo-carga" class="m-0 text-2xl font-bold text-tinta" :class="incrustado ? 'sr-only' : ''">Carga de los auditores</h1>
 			<p class="m-0 text-sm text-tinta-suave">Distribución de las auditorías por auditor en el periodo, con las vencidas destacadas.</p>
 		</div>
 

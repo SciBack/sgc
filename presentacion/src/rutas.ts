@@ -55,6 +55,14 @@ export const router = createRouter({
 			component: () => import("./vistas/AuditoriaCarga.vue"),
 			meta: { incrustado: true },
 		},
+		// 1.25.0: informes individuales y consolidado.
+		{ path: "/auditoria/informes", name: "auditoria-informes", component: () => import("./vistas/AuditoriaInformes.vue") },
+		{
+			path: "/auditoria/resumen/informes",
+			name: "auditoria-informes-portada",
+			component: () => import("./vistas/AuditoriaInformes.vue"),
+			meta: { incrustado: true },
+		},
 		// 1.21.0: la ejecución de una auditoría (registros, indicadores, hallazgos y finalización), como en el sistema
 		// de la DPGC. «Iniciar» y «Continuar» del inicio y la bandeja llevan aquí.
 		{

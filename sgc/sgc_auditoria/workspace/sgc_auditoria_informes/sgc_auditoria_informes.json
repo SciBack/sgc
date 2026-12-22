@@ -1,0 +1,36 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"aud-informes\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Informes de auditoría\", \"col\": 12}}]",
+ "creation": "2026-12-22 16:00:00.000000",
+ "custom_blocks": [
+  {
+   "custom_block_name": "SGC - Informes de auditoría",
+   "label": "Informes de auditoría",
+   "doctype": "Workspace Custom Block"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "SGC Auditoria Informes",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-22 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Auditoria",
+ "name": "SGC Auditoria Informes",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 7.3,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "SGC Auditoria Informes",
+ "type": "Workspace"
+}

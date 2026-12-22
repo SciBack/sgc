@@ -1,14 +1,13 @@
 <script setup lang="ts">
-// Inicio de Auditoría por perfil (1.20.0), como el sistema de auditoría de la DPGC: saludo, las pantallas del módulo
+// Inicio de Auditoría por perfil (1.20.0), como el sistema de auditoría de la DPGC: saludo
 // y un panel por perfil (DPGC > Auditor > Responsable de calidad); el de la DPGC es el resumen interactivo (1.24.0). Solo lee; qué ve cada uno lo deciden sus permisos.
 import { Danger, Notification, Refresh } from "reicon-vue"
 import { computed, onMounted, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { api, enDesk, ErrorApi, type FilaBandeja, type Grupo, type InicioAuditoria, type Perfil } from "../api"
-import { abrirAuditoria, anotarPerfilAuditoria, fechaCorta, irAlDesk, plazoLargo, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
+import { abrirAuditoria, abrirVista, fechaCorta, irAlDesk, plazoLargo, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
 import CifraEstado from "../componentes/CifraEstado.vue"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
-import NavAuditoria from "../componentes/NavAuditoria.vue"
 import Panel from "../componentes/Panel.vue"
 import ResumenAuditoria from "../componentes/ResumenAuditoria.vue"
 import ResultadosAuditoria from "../componentes/ResultadosAuditoria.vue"
@@ -31,7 +30,6 @@ async function cargar() {
 		const r = await api.inicioAuditoria()
 		if (este !== pedido) return
 		datos.value = r
-		anotarPerfilAuditoria(r)
 	} catch (e) {
 		if (este === pedido) error.value = e instanceof ErrorApi ? e.message : "No se pudo cargar el inicio de auditoría."
 	}
@@ -52,7 +50,7 @@ const primerNombre = computed(() => (datos.value?.usuario.nombre ?? "").split(" 
 function bandeja(grupo: Grupo | "todas", mias = false) {
 	const query: Record<string, string> = { grupo }
 	if (mias) query.mias = "1"
-	router.push({ name: incrustado ? "auditoria-bandeja-portada" : "auditoria-bandeja", query })
+	abrirVista(router, "bandeja", query, incrustado)
 }
 const abrir = (f: FilaBandeja) => abrirAuditoria(f.auditoria, f.accion, incrustado)
 function verAuditoria(nombre: string) {
@@ -76,7 +74,6 @@ const TONO_ALERTA = {
 				</h1>
 				<p class="m-0 mt-1 text-sm text-tinta-suave">{{ hoy }}</p>
 			</div>
-			<NavAuditoria con-datos />
 		</header>
 
 		<div

@@ -12,11 +12,61 @@
  {
   "doctype": "Custom HTML Block",
   "name": "SGC - Tablero de auditoría",
-  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Tablero de auditoría\" src=\"/sgc/auditoria/resumen\" loading=\"lazy\"></iframe>\n</div>\n",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Tablero de auditoría\" src=\"/sgc/auditoria/resumen\"></iframe>\n</div>\n",
   "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
-  "script": "// El tablero de auditoría (/sgc/auditoria/resumen) avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras el tablero está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (columna) columna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n}).observe(marco);\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
   "private": 0,
   "roles": [],
-  "modified": "2026-12-22 13:00:00.000000"
+  "modified": "2026-12-22 17:00:00.000000"
+ },
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Auditorías",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Auditorías\" src=\"/sgc/auditoria/resumen/bandeja\"></iframe>\n</div>\n",
+  "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-22 17:00:00.000000"
+ },
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Verificación y cierre",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Verificación y cierre\" src=\"/sgc/auditoria/resumen/verificacion\"></iframe>\n</div>\n",
+  "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-22 17:00:00.000000"
+ },
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Informes de auditoría",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Informes de auditoría\" src=\"/sgc/auditoria/resumen/informes\"></iframe>\n</div>\n",
+  "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-22 17:00:00.000000"
+ },
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Resultados por proceso",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Resultados por proceso\" src=\"/sgc/auditoria/resumen/resultados\"></iframe>\n</div>\n",
+  "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-22 17:00:00.000000"
+ },
+ {
+  "doctype": "Custom HTML Block",
+  "name": "SGC - Carga de auditores",
+  "html": "<div class=\"sgc-incrustado\">\n\t<iframe title=\"Carga de auditores\" src=\"/sgc/auditoria/resumen/carga\"></iframe>\n</div>\n",
+  "style": ".sgc-incrustado iframe { display: block; width: 100%; height: 1500px; border: 0; }\n",
+  "script": "// La pantalla incrustada avisa su alto; mismo origen.\nconst marco = root_element.querySelector(\"iframe\");\nwindow.addEventListener(\"message\", (evento) => {\n\tif (evento.origin !== window.location.origin || evento.source !== marco.contentWindow) return;\n\tconst alto = evento.data && evento.data.sgcAltura;\n\tif (alto) marco.style.height = `${Math.ceil(alto) + 4}px`;\n});\n\n// Frappe deja las portadas en una columna de 900 px. Esta se ensancha mientras la pantalla está a la vista; al pasar a\n// otra portada (comparten la misma columna) el marco se queda sin ancho y se devuelve el de Frappe. Se mira el marco y\n// no el bloque: el bloque es un elemento en línea y mide siempre 0.\nlet columna = null;\nnew ResizeObserver(() => {\n\tconst visible = marco.offsetWidth > 0;\n\tif (visible) columna = root_element.host.closest(\".layout-main\");\n\tif (!columna || (!visible && columna.dataset.sgcAncho !== marco.title)) return; // ya la ensanchó otra pantalla\n\tcolumna.style.maxWidth = visible ? \"min(1600px, 100%)\" : \"\";\n\tcolumna.dataset.sgcAncho = visible ? marco.title : \"\";\n}).observe(marco);\n",
+  "private": 0,
+  "roles": [],
+  "modified": "2026-12-22 17:00:00.000000"
  }
 ]

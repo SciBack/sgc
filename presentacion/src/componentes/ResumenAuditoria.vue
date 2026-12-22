@@ -7,7 +7,7 @@ import { ArrowDown2, ArrowRight, Clock, CloseCircle, Danger, Flag, NoteText, Pap
 import { type Component, computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { api, enDesk, ErrorApi, type AuditoriaFila, type EstadoAuditoria as Estado, type InicioAuditoria, type TableroAuditoria } from "../api"
-import { irAlDesk, NOMBRE_ESTADO } from "../auditoria/comun"
+import { abrirVista, irAlDesk, NOMBRE_ESTADO } from "../auditoria/comun"
 import {
 	agrupar, dondeSeFalla, type Dimension, distribucion, filtrar, type FiltrosResumen, indicadoresEnMeta, rotulo, total,
 } from "../auditoria/resumen"
@@ -119,8 +119,8 @@ const pasos = computed(() => {
 
 // ------------------------------------------------------------------------------------------------- lo que pide atención
 interface Aviso { clave: string; n: number; texto: string; accion: string; icono: Component; tono: string; ir: () => void }
-const irA = (vista: "verificacion" | "bandeja", query: Record<string, string>) =>
-	router.push({ name: `auditoria-${vista}${incrustado ? "-portada" : ""}`, query })
+const irA = (vista: "verificacion" | "bandeja" | "informes", query: Record<string, string>) =>
+	abrirVista(router, vista, query, incrustado)
 const avisos = computed<Aviso[]>(() => {
 	const fs = filas.value
 	const n = (ok: (a: AuditoriaFila) => boolean) => fs.filter(ok).length
@@ -130,7 +130,7 @@ const avisos = computed<Aviso[]>(() => {
 		{ clave: "devueltas", n: n((a) => a.devuelta), texto: "devueltas al auditor para corregir", accion: "Ver", icono: Refresh, tono: "text-aviso", ir: () => irA("verificacion", { grupo: "devueltas" }) },
 		{ clave: "vencer", n: n((a) => ["Planificada", "En ejecucion"].includes(a.estado) && a.dias !== null && a.dias >= 0 && a.dias <= props.inicio.dias_aviso), texto: `vencen en ${props.inicio.dias_aviso} días o menos`, accion: "Ver", icono: Clock, tono: "text-aviso", ir: () => irA("bandeja", { grupo: "atender" }) },
 		{ clave: "verificar", n: n((a) => a.estado === "Ejecutada"), texto: "auditorías esperan su verificación", accion: "Verificar", icono: Verify, tono: "text-aviso", ir: () => irA("verificacion", { grupo: "pendientes" }) },
-		{ clave: "informe", n: n((a) => a.estado === "Verificada"), texto: "verificadas sin informe enviado", accion: "Ver", icono: NoteText, tono: "text-info", ir: () => irA("verificacion", { grupo: "verificadas" }) },
+		{ clave: "informe", n: n((a) => a.estado === "Verificada"), texto: "verificadas sin informe enviado", accion: "Redactar", icono: NoteText, tono: "text-info", ir: () => irA("informes", { grupo: "redactar" }) },
 		{ clave: "hallazgo", n: sumar("sin_hallazgo"), texto: "no conformes o fuera de meta sin hallazgo", accion: "Hallazgos", icono: Flag, tono: "text-peligro", ir: () => irAlDesk(enDesk.hallazgos) },
 		{ clave: "evidencia", n: sumar("sin_evidencia"), texto: "puntos cumplidos sin evidencia", accion: "Ver", icono: Paperclip, tono: "text-tinta-suave", ir: () => irA("bandeja", { grupo: "verificacion" }) },
 	]

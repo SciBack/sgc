@@ -45,7 +45,7 @@ CONTADORES = {
 APROBADOS = ("Aprobado", "Distribuido")
 
 # Lo que un informe aprobado ya no puede cambiar.
-CONTENIDO = ("auditoria", "resumen_ejecutivo", "conclusiones", "pdf")
+CONTENIDO = ("auditoria", "resumen_ejecutivo", "conclusiones", "recomendaciones", "pdf")
 
 
 def informe_aprobado(auditoria):
@@ -223,7 +223,11 @@ class InformeAuditoria(Document):
 
         from sgc import auditoria_puntaje as ap
 
+        registros, indicadores = self._puntos_impresion([l.name for l in listas], ap)
         return {
+            "oficial": self.estado in APROBADOS,
+            "registros": registros,
+            "indicadores": indicadores,
             "auditoria": auditoria.as_dict() if auditoria else {},
             "listas": listas,
             "puntos": puntos,
@@ -235,3 +239,28 @@ class InformeAuditoria(Document):
             "elaboro": firma(self.emitido_por, self.fecha_emision, self.estado != "Borrador"),
             "aprobo": firma(self.aprobado_por, self.fecha_aprobacion, self.estado in ("Aprobado", "Distribuido")),
         }
+
+    def _puntos_impresion(self, listas, ap):
+        """(registros, indicadores) evaluados, en el orden de sus listas (1.25.0): el detalle del informe individual.
+
+        De un punto marcado «Contiene datos personales o sensibles» se informa el resultado, no la nota del auditor:
+        el informe se distribuye fuera del equipo.
+        """
+        if not listas:
+            return [], []
+        from sgc.api.v1.auditoria import registro
+
+        orden = {nombre: n for n, nombre in enumerate(listas)}
+        filas = frappe.get_all(
+            "Item Verificacion", filters={"parenttype": "Lista Verificacion", "parent": ["in", listas]},
+            fields=["parent", "idx", "orden", "tipo", "codigo", "pregunta", "resultado", "notas", "sensible",
+                    "valor_obtenido", "valor_meta", "sentido"], limit=0)
+        registros, indicadores = [], []
+        for f in sorted(filas, key=lambda f: (orden[f.parent], f.idx)):
+            fila = {**registro(f.pregunta, f.orden or f.idx, f.codigo), "resultado": f.resultado or "Pendiente",
+                    "nota": _("Contiene datos sensibles: la nota no se reproduce.") if f.sensible else f.notas}
+            if f.tipo == ap.INDICADOR:
+                indicadores.append({**fila, "valor": f.valor_obtenido, "meta": f.valor_meta, "sentido": f.sentido})
+            else:
+                registros.append(fila)
+        return registros, indicadores
