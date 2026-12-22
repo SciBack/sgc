@@ -32,16 +32,19 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | **Portada del área** | Su inicio de auditoría: el resumen de todo el módulo o el panel de su perfil (ver la sección 9) |
 | **Trabajo de auditoría** | |
 | Programas de auditoría | El plan anual: qué se audita y cuándo |
+| Programación | Programar una o muchas auditorías, asignar auditores y controlar los plazos (dirección de calidad) |
 | Auditorías | Las auditorías por grupo (por atender, en verificación, cerradas), con el botón del siguiente paso |
 | Verificación y cierre | Verificar, devolver y cerrar lo que terminaron los auditores (dirección de calidad) |
 | Informes de auditoría | Redactar, aprobar y distribuir el informe de cada auditoría, y el consolidado del periodo |
-| Hallazgos de auditoría | Todos los hallazgos y su estado |
+| Seguimiento de acciones | La acción de mejora de cada hallazgo, sus evidencias y su revisión |
 | **Resultados** | |
 | Resultados por proceso | El cumplimiento y los indicadores de un proceso, por programa o campus (dirección de calidad) |
 | Carga de auditores | Cuántas auditorías tiene cada auditor (dirección de calidad) |
+| Historial de auditorías | Buscar auditorías de cualquier periodo y descargarlas en Excel (dirección de calidad) |
 | **Fichas y reportes** | Se abre al pulsarlo |
 | Fichas de auditoría | La ficha completa de cada auditoría: equipo, criterios y plan de actividades |
 | Listas de verificación | Los puntos a comprobar en cada auditoría, y las plantillas reutilizables |
+| Hallazgos de auditoría | La lista completa de hallazgos y su estado |
 | Competencias | Lo que se exige para auditar (y para otras funciones), su vigencia y el rol del equipo que habilita |
 | Calificaciones del personal | Quién está calificado en cada competencia, hasta cuándo y con qué sustento |
 | Reporte de hallazgos · Reporte consolidado | Tablas que se filtran, se imprimen y se exportan |
@@ -60,7 +63,33 @@ ve solo las entradas que le corresponden.
 
 El programa se imprime como **Plan Anual de Auditoría** desde el menú **Imprimir**.
 
-### Programar auditorías en bloque
+### La programación (DPGC)
+
+**Programación**, en el menú, muestra todo lo programado: programa y sede, procedimiento, auditor, plazo y estado. Se
+busca, se filtra por periodo y estado, y las etiquetas **sin auditor** y **vencidas** dejan solo esas.
+
+**Programar auditorías** sirve para una o para muchas:
+
+1. Elija el **programa de auditoría** y los **procedimientos** (se pueden acotar por tipo de proceso y macroproceso).
+2. Elija a quién se audita: **por programa** o **por sede**. Se crea una auditoría por cada combinación.
+3. Elija uno o varios **auditores**. Con varios, el sistema las reparte: siempre al que menos tiene en el periodo, y
+   nunca a quien pertenece a la unidad auditada.
+4. Indique la **fecha de inicio** y la **fecha límite**. Si caen fuera del periodo, el sistema avisa pero deja seguir.
+5. **Ver qué se crea** enseña la lista completa, sin crear nada: qué auditorías, con qué auditor, cuáles ya estaban
+   programadas y cuáles nacerán sin lista de verificación. **Crear** las programa.
+
+**Extraordinaria** es la que se hace fuera del plan: puede repetir algo ya programado y exige su motivo.
+
+En cada fila, mientras la auditoría no haya terminado:
+
+- **Asignar** o **Reasignar** el auditor. La lista dice cuántas auditorías tiene cada uno y a quién no se le puede
+  asignar, y por qué. Las listas de verificación pasan al nuevo auditor.
+- **Fechas**: ampliar la fecha límite devuelve a su plazo una auditoría vencida (que nunca se bloquea).
+- **Anular**: deja de contar en el programa y en los resultados, pero no se borra.
+
+Reasignar, cambiar las fechas y anular piden el **motivo**, que queda en el historial de la auditoría.
+
+### Programar desde la ficha del programa
 
 En un programa que no esté cerrado, **Programar auditorías** crea de una vez una auditoría por cada
 **procedimiento** y cada **programa-sede** (o cada **sede**, para lo que se audita por sede) que elija, con el
@@ -89,7 +118,8 @@ escuela) se informa sin detener las demás.
 **El equipo tiene que ser independiente:** al menos un miembro debe ser ajeno al área auditada, el
 **responsable del proceso auditado no puede formar parte** del equipo y **nadie audita su propia
 escuela o unidad**: el sistema lo comprueba con la **Unidad a la que pertenece** de cada usuario (en su
-perfil, sección *Auditoría*). Quien cierra la auditoría no puede ser quien la creó.
+perfil, sección *Auditoría*). La **verifica y la cierra** alguien que no la auditó: ni está en el equipo ni completó sus listas. Haberla
+programado no lo impide.
 
 **El auditor es obligatorio en un programa aprobado:** el programa no se aprueba mientras alguna de
 sus auditorías no tenga auditor, y una auditoría nueva en un programa ya aprobado nace con él.
@@ -209,6 +239,30 @@ continua](../mejora-continua/). Una conformidad o una fortaleza no escalan.
 
 **Para reabrir:** un hallazgo que escaló se reabre con **Reabrir escalado**, que lo devuelve a
 *Escalado a NC*. *Reabrir* es para los que nunca escalaron.
+
+### El seguimiento de las acciones
+
+Cuando se aprueba el **informe** de una auditoría, sus hallazgos entran solos en **Seguimiento de acciones**. Cada uno
+recorre cuatro pasos: **hallazgo → acción de mejora → evidencias → revisión**.
+
+![Flujo de la acción de mejora: el responsable la inicia y la marca ejecutada; la dirección de calidad la observa, y vuelve al responsable, o verifica si fue eficaz](../../../assets/bpmn/12-accion-mejora.svg)
+
+1. **Atender** (el responsable de calidad del programa): escriba qué se hará, la **fecha de compromiso** y el
+   responsable, y pulse **Guardar la acción**. Después, la fecha solo la cambia la dirección de calidad.
+2. **Adjuntar** las evidencias: un archivo o un enlace. Para corregir una, adjunte la nueva e indique a cuál
+   **reemplaza**; la anterior queda como reemplazada.
+3. **Presentar**: hace falta al menos una evidencia. La acción pasa a **En revisión** y ya no admite cambios.
+4. **Revisar** (dirección de calidad): **Dar por atendida**, u **Observar** diciendo qué falta; entonces vuelve al
+   responsable, que la corrige y la presenta otra vez.
+
+- **Las cifras y las pestañas** separan lo que requiere atención, lo que está en revisión, lo vencido y lo atendido.
+- **El plazo:** un hallazgo sin acción vence a los 30 días de aprobarse el informe (la institución puede cambiarlo en
+  `sgc_auditoria_dias_seguimiento`); con acción, vence en su fecha de compromiso.
+- **Al darla por atendida,** el hallazgo se cierra si es una observación o una oportunidad de mejora. Una **no
+  conformidad** se cierra por su propio flujo, porque pide el análisis de causas.
+- **Quién ve qué:** la dirección de calidad, todo; el responsable de calidad, lo de sus programas. No revisa una
+  acción quien la registró.
+- Es la misma **acción de mejora** del [módulo de Mejora continua](../mejora-continua/): lo que se hace aquí se ve allí.
 
 ## 6. El informe de auditoría
 
@@ -334,8 +388,8 @@ Los días del aviso «por vencer» (3 por defecto) los fija la institución en `
 1. **Verificar.** En **Pendientes de verificación**, **Verificar** abre los cinco puntos de la verificación; con
    los cinco marcados, **Marcar conforme**. Si algo no está bien, **Devolver**: el motivo, los puntos que el
    auditor debe corregir (solo esos se podrán cambiar; sin marcar ninguno, todos) y, si hace falta, un nuevo
-   plazo. Las devueltas se siguen en **Devueltas**. Quien forma parte del equipo no puede verificar su propia
-   auditoría.
+   plazo. Las devueltas se siguen en **Devueltas**. Quien forma parte del equipo o completó sus listas no
+   puede verificarla; quien solo la programó, sí.
 2. **Aprobar el informe.** En **Verificadas**, cada fila dice en qué está: esperando el informe del auditor,
    informe por aprobar o devuelto. **Revisar informe** muestra las conclusiones (y el enlace al informe completo
    y su PDF) para **aprobarlo** o **devolverlo** con lo que hay que corregir. Lo aprueba alguien independiente del
@@ -368,6 +422,13 @@ Entran las auditorías finalizadas, verificadas, con el informe emitido y cerrad
 **Carga de auditores**, en el menú, muestra, para el periodo elegido, cuántas auditorías tiene cada auditor: pendientes,
 en curso (con las devueltas), finalizadas y **vencidas**, con una barra para comparar a simple vista. La DPGC ve
 también a los auditores que no tienen ninguna, para repartir mejor el trabajo.
+
+### Historial de auditorías (DPGC)
+
+**Historial de auditorías** busca en las auditorías de todos los periodos, también las anuladas. Escriba un programa,
+un procedimiento, un auditor o un código, o filtre por **periodo**, **programa** y **estado**; en **Más filtros** están
+la modalidad, la sede, el tipo de proceso, el macroproceso y el proceso. Los filtros elegidos quedan a la vista y se
+quitan uno a uno. **Descargar Excel** lleva todas las auditorías encontradas, no solo la página que se ve.
 
 ### El tablero en gráficos
 
@@ -406,7 +467,10 @@ sitio (`sgc_auditoria_umbral_alto` y `sgc_auditoria_umbral_medio`).
 | Iniciar y ejecutar una auditoría | — | Sí |
 | Verificar o devolver una auditoría ejecutada | Sí, si no la auditó | — |
 | Anular una auditoría y reasignar su auditor | Sí | — |
-| Cerrar la auditoría y el programa | Sí, si no los creó | — |
+| Programar en bloque y cambiar las fechas | Sí | — |
+| Cerrar la auditoría | Sí, si no la auditó | — |
+| Cerrar el programa | Sí, si no lo creó | — |
+| Revisar una acción de mejora presentada | Sí, si no la registró | — |
 | Mantener plantillas de listas | Sí | — |
 | Completar listas y generar hallazgos | — | Sí |
 | Escalar un hallazgo a no conformidad | — | Sí |

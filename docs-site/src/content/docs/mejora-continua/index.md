@@ -181,7 +181,8 @@ Un plan agrupa las acciones que resuelven uno o varios problemas.
    pendientes.
 4. **Marcar ejecutada** cuando esté hecha, y adjunte la **evidencia de cierre**.
 5. **Verificar:** la dirección de calidad la marca **eficaz** (exige la evidencia) o **no eficaz**.
-   Quien creó la acción no puede verificarla. Una acción no eficaz se **reabre**.
+   Quien creó la acción no puede verificarla. Una acción no eficaz se **reabre**. Si falta algo, **Observar**
+   la devuelve a su responsable con lo que debe completar.
 
 Una vez verificada como eficaz, la evidencia ya no se puede quitar.
 

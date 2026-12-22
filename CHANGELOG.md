@@ -9,6 +9,33 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.26.0] - 2026-12-22
+
+**Requiere migrar:** sí (campos nuevos en la auditoría y en la acción de mejora, sus flujos y tres pantallas).
+
+Auditoría gana tres pantallas en su menú: la programación, el seguimiento de las acciones de mejora y el historial.
+
+### Añadido
+- **Programación** (dirección de calidad): todo lo programado con su auditor y su plazo. **Programar auditorías** crea
+  una o muchas por procedimiento y programa o sede, reparte entre varios auditores según su carga y enseña antes qué se
+  crea. En cada fila: asignar o reasignar, cambiar las fechas y anular, con su motivo. Auditorías **extraordinarias**,
+  fuera del plan.
+- **Seguimiento de acciones**: cada hallazgo de una auditoría con el informe aprobado recorre acción de mejora,
+  evidencias y revisión. El responsable de calidad la registra y la presenta; la dirección de calidad la da por atendida
+  o la observa. Plazo de 30 días sin acción registrada (`sgc_auditoria_dias_seguimiento`).
+- **Historial de auditorías** (dirección de calidad): buscador y filtros sobre todos los periodos, y descarga en Excel.
+- En la **acción de mejora**: el hallazgo de auditoría del que sale, la observación de la revisión, la fecha de
+  presentación y el paso **Observar**, que la devuelve a su responsable con lo que falta.
+- API v1 `programacion`, `seguimiento` e `historial`.
+
+### Cambiado
+- El **Miembro de Comité de Calidad** puede iniciar y marcar ejecutada una acción de mejora.
+- **Hallazgos de auditoría** pasa a **Fichas y reportes**: el trabajo diario con ellos está en el seguimiento.
+
+### Corregido
+- **Quien programaba una auditoría no podía verificarla ni cerrarla**, aunque no la hubiera auditado: el flujo miraba
+  quién creó el registro. Ahora lo impide a quien está en el equipo **o completó sus listas**, también al cerrar.
+
 ## [1.25.0] - 2026-12-22
 
 **Requiere migrar:** sí (campo nuevo en el informe, menú de Auditoría y sus pantallas).

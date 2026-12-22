@@ -129,7 +129,7 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Ejecutada_Verificar_hacia_Verificada" sourceRef="Task_Ejecutada__Verificar" targetRef="Task_Verificada__Emitir_informe">
       <bpmn:extensionElements>
-        <sgc:transicion rol="DPGC" autoaprobacion="0" />
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_gw_Ejecutada_Devolver_al_auditor" sourceRef="Gateway_Ejecutada" targetRef="Task_Ejecutada__Devolver_al_auditor">
@@ -148,7 +148,7 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Informe_emitido_Cerrar_auditoria_hacia_Cerrada" sourceRef="Task_Informe_emitido__Cerrar_auditoria" targetRef="End_Cerrada">
       <bpmn:extensionElements>
-        <sgc:transicion rol="DPGC" autoaprobacion="0" />
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_gw_Informe_emitido_Reabrir" sourceRef="Gateway_Informe_emitido" targetRef="Task_Informe_emitido__Reabrir">

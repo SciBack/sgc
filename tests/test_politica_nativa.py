@@ -40,6 +40,9 @@ PANTALLAS_AUDITORIA = {
 	"SGC Auditoria Informes": ("Informes de auditoría", "informes"),
 	"SGC Auditoria Resultados": ("Resultados por proceso", "resultados"),
 	"SGC Auditoria Carga": ("Carga de auditores", "carga"),
+	"SGC Auditoria Programacion": ("Programación", "programacion"),
+	"SGC Auditoria Seguimiento": ("Seguimiento de acciones", "seguimiento"),
+	"SGC Auditoria Historial": ("Historial de auditorías", "historial"),
 }
 EXCEPCIONES_CUSTOM_BLOCK = {"SGC Acreditacion": {"Ranking de programas"}, "SGC Auditoria": {"Tablero de auditoría"},
 							**{portada: {titulo} for portada, (titulo, _ruta) in PANTALLAS_AUDITORIA.items()}}

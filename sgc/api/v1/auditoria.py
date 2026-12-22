@@ -345,6 +345,27 @@ def _niveles(procesos):
 	return _titulos("Proceso", "nivel", procesos)
 
 
+def _arbol(procesos):
+	"""{proceso: {nombre, tipo, macroproceso, macroproceso_nombre}}: dónde cae cada proceso en el mapa (1.26.0).
+
+	El macroproceso es el antepasado más alto del árbol; un proceso sin padre es su propio macroproceso.
+	"""
+	procesos = {p for p in procesos if p}
+	if not procesos:
+		return {}
+	todos = {p.name: p for p in frappe.get_all(
+		"Proceso", fields=["name", "proceso", "nivel", "parent_proceso"], limit=0)}
+	salida = {}
+	for codigo in procesos & set(todos):
+		raiz, vistos = codigo, set()
+		while todos[raiz].parent_proceso in todos and raiz not in vistos:
+			vistos.add(raiz)
+			raiz = todos[raiz].parent_proceso
+		salida[codigo] = {"nombre": todos[codigo].proceso or codigo, "tipo": todos[codigo].nivel or todos[raiz].nivel,
+						  "macroproceso": raiz, "macroproceso_nombre": todos[raiz].proceso or raiz}
+	return salida
+
+
 def _por_vencer(filas, aviso):
 	return sorted((f for f in filas if f["estado"] in ABIERTAS and f["dias"] is not None and 0 <= f["dias"] <= aviso),
 				  key=lambda f: (f["dias"], f["auditoria"]))
@@ -447,7 +468,7 @@ def _auditorias(filtros):
 		"Auditoria", filters=filtros, limit=0, order_by="fecha_plan asc, name asc",
 		fields=["name", "titulo", "estado", "programa_auditoria", "proceso", "programa_sede", "fecha_plan",
 				"fecha_fin", "informe", "periodo_academico", "modalidad", "fecha_compromiso", "estado_plazo",
-				"devoluciones", "motivo_devolucion", "procedimiento", "unidad_organica"])
+				"devoluciones", "motivo_devolucion", "procedimiento", "unidad_organica", "extraordinaria"])
 
 
 def _campus(auditorias):
@@ -689,12 +710,17 @@ def _embudo(hallazgos):
 	"""Del hallazgo a la mejora: cuántos llegan a no conformidad, a acción y a eficacia verificada."""
 	ncs = [h.no_conformidad for h in hallazgos if h.no_conformidad]
 	con_accion = eficaces = 0
-	if ncs:
+	if hallazgos:
+		# 1.26.0: la acción cuelga del hallazgo (pantalla de seguimiento) o de la no conformidad a la que escaló.
 		try:
-			con_accion = len({a.no_conformidad for a in frappe.get_list(
-				"Accion Mejora", filters={"no_conformidad": ["in", ncs]}, fields=["no_conformidad"], limit=0)})
+			acciones = frappe.get_list("Accion Mejora", limit=0, fields=["no_conformidad", "hallazgo_auditoria"], or_filters={
+				"hallazgo_auditoria": ["in", [h.name for h in hallazgos]], "no_conformidad": ["in", ncs or [""]]})
 		except frappe.PermissionError:
-			con_accion = 0
+			acciones = []
+		de_hallazgo = {a.hallazgo_auditoria for a in acciones if a.hallazgo_auditoria}
+		de_nc = {a.no_conformidad for a in acciones if a.no_conformidad}
+		con_accion = sum(1 for h in hallazgos if h.name in de_hallazgo or (h.no_conformidad and h.no_conformidad in de_nc))
+	if ncs:
 		try:
 			eficaces = len(frappe.get_list("No Conformidad", filters={"name": ["in", ncs], "estado": NC_EFICAZ},
 										   pluck="name", limit=0))

@@ -617,6 +617,177 @@ export interface Consolidado {
 	seguimiento: { total: number; por_estado: Record<string, number>; nc_abiertas: number }
 }
 
+// ---- 1.26.0: programación, seguimiento de acciones e historial
+export type AccionProgramacion = "asignar" | "reasignar" | "fechas" | "anular"
+export interface FilaProgramacion extends FilaAuditoriaSuelta {
+	fecha_inicio: string | null
+	programa_auditoria: string | null
+	extraordinaria: boolean
+	motivo_extraordinaria: string | null
+	equipo: { usuario: string; nombre: string; rol: string }[]
+	acciones: AccionProgramacion[]
+}
+/** La fila de una auditoría sin el detalle por registro, con su plazo (1.20.0). */
+export type FilaAuditoriaSuelta = Omit<FilaBandeja, "accion" | "grupo" | "mia">
+export interface Programacion {
+	/** Si quien mira programa: la dirección de calidad. */
+	puede: boolean
+	hoy: string
+	dias_aviso: number
+	periodos: string[]
+	estados: Opcion[]
+	programas: (Opcion & { periodo: string | null; estado: string })[]
+	auditorias: FilaProgramacion[]
+}
+export interface OpcionesProgramacion {
+	programa: Opcion & { periodo: string | null; estado: string; auditor_obligatorio: boolean }
+	periodo: { desde: string; hasta: string } | null
+	procedimientos: {
+		value: string
+		codigo: string
+		titulo: string
+		proceso: string | null
+		proceso_nombre: string | null
+		tipo: string | null
+		macroproceso: string | null
+		macroproceso_nombre: string | null
+		/** De dónde saldrá su lista de verificación; null si la auditoría nacerá sin ella. */
+		lista: "plantilla" | "ficha" | null
+	}[]
+	programas_sede: (Opcion & { sede_nombre: string | null; facultad_nombre: string | null; modalidad: string | null })[]
+	sedes: Opcion[]
+	auditores: { usuario: string; nombre: string; unidad: string | null; total: number; no_puede: string[] }[]
+}
+export interface AuditorDisponible {
+	usuario: string
+	nombre: string
+	unidad: string | null
+	total: number
+	impedimento: string | null
+}
+export interface PedidoProgramacion {
+	programa_auditoria: string
+	procedimientos: string[]
+	programas_sede: string[]
+	sedes: string[]
+	auditores: string[]
+	fecha_inicio: string | null
+	fecha_limite: string | null
+	extraordinaria: 0 | 1
+	motivo_extraordinaria: string | null
+}
+export interface FilaPorProgramar {
+	titulo: string
+	procedimiento: string
+	ambito: string
+	/** La auditoría que ya la cubre: no se repite. */
+	ya: string | null
+	error: string | null
+	auditor: string | null
+	auditor_nombre: string | null
+	publicado: boolean
+	plantilla: string | null
+}
+export interface VistaPrevia {
+	filas: FilaPorProgramar[]
+	nuevas: number
+	sin_ficha: string[]
+	avisos: string[]
+}
+export interface Programadas {
+	creadas: (FilaPorProgramar & { auditoria: string })[]
+	omitidas: (FilaPorProgramar & { motivo: string })[]
+}
+
+export type EstadoSeguimiento = "por_atender" | "en_proceso" | "presentada" | "observada" | "atendida" | "vencida"
+export type GrupoSeguimiento = "atencion" | "revision" | "vencidos" | "atendidos"
+export interface ItemSeguimiento {
+	hallazgo: string
+	tipo: string
+	descripcion: string
+	registro: string | null
+	auditoria: string
+	programa: string
+	sede_nombre: string | null
+	modalidad: string | null
+	periodo: string | null
+	procedimientos: string[]
+	no_conformidad: string | null
+	estado: EstadoSeguimiento
+	grupo: GrupoSeguimiento
+	vence: string | null
+	dias: number | null
+	fuera_de_plazo: boolean
+	otras_acciones: number
+	accion: {
+		nombre: string
+		estado: string
+		descripcion: string
+		fecha: string | null
+		responsable: string | null
+		responsable_nombre: string | null
+		observacion: string | null
+		fecha_presentacion: string | null
+	} | null
+	evidencias: number
+	puede: ("atender" | "revisar")[]
+}
+export interface DetalleSeguimiento extends ItemSeguimiento {
+	evidencias_lista: { nombre: string; titulo: string; url: string | null; fecha: string; por: string; vigente: boolean }[]
+	historial: { texto: string; por: string; fecha: string }[]
+	sin_revisar: string | null
+}
+export interface SeguimientoAcciones {
+	revisa: boolean
+	atiende: boolean
+	hoy: string
+	dias_plazo: number
+	periodos: string[]
+	esperan_informe: number
+	sin_hallazgo: number
+	personas: { usuario: string; nombre: string }[]
+	items: ItemSeguimiento[]
+}
+
+export interface FiltrosHistorial {
+	texto?: string
+	periodo?: string
+	programa?: string
+	sede?: string
+	modalidad?: string
+	estado?: string
+	tipo?: string
+	macroproceso?: string
+	proceso?: string
+}
+export interface FilaHistorial extends FilaAuditoriaSuelta {
+	proceso_nombre: string | null
+	tipo: string | null
+	macroproceso: string | null
+	macroproceso_nombre: string | null
+	fecha_fin: string | null
+	resultado: "Oficial" | "Preliminar" | null
+}
+export interface Historial {
+	puede_exportar: boolean
+	total: number
+	pagina: number
+	paginas: number
+	por_pagina: number
+	sin_filtrar: number
+	filtros: {
+		periodos: string[]
+		programas: string[]
+		modalidades: string[]
+		tipos: string[]
+		sedes: Opcion[]
+		estados: Opcion[]
+		macroprocesos: (Opcion & { tipo: string | null })[]
+		procesos: (Opcion & { macroproceso: string | null })[]
+	}
+	auditorias: FilaHistorial[]
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -645,6 +816,13 @@ export function rutaPdf(metodo: "pdf" | "consolidado_pdf", parametros: Record<st
 	const consulta = new URLSearchParams()
 	for (const [clave, valor] of Object.entries(parametros)) if (valor) consulta.set(clave, valor)
 	return `/api/method/sgc.api.v1.informes.${metodo}?${consulta}`
+}
+
+/** La dirección del Excel del historial, con los mismos filtros de la pantalla. */
+export function rutaExcelHistorial(filtros: FiltrosHistorial): string {
+	const consulta = new URLSearchParams()
+	for (const [clave, valor] of Object.entries(filtros)) if (valor) consulta.set(clave, valor)
+	return `/api/method/sgc.api.v1.historial.excel?${consulta}`
 }
 
 /** El token CSRF que sgc/www/sgc pone en la página (se lee al escribir, no al importar). */
@@ -755,6 +933,42 @@ export const api = {
 		escribir<{ ok: boolean }>("informes.distribuir", { informe, destinatarios }),
 	consolidado: (periodo?: string, proceso?: string, soloOficiales = false) =>
 		leer<Consolidado>("informes.consolidado", { periodo, proceso, solo_oficiales: soloOficiales ? "1" : undefined }),
+	programacion: () => leer<Programacion>("programacion.programacion"),
+	opcionesProgramacion: (programa: string) =>
+		leer<OpcionesProgramacion>("programacion.opciones", { programa_auditoria: programa }),
+	auditoresDisponibles: (auditoria: string) => leer<AuditorDisponible[]>("programacion.auditores", { auditoria }),
+	simularProgramacion: (pedido: PedidoProgramacion) =>
+		escribir<VistaPrevia>("programacion.programar", { ...pedido, simular: 1 }),
+	programar: (pedido: PedidoProgramacion) => escribir<Programadas>("programacion.programar", { ...pedido, simular: 0 }),
+	asignarAuditor: (auditoria: string, auditor: string, motivo: string) =>
+		escribir<{ ok: boolean }>("programacion.asignar", { auditoria, auditor, motivo }),
+	cambiarFechas: (auditoria: string, motivo: string, inicio: string | null, limite: string | null) =>
+		escribir<{ ok: boolean }>("programacion.cambiar_fechas", { auditoria, motivo, fecha_inicio: inicio, fecha_limite: limite }),
+	anularAuditoria: (auditoria: string, motivo: string) =>
+		escribir<{ ok: boolean }>("programacion.anular", { auditoria, motivo }),
+	seguimiento: () => leer<SeguimientoAcciones>("seguimiento.seguimiento"),
+	itemSeguimiento: (hallazgo: string) => leer<DetalleSeguimiento>("seguimiento.detalle", { hallazgo }),
+	guardarAccion: (hallazgo: string, descripcion: string, fecha: string | null, responsable: string | null) =>
+		escribir<DetalleSeguimiento>("seguimiento.guardar", { hallazgo, descripcion, fecha, responsable }),
+	adjuntarEvidencia: async (
+		hallazgo: string,
+		accion: string,
+		e: { titulo: string; archivo: File | null; enlace: string; reemplaza: string | null },
+	) => {
+		const url = e.archivo ? await subirArchivo(e.archivo, "Accion Mejora", accion) : null
+		return escribir<DetalleSeguimiento>("seguimiento.adjuntar", {
+			hallazgo,
+			titulo: e.titulo,
+			archivo: url,
+			enlace: e.enlace || null,
+			reemplaza: e.reemplaza,
+		})
+	},
+	presentarAccion: (hallazgo: string) => escribir<DetalleSeguimiento>("seguimiento.presentar", { hallazgo }),
+	revisarAccion: (hallazgo: string, resultado: "atendida" | "observada", observacion: string) =>
+		escribir<DetalleSeguimiento>("seguimiento.revisar", { hallazgo, resultado, observacion }),
+	historial: (filtros: FiltrosHistorial, pagina: number) =>
+		leer<Historial>("historial.historial", { ...filtros, pagina: String(pagina) }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
@@ -765,6 +979,8 @@ export const enDesk = {
 	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
 	hallazgos: "/desk/hallazgo-auditoria",
 	programasDeAuditoria: "/desk/programa-auditoria",
+	noConformidad: (nombre: string) => `/desk/no-conformidad/${encodeURIComponent(nombre)}`,
+	accionMejora: (nombre: string) => `/desk/accion-mejora/${encodeURIComponent(nombre)}`,
 	hallazgo: (nombre: string) => `/desk/hallazgo-auditoria/${encodeURIComponent(nombre)}`,
 	informe: (nombre: string) => `/desk/informe-auditoria/${encodeURIComponent(nombre)}`,
 	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,

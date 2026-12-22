@@ -173,7 +173,8 @@ class IntegrationTestAuditoria(IntegrationTestCase):
     def test_flujo_completo_hasta_cerrada_ok(self):
         aud = self._auditoria(
             estado="Ejecutada",
-            equipo=self._equipo(),
+            # La cierra quien no la auditó (1.26.0): aquí cierra Administrator, así que audita otro.
+            equipo=[{"usuario": "Guest", "rol": "Auditor lider", "independiente_del_area": 1}],
             criterios=self._criterios(),
         )
         self._informe(aud.name)

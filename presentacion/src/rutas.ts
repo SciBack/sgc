@@ -63,6 +63,28 @@ export const router = createRouter({
 			component: () => import("./vistas/AuditoriaInformes.vue"),
 			meta: { incrustado: true },
 		},
+		// 1.26.0: programación, seguimiento de las acciones de mejora e historial con su Excel.
+		{ path: "/auditoria/programacion", name: "auditoria-programacion", component: () => import("./vistas/AuditoriaProgramacion.vue") },
+		{
+			path: "/auditoria/resumen/programacion",
+			name: "auditoria-programacion-portada",
+			component: () => import("./vistas/AuditoriaProgramacion.vue"),
+			meta: { incrustado: true },
+		},
+		{ path: "/auditoria/seguimiento", name: "auditoria-seguimiento", component: () => import("./vistas/AuditoriaSeguimiento.vue") },
+		{
+			path: "/auditoria/resumen/seguimiento",
+			name: "auditoria-seguimiento-portada",
+			component: () => import("./vistas/AuditoriaSeguimiento.vue"),
+			meta: { incrustado: true },
+		},
+		{ path: "/auditoria/historial", name: "auditoria-historial", component: () => import("./vistas/AuditoriaHistorial.vue") },
+		{
+			path: "/auditoria/resumen/historial",
+			name: "auditoria-historial-portada",
+			component: () => import("./vistas/AuditoriaHistorial.vue"),
+			meta: { incrustado: true },
+		},
 		// 1.21.0: la ejecución de una auditoría (registros, indicadores, hallazgos y finalización), como en el sistema
 		// de la DPGC. «Iniciar» y «Continuar» del inicio y la bandeja llevan aquí.
 		{

@@ -1,0 +1,57 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"aud-seguimiento\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Seguimiento de acciones\", \"col\": 12}}]",
+ "creation": "2026-12-22 20:00:00.000000",
+ "custom_blocks": [
+  {
+   "custom_block_name": "SGC - Seguimiento de acciones",
+   "label": "Seguimiento de acciones",
+   "doctype": "Workspace Custom Block"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "SGC Auditoria Seguimiento",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-22 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SGC Auditoria",
+ "name": "SGC Auditoria Seguimiento",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "role": "DPGC"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "Miembro de Comité de Calidad"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "Responsable de Calidad de Programa"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "Coordinador de Calidad de Facultad"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 6.8,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "SGC Auditoria Seguimiento",
+ "type": "Workspace"
+}

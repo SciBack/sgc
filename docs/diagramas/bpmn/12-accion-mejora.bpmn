@@ -9,24 +9,38 @@
       <bpmn:lane id="Lane_Responsable_de_Calidad_de_Programa" name="Responsable de Calidad de Programa">
         <bpmn:flowNodeRef>Task_Planificada__Iniciar</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_En_ejecucion__Marcar_ejecutada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Planificada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_En_ejecucion</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Miembro_de_Comite_de_Calidad" name="Miembro de Comité de Calidad">
+        <bpmn:flowNodeRef>Task_Planificada__Iniciar_2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_En_ejecucion__Marcar_ejecutada_2</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_DPGC" name="DPGC">
         <bpmn:flowNodeRef>Task_Ejecutada__Verificar_eficaz</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Ejecutada__Verificar_no_eficaz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ejecutada__Observar</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Verificada_no_eficaz__Reabrir</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Ejecutada</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Verificada_eficaz</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:userTask id="Task_Planificada__Iniciar" name="Iniciar">
-      <bpmn:incoming>Flow_inicio</bpmn:incoming>
+      <bpmn:incoming>Flow_gw_Planificada_Iniciar</bpmn:incoming>
       <bpmn:outgoing>Flow_Planificada_Iniciar_hacia_En_ejecucion</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:userTask id="Task_Planificada__Iniciar_2" name="Iniciar">
+      <bpmn:incoming>Flow_gw_Planificada_Iniciar_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Planificada_Iniciar_hacia_En_ejecucion_2</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:userTask id="Task_En_ejecucion__Marcar_ejecutada" name="Marcar ejecutada">
-      <bpmn:incoming>Flow_Planificada_Iniciar_hacia_En_ejecucion</bpmn:incoming>
-      <bpmn:incoming>Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion</bpmn:incoming>
+      <bpmn:incoming>Flow_gw_En_ejecucion_Marcar_ejecutada</bpmn:incoming>
       <bpmn:outgoing>Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_En_ejecucion__Marcar_ejecutada_2" name="Marcar ejecutada">
+      <bpmn:incoming>Flow_gw_En_ejecucion_Marcar_ejecutada_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada_2</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Task_Ejecutada__Verificar_eficaz" name="Verificar eficaz">
       <bpmn:incoming>Flow_gw_Ejecutada_Verificar_eficaz</bpmn:incoming>
@@ -36,14 +50,33 @@
       <bpmn:incoming>Flow_gw_Ejecutada_Verificar_no_eficaz</bpmn:incoming>
       <bpmn:outgoing>Flow_Ejecutada_Verificar_no_eficaz_hacia_Verificada_no_eficaz</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:userTask id="Task_Ejecutada__Observar" name="Observar">
+      <bpmn:incoming>Flow_gw_Ejecutada_Observar</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ejecutada_Observar_hacia_En_ejecucion</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:userTask id="Task_Verificada_no_eficaz__Reabrir" name="Reabrir">
       <bpmn:incoming>Flow_Ejecutada_Verificar_no_eficaz_hacia_Verificada_no_eficaz</bpmn:incoming>
       <bpmn:outgoing>Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Planificada" name="Planificada">
+      <bpmn:incoming>Flow_inicio</bpmn:incoming>
+      <bpmn:outgoing>Flow_gw_Planificada_Iniciar</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Planificada_Iniciar_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_En_ejecucion" name="En ejecucion">
+      <bpmn:incoming>Flow_Planificada_Iniciar_hacia_En_ejecucion</bpmn:incoming>
+      <bpmn:incoming>Flow_Planificada_Iniciar_hacia_En_ejecucion_2</bpmn:incoming>
+      <bpmn:incoming>Flow_Ejecutada_Observar_hacia_En_ejecucion</bpmn:incoming>
+      <bpmn:incoming>Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion</bpmn:incoming>
+      <bpmn:outgoing>Flow_gw_En_ejecucion_Marcar_ejecutada</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_En_ejecucion_Marcar_ejecutada_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="Gateway_Ejecutada" name="Ejecutada">
       <bpmn:incoming>Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada</bpmn:incoming>
+      <bpmn:incoming>Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada_2</bpmn:incoming>
       <bpmn:outgoing>Flow_gw_Ejecutada_Verificar_eficaz</bpmn:outgoing>
       <bpmn:outgoing>Flow_gw_Ejecutada_Verificar_no_eficaz</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Ejecutada_Observar</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="End_Verificada_eficaz" name="Verificada eficaz">
       <bpmn:incoming>Flow_Ejecutada_Verificar_eficaz_hacia_Verificada_eficaz</bpmn:incoming>
@@ -51,16 +84,34 @@
     <bpmn:startEvent id="StartEvent_1" name="Inicio">
       <bpmn:outgoing>Flow_inicio</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:sequenceFlow id="Flow_inicio" sourceRef="StartEvent_1" targetRef="Task_Planificada__Iniciar">
+    <bpmn:sequenceFlow id="Flow_inicio" sourceRef="StartEvent_1" targetRef="Gateway_Planificada">
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Planificada_Iniciar_hacia_En_ejecucion" sourceRef="Task_Planificada__Iniciar" targetRef="Task_En_ejecucion__Marcar_ejecutada">
+    <bpmn:sequenceFlow id="Flow_gw_Planificada_Iniciar" sourceRef="Gateway_Planificada" targetRef="Task_Planificada__Iniciar">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Planificada_Iniciar_hacia_En_ejecucion" sourceRef="Task_Planificada__Iniciar" targetRef="Gateway_En_ejecucion">
       <bpmn:extensionElements>
         <sgc:transicion rol="Responsable de Calidad de Programa" autoaprobacion="1" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Planificada_Iniciar_2" sourceRef="Gateway_Planificada" targetRef="Task_Planificada__Iniciar_2">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Planificada_Iniciar_hacia_En_ejecucion_2" sourceRef="Task_Planificada__Iniciar_2" targetRef="Gateway_En_ejecucion">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="Miembro de Comité de Calidad" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_En_ejecucion_Marcar_ejecutada" sourceRef="Gateway_En_ejecucion" targetRef="Task_En_ejecucion__Marcar_ejecutada">
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada" sourceRef="Task_En_ejecucion__Marcar_ejecutada" targetRef="Gateway_Ejecutada">
       <bpmn:extensionElements>
         <sgc:transicion rol="Responsable de Calidad de Programa" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_En_ejecucion_Marcar_ejecutada_2" sourceRef="Gateway_En_ejecucion" targetRef="Task_En_ejecucion__Marcar_ejecutada_2">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada_2" sourceRef="Task_En_ejecucion__Marcar_ejecutada_2" targetRef="Gateway_Ejecutada">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="Miembro de Comité de Calidad" autoaprobacion="1" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_gw_Ejecutada_Verificar_eficaz" sourceRef="Gateway_Ejecutada" targetRef="Task_Ejecutada__Verificar_eficaz">
@@ -77,7 +128,14 @@
         <sgc:transicion rol="DPGC" autoaprobacion="0" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion" sourceRef="Task_Verificada_no_eficaz__Reabrir" targetRef="Task_En_ejecucion__Marcar_ejecutada">
+    <bpmn:sequenceFlow id="Flow_gw_Ejecutada_Observar" sourceRef="Gateway_Ejecutada" targetRef="Task_Ejecutada__Observar">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Ejecutada_Observar_hacia_En_ejecucion" sourceRef="Task_Ejecutada__Observar" targetRef="Gateway_En_ejecucion">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion" sourceRef="Task_Verificada_no_eficaz__Reabrir" targetRef="Gateway_En_ejecucion">
       <bpmn:extensionElements>
         <sgc:transicion rol="DPGC" autoaprobacion="1" />
       </bpmn:extensionElements>
@@ -100,79 +158,138 @@ estado.</bpmn:text>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Shape_Participant_Accion_Mejora" bpmnElement="Participant_Accion_Mejora" isHorizontal="true">
-        <dc:Bounds x="200" y="80" width="1546" height="320" />
+        <dc:Bounds x="200" y="80" width="2146" height="480" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Responsable_de_Calidad_de_Programa" bpmnElement="Lane_Responsable_de_Calidad_de_Programa" isHorizontal="true">
-        <dc:Bounds x="230" y="80" width="1516" height="160" />
+        <dc:Bounds x="230" y="80" width="2116" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Miembro_de_Comite_de_Calidad" bpmnElement="Lane_Miembro_de_Comite_de_Calidad" isHorizontal="true">
+        <dc:Bounds x="230" y="240" width="2116" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_DPGC" bpmnElement="Lane_DPGC" isHorizontal="true">
-        <dc:Bounds x="230" y="240" width="1516" height="160" />
+        <dc:Bounds x="230" y="400" width="2116" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Planificada__Iniciar" bpmnElement="Task_Planificada__Iniciar">
-        <dc:Bounds x="430" y="120" width="120" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Task_En_ejecucion__Marcar_ejecutada" bpmnElement="Task_En_ejecucion__Marcar_ejecutada">
         <dc:Bounds x="630" y="120" width="120" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Planificada__Iniciar_2" bpmnElement="Task_Planificada__Iniciar_2">
+        <dc:Bounds x="630" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_En_ejecucion__Marcar_ejecutada" bpmnElement="Task_En_ejecucion__Marcar_ejecutada">
+        <dc:Bounds x="1030" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_En_ejecucion__Marcar_ejecutada_2" bpmnElement="Task_En_ejecucion__Marcar_ejecutada_2">
+        <dc:Bounds x="1030" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Ejecutada__Verificar_eficaz" bpmnElement="Task_Ejecutada__Verificar_eficaz">
-        <dc:Bounds x="1030" y="302" width="120" height="80" />
+        <dc:Bounds x="1430" y="440" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Ejecutada__Verificar_no_eficaz" bpmnElement="Task_Ejecutada__Verificar_no_eficaz">
-        <dc:Bounds x="1230" y="302" width="120" height="80" />
+        <dc:Bounds x="1630" y="440" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Ejecutada__Observar" bpmnElement="Task_Ejecutada__Observar">
+        <dc:Bounds x="1830" y="440" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Verificada_no_eficaz__Reabrir" bpmnElement="Task_Verificada_no_eficaz__Reabrir">
-        <dc:Bounds x="1430" y="302" width="120" height="80" />
+        <dc:Bounds x="2030" y="440" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_Planificada" bpmnElement="Gateway_Planificada">
+        <dc:Bounds x="430" y="135" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_En_ejecucion" bpmnElement="Gateway_En_ejecucion">
+        <dc:Bounds x="830" y="135" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Gateway_Ejecutada" bpmnElement="Gateway_Ejecutada">
-        <dc:Bounds x="830" y="317" width="50" height="50" />
+        <dc:Bounds x="1230" y="455" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_End_Verificada_eficaz" bpmnElement="End_Verificada_eficaz">
-        <dc:Bounds x="1630" y="324" width="36" height="36" />
+        <dc:Bounds x="2230" y="462" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_StartEvent_1" bpmnElement="StartEvent_1">
-        <dc:Bounds x="302" y="142" width="36" height="36" />
+        <dc:Bounds x="230" y="142" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Control_1" bpmnElement="Control_1">
-        <dc:Bounds x="200" y="480" width="420" height="104" />
+        <dc:Bounds x="200" y="640" width="420" height="104" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Control_2" bpmnElement="Control_2">
-        <dc:Bounds x="660" y="480" width="420" height="104" />
+        <dc:Bounds x="660" y="640" width="420" height="104" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_Flow_inicio" bpmnElement="Flow_inicio">
-        <di:waypoint x="338" y="160" />
+        <di:waypoint x="266" y="160" />
         <di:waypoint x="430" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_Planificada_Iniciar_hacia_En_ejecucion" bpmnElement="Flow_Planificada_Iniciar_hacia_En_ejecucion">
-        <di:waypoint x="550" y="160" />
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Planificada_Iniciar" bpmnElement="Flow_gw_Planificada_Iniciar">
+        <di:waypoint x="480" y="160" />
         <di:waypoint x="630" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada" bpmnElement="Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada">
+      <bpmndi:BPMNEdge id="Edge_Flow_Planificada_Iniciar_hacia_En_ejecucion" bpmnElement="Flow_Planificada_Iniciar_hacia_En_ejecucion">
         <di:waypoint x="750" y="160" />
-        <di:waypoint x="750" y="317" />
-        <di:waypoint x="855" y="317" />
+        <di:waypoint x="830" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Planificada_Iniciar_2" bpmnElement="Flow_gw_Planificada_Iniciar_2">
+        <di:waypoint x="455" y="185" />
+        <di:waypoint x="455" y="320" />
+        <di:waypoint x="630" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Planificada_Iniciar_hacia_En_ejecucion_2" bpmnElement="Flow_Planificada_Iniciar_hacia_En_ejecucion_2">
+        <di:waypoint x="750" y="320" />
+        <di:waypoint x="750" y="160" />
+        <di:waypoint x="830" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_En_ejecucion_Marcar_ejecutada" bpmnElement="Flow_gw_En_ejecucion_Marcar_ejecutada">
+        <di:waypoint x="880" y="160" />
+        <di:waypoint x="1030" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada" bpmnElement="Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada">
+        <di:waypoint x="1150" y="160" />
+        <di:waypoint x="1150" y="455" />
+        <di:waypoint x="1255" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_En_ejecucion_Marcar_ejecutada_2" bpmnElement="Flow_gw_En_ejecucion_Marcar_ejecutada_2">
+        <di:waypoint x="855" y="185" />
+        <di:waypoint x="855" y="320" />
+        <di:waypoint x="1030" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada_2" bpmnElement="Flow_En_ejecucion_Marcar_ejecutada_hacia_Ejecutada_2">
+        <di:waypoint x="1150" y="320" />
+        <di:waypoint x="1150" y="455" />
+        <di:waypoint x="1255" y="455" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_gw_Ejecutada_Verificar_eficaz" bpmnElement="Flow_gw_Ejecutada_Verificar_eficaz">
-        <di:waypoint x="880" y="342" />
-        <di:waypoint x="1030" y="342" />
+        <di:waypoint x="1280" y="480" />
+        <di:waypoint x="1430" y="480" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Ejecutada_Verificar_eficaz_hacia_Verificada_eficaz" bpmnElement="Flow_Ejecutada_Verificar_eficaz_hacia_Verificada_eficaz">
-        <di:waypoint x="1090" y="302" />
-        <di:waypoint x="1630" y="302" />
-        <di:waypoint x="1630" y="342" />
+        <di:waypoint x="1490" y="440" />
+        <di:waypoint x="2230" y="440" />
+        <di:waypoint x="2230" y="480" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_gw_Ejecutada_Verificar_no_eficaz" bpmnElement="Flow_gw_Ejecutada_Verificar_no_eficaz">
-        <di:waypoint x="855" y="317" />
-        <di:waypoint x="855" y="302" />
-        <di:waypoint x="1290" y="302" />
+        <di:waypoint x="1255" y="455" />
+        <di:waypoint x="1255" y="440" />
+        <di:waypoint x="1690" y="440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Ejecutada_Verificar_no_eficaz_hacia_Verificada_no_eficaz" bpmnElement="Flow_Ejecutada_Verificar_no_eficaz_hacia_Verificada_no_eficaz">
-        <di:waypoint x="1350" y="342" />
-        <di:waypoint x="1430" y="342" />
+        <di:waypoint x="1690" y="440" />
+        <di:waypoint x="2030" y="440" />
+        <di:waypoint x="2030" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Ejecutada_Observar" bpmnElement="Flow_gw_Ejecutada_Observar">
+        <di:waypoint x="1255" y="455" />
+        <di:waypoint x="1255" y="440" />
+        <di:waypoint x="1890" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Ejecutada_Observar_hacia_En_ejecucion" bpmnElement="Flow_Ejecutada_Observar_hacia_En_ejecucion">
+        <di:waypoint x="1830" y="480" />
+        <di:waypoint x="1830" y="205" />
+        <di:waypoint x="855" y="205" />
+        <di:waypoint x="855" y="185" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion" bpmnElement="Flow_Verificada_no_eficaz_Reabrir_hacia_En_ejecucion">
-        <di:waypoint x="1430" y="342" />
-        <di:waypoint x="1430" y="160" />
-        <di:waypoint x="750" y="160" />
+        <di:waypoint x="2030" y="480" />
+        <di:waypoint x="2030" y="205" />
+        <di:waypoint x="855" y="205" />
+        <di:waypoint x="855" y="185" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

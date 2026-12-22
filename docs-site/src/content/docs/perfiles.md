@@ -39,7 +39,7 @@ La oficina dueña del sistema de calidad. **Revisa, aprueba y cierra** lo que ej
 | [Procesos](../procesos/) | Procedimiento y ficha: *Aprobar*, *Publicar*, *Devolver a borrador*, *Nueva version*, *Derogar* |
 | [Documentos](../documentos/) | *Aprobar*, *Observar*, *Nueva version*, *Derogar* |
 | [Acreditación](../acreditacion/) | Autoevaluación: *Devolver a evaluacion*, *Consolidar*, *Cerrar*. Informe de cumplimiento: *Enviar a revision*, *Aprobar*, *Observar* |
-| [Mejora continua](../mejora-continua/) | Hallazgo y no conformidad: cerrar eficaz o no eficaz, reabrir. Salida no conforme: tratar, *Verificar*, *Cerrar*. Plan: *Aprobar y ejecutar*, *Cerrar plan*. Acción: *Verificar eficaz* o *no eficaz*, *Reabrir* |
+| [Mejora continua](../mejora-continua/) | Hallazgo y no conformidad: cerrar eficaz o no eficaz, reabrir. Salida no conforme: tratar, *Verificar*, *Cerrar*. Plan: *Aprobar y ejecutar*, *Cerrar plan*. Acción: *Observar*, *Verificar eficaz* o *no eficaz*, *Reabrir* |
 | [Auditoría](../auditoria/) | Programa: *Aprobar programa*, *Cerrar programa*. Auditoría: *Cerrar auditoria*, *Reabrir*. Hallazgo: *Cerrar*, *Reabrir*, *Reabrir escalado*. Informe: *Aprobar*, *Devolver a borrador*, *Distribuir* |
 | [Riesgos](../riesgos/) | Evento: *Evaluar*, *Confirmar*, *Descartar*. Riesgo: *Cerrar*, *Materializar*. Tratamiento: *Verificar*, *Verificar no eficaz* |
 | [Dirección](../direccion/) | Revisión por la dirección: *Realizar revision*, *Devolver a planificada*, *Reabrir revision*. Aplicación de encuesta: *Cerrar aplicacion*, *Devolver a planificada* |
@@ -95,7 +95,9 @@ Indicadores](../indicadores/).
 ## Miembro de Comité de Calidad
 
 Colabora con el Responsable de Calidad de Programa en la carga de evidencias y la valoración, y
-registra las reuniones y acuerdos del comité. Puede registrar hallazgos y salidas no conformes.
+registra las reuniones y acuerdos del comité. Puede registrar hallazgos y salidas no conformes, y
+atiende los hallazgos de auditoría de su programa en **Seguimiento de acciones**: registra la acción de
+mejora, adjunta sus evidencias y la presenta (*Iniciar*, *Marcar ejecutada*).
 
 ## Colaborador
 

@@ -206,7 +206,7 @@ const TONO_ALERTA = {
 					</ul>
 				</Panel>
 				<ResultadosAuditoria :resultados="datos.calidad.resultados" :umbrales="datos.umbrales" />
-				<SeguimientoAuditoria :seguimiento="datos.calidad.seguimiento" @ver="irAlDesk(enDesk.hallazgos)" />
+				<SeguimientoAuditoria :seguimiento="datos.calidad.seguimiento" @ver="abrirVista(router, 'seguimiento', {}, incrustado)" />
 			</div>
 
 			<div v-else-if="!datos" class="grid gap-3 sm:grid-cols-3 xl:grid-cols-6" aria-busy="true">

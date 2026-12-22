@@ -14,6 +14,7 @@ from frappe.utils import add_days, today
 
 from sgc.api.v1 import ejecucion as ej
 from sgc.api.v1 import verificacion as api
+from sgc.sgc_auditoria.doctype.auditoria.auditoria import PUNTOS_VERIFICACION
 from sgc.tests import factories
 
 AUDITOR = "sgc-prueba-verif-auditor@example.com"
@@ -154,3 +155,30 @@ class IntegrationTestApiV1Verificacion(IntegrationTestCase):
 					   "sgc.api.v1.verificacion.cerrar", "sgc.api.v1.verificacion.reabrir",
 					   "sgc.api.v1.ejecucion.enviar_informe"):
 			self.assertEqual(metodos[frappe.get_attr(nombre)], ["POST"], nombre)
+
+	def test_quien_la_programo_puede_verificarla_y_cerrarla(self):
+		"""Crear el registro es programar, no auditar: Frappe bloqueaba por ser su dueño (1.26.0)."""
+		frappe.db.set_value("Auditoria", self.auditoria, "owner", DPGC)
+		frappe.set_user(DPGC)
+		api.verificar(self.auditoria, puntos=list(PUNTOS_VERIFICACION))
+		frappe.set_user(AUDITOR)
+		informe = ej.enviar_informe(self.auditoria, "Resumen.")["informe"]["nombre"]
+		frappe.set_user(DPGC)
+		api.aprobar_informe(informe)
+		api.cerrar(self.auditoria)
+		self.assertEqual(frappe.db.get_value("Auditoria", self.auditoria, "estado"), "Cerrada")
+
+	def test_quien_la_audito_no_la_verifica_aunque_salga_del_equipo(self):
+		frappe.set_user("Administrator")
+		frappe.get_doc("User", AUDITOR).add_roles("DPGC")
+		self.addCleanup(lambda: frappe.get_doc("User", AUDITOR).remove_roles("DPGC"))
+		frappe.set_user(AUDITOR)
+		with self.assertRaises(frappe.ValidationError):
+			api.verificar(self.auditoria, puntos=list(PUNTOS_VERIFICACION))
+		frappe.set_user("Administrator")
+		frappe.db.set_value("Equipo Auditoria", {"parent": self.auditoria}, "usuario", DPGC)
+		frappe.clear_document_cache("Auditoria", self.auditoria)
+		frappe.set_user(AUDITOR)
+		with self.assertRaises(frappe.ValidationError):
+			api.verificar(self.auditoria, puntos=list(PUNTOS_VERIFICACION))
+		self.assertEqual(frappe.db.get_value("Auditoria", self.auditoria, "estado"), "Ejecutada")

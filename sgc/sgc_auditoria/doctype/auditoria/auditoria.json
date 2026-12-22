@@ -23,6 +23,8 @@
   "periodo_academico",
   "modalidad",
   "procedimiento",
+  "extraordinaria",
+  "motivo_extraordinaria",
   "sec_objetivo",
   "objetivo",
   "alcance",
@@ -164,6 +166,19 @@
    "label": "Procedimiento",
    "options": "Procedimiento",
    "description": "Si la auditoría verifica un procedimiento, su ficha (registros e indicadores) genera la lista de verificación."
+  },
+  {
+   "default": "0",
+   "description": "Se programa aparte del plan: puede repetir un procedimiento y un ámbito ya programados.",
+   "fieldname": "extraordinaria",
+   "fieldtype": "Check",
+   "label": "Extraordinaria"
+  },
+  {
+   "depends_on": "extraordinaria",
+   "fieldname": "motivo_extraordinaria",
+   "fieldtype": "Small Text",
+   "label": "Motivo de la auditoría extraordinaria"
   },
   {
    "fieldname": "sec_objetivo",
@@ -408,7 +423,7 @@
    "link_fieldname": "auditoria"
   }
  ],
- "modified": "2026-12-16 09:00:00.000000",
+ "modified": "2026-12-22 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Auditoria",
