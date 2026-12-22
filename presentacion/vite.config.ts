@@ -113,6 +113,30 @@ async function verificacionEnDemo(metodo: string, req: import("node:http").Incom
 	return { ok: true }
 }
 
+// 1.25.0: informes en memoria (auditoria-informes.json): cada acción mueve la fila como lo haría el flujo.
+let informesDemo: Demo = null
+async function informesEnDemo(metodo: string, req: import("node:http").IncomingMessage): Promise<Demo> {
+	informesDemo ??= JSON.parse(readFileSync(new URL("auditoria-informes.json", DEMO), "utf-8"))
+	const q = new URL(req.url ?? "", "http://demo").searchParams
+	if (metodo === "informes") return informesDemo.informes
+	if (metodo === "redaccion") return informesDemo.redaccion[q.get("auditoria") ?? ""]
+	if (metodo === "consolidado") return informesDemo.consolidado[q.get("solo_oficiales") ? "oficiales" : ""]
+	const b = await cuerpo(req)
+	const f = informesDemo.informes.informes.find((x: Demo) => x.auditoria === b.auditoria || x.informe?.nombre === b.informe)
+	if (metodo === "guardar" || metodo === "enviar") {
+		const enviado = metodo === "enviar"
+		f.informe = { nombre: f.informe?.nombre ?? "IAU-DEMO", estado: enviado ? "En revision" : "Borrador", emitido_por: "Usted", fecha: "2026-12-22" }
+		Object.assign(f, enviado ? { grupo: "aprobar", acciones: ["devolver_informe"], sin_aprobar: "Lo aprueba otra persona de la DPGC: usted lo redactó o participó en la auditoría." } : {})
+		const r = informesDemo.redaccion[f.auditoria]
+		Object.assign(r.informe, { resumen: b.resumen, conclusiones: b.conclusiones, recomendaciones: b.recomendaciones, estado: f.informe.estado })
+		r.puede_redactar = !enviado
+		return r
+	}
+	Object.assign(f.informe, { estado: "Distribuido", destinatarios: b.destinatarios })
+	f.acciones = ["cerrar"]
+	return { ok: true }
+}
+
 // `vite --mode demo`: responde la API con datos inventados (dev/) para ver la capa sin un Frappe detrás.
 // Solo en desarrollo; la compilación no lo lleva.
 function datosDemo(): Plugin {
@@ -125,6 +149,12 @@ function datosDemo(): Plugin {
 				if (ve) {
 					res.setHeader("Content-Type", "application/json")
 					res.end(JSON.stringify({ message: await verificacionEnDemo(ve[1], req) }))
+					return
+				}
+				const inf = req.url?.match(/^\/api\/method\/sgc\.api\.v1\.informes\.(informes|redaccion|consolidado|guardar|enviar|distribuir)(?:\?|$)/)
+				if (inf) {
+					res.setHeader("Content-Type", "application/json")
+					res.end(JSON.stringify({ message: await informesEnDemo(inf[1], req) }))
 					return
 				}
 				// 1.23.0: resultados por proceso y carga de los auditores, anonimizados (dev/auditoria-resultados.json, -carga.json).

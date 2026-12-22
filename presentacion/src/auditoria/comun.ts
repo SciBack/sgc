@@ -1,7 +1,8 @@
 // Piezas compartidas del inicio y la bandeja de auditoría (1.20.0): textos de plazo y estado, y cómo se abre
 // cada cosa cuando la vista va incrustada en la portada del Desk (iframe) o suelta en /sgc.
-import { computed, onBeforeUnmount, onMounted, type Ref, ref } from "vue"
-import { type Accion, api, type EstadoAuditoria, type Grupo, type InicioAuditoria } from "../api"
+import { onBeforeUnmount, onMounted, type Ref } from "vue"
+import type { RouteLocationNormalizedLoaded, Router } from "vue-router"
+import type { Accion, EstadoAuditoria, Grupo } from "../api"
 
 export const NOMBRE_ESTADO: Record<EstadoAuditoria, string> = {
 	Planificada: "Programada",
@@ -70,11 +71,14 @@ export function abrirAuditoria(nombre: string, accion: Accion, incrustado: boole
 	else window.location.href = ruta
 }
 
-/** Dentro del iframe de la portada, avisa el alto de la vista para que el marco no tenga barra propia. */
+/** Dentro del iframe de la portada, avisa el alto de la vista para que el marco no tenga barra propia. Como mínimo
+ * ocupa lo que se ve de la ventana: con una lista corta, el panel lateral no cabría. */
 export function usarAltoEnPortada(raiz: Ref<HTMLElement | null>, incrustado: boolean) {
 	let observador: ResizeObserver | null = null
 	onMounted(() => {
 		if (!incrustado || !raiz.value || window.parent === window) return
+		raiz.value.style.minHeight = `${Math.max(480, window.parent.innerHeight - 130)}px`
+		raiz.value.style.alignContent = "start"
 		observador = new ResizeObserver(() => {
 			if (raiz.value) window.parent.postMessage({ sgcAltura: raiz.value.scrollHeight }, window.location.origin)
 		})
@@ -83,23 +87,35 @@ export function usarAltoEnPortada(raiz: Ref<HTMLElement | null>, incrustado: boo
 	onBeforeUnmount(() => observador?.disconnect())
 }
 
-// Quién mira y cuántas esperan verificación: lo que necesita el menú del módulo (1.24.0). Lo anota el inicio, que ya lo
-// trae; las demás pantallas lo piden una vez.
-const perfil = ref<{ dpgc: boolean; porVerificar: number } | null>(null)
-export function anotarPerfilAuditoria(r: InicioAuditoria) {
-	perfil.value = { dpgc: r.usuario.perfiles.includes("dpgc"), porVerificar: r.dpgc?.por_estado.Ejecutada ?? 0 }
+// Las pantallas del módulo (1.25.0). En el Desk cada una es una entrada del menú de Auditoría (una portada que la
+// incrusta): ir a otra es abrir su entrada, para que el menú marque siempre dónde se está.
+export type VistaAuditoria = "bandeja" | "verificacion" | "informes"
+const PORTADA: Record<VistaAuditoria, string> = {
+	bandeja: "sgc-auditoria-bandeja",
+	verificacion: "sgc-auditoria-verificacion",
+	informes: "sgc-auditoria-informes",
 }
-export function usarPerfilAuditoria() {
-	return {
-		dpgc: computed(() => perfil.value?.dpgc ?? false),
-		porVerificar: computed(() => perfil.value?.porVerificar ?? 0),
-		async cargar(denuevo = false) {
-			if (perfil.value && !denuevo) return
-			try {
-				anotarPerfilAuditoria(await api.inicioAuditoria())
-			} catch {
-				// Sin perfil el menú enseña solo lo que ve cualquiera; el error lo cuenta cada pantalla.
-			}
-		},
+const CLAVE = "sgc.auditoria.consulta"
+type Desk = Window & { frappe?: { set_route?: (...partes: string[]) => void } }
+
+/** Abre otra pantalla de auditoría, con lo que tiene que mostrar (`{ grupo: "pendientes" }`). */
+export function abrirVista(router: Router, vista: VistaAuditoria, consulta: Record<string, string>, incrustado: boolean) {
+	if (!incrustado || window.parent === window) {
+		router.push({ name: `auditoria-${vista}${incrustado ? "-portada" : ""}`, query: consulta })
+		return
 	}
+	// La dirección del Desk no llega al marco: la consulta viaja en la sesión del navegador y la recoge la otra vista.
+	sessionStorage.setItem(CLAVE, JSON.stringify({ vista, consulta }))
+	const desk = window.parent as Desk
+	if (desk.frappe?.set_route) desk.frappe.set_route(PORTADA[vista])
+	else irAlDesk(`/desk/${PORTADA[vista]}`)
+}
+
+/** Con qué se abrió esta pantalla: la consulta que dejó `abrirVista` (se usa una vez) o la de la dirección. */
+export function consultaDeVista(ruta: RouteLocationNormalizedLoaded, vista: VistaAuditoria): Record<string, unknown> {
+	const guardada = sessionStorage.getItem(CLAVE)
+	if (!ruta.meta.incrustado || !guardada) return ruta.query
+	sessionStorage.removeItem(CLAVE)
+	const dejada = JSON.parse(guardada) as { vista: VistaAuditoria; consulta: Record<string, string> }
+	return dejada.vista === vista ? dejada.consulta : ruta.query
 }

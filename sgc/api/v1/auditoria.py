@@ -545,7 +545,7 @@ def _puntos(auditorias):
 	items = frappe.get_all(
 		"Item Verificacion", filters={"parenttype": "Lista Verificacion", "parent": ["in", list(de_lista)]},
 		fields=["parent", "idx", "orden", "pregunta", "resultado", "notas", "evidencia", "evidencia_vista",
-				"hallazgo", "tipo", "codigo", "valor_obtenido", "valor_meta"],
+				"hallazgo", "tipo", "codigo", "valor_obtenido", "valor_meta", "sensible"],
 		order_by="parent asc, idx asc", limit=0)
 	salida = {}
 	for i in items:
@@ -564,6 +564,7 @@ def _puntos(auditorias):
 			"tipo": i.tipo or ap.PREGUNTA,
 			"valor_obtenido": i.valor_obtenido if i.tipo == ap.INDICADOR else None,
 			"meta": i.valor_meta if i.tipo == ap.INDICADOR else None,
+			"sensible": bool(i.sensible),
 		})
 	return salida
 

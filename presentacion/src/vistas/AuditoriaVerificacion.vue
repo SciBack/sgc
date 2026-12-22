@@ -7,9 +7,9 @@ import { ArrowDown2, Danger, Lock, Refresh, TickCircle } from "reicon-vue"
 import { computed, onMounted, reactive, ref } from "vue"
 import { useRoute } from "vue-router"
 import { api, type Ejecucion, ErrorApi, type FilaVerificacion, type GrupoVerificacion, type Verificacion } from "../api"
-import { fechaCorta, usarAltoEnPortada, usarPerfilAuditoria } from "../auditoria/comun"
+import { consultaDeVista, fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
-import NavAuditoria from "../componentes/NavAuditoria.vue"
+import PanelLateral from "../componentes/PanelLateral.vue"
 
 const ruta = useRoute()
 const incrustado = Boolean(ruta.meta.incrustado)
@@ -35,7 +35,8 @@ const PASO: Record<string, string> = {
 }
 
 const valida = (g: unknown): g is GrupoVerificacion => PESTANAS.some((p) => p.valor === g)
-const pestana = ref<GrupoVerificacion>(valida(ruta.query.grupo) ? ruta.query.grupo : "pendientes")
+const consulta = consultaDeVista(ruta, "verificacion")
+const pestana = ref<GrupoVerificacion>(valida(consulta.grupo) ? consulta.grupo : "pendientes")
 const periodo = ref<string | undefined>()
 const datos = ref<Verificacion | null>(null)
 const error = ref<string | null>(null)
@@ -82,7 +83,6 @@ async function abrirDevolver(f: FilaVerificacion) {
 }
 const etiquetaPunto = (campo: string) => datos.value?.puntos.find((p) => p.campo === campo)?.etiqueta ?? campo
 
-const perfil = usarPerfilAuditoria()
 async function ejecutar(fn: () => Promise<unknown>, texto: string) {
 	ocupado.value = true
 	aviso.value = null
@@ -91,7 +91,6 @@ async function ejecutar(fn: () => Promise<unknown>, texto: string) {
 		aviso.value = { tono: "exito", texto }
 		panel.value = null
 		await cargar()
-		perfil.cargar(true) // el menú cuenta las que faltan verificar
 	} catch (e) {
 		aviso.value = { tono: "peligro", texto: e instanceof ErrorApi ? e.message : "No se pudo completar la acción." }
 	} finally {
@@ -134,9 +133,8 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 
 <template>
 	<section ref="raiz" aria-labelledby="titulo-verificacion" class="grid gap-4" :class="incrustado ? 'bg-superficie p-1' : ''">
-		<NavAuditoria />
 		<div>
-			<h1 id="titulo-verificacion" class="m-0 text-2xl font-bold text-tinta">Verificación y cierre</h1>
+			<h1 id="titulo-verificacion" class="m-0 text-2xl font-bold text-tinta" :class="incrustado ? 'sr-only' : ''">Verificación y cierre</h1>
 			<p class="m-0 text-sm text-tinta-suave">Verifique, devuelva y cierre las auditorías finalizadas.</p>
 		</div>
 
@@ -265,18 +263,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 		</template>
 
 		<!-- Panel lateral -->
-		<div v-if="panel" class="fixed inset-0 z-50 flex justify-end bg-tinta/30" @click.self="panel = null" @keydown.esc="panel = null">
-			<aside
-				class="flex h-full w-full max-w-xl flex-col gap-4 overflow-auto bg-superficie p-5 shadow-xl"
-				role="dialog"
-				aria-modal="true"
-				aria-labelledby="titulo-panel"
-			>
-				<div>
-					<p id="titulo-panel" class="m-0 text-lg font-bold text-tinta">{{ TITULO[panel.tipo] }}</p>
-					<p class="m-0 text-sm text-tinta-suave">{{ panel.f.auditoria }} · {{ panel.f.programa }}</p>
-				</div>
-
+		<PanelLateral v-if="panel" :titulo="TITULO[panel.tipo]" :subtitulo="`${panel.f.auditoria} · ${panel.f.programa}`" :retener="ocupado" @cerrar="panel = null">
 				<template v-if="panel.tipo === 'verificar'">
 					<p class="m-0 text-sm text-tinta-suave">Revise todos los puntos. Si alguno no es conforme, devuelva la auditoría.</p>
 					<label v-for="p in datos?.puntos ?? []" :key="p.campo" class="flex items-start gap-2 text-sm text-tinta">
@@ -340,7 +327,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 					</label>
 				</template>
 
-				<div class="mt-auto flex justify-end gap-2 border-t border-borde pt-4">
+				<template #pie>
 					<UButton color="neutral" variant="ghost" label="Cancelar" @click="panel = null" />
 					<UButton
 						:color="panel.tipo === 'reabrir' ? 'warning' : 'primary'"
@@ -349,8 +336,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 						:disabled="!puedeConfirmar"
 						@click="confirmarPanel"
 					/>
-				</div>
-			</aside>
-		</div>
+				</template>
+		</PanelLateral>
 	</section>
 </template>

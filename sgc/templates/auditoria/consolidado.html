@@ -1,0 +1,95 @@
+{%- set _id = sgc_identidad() -%}
+{%- macro barra(v) -%}
+  {%- if v is none -%}<span class="nota">Sin puntos</span>{%- else -%}
+  <span class="barra"><span class="relleno {{ 'alto' if v >= d.umbrales.alto else 'medio' if v >= d.umbrales.medio else 'bajo' }}" style="width: {{ [v, 100] | min }}%"></span></span>{%- endif -%}
+{%- endmacro -%}
+{%- macro grupos(titulo, filas, columna) %}
+  <h4>{{ titulo }}</h4>
+  <table>
+    <thead><tr><th>{{ columna }}</th><th class="num" style="width:10%">Auditorías</th><th class="num" style="width:13%">Puntos</th><th style="width:20%"></th><th class="num" style="width:13%">Cumplimiento</th><th class="num" style="width:13%">Indicadores en meta</th></tr></thead>
+    <tbody>{% for g in filas %}<tr><td>{{ g.nombre | e }}</td><td class="num">{{ g.auditorias }}</td><td class="num">{{ "%g"|format(g.puntos) }} de {{ "%g"|format(g.posibles) }}</td><td>{{ barra(g.cumplimiento) }}</td><td class="num">{{ porcentaje(g.cumplimiento) if g.cumplimiento is not none else "—" }}</td><td class="num">{{ g.indicadores_en_meta }} de {{ g.indicadores_con_dato }}</td></tr>{% endfor %}</tbody>
+  </table>
+{% endmacro -%}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe consolidado de auditoría interna</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1f2328; font-size: 10.5px; line-height: 1.45; margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  th, td { border: 1px solid #d0d7de; padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: #f6f8fa; font-weight: 600; }
+  tr { page-break-inside: avoid; }
+  td.num, th.num { text-align: right; }
+  .membrete { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #0b3d2e; padding-bottom: 8px; margin-bottom: 14px; }
+  .membrete img { height: 46px; }
+  .membrete .inst { font-size: 10px; line-height: 1.3; }
+  .membrete .inst b { display: block; font-size: 12.5px; }
+  .membrete .doc { margin-left: auto; text-align: right; font-size: 9.5px; color: #57606a; }
+  h1 { font-size: 15px; margin: 0 0 2px; color: #0b3d2e; }
+  h3 { font-size: 11.5px; margin: 14px 0 4px; color: #0b3d2e; border-bottom: 1.5px solid #0b3d2e; padding-bottom: 2px; page-break-after: avoid; }
+  h4 { font-size: 10.5px; margin: 10px 0 2px; page-break-after: avoid; }
+  .subtitulo, .nota { color: #57606a; }
+  .subtitulo { margin-bottom: 8px; }
+  .sello { display: inline-block; font-size: 9.5px; font-weight: 600; padding: 2px 8px; border: 1px solid #9a6700; color: #9a6700; border-radius: 10px; }
+  .sello.oficial { border-color: #1a7f37; color: #1a7f37; }
+  .barra { display: block; height: 9px; background: #eaeef2; border-radius: 3px; margin-top: 3px; overflow: hidden; }
+  .relleno { display: block; height: 9px; border-radius: 3px; }
+  .alto { background: #1a7f37; } .medio { background: #bf8700; } .bajo { background: #cf222e; }
+  .pie { margin-top: 18px; padding-top: 6px; border-top: 1px solid #d0d7de; font-size: 8.5px; color: #57606a; }
+</style>
+</head>
+<body>
+  <div class="membrete">
+    {% if _id.logo %}<img src="{{ _id.logo | e }}" alt="">{% endif %}
+    <div class="inst"><b>{{ _id.institucion | e }}</b>Sistema de Gestión de la Calidad</div>
+    <div class="doc">{{ frappe.utils.formatdate(hoy) }}</div>
+  </div>
+  <h1>Informe consolidado de auditoría interna</h1>
+  <div class="subtitulo">{{ (d.periodo or "Todos los periodos") | e }} · {{ (d.proceso_nombre or "Todos los procesos") | e }}</div>
+  <div class="sello {{ 'oficial' if d.oficial else '' }}">{{ "Oficial" if d.oficial else "Preliminar – cobertura parcial" if d.solo_oficiales else "Preliminar – no oficial" }}</div>
+
+  <h3>1. Alcance y método</h3>
+  <p>Reúne {{ d.cobertura.incluidas }} de {{ d.cobertura.programadas }} auditorías programadas{{ ", solo las de resultado oficial" if d.solo_oficiales else ", con resultado oficial o preliminar" }}. El cumplimiento es la suma de los puntos obtenidos entre la suma de los posibles (conforme 1, parcialmente conforme ½, no conforme 0; lo que no aplica no cuenta): no promedia porcentajes. Los indicadores se miden aparte, frente a su meta. Nivel alto desde {{ "%g"|format(d.umbrales.alto) }} % y medio desde {{ "%g"|format(d.umbrales.medio) }} %.</p>
+
+  <h3>2. Cobertura</h3>
+  <table>
+    <thead><tr><th class="num">Programadas</th><th class="num">Terminadas</th><th class="num">Con resultado oficial</th><th class="num">Sin terminar</th><th class="num">Vencidas</th></tr></thead>
+    <tbody><tr><td class="num">{{ d.cobertura.programadas }}</td><td class="num">{{ d.cobertura.terminadas }}</td><td class="num">{{ d.cobertura.oficiales }}</td><td class="num">{{ d.cobertura.sin_terminar }}</td><td class="num">{{ d.cobertura.vencidas }}</td></tr></tbody>
+  </table>
+
+  {% if not d.cobertura.incluidas %}<p class="nota">No hay auditorías con resultados para lo elegido.</p>{% else %}
+  <h3>3. Resultado global</h3>
+  <table>
+    <thead><tr><th class="num">Cumplimiento</th><th>Nivel</th><th class="num">Conformes</th><th class="num">Con observación</th><th class="num">Parciales</th><th class="num">No conformes</th><th class="num">No aplica</th><th class="num">Indicadores en meta</th></tr></thead>
+    <tbody><tr><td class="num"><b>{{ porcentaje(d.total.cumplimiento) if d.total.cumplimiento is not none else "—" }}</b></td><td>{{ d.total.nivel or "—" }}</td><td class="num">{{ d.total.conformes }}</td><td class="num">{{ d.total.observaciones }}</td><td class="num">{{ d.total.parciales }}</td><td class="num">{{ d.total.no_conformes }}</td><td class="num">{{ d.total.no_aplica }}</td><td class="num">{{ d.total.indicadores_en_meta }} de {{ d.total.indicadores_con_dato }}</td></tr></tbody>
+  </table>
+
+  <h3>4. Resultados por grupo</h3>
+  {{ grupos("Por tipo de proceso", d.por_tipo, "Tipo") }}
+  {{ grupos("Por proceso", d.por_proceso, "Proceso") }}
+  {{ grupos("Por facultad", d.por_facultad, "Facultad") }}
+  {{ grupos("Por campus", d.por_sede, "Campus") }}
+  {{ grupos("Por modalidad", d.por_modalidad, "Modalidad") }}
+  {{ grupos("Por programa", d.por_programa, "Programa y campus") }}
+
+  <h3>5. Indicadores</h3>
+  {% if d.indicadores %}<table>
+    <thead><tr><th style="width:22%">Código</th><th>Indicador</th><th class="num" style="width:18%">En meta</th></tr></thead>
+    <tbody>{% for i in d.indicadores %}<tr><td>{{ i.codigo | e }}</td><td>{{ i.nombre | e }}</td><td class="num">{{ i.en_meta }} de {{ i.con_dato }}</td></tr>{% endfor %}</tbody>
+  </table>{% else %}<p class="nota">Sin indicadores con dato.</p>{% endif %}
+
+  <h3>6. Incumplimientos ({{ d.incumplimientos | length }})</h3>
+  {% if d.incumplimientos %}<table>
+    <thead><tr><th style="width:24%">Programa y campus</th><th>Registro</th><th style="width:16%">Resultado</th></tr></thead>
+    <tbody>{% for i in d.incumplimientos %}<tr><td>{{ i.programa | e }}{% if i.sede %} · {{ i.sede | e }}{% endif %}<br><span class="nota">{{ i.auditoria }}</span></td><td>{{ i.nombre | e }}{% if i.nota %}<br><span class="nota">{{ i.nota | e }}</span>{% endif %}</td><td>{{ i.resultado }}</td></tr>{% endfor %}</tbody>
+  </table>{% else %}<p class="nota">Ningún registro no conforme ni parcialmente conforme.</p>{% endif %}
+
+  <h3>7. Seguimiento</h3>
+  <p>{% if d.seguimiento.total %}{{ d.seguimiento.total }} hallazgos registrados: {% for e, n in d.seguimiento.por_estado.items() %}{{ n }} {{ e | lower }}{{ ", " if not loop.last }}{% endfor %}. No conformidades sin cerrar: {{ d.seguimiento.nc_abiertas }}.{% else %}No hay hallazgos registrados en estas auditorías.{% endif %}</p>
+  {% endif %}
+  <div class="pie">{{ _id.app_name | e }} · Generado con los datos registrados al {{ frappe.utils.formatdate(hoy) }}.</div>
+</body>
+</html>

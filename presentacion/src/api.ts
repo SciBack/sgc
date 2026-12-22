@@ -528,6 +528,95 @@ export interface Carga {
 	auditores: CargaAuditor[]
 }
 
+// 1.25.0: informes individuales (uno por auditoría verificada) y consolidado.
+export type GrupoInforme = "redactar" | "aprobar" | "aprobados"
+export type AccionInforme = "redactar" | "aprobar_informe" | "devolver_informe" | "distribuir" | "cerrar"
+export type NivelAuditoria = "Alto" | "Medio" | "Bajo"
+export interface FilaInforme extends Omit<AuditoriaFila, "por_registro"> {
+	grupo: GrupoInforme
+	nivel: NivelAuditoria | null
+	informe: {
+		nombre: string
+		estado: "Borrador" | "En revision" | "Aprobado" | "Distribuido"
+		emitido_por: string | null
+		fecha: string | null
+		aprobado_por: string | null
+		fecha_aprobacion: string | null
+		observaciones: string | null
+		destinatarios: string | null
+	} | null
+	acciones: AccionInforme[]
+	/** Por qué quien mira no puede aprobar un informe que está en revisión. */
+	sin_aprobar: string | null
+}
+export interface Informes {
+	dpgc: boolean
+	periodos: string[]
+	procesos: { value: string; label: string }[]
+	informes: FilaInforme[]
+}
+export interface TextosInforme {
+	resumen: string
+	conclusiones: string
+	recomendaciones: string
+}
+export interface Redaccion {
+	auditoria: Omit<AuditoriaFila, "por_registro">
+	nivel: NivelAuditoria | null
+	puede_redactar: boolean
+	informe: TextosInforme & { nombre: string | null; estado: string | null; observaciones: string | null }
+	atencion: {
+		codigo: string
+		nombre: string
+		tipo: "Registro" | "Indicador" | "Pregunta"
+		resultado: Resultado
+		nota: string | null
+		valor: number | null
+		meta: number | null
+	}[]
+	hallazgos: { hallazgo: string; tipo: string; descripcion: string; estado: string }[]
+	/** Borrador hecho por el servidor con las cifras y las notas del auditor, sin inteligencia artificial. */
+	propuesta: TextosInforme
+}
+export interface GrupoConsolidado {
+	nombre: string
+	auditorias: number
+	puntos: number
+	posibles: number
+	cumplimiento: number | null
+	indicadores_con_dato: number
+	indicadores_en_meta: number
+}
+export interface Consolidado {
+	periodo: string | null
+	proceso: string | null
+	proceso_nombre: string | null
+	solo_oficiales: boolean
+	umbrales: UmbralesAuditoria
+	periodos: string[]
+	procesos: { value: string; label: string }[]
+	/** Todo lo incluido es oficial y ninguna auditoría programada queda fuera. */
+	oficial: boolean
+	cobertura: { programadas: number; terminadas: number; oficiales: number; sin_terminar: number; vencidas: number; incluidas: number }
+	total: GrupoConsolidado & {
+		nivel: NivelAuditoria | null
+		conformes: number
+		observaciones: number
+		parciales: number
+		no_conformes: number
+		no_aplica: number
+	}
+	por_tipo: GrupoConsolidado[]
+	por_proceso: GrupoConsolidado[]
+	por_facultad: GrupoConsolidado[]
+	por_sede: GrupoConsolidado[]
+	por_modalidad: GrupoConsolidado[]
+	por_programa: GrupoConsolidado[]
+	indicadores: { codigo: string; nombre: string; en_meta: number; con_dato: number }[]
+	incumplimientos: { auditoria: string; programa: string; sede: string; codigo: string; nombre: string; resultado: Resultado; nota: string | null }[]
+	seguimiento: { total: number; por_estado: Record<string, number>; nc_abiertas: number }
+}
+
 export class ErrorApi extends Error {
 	constructor(
 		message: string,
@@ -549,6 +638,13 @@ async function leer<T>(metodo: string, parametros: Record<string, string | undef
 	}
 	if (!respuesta.ok) throw new ErrorApi("El servidor no respondió como se esperaba.", respuesta.status)
 	return ((await respuesta.json()) as { message: T }).message
+}
+
+/** La dirección de un PDF de informes: lo abre el navegador con la sesión del Desk. */
+export function rutaPdf(metodo: "pdf" | "consolidado_pdf", parametros: Record<string, string | undefined>): string {
+	const consulta = new URLSearchParams()
+	for (const [clave, valor] of Object.entries(parametros)) if (valor) consulta.set(clave, valor)
+	return `/api/method/sgc.api.v1.informes.${metodo}?${consulta}`
 }
 
 /** El token CSRF que sgc/www/sgc pone en la página (se lee al escribir, no al importar). */
@@ -651,6 +747,14 @@ export const api = {
 	resultadosPorProceso: (proceso?: string, periodo?: string) =>
 		leer<ResultadosProceso>("resultados.por_proceso", { proceso, periodo }),
 	carga: (periodo?: string) => leer<Carga>("resultados.carga", { periodo }),
+	informes: () => leer<Informes>("informes.informes"),
+	redaccion: (auditoria: string) => leer<Redaccion>("informes.redaccion", { auditoria }),
+	guardarInforme: (auditoria: string, textos: TextosInforme) => escribir<Redaccion>("informes.guardar", { auditoria, ...textos }),
+	enviarInformeCompleto: (auditoria: string, textos: TextosInforme) => escribir<Redaccion>("informes.enviar", { auditoria, ...textos }),
+	distribuirInforme: (informe: string, destinatarios: string) =>
+		escribir<{ ok: boolean }>("informes.distribuir", { informe, destinatarios }),
+	consolidado: (periodo?: string, proceso?: string, soloOficiales = false) =>
+		leer<Consolidado>("informes.consolidado", { periodo, proceso, solo_oficiales: soloOficiales ? "1" : undefined }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
@@ -661,7 +765,6 @@ export const enDesk = {
 	auditoria: (nombre: string) => `/desk/auditoria/${encodeURIComponent(nombre)}`,
 	hallazgos: "/desk/hallazgo-auditoria",
 	programasDeAuditoria: "/desk/programa-auditoria",
-	informesDeAuditoria: "/desk/informe-auditoria",
 	hallazgo: (nombre: string) => `/desk/hallazgo-auditoria/${encodeURIComponent(nombre)}`,
 	informe: (nombre: string) => `/desk/informe-auditoria/${encodeURIComponent(nombre)}`,
 	listaDeVerificacion: (auditoria: string) => `/desk/lista-verificacion?auditoria=${encodeURIComponent(auditoria)}`,

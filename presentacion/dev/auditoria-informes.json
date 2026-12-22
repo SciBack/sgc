@@ -1,0 +1,1428 @@
+{
+ "informes": {
+  "dpgc": true,
+  "periodos": [
+   "2026-II"
+  ],
+  "procesos": [
+   {
+    "value": "C01",
+    "label": "C01 · Perfil de egreso"
+   }
+  ],
+  "informes": [
+   {
+    "auditoria": "AUD-DEMO-001",
+    "titulo": "Perfil de egreso · Programa A",
+    "programa": "Programa de ejemplo A",
+    "programa_sede": "DEMO-1",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Verificada",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor A",
+    "lider_usuario": "auditor1@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "redactar",
+    "nivel": "Alto",
+    "informe": null,
+    "acciones": [
+     "redactar"
+    ],
+    "sin_aprobar": null
+   },
+   {
+    "auditoria": "AUD-DEMO-002",
+    "titulo": "Perfil de egreso · Programa B",
+    "programa": "Programa de ejemplo B",
+    "programa_sede": "DEMO-2",
+    "sede": "SEDE-2",
+    "sede_nombre": "Sede Sur",
+    "facultad": "Facultad C",
+    "facultad_nombre": "Facultad C",
+    "proceso": "C01",
+    "estado": "Verificada",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 5,
+    "lider": "Auditor B",
+    "lider_usuario": "auditor2@example.com",
+    "puntos": 10,
+    "posibles": 12,
+    "cumplimiento": 83.3333,
+    "conformes": 10,
+    "parciales": 0,
+    "no_conformes": 2,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 2,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "redactar",
+    "nivel": "Medio",
+    "informe": null,
+    "acciones": [
+     "redactar"
+    ],
+    "sin_aprobar": null
+   },
+   {
+    "auditoria": "AUD-DEMO-003",
+    "titulo": "Perfil de egreso · Programa C",
+    "programa": "Programa de ejemplo C",
+    "programa_sede": "DEMO-3",
+    "sede": "SEDE-0",
+    "sede_nombre": "Sede Centro",
+    "facultad": "Facultad A",
+    "facultad_nombre": "Facultad A",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 7,
+    "lider": "Auditor C",
+    "lider_usuario": "auditor3@example.com",
+    "puntos": 12,
+    "posibles": 12,
+    "cumplimiento": 100.0,
+    "conformes": 12,
+    "parciales": 0,
+    "no_conformes": 0,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 0,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "redactar",
+    "nivel": "Alto",
+    "informe": {
+     "nombre": "IAU-DEMO-003",
+     "estado": "Borrador",
+     "emitido_por": "Auditor C",
+     "fecha": "2026-12-18",
+     "aprobado_por": null,
+     "fecha_aprobacion": null,
+     "observaciones": "Detalle las observaciones del punto 2.",
+     "destinatarios": null
+    },
+    "acciones": [
+     "redactar"
+    ],
+    "sin_aprobar": null
+   },
+   {
+    "auditoria": "AUD-DEMO-004",
+    "titulo": "Perfil de egreso · Programa D",
+    "programa": "Programa de ejemplo D",
+    "programa_sede": "DEMO-4",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor D",
+    "lider_usuario": "auditor4@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "aprobar",
+    "nivel": "Alto",
+    "informe": {
+     "nombre": "IAU-DEMO-004",
+     "estado": "En revision",
+     "emitido_por": "Auditor D",
+     "fecha": "2026-12-18",
+     "aprobado_por": null,
+     "fecha_aprobacion": null,
+     "observaciones": null,
+     "destinatarios": null
+    },
+    "acciones": [
+     "aprobar_informe",
+     "devolver_informe"
+    ],
+    "sin_aprobar": null
+   },
+   {
+    "auditoria": "AUD-DEMO-005",
+    "titulo": "Perfil de egreso · Programa E",
+    "programa": "Programa de ejemplo E",
+    "programa_sede": "DEMO-5",
+    "sede": "SEDE-2",
+    "sede_nombre": "Sede Sur",
+    "facultad": "Facultad C",
+    "facultad_nombre": "Facultad C",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 5,
+    "lider": "Auditor E",
+    "lider_usuario": "auditor5@example.com",
+    "puntos": 10,
+    "posibles": 12,
+    "cumplimiento": 83.3333,
+    "conformes": 10,
+    "parciales": 0,
+    "no_conformes": 2,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 2,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "aprobar",
+    "nivel": "Medio",
+    "informe": {
+     "nombre": "IAU-DEMO-005",
+     "estado": "En revision",
+     "emitido_por": "Auditor E",
+     "fecha": "2026-12-18",
+     "aprobado_por": null,
+     "fecha_aprobacion": null,
+     "observaciones": null,
+     "destinatarios": null
+    },
+    "acciones": [
+     "devolver_informe"
+    ],
+    "sin_aprobar": "Lo aprueba otra persona de la DPGC: usted lo redactó o participó en la auditoría."
+   },
+   {
+    "auditoria": "AUD-DEMO-006",
+    "titulo": "Perfil de egreso · Programa F",
+    "programa": "Programa de ejemplo F",
+    "programa_sede": "DEMO-6",
+    "sede": "SEDE-0",
+    "sede_nombre": "Sede Centro",
+    "facultad": "Facultad A",
+    "facultad_nombre": "Facultad A",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 7,
+    "lider": "Auditor F",
+    "lider_usuario": "auditor6@example.com",
+    "puntos": 12,
+    "posibles": 12,
+    "cumplimiento": 100.0,
+    "conformes": 12,
+    "parciales": 0,
+    "no_conformes": 0,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 0,
+    "sin_evidencia": 0,
+    "oficial": true,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "aprobados",
+    "nivel": "Alto",
+    "informe": {
+     "nombre": "IAU-DEMO-006",
+     "estado": "Aprobado",
+     "emitido_por": "Auditor F",
+     "fecha": "2026-12-18",
+     "aprobado_por": "Persona de la DPGC",
+     "fecha_aprobacion": "2026-12-20",
+     "observaciones": null,
+     "destinatarios": null
+    },
+    "acciones": [
+     "cerrar",
+     "distribuir"
+    ],
+    "sin_aprobar": null
+   },
+   {
+    "auditoria": "AUD-DEMO-007",
+    "titulo": "Perfil de egreso · Programa G",
+    "programa": "Programa de ejemplo G",
+    "programa_sede": "DEMO-7",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor G",
+    "lider_usuario": "auditor7@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": true,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ],
+    "grupo": "aprobados",
+    "nivel": "Alto",
+    "informe": {
+     "nombre": "IAU-DEMO-007",
+     "estado": "Distribuido",
+     "emitido_por": "Auditor G",
+     "fecha": "2026-12-18",
+     "aprobado_por": "Persona de la DPGC",
+     "fecha_aprobacion": "2026-12-20",
+     "observaciones": null,
+     "destinatarios": "Decanato y dirección de escuela"
+    },
+    "acciones": [
+     "cerrar"
+    ],
+    "sin_aprobar": null
+   }
+  ]
+ },
+ "redaccion": {
+  "AUD-DEMO-001": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-001",
+    "titulo": "Perfil de egreso · Programa A",
+    "programa": "Programa de ejemplo A",
+    "programa_sede": "DEMO-1",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Verificada",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor A",
+    "lider_usuario": "auditor1@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Alto",
+   "puede_redactar": true,
+   "informe": {
+    "nombre": null,
+    "estado": null,
+    "observaciones": null,
+    "resumen": "",
+    "conclusiones": "",
+    "recomendaciones": ""
+   },
+   "atencion": [
+    {
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "tipo": "Registro",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "tipo": "Indicador",
+     "resultado": "No conforme",
+     "nota": null,
+     "valor": 82.5,
+     "meta": 90
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-001 evaluó 13 registros de Programa de ejemplo A · Sede Norte · 2026-II. El cumplimiento fue de 91.7 % (11 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-002": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-002",
+    "titulo": "Perfil de egreso · Programa B",
+    "programa": "Programa de ejemplo B",
+    "programa_sede": "DEMO-2",
+    "sede": "SEDE-2",
+    "sede_nombre": "Sede Sur",
+    "facultad": "Facultad C",
+    "facultad_nombre": "Facultad C",
+    "proceso": "C01",
+    "estado": "Verificada",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 5,
+    "lider": "Auditor B",
+    "lider_usuario": "auditor2@example.com",
+    "puntos": 10,
+    "posibles": 12,
+    "cumplimiento": 83.3333,
+    "conformes": 10,
+    "parciales": 0,
+    "no_conformes": 2,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 2,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Medio",
+   "puede_redactar": true,
+   "informe": {
+    "nombre": null,
+    "estado": null,
+    "observaciones": null,
+    "resumen": "",
+    "conclusiones": "",
+    "recomendaciones": ""
+   },
+   "atencion": [
+    {
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "tipo": "Registro",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "tipo": "Indicador",
+     "resultado": "No conforme",
+     "nota": null,
+     "valor": 82.5,
+     "meta": 90
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-002 evaluó 13 registros de Programa de ejemplo B · Sede Sur · 2026-II. El cumplimiento fue de 83.3 % (10 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-003": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-003",
+    "titulo": "Perfil de egreso · Programa C",
+    "programa": "Programa de ejemplo C",
+    "programa_sede": "DEMO-3",
+    "sede": "SEDE-0",
+    "sede_nombre": "Sede Centro",
+    "facultad": "Facultad A",
+    "facultad_nombre": "Facultad A",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 7,
+    "lider": "Auditor C",
+    "lider_usuario": "auditor3@example.com",
+    "puntos": 12,
+    "posibles": 12,
+    "cumplimiento": 100.0,
+    "conformes": 12,
+    "parciales": 0,
+    "no_conformes": 0,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 0,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Alto",
+   "puede_redactar": true,
+   "informe": {
+    "nombre": "IAU-DEMO-003",
+    "estado": "Borrador",
+    "observaciones": "Detalle las observaciones del punto 2.",
+    "resumen": "La auditoría interna AUD-DEMO-003 evaluó 13 registros de Programa de ejemplo C · Sede Centro · 2026-II. El cumplimiento fue de 100.0 % (12 de 12 puntos).",
+    "conclusiones": "Todos los registros evaluados cumplen.\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   },
+   "atencion": [
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-003 evaluó 13 registros de Programa de ejemplo C · Sede Centro · 2026-II. El cumplimiento fue de 100.0 % (12 de 12 puntos).",
+    "conclusiones": "Todos los registros evaluados cumplen.\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-004": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-004",
+    "titulo": "Perfil de egreso · Programa D",
+    "programa": "Programa de ejemplo D",
+    "programa_sede": "DEMO-4",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor D",
+    "lider_usuario": "auditor4@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Alto",
+   "puede_redactar": false,
+   "informe": {
+    "nombre": "IAU-DEMO-004",
+    "estado": "En revision",
+    "observaciones": null,
+    "resumen": "La auditoría interna AUD-DEMO-004 evaluó 13 registros de Programa de ejemplo D · Sede Norte · 2026-II. El cumplimiento fue de 91.7 % (11 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   },
+   "atencion": [
+    {
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "tipo": "Registro",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "tipo": "Indicador",
+     "resultado": "No conforme",
+     "nota": null,
+     "valor": 82.5,
+     "meta": 90
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-004 evaluó 13 registros de Programa de ejemplo D · Sede Norte · 2026-II. El cumplimiento fue de 91.7 % (11 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-005": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-005",
+    "titulo": "Perfil de egreso · Programa E",
+    "programa": "Programa de ejemplo E",
+    "programa_sede": "DEMO-5",
+    "sede": "SEDE-2",
+    "sede_nombre": "Sede Sur",
+    "facultad": "Facultad C",
+    "facultad_nombre": "Facultad C",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 5,
+    "lider": "Auditor E",
+    "lider_usuario": "auditor5@example.com",
+    "puntos": 10,
+    "posibles": 12,
+    "cumplimiento": 83.3333,
+    "conformes": 10,
+    "parciales": 0,
+    "no_conformes": 2,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 2,
+    "sin_evidencia": 0,
+    "oficial": false,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Medio",
+   "puede_redactar": false,
+   "informe": {
+    "nombre": "IAU-DEMO-005",
+    "estado": "En revision",
+    "observaciones": null,
+    "resumen": "La auditoría interna AUD-DEMO-005 evaluó 13 registros de Programa de ejemplo E · Sede Sur · 2026-II. El cumplimiento fue de 83.3 % (10 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   },
+   "atencion": [
+    {
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "tipo": "Registro",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "tipo": "Indicador",
+     "resultado": "No conforme",
+     "nota": null,
+     "valor": 82.5,
+     "meta": 90
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-005 evaluó 13 registros de Programa de ejemplo E · Sede Sur · 2026-II. El cumplimiento fue de 83.3 % (10 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-006": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-006",
+    "titulo": "Perfil de egreso · Programa F",
+    "programa": "Programa de ejemplo F",
+    "programa_sede": "DEMO-6",
+    "sede": "SEDE-0",
+    "sede_nombre": "Sede Centro",
+    "facultad": "Facultad A",
+    "facultad_nombre": "Facultad A",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 7,
+    "lider": "Auditor F",
+    "lider_usuario": "auditor6@example.com",
+    "puntos": 12,
+    "posibles": 12,
+    "cumplimiento": 100.0,
+    "conformes": 12,
+    "parciales": 0,
+    "no_conformes": 0,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 0,
+    "sin_evidencia": 0,
+    "oficial": true,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Alto",
+   "puede_redactar": false,
+   "informe": {
+    "nombre": "IAU-DEMO-006",
+    "estado": "Aprobado",
+    "observaciones": null,
+    "resumen": "La auditoría interna AUD-DEMO-006 evaluó 13 registros de Programa de ejemplo F · Sede Centro · 2026-II. El cumplimiento fue de 100.0 % (12 de 12 puntos).",
+    "conclusiones": "Todos los registros evaluados cumplen.\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   },
+   "atencion": [
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-006 evaluó 13 registros de Programa de ejemplo F · Sede Centro · 2026-II. El cumplimiento fue de 100.0 % (12 de 12 puntos).",
+    "conclusiones": "Todos los registros evaluados cumplen.\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  },
+  "AUD-DEMO-007": {
+   "auditoria": {
+    "auditoria": "AUD-DEMO-007",
+    "titulo": "Perfil de egreso · Programa G",
+    "programa": "Programa de ejemplo G",
+    "programa_sede": "DEMO-7",
+    "sede": "SEDE-1",
+    "sede_nombre": "Sede Norte",
+    "facultad": "Facultad B",
+    "facultad_nombre": "Facultad B",
+    "proceso": "C01",
+    "estado": "Informe emitido",
+    "fecha_plan": "2026-12-01",
+    "vencida": false,
+    "fecha_limite": "2026-12-10",
+    "estado_plazo": null,
+    "modalidad": null,
+    "dependencia": null,
+    "dependencia_nombre": null,
+    "indicadores_con_dato": 7,
+    "indicadores_en_meta": 6,
+    "lider": "Auditor G",
+    "lider_usuario": "auditor7@example.com",
+    "puntos": 11,
+    "posibles": 12,
+    "cumplimiento": 91.6667,
+    "conformes": 11,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 1,
+    "pendientes": 0,
+    "hallazgos": 0,
+    "sin_hallazgo": 1,
+    "sin_evidencia": 0,
+    "oficial": true,
+    "periodo": "2026-II",
+    "dias": -12,
+    "devuelta": false,
+    "motivo_devolucion": null,
+    "procedimientos": [
+     "PR-EGRESO-01"
+    ]
+   },
+   "nivel": "Alto",
+   "puede_redactar": false,
+   "informe": {
+    "nombre": "IAU-DEMO-007",
+    "estado": "Distribuido",
+    "observaciones": null,
+    "resumen": "La auditoría interna AUD-DEMO-007 evaluó 13 registros de Programa de ejemplo G · Sede Norte · 2026-II. El cumplimiento fue de 91.7 % (11 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   },
+   "atencion": [
+    {
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "tipo": "Registro",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "R02",
+     "nombre": "Capacitación de evaluadores",
+     "tipo": "Registro",
+     "resultado": "Observacion",
+     "nota": "Se hizo, pero falta el informe de la capacitación.",
+     "valor": null,
+     "meta": null
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "tipo": "Indicador",
+     "resultado": "No conforme",
+     "nota": null,
+     "valor": 82.5,
+     "meta": 90
+    }
+   ],
+   "hallazgos": [],
+   "propuesta": {
+    "resumen": "La auditoría interna AUD-DEMO-007 evaluó 13 registros de Programa de ejemplo G · Sede Norte · 2026-II. El cumplimiento fue de 91.7 % (11 de 12 puntos).",
+    "conclusiones": "No se cumplen, o se cumplen en parte:\n- Análisis de brechas\n\nCon observaciones por atender:\n- Capacitación de evaluadores",
+    "recomendaciones": "Atender lo que anotó el equipo auditor:\n- Capacitación de evaluadores: Se hizo, pero falta el informe de la capacitación."
+   }
+  }
+ },
+ "consolidado": {
+  "": {
+   "periodo": null,
+   "proceso": null,
+   "proceso_nombre": null,
+   "solo_oficiales": false,
+   "umbrales": {
+    "alto": 90,
+    "medio": 70
+   },
+   "periodos": [
+    "2026-II"
+   ],
+   "procesos": [
+    {
+     "value": "C01",
+     "label": "C01 · Perfil de egreso"
+    }
+   ],
+   "oficial": false,
+   "cobertura": {
+    "programadas": 9,
+    "terminadas": 7,
+    "oficiales": 2,
+    "sin_terminar": 2,
+    "vencidas": 1,
+    "incluidas": 7
+   },
+   "total": {
+    "nombre": "Total",
+    "auditorias": 7,
+    "puntos": 77,
+    "posibles": 84,
+    "cumplimiento": 91.6667,
+    "indicadores_con_dato": 49,
+    "indicadores_en_meta": 42,
+    "nivel": "Alto",
+    "conformes": 70,
+    "observaciones": 7,
+    "parciales": 0,
+    "no_conformes": 7,
+    "no_aplica": 7
+   },
+   "por_tipo": [
+    {
+     "nombre": "Clave",
+     "auditorias": 7,
+     "puntos": 77,
+     "posibles": 84,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 49,
+     "indicadores_en_meta": 42
+    }
+   ],
+   "por_proceso": [
+    {
+     "nombre": "C01 · Perfil de egreso",
+     "auditorias": 7,
+     "puntos": 77,
+     "posibles": 84,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 49,
+     "indicadores_en_meta": 42
+    }
+   ],
+   "por_facultad": [
+    {
+     "nombre": "Facultad A",
+     "auditorias": 2,
+     "puntos": 24,
+     "posibles": 24,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 14
+    },
+    {
+     "nombre": "Facultad B",
+     "auditorias": 3,
+     "puntos": 33,
+     "posibles": 36,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 21,
+     "indicadores_en_meta": 18
+    },
+    {
+     "nombre": "Facultad C",
+     "auditorias": 2,
+     "puntos": 20,
+     "posibles": 24,
+     "cumplimiento": 83.3333,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 10
+    }
+   ],
+   "por_sede": [
+    {
+     "nombre": "Centro",
+     "auditorias": 2,
+     "puntos": 24,
+     "posibles": 24,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 14
+    },
+    {
+     "nombre": "Norte",
+     "auditorias": 3,
+     "puntos": 33,
+     "posibles": 36,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 21,
+     "indicadores_en_meta": 18
+    },
+    {
+     "nombre": "Sur",
+     "auditorias": 2,
+     "puntos": 20,
+     "posibles": 24,
+     "cumplimiento": 83.3333,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 10
+    }
+   ],
+   "por_modalidad": [
+    {
+     "nombre": "Sin modalidad",
+     "auditorias": 7,
+     "puntos": 77,
+     "posibles": 84,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 49,
+     "indicadores_en_meta": 42
+    }
+   ],
+   "por_programa": [
+    {
+     "nombre": "Programa de ejemplo A",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    },
+    {
+     "nombre": "Programa de ejemplo B",
+     "auditorias": 1,
+     "puntos": 10,
+     "posibles": 12,
+     "cumplimiento": 83.3333,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 5
+    },
+    {
+     "nombre": "Programa de ejemplo C",
+     "auditorias": 1,
+     "puntos": 12,
+     "posibles": 12,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 7
+    },
+    {
+     "nombre": "Programa de ejemplo D",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    },
+    {
+     "nombre": "Programa de ejemplo E",
+     "auditorias": 1,
+     "puntos": 10,
+     "posibles": 12,
+     "cumplimiento": 83.3333,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 5
+    },
+    {
+     "nombre": "Programa de ejemplo F",
+     "auditorias": 1,
+     "puntos": 12,
+     "posibles": 12,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 7
+    },
+    {
+     "nombre": "Programa de ejemplo G",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    }
+   ],
+   "indicadores": [
+    {
+     "codigo": "I01",
+     "nombre": "Competencias con evidencia",
+     "en_meta": 7,
+     "con_dato": 7
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "en_meta": 6,
+     "con_dato": 7
+    }
+   ],
+   "incumplimientos": [
+    {
+     "auditoria": "AUD-DEMO-001",
+     "programa": "Programa de ejemplo A",
+     "sede": "Norte",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    },
+    {
+     "auditoria": "AUD-DEMO-002",
+     "programa": "Programa de ejemplo B",
+     "sede": "Sur",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    },
+    {
+     "auditoria": "AUD-DEMO-004",
+     "programa": "Programa de ejemplo D",
+     "sede": "Norte",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    },
+    {
+     "auditoria": "AUD-DEMO-005",
+     "programa": "Programa de ejemplo E",
+     "sede": "Sur",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    },
+    {
+     "auditoria": "AUD-DEMO-007",
+     "programa": "Programa de ejemplo G",
+     "sede": "Norte",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    }
+   ],
+   "seguimiento": {
+    "total": 0,
+    "por_estado": {},
+    "nc_abiertas": 0
+   }
+  },
+  "oficiales": {
+   "periodo": null,
+   "proceso": null,
+   "proceso_nombre": null,
+   "solo_oficiales": true,
+   "umbrales": {
+    "alto": 90,
+    "medio": 70
+   },
+   "periodos": [
+    "2026-II"
+   ],
+   "procesos": [
+    {
+     "value": "C01",
+     "label": "C01 · Perfil de egreso"
+    }
+   ],
+   "oficial": false,
+   "cobertura": {
+    "programadas": 9,
+    "terminadas": 7,
+    "oficiales": 2,
+    "sin_terminar": 2,
+    "vencidas": 1,
+    "incluidas": 2
+   },
+   "total": {
+    "nombre": "Total",
+    "auditorias": 2,
+    "puntos": 23,
+    "posibles": 24,
+    "cumplimiento": 95.8333,
+    "indicadores_con_dato": 14,
+    "indicadores_en_meta": 13,
+    "nivel": "Alto",
+    "conformes": 21,
+    "observaciones": 2,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 2
+   },
+   "por_tipo": [
+    {
+     "nombre": "Clave",
+     "auditorias": 2,
+     "puntos": 23,
+     "posibles": 24,
+     "cumplimiento": 95.8333,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 13
+    }
+   ],
+   "por_proceso": [
+    {
+     "nombre": "C01 · Perfil de egreso",
+     "auditorias": 2,
+     "puntos": 23,
+     "posibles": 24,
+     "cumplimiento": 95.8333,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 13
+    }
+   ],
+   "por_facultad": [
+    {
+     "nombre": "Facultad A",
+     "auditorias": 1,
+     "puntos": 12,
+     "posibles": 12,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 7
+    },
+    {
+     "nombre": "Facultad B",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    }
+   ],
+   "por_sede": [
+    {
+     "nombre": "Centro",
+     "auditorias": 1,
+     "puntos": 12,
+     "posibles": 12,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 7
+    },
+    {
+     "nombre": "Norte",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    }
+   ],
+   "por_modalidad": [
+    {
+     "nombre": "Sin modalidad",
+     "auditorias": 2,
+     "puntos": 23,
+     "posibles": 24,
+     "cumplimiento": 95.8333,
+     "indicadores_con_dato": 14,
+     "indicadores_en_meta": 13
+    }
+   ],
+   "por_programa": [
+    {
+     "nombre": "Programa de ejemplo F",
+     "auditorias": 1,
+     "puntos": 12,
+     "posibles": 12,
+     "cumplimiento": 100.0,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 7
+    },
+    {
+     "nombre": "Programa de ejemplo G",
+     "auditorias": 1,
+     "puntos": 11,
+     "posibles": 12,
+     "cumplimiento": 91.6667,
+     "indicadores_con_dato": 7,
+     "indicadores_en_meta": 6
+    }
+   ],
+   "indicadores": [
+    {
+     "codigo": "I01",
+     "nombre": "Competencias con evidencia",
+     "en_meta": 2,
+     "con_dato": 2
+    },
+    {
+     "codigo": "I02",
+     "nombre": "Estudiantes evaluados",
+     "en_meta": 1,
+     "con_dato": 2
+    }
+   ],
+   "incumplimientos": [
+    {
+     "auditoria": "AUD-DEMO-007",
+     "programa": "Programa de ejemplo G",
+     "sede": "Norte",
+     "codigo": "R04",
+     "nombre": "Análisis de brechas",
+     "resultado": "No conforme",
+     "nota": "No se presentó el análisis de brechas."
+    }
+   ],
+   "seguimiento": {
+    "total": 0,
+    "por_estado": {},
+    "nc_abiertas": 0
+   }
+  }
+ }
+}

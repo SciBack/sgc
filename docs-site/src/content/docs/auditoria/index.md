@@ -30,15 +30,24 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | Entrada | Qué es |
 |---|---|
 | **Portada del área** | Su inicio de auditoría: el resumen de todo el módulo o el panel de su perfil (ver la sección 9) |
-| **Programas de auditoría** | El plan anual: qué se audita y cuándo |
-| **Auditorías** | Cada auditoría, con su equipo, criterios y plan de actividades |
-| **Listas de verificación** | Los puntos a comprobar en cada auditoría, y las plantillas reutilizables |
-| **Competencias** | Lo que se exige para auditar (y para otras funciones), su vigencia y el rol del equipo que habilita |
-| **Calificaciones del personal** | Quién está calificado en cada competencia, hasta cuándo y con qué sustento |
-| **Resultados de auditoría** | Los hallazgos de todas las auditorías, filtrables |
+| **Trabajo de auditoría** | |
+| Programas de auditoría | El plan anual: qué se audita y cuándo |
+| Auditorías | Las auditorías por grupo (por atender, en verificación, cerradas), con el botón del siguiente paso |
+| Verificación y cierre | Verificar, devolver y cerrar lo que terminaron los auditores (dirección de calidad) |
+| Informes de auditoría | Redactar, aprobar y distribuir el informe de cada auditoría, y el consolidado del periodo |
+| Hallazgos de auditoría | Todos los hallazgos y su estado |
+| **Resultados** | |
+| Resultados por proceso | El cumplimiento y los indicadores de un proceso, por programa o campus (dirección de calidad) |
+| Carga de auditores | Cuántas auditorías tiene cada auditor (dirección de calidad) |
+| **Fichas y reportes** | Se abre al pulsarlo |
+| Fichas de auditoría | La ficha completa de cada auditoría: equipo, criterios y plan de actividades |
+| Listas de verificación | Los puntos a comprobar en cada auditoría, y las plantillas reutilizables |
+| Competencias | Lo que se exige para auditar (y para otras funciones), su vigencia y el rol del equipo que habilita |
+| Calificaciones del personal | Quién está calificado en cada competencia, hasta cuándo y con qué sustento |
+| Reporte de hallazgos · Reporte consolidado | Tablas que se filtran, se imprimen y se exportan |
 
-Los **hallazgos** y el **informe** de cada auditoría se abren desde ella: **Crear ▾** para
-registrarlos y la pestaña **Resumen** para verlos.
+El menú va en el orden del trabajo: se programa, se audita, se verifica, se informa y se da seguimiento. Cada persona
+ve solo las entradas que le corresponden.
 
 ## 2. El programa anual
 
@@ -203,30 +212,50 @@ continua](../mejora-continua/). Una conformidad o una fortaleza no escalan.
 
 ## 6. El informe de auditoría
 
-| Estado | Quién actúa | Botón | Qué exige |
-|---|---|---|---|
-| Borrador | Auditor interno | *Enviar a revision* | El resumen ejecutivo o las conclusiones |
-| En revisión | Dirección de calidad | *Aprobar* o *Devolver a borrador* | Para devolver: explicar en las observaciones qué corregir |
-| Aprobado | Dirección de calidad | *Distribuir* | Indicar a quién se distribuye |
+Cuando la dirección de calidad verifica una auditoría, su informe aparece en **Informes de auditoría**, en **Por
+redactar**:
+
+1. **Redactar** (el equipo auditor). El informe ya trae una **propuesta** hecha con las cifras y las notas del auditor:
+   resumen, conclusiones y recomendaciones. Revísela y cámbiela; arriba tiene lo que anotó el auditor en cada punto.
+   **Guardar borrador** la deja para después.
+2. **Enviar a la DPGC.** Pasa a **Por aprobar** y la auditoría queda en «Informe emitido».
+3. **Revisar** (dirección de calidad): **Aprobar el informe**, o marcar **Devolverlo para corregir** y decir qué falta.
+   Con el informe aprobado, el resultado de la auditoría es **oficial**.
+4. **Distribuir**: registrar a quién se entrega. El sistema guarda quién y cuándo, pero no lo envía: descargue el
+   **PDF**.
+5. **Cerrar auditoría**, desde aquí o desde **Verificación y cierre**.
+
+![Flujo del informe de auditoría: el auditor lo envía a revisión; la dirección de calidad lo devuelve o lo aprueba, y luego lo distribuye](../../../assets/bpmn/16-informe-auditoria.svg)
+
+La DPGC ve todos los informes; el auditor, los de sus auditorías; los demás, los aprobados.
 
 - **No lo aprueba** quien lo emitió, quien lo creó ni nadie del equipo auditor de esa auditoría.
-- **Lo aprobado es lo que se distribuye:** al aprobarse, el resumen, las conclusiones, el adjunto y
-  los contadores quedan **congelados**.
-- **El PDF** (Imprimir) trae los datos de la auditoría, el resultado por lista, los hallazgos y el
-  **bloque de conformidad con dos firmas**: *Elaborado por* (quien lo envió a revisión) y *Aprobado por*
+- **Lo aprobado es lo que se distribuye:** al aprobarse, el resumen, las conclusiones, las
+  recomendaciones, el adjunto y los contadores quedan **congelados**.
+- **El PDF** trae los datos de la auditoría, el resultado, cada registro e indicador con la nota del auditor, los
+  hallazgos, las conclusiones, las recomendaciones y el **bloque de conformidad con dos firmas**: *Elaborado por* (quien lo envió a revisión) y *Aprobado por*
   (quien lo aprobó), con la fecha que registró el sistema. Cada firma aparece solo cuando ese paso
   ocurrió en el sistema; antes sale «Pendiente en el sistema». La imagen es la **Firma digitalizada** de
-  cada usuario (en su perfil, sección *Auditoría*).
+  cada usuario (en su perfil, sección *Auditoría*). Mientras no esté aprobado dice «Borrador – no oficial», y de un
+  punto con datos personales o sensibles sale el resultado, no la nota.
 
-## 7. Resultados de auditoría
+### El informe consolidado
 
-El informe **Resultados de auditoría** reúne los hallazgos de todas las auditorías. Se filtra por
+En **Informes de auditoría → Consolidado** está el resultado de todas las auditorías terminadas, de un periodo y, si
+quiere, de un proceso: la **cobertura** (programadas, terminadas, oficiales, sin terminar y vencidas), el resultado
+global, los resultados por proceso, tipo, facultad, campus, modalidad o programa, los indicadores y los registros que
+no se cumplen. El sello dice si es **oficial**; con **Solo resultados oficiales** deja fuera lo preliminar.
+**Descargar PDF** lo da listo para entregar.
+
+## 7. Reporte de hallazgos
+
+El **Reporte de hallazgos** (en *Fichas y reportes*) reúne los hallazgos de todas las auditorías. Se filtra por
 auditoría, tipo de hallazgo y proceso, y con **Solo no conformidades sin escalar** muestra las que
 todavía no pasaron a mejora continua: lo primero que revisar antes de cerrar.
 
-## 8. Consolidado de auditoría
+## 8. Reporte consolidado
 
-El informe **Consolidado de auditoría** reúne el resultado de todas las auditorías: por auditoría o
+El **Reporte consolidado** (en *Fichas y reportes*) es la tabla para filtrar y exportar: reúne el resultado de todas las auditorías: por auditoría o
 agrupado por **dependencia dueña del proceso**, sede, facultad o modalidad. Cada fila da los puntos, el
 cumplimiento (suma de puntos, no promedio), el nivel, los indicadores en meta y los hallazgos. Se filtra
 por programa de auditoría, periodo y proceso, y **Solo resultados oficiales** deja fuera lo preliminar.
@@ -234,9 +263,7 @@ Se imprime y se exporta como cualquier informe.
 
 ## 9. El inicio de Auditoría y la bandeja
 
-**La portada del área es su inicio de auditoría.** Arriba está el **menú del módulo**, que acompaña a todas sus
-pantallas; **Programación**, **Informes** y **Hallazgos** abren las listas del SGC. Debajo, un panel por perfil: si
-tiene varios, se elige con las pestañas **DPGC**, **Auditor** y **Responsable de calidad**. El auditor y el
+**La portada del área es su inicio de auditoría**, con un panel por perfil: si tiene varios, se elige con las pestañas **DPGC**, **Auditor** y **Responsable de calidad**. El auditor y el
 responsable de calidad ven además sus **alertas** del día, que desaparecen cuando se atiende lo que piden.
 
 - **DPGC — Resumen del módulo.** **Pulse un estado o una barra y todo lo demás se filtra**; púlselo otra vez (o el
@@ -259,7 +286,7 @@ responsable de calidad ven además sus **alertas** del día, que desaparecen cua
 cálculo que los informes (suma de puntos, no promedio de porcentajes), por programa, por tipo de proceso y
 por modalidad. Mientras no haya ninguna, el bloque lo dice.
 
-**La bandeja** reúne las auditorías en **Por atender**, **En verificación**, **Cerradas** y **Todas**, con
+**Auditorías**, en el menú, reúne las auditorías en **Por atender**, **En verificación**, **Cerradas** y **Todas**, con
 búsqueda, periodo y (para la DPGC) auditor. Cada fila dice el procedimiento, el ámbito, el plazo («Faltan
 5 d», «Vence hoy», «Vencida hace 3 d»), el estado y el botón del siguiente paso. **Iniciar** y **Continuar**
 abren la **pantalla de ejecución**; **Ver** abre su detalle.
@@ -292,9 +319,8 @@ Es donde el auditor hace el trabajo de campo, punto por punto, sin pasar por el 
   lista de lo que falta con un enlace a cada punto. **Finalizar** completa las listas y deja la auditoría
   **Finalizada**, a la espera de la verificación de la DPGC.
 
-Cuando la DPGC verifica la auditoría, la pantalla muestra el bloque **Informe de auditoría**: el auditor escribe
-las conclusiones y pulsa **Enviar el informe a la DPGC** (los hallazgos se cuentan solos). Si la DPGC lo
-devuelve, ve qué hay que corregir y lo reenvía desde ahí.
+Cuando la DPGC verifica la auditoría, su informe se redacta en **Informes de auditoría** (sección 6). Si solo hacen
+falta las conclusiones, también se puede enviar desde el bloque **Informe de auditoría** de esta pantalla.
 
 Las reglas son las mismas del resto del SGC: si algo no se puede guardar (falta la nota, la evidencia
 obligatoria, el punto no fue devuelto…), la tarjeta muestra el mensaje y no se guarda.
@@ -303,7 +329,7 @@ Los días del aviso «por vencer» (3 por defecto) los fija la institución en `
 
 ### Verificación y cierre (DPGC)
 
-**Verificación y cierre**, en el menú del módulo, abre la pantalla de la DPGC con los **tres pasos**:
+**Verificación y cierre**, en el menú, abre la pantalla de la DPGC con los **tres pasos**:
 
 1. **Verificar.** En **Pendientes de verificación**, **Verificar** abre los cinco puntos de la verificación; con
    los cinco marcados, **Marcar conforme**. Si algo no está bien, **Devolver**: el motivo, los puntos que el
@@ -322,7 +348,7 @@ aprueba).
 
 ### Resultados por proceso (DPGC)
 
-**Resultados por proceso**, en el menú del módulo, abre los resultados de las auditorías de un proceso. Elija el **tipo
+**Resultados por proceso**, en el menú, abre los resultados de las auditorías de un proceso. Elija el **tipo
 de proceso** (estratégico, clave o de soporte), el **proceso** y, si quiere, el **periodo**:
 
 - **Cumplimiento del proceso**: suma los puntos de todas sus auditorías terminadas (no es un promedio de
@@ -339,7 +365,7 @@ Entran las auditorías finalizadas, verificadas, con el informe emitido y cerrad
 
 ### Carga de los auditores (DPGC)
 
-El botón **Carga de auditores** muestra, para el periodo elegido, cuántas auditorías tiene cada auditor: pendientes,
+**Carga de auditores**, en el menú, muestra, para el periodo elegido, cuántas auditorías tiene cada auditor: pendientes,
 en curso (con las devueltas), finalizadas y **vencidas**, con una barra para comparar a simple vista. La DPGC ve
 también a los auditores que no tienen ninguna, para repartir mejor el trabajo.
 

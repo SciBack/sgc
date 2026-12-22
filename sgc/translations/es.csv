@@ -4,6 +4,11 @@ SGC Indicadores,Indicadores
 SGC Acreditacion,Acreditación y licenciamiento
 SGC Nucleo,Mejora continua
 SGC Auditoria,Auditoría
+SGC Auditoria Bandeja,Auditorías
+SGC Auditoria Verificacion,Verificación y cierre
+SGC Auditoria Informes,Informes de auditoría
+SGC Auditoria Resultados,Resultados por proceso
+SGC Auditoria Carga,Carga de auditores
 SGC Riesgos,Riesgos
 SGC Gobierno,Dirección y partes interesadas
 SGC Estructura,Configuración
@@ -58,7 +63,7 @@ Accesos a Documentos,Accesos a documentos
 Indicadores de Acreditacion,Indicadores de acreditación
 Matriz de Riesgos,Matriz de riesgos
 Mejoramiento Continuo,Mejoramiento continuo
-Resultados de Auditoria,Resultados de auditoría
+Resultados de Auditoria,Reporte de hallazgos
 Salidas No Conformes,Resumen de salidas no conformes
 Evento Riesgo,Evento de riesgo
 Configuracion Soporte,Configuración de soporte
@@ -103,4 +108,4 @@ Evidencia Esperada,Evidencia esperada
 Valoracion Evidencia,Valoración de evidencia
 Cobertura de Requisitos,Cobertura de requisitos
 Requisito Proceso,Requisito del proceso
-Consolidado de Auditoria,Consolidado de auditoría
+Consolidado de Auditoria,Reporte consolidado

@@ -9,6 +9,35 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.25.0] - 2026-12-22
+
+**Requiere migrar:** sí (campo nuevo en el informe, menú de Auditoría y sus pantallas).
+
+Auditoría tiene un solo menú, el de la izquierda, y los informes se redactan, aprueban y distribuyen en su propia
+pantalla.
+
+### Añadido
+- **Informes de auditoría:** los informes **por redactar**, **por aprobar** y **aprobados**, con su resultado y el botón
+  del siguiente paso. Cada informe empieza con una **propuesta** hecha con las cifras y las notas del auditor (sin
+  inteligencia artificial), que se revisa, se guarda y se envía. La dirección de calidad lo aprueba, lo devuelve, lo
+  distribuye y cierra la auditoría desde ahí. La DPGC ve todos; el auditor, los suyos; los demás, los aprobados.
+- **Informe consolidado** de un periodo y un proceso, en pantalla y en PDF: cobertura, resultado global, por proceso,
+  tipo, facultad, campus, modalidad y programa, indicadores e incumplimientos, con su sello de oficial o preliminar.
+- **Recomendaciones** en el informe de auditoría.
+- API v1 `informes`: `informes`, `redaccion`, `guardar`, `enviar`, `distribuir`, `consolidado`, `pdf` y `consolidado_pdf`.
+
+### Cambiado
+- **Un solo menú de Auditoría.** Las pantallas que estaban en pestañas dentro de la portada pasan al menú de la
+  izquierda, en el orden del trabajo: programas, auditorías, verificación y cierre, informes, hallazgos, resultados y
+  carga. Cada una tiene su dirección y queda marcada en el menú. Las listas del sistema quedan en **Fichas y reportes**.
+- «Resultados de auditoría» se llama ahora **Reporte de hallazgos**, y «Consolidado de auditoría», **Reporte
+  consolidado**.
+- El **PDF del informe** trae cada registro e indicador con la nota del auditor, las recomendaciones y el sello «Borrador
+  – no oficial» hasta su aprobación. De un punto con datos sensibles sale el resultado, no la nota.
+
+### Corregido
+- En **Verificación y cierre**, dentro de la portada, los botones del panel lateral podían quedar fuera de la vista.
+
 ## [1.24.0] - 2026-12-22
 
 **Requiere migrar:** sí (cambian la portada de Auditoría y su bloque).
