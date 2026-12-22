@@ -9,6 +9,10 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+### Corregido
+- **Seguimiento de acciones** cuenta también los indicadores fuera de meta entre lo que no tiene hallazgo, y ahora lo dice.
+- La publicación de la imagen reintenta la subida cuando el registro la corta («unknown blob»).
+
 ## [1.26.0] - 2026-12-22
 
 **Requiere migrar:** sí (campos nuevos en la auditoría y en la acción de mejora, sus flujos y tres pantallas).
