@@ -1,0 +1,484 @@
+{
+ "": {
+  "umbrales": {
+   "alto": 90,
+   "medio": 70
+  },
+  "filtros": {
+   "tipos": [
+    "Clave",
+    "Soporte"
+   ],
+   "procesos": [
+    {
+     "value": "P-01",
+     "label": "P-01 · Verificación del perfil de egreso",
+     "tipo": "Clave"
+    },
+    {
+     "value": "P-02",
+     "label": "P-02 · Evaluación del docente",
+     "tipo": "Clave"
+    },
+    {
+     "value": "S-01",
+     "label": "S-01 · Gestión de la biblioteca",
+     "tipo": "Soporte"
+    }
+   ],
+   "periodos": [
+    "2026-II",
+    "2026-I"
+   ]
+  },
+  "proceso": null,
+  "agrupado_por": "programa",
+  "resumen": {
+   "auditorias": 0,
+   "oficiales": 0,
+   "puntos": 0,
+   "posibles": 0,
+   "cumplimiento": null,
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
+  },
+  "auditorias": [],
+  "indicadores": []
+ },
+ "P-01": {
+  "umbrales": {
+   "alto": 90,
+   "medio": 70
+  },
+  "filtros": {
+   "tipos": [
+    "Clave",
+    "Soporte"
+   ],
+   "procesos": [
+    {
+     "value": "P-01",
+     "label": "P-01 · Verificación del perfil de egreso",
+     "tipo": "Clave"
+    },
+    {
+     "value": "P-02",
+     "label": "P-02 · Evaluación del docente",
+     "tipo": "Clave"
+    },
+    {
+     "value": "S-01",
+     "label": "S-01 · Gestión de la biblioteca",
+     "tipo": "Soporte"
+    }
+   ],
+   "periodos": [
+    "2026-II",
+    "2026-I"
+   ]
+  },
+  "proceso": {
+   "codigo": "P-01",
+   "nombre": "Verificación del perfil de egreso",
+   "tipo": "Clave"
+  },
+  "agrupado_por": "programa",
+  "resumen": {
+   "auditorias": 4,
+   "oficiales": 1,
+   "puntos": 86.5,
+   "posibles": 107,
+   "cumplimiento": 80.8411,
+   "indicadores_con_dato": 15,
+   "indicadores_en_meta": 10
+  },
+  "auditorias": [
+   {
+    "auditoria": "AUD-DEMO-001",
+    "etiqueta": "Programa A · Sede Norte",
+    "programa": "Programa A",
+    "sede_nombre": null,
+    "estado": "Cerrada",
+    "oficial": true,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-02",
+    "puntos": 25,
+    "posibles": 27,
+    "cumplimiento": 92.5926,
+    "conformes": 25,
+    "parciales": 0,
+    "no_conformes": 2,
+    "no_aplica": 0,
+    "indicadores_con_dato": 4,
+    "indicadores_en_meta": 3
+   },
+   {
+    "auditoria": "AUD-DEMO-004",
+    "etiqueta": "Programa D · Sede Centro",
+    "programa": "Programa D",
+    "sede_nombre": null,
+    "estado": "Verificada",
+    "oficial": false,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-05",
+    "puntos": 23,
+    "posibles": 26,
+    "cumplimiento": 88.4615,
+    "conformes": 23,
+    "parciales": 0,
+    "no_conformes": 3,
+    "no_aplica": 0,
+    "indicadores_con_dato": 4,
+    "indicadores_en_meta": 4
+   },
+   {
+    "auditoria": "AUD-DEMO-002",
+    "etiqueta": "Programa B · Sede Norte",
+    "programa": "Programa B",
+    "sede_nombre": null,
+    "estado": "Informe emitido",
+    "oficial": false,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-03",
+    "puntos": 21.5,
+    "posibles": 27,
+    "cumplimiento": 79.6296,
+    "conformes": 21,
+    "parciales": 1,
+    "no_conformes": 5,
+    "no_aplica": 0,
+    "indicadores_con_dato": 4,
+    "indicadores_en_meta": 2
+   },
+   {
+    "auditoria": "AUD-DEMO-003",
+    "etiqueta": "Programa C · Sede Sur",
+    "programa": "Programa C",
+    "sede_nombre": null,
+    "estado": "Ejecutada",
+    "oficial": false,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-04",
+    "puntos": 17,
+    "posibles": 27,
+    "cumplimiento": 62.963,
+    "conformes": 17,
+    "parciales": 0,
+    "no_conformes": 10,
+    "no_aplica": 0,
+    "indicadores_con_dato": 3,
+    "indicadores_en_meta": 1
+   }
+  ],
+  "indicadores": [
+   {
+    "codigo": "IND-01",
+    "nombre": "Competencias con evidencia de desempeño",
+    "meta": 100,
+    "por_auditoria": {
+     "AUD-DEMO-001": {
+      "valor": 90,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-004": {
+      "valor": 85,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-002": {
+      "valor": 95,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-003": {
+      "valor": null,
+      "resultado": null
+     }
+    }
+   },
+   {
+    "codigo": "IND-02",
+    "nombre": "Planes aprobados dentro del plazo",
+    "meta": 95,
+    "por_auditoria": {
+     "AUD-DEMO-001": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-004": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-002": {
+      "valor": 100,
+      "resultado": "Conforme"
+     },
+     "AUD-DEMO-003": {
+      "valor": 70,
+      "resultado": "No conforme"
+     }
+    }
+   },
+   {
+    "codigo": "IND-03",
+    "nombre": "Logro integral del perfil",
+    "meta": 80,
+    "por_auditoria": {
+     "AUD-DEMO-001": {
+      "valor": 90,
+      "resultado": "Conforme"
+     },
+     "AUD-DEMO-004": {
+      "valor": 100,
+      "resultado": "Conforme"
+     },
+     "AUD-DEMO-002": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-003": {
+      "valor": 100,
+      "resultado": "Conforme"
+     }
+    }
+   },
+   {
+    "codigo": "IND-04",
+    "nombre": "Instrumentos validados",
+    "meta": 90,
+    "por_auditoria": {
+     "AUD-DEMO-001": {
+      "valor": 85,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-004": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-002": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-003": {
+      "valor": 95,
+      "resultado": "Conforme"
+     }
+    }
+   }
+  ]
+ },
+ "P-02": {
+  "umbrales": {
+   "alto": 90,
+   "medio": 70
+  },
+  "filtros": {
+   "tipos": [
+    "Clave",
+    "Soporte"
+   ],
+   "procesos": [
+    {
+     "value": "P-01",
+     "label": "P-01 · Verificación del perfil de egreso",
+     "tipo": "Clave"
+    },
+    {
+     "value": "P-02",
+     "label": "P-02 · Evaluación del docente",
+     "tipo": "Clave"
+    },
+    {
+     "value": "S-01",
+     "label": "S-01 · Gestión de la biblioteca",
+     "tipo": "Soporte"
+    }
+   ],
+   "periodos": [
+    "2026-II",
+    "2026-I"
+   ]
+  },
+  "proceso": {
+   "codigo": "P-02",
+   "nombre": "Evaluación del docente",
+   "tipo": "Clave"
+  },
+  "agrupado_por": "campus",
+  "resumen": {
+   "auditorias": 3,
+   "oficiales": 1,
+   "puntos": 19.5,
+   "posibles": 27,
+   "cumplimiento": 72.2222,
+   "indicadores_con_dato": 5,
+   "indicadores_en_meta": 3
+  },
+  "auditorias": [
+   {
+    "auditoria": "AUD-DEMO-005",
+    "etiqueta": "Sede Norte",
+    "programa": "Sede Norte",
+    "sede_nombre": null,
+    "estado": "Cerrada",
+    "oficial": true,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-06",
+    "puntos": 8,
+    "posibles": 9,
+    "cumplimiento": 88.8889,
+    "conformes": 8,
+    "parciales": 0,
+    "no_conformes": 1,
+    "no_aplica": 0,
+    "indicadores_con_dato": 2,
+    "indicadores_en_meta": 2
+   },
+   {
+    "auditoria": "AUD-DEMO-006",
+    "etiqueta": "Sede Sur",
+    "programa": "Sede Sur",
+    "sede_nombre": null,
+    "estado": "Ejecutada",
+    "oficial": false,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-07",
+    "puntos": 6.5,
+    "posibles": 9,
+    "cumplimiento": 72.2222,
+    "conformes": 6,
+    "parciales": 1,
+    "no_conformes": 2,
+    "no_aplica": 0,
+    "indicadores_con_dato": 2,
+    "indicadores_en_meta": 1
+   },
+   {
+    "auditoria": "AUD-DEMO-007",
+    "etiqueta": "Sede Centro",
+    "programa": "Sede Centro",
+    "sede_nombre": null,
+    "estado": "Verificada",
+    "oficial": false,
+    "periodo": "2026-II",
+    "fecha_fin": "2026-12-08",
+    "puntos": 5,
+    "posibles": 9,
+    "cumplimiento": 55.5556,
+    "conformes": 5,
+    "parciales": 0,
+    "no_conformes": 4,
+    "no_aplica": 0,
+    "indicadores_con_dato": 1,
+    "indicadores_en_meta": 0
+   }
+  ],
+  "indicadores": [
+   {
+    "codigo": "IND-01",
+    "nombre": "Competencias con evidencia de desempeño",
+    "meta": 100,
+    "por_auditoria": {
+     "AUD-DEMO-005": {
+      "valor": 95,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-006": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-007": {
+      "valor": 85,
+      "resultado": "No conforme"
+     }
+    }
+   },
+   {
+    "codigo": "IND-02",
+    "nombre": "Planes aprobados dentro del plazo",
+    "meta": 95,
+    "por_auditoria": {
+     "AUD-DEMO-005": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-006": {
+      "valor": 100,
+      "resultado": "Conforme"
+     },
+     "AUD-DEMO-007": {
+      "valor": 95,
+      "resultado": "Conforme"
+     }
+    }
+   },
+   {
+    "codigo": "IND-03",
+    "nombre": "Logro integral del perfil",
+    "meta": 80,
+    "por_auditoria": {
+     "AUD-DEMO-005": {
+      "valor": 70,
+      "resultado": "No conforme"
+     },
+     "AUD-DEMO-006": {
+      "valor": 100,
+      "resultado": "Conforme"
+     },
+     "AUD-DEMO-007": {
+      "valor": 70,
+      "resultado": "No conforme"
+     }
+    }
+   }
+  ]
+ },
+ "S-01": {
+  "umbrales": {
+   "alto": 90,
+   "medio": 70
+  },
+  "filtros": {
+   "tipos": [
+    "Clave",
+    "Soporte"
+   ],
+   "procesos": [
+    {
+     "value": "P-01",
+     "label": "P-01 · Verificación del perfil de egreso",
+     "tipo": "Clave"
+    },
+    {
+     "value": "P-02",
+     "label": "P-02 · Evaluación del docente",
+     "tipo": "Clave"
+    },
+    {
+     "value": "S-01",
+     "label": "S-01 · Gestión de la biblioteca",
+     "tipo": "Soporte"
+    }
+   ],
+   "periodos": [
+    "2026-II",
+    "2026-I"
+   ]
+  },
+  "proceso": {
+   "codigo": "S-01",
+   "nombre": "Gestión de la biblioteca",
+   "tipo": "Soporte"
+  },
+  "agrupado_por": "programa",
+  "resumen": {
+   "auditorias": 0,
+   "oficiales": 0,
+   "puntos": 0,
+   "posibles": 0,
+   "cumplimiento": null,
+   "indicadores_con_dato": 0,
+   "indicadores_en_meta": 0
+  },
+  "auditorias": [],
+  "indicadores": []
+ }
+}

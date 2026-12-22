@@ -313,6 +313,29 @@ de la DPGC con los **tres pasos**:
 **Revisar** abre el detalle de la auditoría con su cumplimiento (marcado *Preliminar* hasta que el informe se
 aprueba).
 
+### Resultados por proceso (DPGC)
+
+El botón **Resultados por proceso** del inicio abre los resultados de las auditorías de un proceso. Elija el **tipo
+de proceso** (estratégico, clave o de soporte), el **proceso** y, si quiere, el **periodo**:
+
+- **Cumplimiento del proceso**: suma los puntos de todas sus auditorías terminadas (no es un promedio de
+  porcentajes), con cuántos puntos de cuántos.
+- **Cumplimiento por programa** o **por campus**: una barra por auditoría, con las líneas de los cortes. Los procesos
+  que se auditan por campus (sin programa) se muestran por campus. El asterisco marca lo preliminar: puede cambiar
+  hasta que se apruebe el informe.
+- **Indicadores por programa** o **por campus**: el valor de cada indicador del proceso en cada auditoría, con ✓ si
+  alcanza la meta y ✕ si no.
+- **Detalle de cada auditoría**: estado, sello *Oficial* o *Preliminar*, registros (cumple, parcial, no cumple) e
+  indicadores en meta; **Ver detalle** abre la auditoría.
+
+Entran las auditorías finalizadas, verificadas, con el informe emitido y cerradas.
+
+### Carga de los auditores (DPGC)
+
+El botón **Carga de auditores** muestra, para el periodo elegido, cuántas auditorías tiene cada auditor: pendientes,
+en curso (con las devueltas), finalizadas y **vencidas**, con una barra para comparar a simple vista. La DPGC ve
+también a los auditores que no tienen ninguna, para repartir mejor el trabajo.
+
 ### El tablero en gráficos
 
 En `/sgc/auditoria` sigue el tablero con gráficos de lo que dicen las listas de verificación. Se filtra por

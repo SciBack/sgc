@@ -19,8 +19,10 @@ export const etiquetaAuditoria = (a: Pick<AuditoriaFila, "programa" | "sede_nomb
 
 /** Cumplimiento de cada auditoría evaluada, de mayor a menor, con las líneas de los cortes medio y alto.
  * El cumplimiento suma puntos (no promedia porcentajes): lo calcula el servidor. */
+export type FilaRanking = Pick<AuditoriaFila, "programa" | "sede_nombre" | "cumplimiento" | "puntos" | "posibles" | "oficial">
+
 export function rankingCumplimiento(
-	auditorias: AuditoriaFila[],
+	auditorias: FilaRanking[],
 	u: UmbralesAuditoria,
 	c: Colores,
 	compacto = false,
