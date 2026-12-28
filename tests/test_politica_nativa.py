@@ -44,7 +44,8 @@ PANTALLAS_AUDITORIA = {
 	"SGC Auditoria Seguimiento": ("Seguimiento de acciones", "seguimiento"),
 	"SGC Auditoria Historial": ("Historial de auditorías", "historial"),
 }
-EXCEPCIONES_CUSTOM_BLOCK = {"SGC Acreditacion": {"Ranking de programas"}, "SGC Auditoria": {"Tablero de auditoría"},
+EXCEPCIONES_CUSTOM_BLOCK = {"SGC Acreditacion": {"Ranking de programas"},
+							"SGC Acreditacion Evidencias": {"Evidencias por estándar"}, "SGC Auditoria": {"Tablero de auditoría"},
 							**{portada: {titulo} for portada, (titulo, _ruta) in PANTALLAS_AUDITORIA.items()}}
 
 # La capa de presentación (política, sección «La capa de presentación», 1-dic-2026).
@@ -216,12 +217,13 @@ class TestPoliticaNativa(unittest.TestCase):
 				self.assertTrue(propios <= permitidos, f"bloque HTML no autorizado: {propios - permitidos}")
 
 	def test_el_bloque_html_de_la_excepcion_solo_incrusta_la_capa(self):
-		"""Los Custom HTML Block (el ranking de Acreditación y las pantallas de Auditoría) solo muestran la capa de
+		"""Los Custom HTML Block (el ranking y las evidencias de Acreditación, y las pantallas de Auditoría) solo muestran la capa de
 		presentación del propio sitio: nada de HTML de terceros ni scripts que toquen el Desk."""
 		bloques = json.loads((APP / "fixtures" / "custom_html_block.json").read_text(encoding="utf-8"))
 		esperados = {"SGC - Ranking de programas": "/sgc/acreditacion/ranking",
 					 "SGC - Tablero de auditoría": "/sgc/auditoria/resumen",
-					 **{f"SGC - {t}": f"/sgc/auditoria/resumen/{r}" for t, r in PANTALLAS_AUDITORIA.values()}}
+					 **{f"SGC - {t}": f"/sgc/auditoria/resumen/{r}" for t, r in PANTALLAS_AUDITORIA.values()},
+					 "SGC - Evidencias por estándar": "/sgc/acreditacion/evidencias/portada"}
 		self.assertEqual([b["name"] for b in bloques], list(esperados))
 		for b in bloques:
 			with self.subTest(bloque=b["name"]):

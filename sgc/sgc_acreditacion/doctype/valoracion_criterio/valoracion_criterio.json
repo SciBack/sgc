@@ -14,6 +14,7 @@
   "cumple",
   "sec_evidencias",
   "evidencias_valoradas",
+  "archivos_evidencia",
   "avance_criterio",
   "sec_juicio",
   "observacion",
@@ -79,6 +80,13 @@
    "description": "Ponga el % de avance de cada evidencia (≥ 75 % logrado, > 25 % en proceso). Con todas valoradas, el sistema valora el criterio."
   },
   {
+   "fieldname": "archivos_evidencia",
+   "fieldtype": "Table",
+   "label": "Archivos y enlaces",
+   "options": "Evidencia Archivo",
+   "description": "Todos los archivos y enlaces aportados a cada evidencia esperada. Se cargan más fácil desde «Evidencias por estándar»."
+  },
+  {
    "fieldname": "avance_criterio",
    "fieldtype": "Percent",
    "label": "Avance del criterio",
@@ -136,7 +144,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-28 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Acreditacion",
  "name": "Valoracion Criterio",

@@ -52,7 +52,8 @@ nunca un menú propio dentro de la vista.** El test vigila que cada bloque esté
 (`--page-max-width`) y el ancho completo es una preferencia de cada usuario, no de la portada. El script del bloque de
 Auditoría cambia el `max-width` de la columna que lo contiene mientras está a la vista y lo devuelve al salir, porque
 todas las portadas comparten esa columna. Es lo único del Desk que toca, no carga CSS ni JS global y, si Frappe cambia
-esa clase, la portada vuelve a 900 px sin romperse. Vale para todas las pantallas de Auditoría;
+esa clase, la portada vuelve a 900 px sin romperse. Vale para todas las pantallas de Auditoría y, desde la 1.27.0, para
+«Evidencias por estándar» (`SGC Acreditacion Evidencias`), que es una matriz de cinco columnas;
 no se extiende a otras portadas sin decidirlo.
 
 **Al cambiar un fichero estándar, sube su `modified`.** El `migrate` solo reimporta una portada,

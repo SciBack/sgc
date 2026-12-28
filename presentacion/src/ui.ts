@@ -15,6 +15,8 @@ export const configuracionUi = {
 			base: "font-bold rounded-control transition-[transform,background-color,border-color] duration-fast ease-out active:scale-[0.975]",
 		},
 	},
-	select: { slots: { base: "rounded-control" } },
+	// Las listas se abren por encima del panel lateral (z-50): sin esto quedaban detrás y parecían no abrirse.
+	select: { slots: { base: "rounded-control", content: "z-60" } },
+	selectMenu: { slots: { base: "rounded-control", content: "z-60" } },
 	badge: { slots: { base: "rounded-control font-bold" } },
 }

@@ -36,6 +36,7 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 
 | Entrada | Para qué |
 |---|---|
+| **Evidencias por estándar** | La matriz de cada programa: el avance y los archivos de cada evidencia, en una pantalla. [Cómo se usa](evidencias-por-estandar/) |
 | **Condiciones básicas de calidad (CBC)** | Las 8 condiciones, cada una con su unidad responsable |
 | **Autoevaluaciones** | La autoevaluación de cada programa (CONEAU) |
 | **Evidencias** | El repositorio: un archivo o enlace por evidencia |

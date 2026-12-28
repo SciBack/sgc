@@ -245,10 +245,11 @@ def _criterios_consolidados(autoevaluacion, estandar_name, snap=None):
     return filas
 
 
-def _evidencias_de_elementos(elementos):
+def _evidencias_de_elementos(elementos, programa_sede=None):
     """Evidencias vinculadas (vía Trazabilidad) a cualquiera de los `elementos` (estándar+criterios).
 
-    Devuelve dicts deduplicados por código de evidencia: ev_id, titulo, doc_sgc, version, estado.
+    Devuelve dicts deduplicados por código de evidencia: ev_id, titulo, doc_sgc, version, estado. Con `programa_sede`,
+    deja fuera las que son de otro programa o sede; las institucionales (sin programa) entran siempre.
     """
     if not elementos:
         return []
@@ -264,9 +265,12 @@ def _evidencias_de_elementos(elementos):
             continue
         meta = frappe.db.get_value(
             "Evidencia", ev,
-            ["codigo", "titulo", "estado", "documento_controlado", "archivo", "almacenamiento_uri"],
+            ["codigo", "titulo", "estado", "documento_controlado", "archivo", "almacenamiento_uri", "enlace_url",
+             "programa_sede"],
             as_dict=True,
         ) or {}
+        if programa_sede and meta.get("programa_sede") not in (None, "", programa_sede):
+            continue
         doc_sgc = ""
         version = ""
         if meta.get("documento_controlado"):
@@ -281,7 +285,7 @@ def _evidencias_de_elementos(elementos):
             "doc_sgc": doc_sgc,
             "version": version,
             # El archivo real (M09) tiene prioridad; el URI de MinIO es legado.
-            "uri": meta.get("archivo") or meta.get("almacenamiento_uri") or "",
+            "uri": meta.get("archivo") or meta.get("almacenamiento_uri") or meta.get("enlace_url") or "",
             "vinculo": tz.get("tipo_vinculo") or "",
         }
     # Orden estable por código de evidencia
@@ -385,7 +389,7 @@ def consolidar(autoevaluacion):
 
         criterios = _criterios_consolidados(autoevaluacion, est, snap)
         elementos_evid = {est} | set(_criterios_del_estandar(est, snap))
-        evidencias = _evidencias_de_elementos(elementos_evid)
+        evidencias = _evidencias_de_elementos(elementos_evid, ae.programa_sede)
         for e in evidencias:
             todas_evid.setdefault(e["ev_id"], e)
 

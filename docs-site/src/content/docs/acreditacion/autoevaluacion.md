@@ -40,9 +40,10 @@ La lista de valoraciones muestra la columna **Autoevaluación**: como se abre de
 ### Si el modelo trae evidencias esperadas: se valora evidencia por evidencia
 
 Cuando los criterios del modelo tienen cargadas sus **evidencias esperadas** (en el criterio, tabla
-*Evidencias esperadas*), cada valoración de criterio las trae como filas y el juicio deja de ser manual:
+*Evidencias esperadas*), cada valoración de criterio las trae como filas y el juicio deja de ser manual. Se llenan todas en una
+sola pantalla, [Evidencias por estándar](../evidencias-por-estandar/):
 
-1. En cada evidencia se pone su **% de avance** y, si la tiene, la **evidencia aportada** (que queda en la
+1. En cada evidencia se pone su **% de avance** y, si los tiene, sus **archivos o enlaces** (que quedan en la
    trazabilidad del criterio), el responsable, el plazo, la brecha observada y la acción de mejora propuesta.
 2. El sistema la valora: **≥ 75 %** Logrado, **más de 25 %** En proceso, el resto No logrado (umbrales de
    cada institución). «No aplica» se marca aparte y no cuenta.

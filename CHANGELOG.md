@@ -9,7 +9,24 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.27.0] - 2026-12-28
+
+**Requiere migrar:** sí (una tabla nueva en la valoración de criterio y una pantalla).
+
+La matriz de autoevaluación de cada programa, en una pantalla de Acreditación.
+
+### Añadido
+- **Evidencias por estándar**: una fila por evidencia que pide el modelo, con su avance, sus archivos y su brecha. Se
+  sube el archivo en la misma fila, sin crear antes la evidencia ni vincularla al criterio. Sirve para cualquier modelo
+  con evidencias esperadas.
+- **Varios archivos o enlaces por evidencia** (antes, uno).
+- **Subir una carpeta entera**: propone a qué criterio y evidencia va cada archivo por el nombre de sus carpetas
+  («C1.2. EV2. Hoja de vida») y deja corregirlo antes de subir.
+
 ### Corregido
+- Las listas desplegables de los paneles laterales (Programación, Seguimiento de acciones) se abrían detrás del panel.
+- El informe de autoevaluación listaba evidencias de otros programas que sustentaban el mismo criterio. Ahora trae las del
+  programa y las institucionales, con la dirección de las que son un enlace.
 - **Seguimiento de acciones** cuenta también los indicadores fuera de meta entre lo que no tiene hallazgo, y ahora lo dice.
 - La publicación de la imagen reintenta la subida cuando el registro la corta («unknown blob»).
 

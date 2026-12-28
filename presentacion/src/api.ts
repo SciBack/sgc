@@ -828,6 +828,82 @@ export function rutaExcelHistorial(filtros: FiltrosHistorial): string {
 /** El token CSRF que sgc/www/sgc pone en la página (se lee al escribir, no al importar). */
 const csrf = () => (window as unknown as { sgc_boot?: { csrf_token?: string } }).sgc_boot?.csrf_token ?? ""
 
+// ---- Evidencias por estándar (1.27.0): sgc.api.v1.evidencias ----
+export interface OpcionAutoevaluacion {
+	autoevaluacion: string
+	titulo: string
+	programa: string | null
+	programa_nombre: string
+	sede: string | null
+	sede_nombre: string | null
+	periodo: string | null
+	marco: string | null
+	marco_nombre: string | null
+	estado: string
+	avance: number
+}
+export type ValoracionEvidencia = "Logrado" | "En proceso" | "No logrado" | "No aplica" | "Pendiente"
+export interface ArchivoEvidencia {
+	evidencia: string
+	titulo: string
+	url: string | null
+	es_enlace: boolean
+	estado: string
+	fecha: string | null
+	por: string | null
+}
+export interface FilaEvidencia {
+	fila: string
+	codigo: string
+	descripcion: string
+	/** Vacío: nadie la ha valorado todavía. */
+	avance: number | null
+	no_aplica: boolean
+	valoracion: ValoracionEvidencia
+	responsable: string | null
+	responsable_nombre: string | null
+	plazo: string | null
+	observacion: string
+	accion_mejora: string
+	archivos: ArchivoEvidencia[]
+}
+export interface CriterioMatriz {
+	valoracion: string
+	criterio: string
+	codigo: string
+	estandar: string
+	denominacion: string
+	juicio: Juicio
+	avance: number
+	evidencias: FilaEvidencia[]
+}
+export interface EstadoMatriz {
+	resumen: { avance: number; valoracion: Valoracion; evidencias: number; con_archivo: number; pendientes: number }
+	estandares: PromedioEstandar[]
+}
+export interface MatrizEvidencias extends EstadoMatriz {
+	autoevaluacion: string
+	titulo: string
+	estado: string
+	puede_editar: boolean
+	puede_aportar: boolean
+	umbrales: Umbrales
+	personas: { usuario: string; nombre: string }[]
+	limite_mb: number
+	criterios: CriterioMatriz[]
+}
+export interface CambioMatriz extends EstadoMatriz {
+	criterio: CriterioMatriz
+}
+export type AnotacionEvidencia = Partial<{
+	avance: number | null
+	no_aplica: 0 | 1
+	observacion: string
+	accion_mejora: string
+	responsable: string | null
+	plazo: string | null
+}>
+
 // Escrituras: POST con el token CSRF de la sesión del Desk. El servidor decide las reglas y devuelve su mensaje.
 async function escribir<T>(metodo: string, datos: Record<string, unknown>): Promise<T> {
 	const respuesta = await fetch(`/api/method/sgc.api.v1.${metodo}`, {
@@ -969,6 +1045,18 @@ export const api = {
 		escribir<DetalleSeguimiento>("seguimiento.revisar", { hallazgo, resultado, observacion }),
 	historial: (filtros: FiltrosHistorial, pagina: number) =>
 		leer<Historial>("historial.historial", { ...filtros, pagina: String(pagina) }),
+	autoevaluaciones: () => leer<OpcionAutoevaluacion[]>("evidencias.autoevaluaciones"),
+	matriz: (autoevaluacion: string) => leer<MatrizEvidencias>("evidencias.matriz", { autoevaluacion }),
+	anotarEvidencia: (valoracion: string, fila: string, valores: AnotacionEvidencia) =>
+		escribir<CambioMatriz>("evidencias.guardar", { valoracion, fila, ...valores }),
+	aportarArchivo: async (valoracion: string, fila: string, archivo: File) => {
+		const url = await subirArchivo(archivo, "Valoracion Criterio", valoracion)
+		return escribir<CambioMatriz>("evidencias.aportar", { valoracion, fila, archivo: url })
+	},
+	aportarEnlace: (valoracion: string, fila: string, enlace: string, titulo: string) =>
+		escribir<CambioMatriz>("evidencias.aportar", { valoracion, fila, enlace, titulo }),
+	quitarArchivo: (valoracion: string, fila: string, evidencia: string) =>
+		escribir<CambioMatriz>("evidencias.quitar", { valoracion, fila, evidencia }),
 	bandeja: (soloMias = false) => leer<Bandeja>("auditoria.bandeja", { solo_mias: soloMias ? "1" : undefined }),
 }
 
