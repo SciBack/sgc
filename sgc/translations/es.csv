@@ -2,6 +2,7 @@ SGC Procesos,Procesos
 SGC Documental,Documentos
 SGC Indicadores,Indicadores
 SGC Acreditacion,Acreditación y licenciamiento
+SGC Acreditacion Evidencias,Evidencias por estándar
 SGC Nucleo,Mejora continua
 SGC Auditoria,Auditoría
 SGC Auditoria Bandeja,Auditorías
@@ -112,3 +113,4 @@ Valoracion Evidencia,Valoración de evidencia
 Cobertura de Requisitos,Cobertura de requisitos
 Requisito Proceso,Requisito del proceso
 Consolidado de Auditoria,Reporte consolidado
+Evidencia Archivo,Archivo de la evidencia

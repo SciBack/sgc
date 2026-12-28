@@ -34,6 +34,7 @@ class ValoracionCriterio(Document):
 
 		self._validar_unica()
 		self._traer_evidencias_esperadas()
+		self._cuadrar_archivos()
 		self._valorar_por_evidencias()
 
 		# El estado operativo se deriva del juicio y nunca de una selección del
@@ -78,6 +79,29 @@ class ValoracionCriterio(Document):
 		for e in esperadas:
 			if e.codigo not in ya:
 				self.append("evidencias_valoradas", {"codigo": e.codigo, "descripcion": e.descripcion})
+
+	def _cuadrar_archivos(self):
+		"""Una evidencia esperada admite varios archivos (`archivos_evidencia`); la fila muestra el primero.
+
+		`evidencias_valoradas.evidencia` existía antes y se puede seguir eligiendo en el formulario: lo elegido
+		ahí entra en la lista, y lo que ahí se borra sale de ella. Sin elección, la fila toma el primero.
+		"""
+		antes = self.get_doc_before_save()
+		elegida_antes = {f.codigo: f.evidencia for f in (antes.get("evidencias_valoradas") if antes else None) or []}
+		archivos = []
+		for a in self.get("archivos_evidencia") or []:
+			if (a.codigo, a.evidencia) not in archivos:
+				archivos.append((a.codigo, a.evidencia))
+		for fila in self.get("evidencias_valoradas") or []:
+			quitada = elegida_antes.get(fila.codigo)
+			if not fila.evidencia and quitada and (fila.codigo, quitada) in archivos:
+				archivos.remove((fila.codigo, quitada))
+			if fila.evidencia and (fila.codigo, fila.evidencia) not in archivos:
+				archivos.append((fila.codigo, fila.evidencia))
+			if not fila.evidencia:
+				fila.evidencia = next((e for c, e in archivos if c == fila.codigo), None)
+		if archivos != [(a.codigo, a.evidencia) for a in self.get("archivos_evidencia") or []]:
+			self.set("archivos_evidencia", [{"codigo": c, "evidencia": e} for c, e in archivos])
 
 	def _valorar_por_evidencias(self):
 		"""Cada evidencia se valora por su % y, con todas valoradas, el criterio se valora solo.
@@ -151,7 +175,26 @@ class ValoracionCriterio(Document):
 		# (campo nuevo), el acceso por punto reventaría; así degrada a None.
 		sincronizar_evidencia_enlace(self.get("evidencia"), elemento_marco=self.criterio)
 		# Y la evidencia aportada en cada fila de «Evidencias esperadas»: mismo destino (el criterio).
-		sincronizar_evidencia_enlace(self.get("evidencias_valoradas"), elemento_marco=self.criterio)
+		sincronizar_evidencia_enlace(self.get("archivos_evidencia"), elemento_marco=self.criterio)
+
+	def _retirar_trazabilidad(self):
+		"""Un archivo quitado de su evidencia (se subió por error) deja de sustentar el criterio.
+
+		Solo se retira el vínculo que creó el propio sistema y si ninguna otra valoración del criterio lo usa.
+		La `Evidencia` no se borra: sigue en el repositorio.
+		"""
+		antes = self.get_doc_before_save()
+		quitadas = {a.evidencia for a in (antes.get("archivos_evidencia") if antes else None) or []}
+		quitadas -= {a.evidencia for a in self.get("archivos_evidencia") or []}
+		quitadas -= {e.evidencia for e in self.get("evidencia") or []}
+		for evidencia in quitadas:
+			otras = frappe.get_all("Evidencia Archivo", filters={"evidencia": evidencia, "parent": ["!=", self.name]}, pluck="parent")
+			if otras and frappe.db.exists("Valoracion Criterio", {"name": ["in", otras], "criterio": self.criterio}):
+				continue
+			for traza in frappe.get_all("Trazabilidad", pluck="name", filters={
+					"evidencia": evidencia, "elemento_marco": self.criterio, "proceso": ["is", "not set"],
+					"origen": "Auto-sincronizado"}):
+				frappe.delete_doc("Trazabilidad", traza, ignore_permissions=True)
 
 	def on_update(self):
 		"""Al valorar un criterio, recomputar el nivel propuesto de su estándar.
@@ -164,6 +207,7 @@ class ValoracionCriterio(Document):
 		"""
 		if not self.autoevaluacion or not self.criterio:
 			return
+		self._retirar_trazabilidad()
 		self._sincronizar_tarea()
 		if self.flags.preparada_al_iniciar:
 			return  # nace sin juicio: no hay nada que recalcular

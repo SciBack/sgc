@@ -3,6 +3,11 @@ title: Evidencias y trazabilidad
 description: Cómo cargar evidencias y vincularlas a criterios o procesos vía Trazabilidad.
 ---
 
+:::tip[Para la autoevaluación de un programa]
+Use [Evidencias por estándar](../evidencias-por-estandar/): sube los archivos en la fila de su evidencia y los vincula solos
+al criterio. Esta página explica el repositorio, para todo lo demás.
+:::
+
 ## Cargar una evidencia
 
 Una **Evidencia** puede ser:

@@ -15,6 +15,14 @@ export const router = createRouter({
 			component: () => import("./vistas/RankingIncrustado.vue"),
 			meta: { incrustado: true },
 		},
+		// 1.27.0: la matriz de evidencias por estándar, suelta y en su entrada del menú de Acreditación.
+		{ path: "/acreditacion/evidencias", name: "evidencias", component: () => import("./vistas/Evidencias.vue") },
+		{
+			path: "/acreditacion/evidencias/portada",
+			name: "evidencias-portada",
+			component: () => import("./vistas/Evidencias.vue"),
+			meta: { incrustado: true },
+		},
 		{ path: "/auditoria", name: "auditoria", component: () => import("./vistas/Auditoria.vue") },
 		// Todas antes que «/auditoria/:auditoria»: si no, «inicio», «bandeja» o «resumen» se leerían como el nombre de una
 		// auditoría. 1.20.0: la portada de Auditoría (iframe en «/auditoria/resumen») es el inicio por perfil de la DPGC.
