@@ -9,6 +9,25 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.28.0] - 2026-12-29
+
+**Requiere migrar:** sí (el flujo del informe y de la auditoría, y campos nuevos en el informe).
+
+Auditoría: se elige qué se evalúa en cada una, y el informe puede salir sin que lo apruebe otra persona.
+
+### Añadido
+- **Qué se evalúa**: al programar auditorías se eligen las evidencias y los indicadores que entran, en cuáles la evidencia
+  es obligatoria y la meta de cada indicador. Lo que se quita no le aparece al auditor, y la ficha no cambia. También se
+  puede cambiar después, mientras la auditoría no empiece.
+- **Informe directo**, para la institución que no tiene quien apruebe el informe (`sgc_auditoria_aprobacion_informe: 0`).
+  La dirección de calidad revisa y cierra en un paso, el informe se genera solo y quien auditó lo **confirma** o lo
+  **observa**. Si la auditó quien la cierra, queda oficial en el acto. Sin declarar el ajuste, todo sigue como estaba.
+- Al cerrar así se ofrece crear los hallazgos que falten, porque con la auditoría cerrada ya no se puede.
+
+### Corregido
+- Las auditorías programadas desde la pantalla nacían sin **criterio de auditoría** y el auditor no podía iniciarlas. Ahora
+  su criterio es el procedimiento que se audita; las que ya existen lo reciben al iniciarlas.
+
 ## [1.27.0] - 2026-12-28
 
 **Requiere migrar:** sí (una tabla nueva en la valoración de criterio y una pantalla).

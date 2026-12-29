@@ -42,6 +42,18 @@ class TestBpmnSvg(unittest.TestCase):
 				self.assertEqual(svg.read_text(encoding="utf-8"), bpmn_svg.a_svg(f.read_bytes()),
 				                 f"{svg.name} desfasado del .bpmn: regenerarlo")
 
+	def test_los_dibujos_parciales_del_manual_salen_del_flujo(self):
+		"""Regenerar: `python3 -c "from sgc import bpmn, bpmn_svg; ..."` con `bpmn.construir(bpmn.spec_parcial(nombre))`."""
+		import sys
+
+		sys.path.insert(0, str(RAIZ))
+		from sgc import bpmn
+
+		for nombre in bpmn.PARCIALES:
+			with self.subTest(nombre):
+				esperado = bpmn_svg.a_svg(bpmn.construir(bpmn.spec_parcial(nombre)).encode("utf-8"))
+				self.assertEqual((ASSETS / f"{nombre}.svg").read_text(encoding="utf-8"), esperado)
+
 	def test_todo_tutorial_lleva_su_diagrama_bpmn(self):
 		"""Regla de Alberto (25-nov-2026): el flujo se ve de un vistazo en cada tutorial."""
 		tutoriales = sorted(TUTORIALES.glob("*.md*"))

@@ -293,14 +293,20 @@ class ListaVerificacion(Document):
 
     # ------------------------------------------------------------- plantillas
     @frappe.whitelist()
-    def usar_en_auditoria(self, auditoria):
+    def usar_en_auditoria(self, auditoria, alcance=None):
         """Crea una lista para `auditoria` con los puntos de esta, sin resultados.
 
         Sirve tanto desde una plantilla como desde la lista de otra auditoría: lo
-        que se reutiliza son las preguntas, nunca lo que se encontró.
+        que se reutiliza son las preguntas, nunca lo que se encontró. `alcance`
+        (1.28.0) deja fuera puntos o cambia su exigencia o su meta solo en la nueva.
         """
+        from sgc.sgc_auditoria.doctype.auditoria.auditoria import acotar, anotar_alcance
+
         if not frappe.db.exists("Auditoria", auditoria):
             frappe.throw(_("La auditoría {0} no existe.").format(auditoria))
+        alcance = frappe.parse_json(alcance) if isinstance(alcance, str) else alcance
+        puntos = self.estructura()
+        items, fuera, metas = acotar(puntos, alcance) if puntos else ([], [], [])
 
         datos = frappe.db.get_value("Auditoria", auditoria, ["proceso", "unidad_organica"], as_dict=True)
         # La lista es de quien audita, no de quien la prepara (1.24.0): el líder del equipo, si ya hay equipo.
@@ -319,16 +325,15 @@ class ListaVerificacion(Document):
             "plantilla_origen": self.name,
             "procedimiento": self.procedimiento,
             "version_procedimiento": self.version_procedimiento,
-            "items": [
-                {
-                    "orden": item.orden,
-                    **{c: item.get(c) for c in CAMPOS_ESTRUCTURA},
-                }
-                for item in self.items
-            ],
+            "items": items,
         })
         nueva.insert()
+        anotar_alcance(auditoria, len(puntos), fuera, metas)
         return nueva.name
+
+    def estructura(self):
+        """Los puntos de la lista sin sus resultados: lo que se copia al reutilizarla."""
+        return [{"orden": item.orden, **{c: item.get(c) for c in CAMPOS_ESTRUCTURA}} for item in self.items]
 
     # --------------------------------------------------------------- hallazgos
     @frappe.whitelist()

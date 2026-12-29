@@ -7,6 +7,9 @@ Es la pantalla «Informes» del sistema de auditoría de la DPGC, con el ciclo d
 - **Consolidado**, de un periodo y, si se quiere, de un proceso: la cobertura y los resultados por tipo de proceso,
   facultad, campus, modalidad y programa. Solo se lee y se descarga; dice cuánto de lo que cuenta es oficial.
 
+Con el **informe directo** (1.28.0) lo redacta la dirección de calidad y, en vez de aprobarlo otra persona, lo confirma
+quien auditó: `enviar` se lo pasa, o lo deja oficial si la auditó quien lo envía.
+
 Las cifras salen siempre de las listas de verificación (`auditoria._filas`). `propuesta` redacta un borrador con esas
 cifras y las notas del auditor, sin inteligencia artificial: quien firma el informe lo revisa y lo cambia.
 
@@ -29,7 +32,11 @@ from sgc import auditoria_puntaje as ap
 from sgc.api.v1 import auditoria as base
 from sgc.api.v1 import verificacion as ver
 from sgc.api.v1.ejecucion import enviar_informe
-from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import APROBADOS
+from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import (
+	APROBADOS,
+	POR_CONFIRMAR,
+	auditores_de,
+)
 
 INFORME = "Informe Auditoria"
 DISTRIBUIR = "Distribuir"
@@ -39,10 +46,11 @@ REDACTABLES = ("Verificada", "Informe emitido")
 
 
 def grupo_de(informe):
-	"""Las pestañas de la pantalla: por redactar (sin informe, en borrador o devuelto), por aprobar y aprobados."""
+	"""Las pestañas de la pantalla: por redactar (sin informe, en borrador o devuelto), por aprobar o confirmar, y
+	aprobados."""
 	if not informe or informe["estado"] == "Borrador":
 		return "redactar"
-	return "aprobar" if informe["estado"] == "En revision" else "aprobados"
+	return "aprobar" if informe["estado"] in ("En revision", POR_CONFIRMAR) else "aprobados"
 
 
 # --------------------------------------------------------------------------------------------------- lecturas
@@ -60,6 +68,10 @@ def informes():
 
 	`acciones`: redactar, aprobar_informe, devolver_informe, distribuir, cerrar. `sin_aprobar` dice por qué quien
 	llama no puede aprobar un informe que está en revisión.
+
+	1.28.0: `directo` y, en cada fila, `propia` (la auditó quien llama); en el informe, `confirma`, `confirmado_por`,
+	`fecha_confirmacion` y `sin_confirmar` (el motivo si quedó oficial sin la confirmación); y las acciones confirmar,
+	observar y hacer_oficial (`sgc.api.v1.verificacion`).
 	"""
 	usuario = frappe.session.user
 	perfiles = base.perfiles(frappe.get_roles())
@@ -85,11 +97,13 @@ def informes():
 			**f,
 			"grupo": grupo_de(informe),
 			"nivel": ap.nivel(f["cumplimiento"], cortes),
+			"propia": usuario in auditores_de(nombre),
 			"informe": {k: v for k, v in informe.items() if not k.startswith("_")} if informe else None,
 			**_acciones(f, informe, dpgc, nombre in mias, equipos.get(nombre, set()), usuario),
 		})
 	return {
 		"dpgc": dpgc,
+		"directo": ap.informe_directo(),
 		"periodos": sorted({f["periodo"] for f in salida if f["periodo"]}, reverse=True),
 		"procesos": _procesos({f["proceso"] for f in salida}),
 		"informes": salida,
@@ -102,7 +116,7 @@ def _acciones(fila, informe, dpgc, mia, equipo, usuario):
 		acciones.append("redactar")
 	if informe and informe["estado"] != "Borrador":
 		acciones += [a for a in ver._acciones(fila["auditoria"], informe)
-					 if a in ("aprobar_informe", "devolver_informe", "cerrar")]
+					 if a in ("aprobar_informe", "devolver_informe", "cerrar", "confirmar", "observar", "hacer_oficial")]
 	if "aprobar_informe" in acciones and usuario in {informe["_owner"], informe["_emisor"]} | equipo:
 		acciones.remove("aprobar_informe")
 		motivo = _("Lo aprueba otra persona de la DPGC: usted lo redactó o participó en la auditoría.")
@@ -112,7 +126,10 @@ def _acciones(fila, informe, dpgc, mia, equipo, usuario):
 
 
 def _redacta(dpgc, mia):
-	"""Redacta el equipo de la auditoría, o la DPGC que además es auditora: el flujo exige el rol de auditor."""
+	"""Redacta el equipo de la auditoría, o la DPGC que además es auditora: el flujo exige el rol de auditor. Con el
+	informe directo (1.28.0) lo redacta quien lo emite: la DPGC."""
+	if ap.informe_directo():
+		return dpgc
 	return base.ROL_AUDITOR in frappe.get_roles() and (dpgc or mia)
 
 
@@ -122,15 +139,20 @@ def _datos_informes(nombres):
 	try:
 		filas = frappe.get_list(INFORME, filters={"name": ["in", nombres]}, limit=0, fields=[
 			"name", "estado", "owner", "emitido_por", "fecha_emision", "aprobado_por", "fecha_aprobacion",
-			"observaciones_revision", "destinatarios", "resumen_ejecutivo", "conclusiones"])
+			"observaciones_revision", "destinatarios", "resumen_ejecutivo", "conclusiones", "confirma", "confirmado_por",
+			"fecha_confirmacion", "motivo_sin_confirmar"])
 	except frappe.PermissionError:
 		return {}
-	personas = base._nombres({u for i in filas for u in (i.emitido_por, i.aprobado_por) if u})
+	personas = base._nombres({u for i in filas for u in (i.emitido_por, i.aprobado_por, i.confirma, i.confirmado_por)
+							if u})
 	return {i.name: {
 		"nombre": i.name, "estado": i.estado, "emitido_por": personas.get(i.emitido_por),
 		"fecha": str(i.fecha_emision) if i.fecha_emision else None, "aprobado_por": personas.get(i.aprobado_por),
 		"fecha_aprobacion": str(i.fecha_aprobacion) if i.fecha_aprobacion else None,
 		"observaciones": i.observaciones_revision, "destinatarios": i.destinatarios,
+		"confirma": personas.get(i.confirma), "confirmado_por": personas.get(i.confirmado_por),
+		"fecha_confirmacion": str(i.fecha_confirmacion) if i.fecha_confirmacion else None,
+		"sin_confirmar": i.motivo_sin_confirmar,
 		"_owner": i.owner, "_emisor": i.emitido_por,
 	} for i in filas}
 
@@ -322,10 +344,27 @@ def guardar(auditoria, resumen=None, conclusiones=None, recomendaciones=None):
 
 @frappe.whitelist(methods=["POST"])
 def enviar(auditoria, resumen=None, conclusiones=None, recomendaciones=None):
-	"""Guarda el informe y lo envía a la DPGC: pasa a revisión y la auditoría, a «Informe emitido»."""
+	"""Guarda el informe y lo envía a la DPGC: pasa a revisión y la auditoría, a «Informe emitido».
+
+	Con el informe directo va a quien auditó, para que lo confirme; o queda oficial, si la auditó quien lo envía."""
 	guardar(auditoria, resumen, conclusiones, recomendaciones)
-	enviar_informe(auditoria, conclusiones)
+	if ap.informe_directo():
+		ver.cerrar_directo(auditoria)
+	else:
+		enviar_informe(auditoria, conclusiones)
 	return redaccion(auditoria)
+
+
+def preparar(auditoria, de_nuevo=False):
+	"""El informe de la auditoría listo para emitirse. Sin texto, o con `de_nuevo`, lleva el de `propuesta`."""
+	nombre = frappe.db.get_value("Auditoria", auditoria, "informe")
+	informe = frappe.get_doc(INFORME, nombre) if nombre else frappe.new_doc(INFORME)
+	informe.auditoria = auditoria
+	if de_nuevo or not (a_texto(informe.resumen_ejecutivo) or (informe.conclusiones or "").strip()):
+		texto = redaccion(auditoria)["propuesta"]
+		informe.update({"resumen_ejecutivo": a_html(texto["resumen"]), "conclusiones": texto["conclusiones"],
+						"recomendaciones": texto["recomendaciones"]})
+	return informe.save()
 
 
 @frappe.whitelist(methods=["POST"])

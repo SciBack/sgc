@@ -427,7 +427,9 @@ DOCUMENTACION_NORMATIVA = {
         "auditor, y lo aprobado queda congelado — se distribuye lo que se aprobó. "
         "Es además una entrada de la revisión por la dirección (ISO 9001:2015 "
         "§9.3). Que un hallazgo o la auditoría no se cierren sin el informe "
-        "aprobado es regla de la casa, no de la norma."
+        "aprobado es regla de la casa, no de la norma. ISO 19011 es una guía: la "
+        "institución que no tiene quien lo apruebe puede apagar ese paso, y entonces "
+        "lo emite la dirección de calidad y lo confirma, o lo observa, quien auditó."
     ),
     "Salida No Conforme": (
         "El producto o servicio concreto que salió mal —un acta con notas mal "
@@ -484,6 +486,29 @@ def specs_de_workflows():
         }
         encontradas.append((wf["name"], spec))
     return encontradas
+
+
+# Un flujo con dos modos se lee mal en un solo dibujo. Aquí se dice qué transiciones tiene cada uno; el manual usa
+# estos dibujos parciales y `docs/diagramas/bpmn/` conserva el flujo entero. (estado de partida, acción).
+PARCIALES = {
+    "informe-con-aprobacion": ("Informe Auditoria", (
+        ("Borrador", "Enviar a revision"), ("En revision", "Aprobar"), ("En revision", "Devolver a borrador"),
+        ("Aprobado", "Distribuir"))),
+    "informe-directo": ("Informe Auditoria", (
+        ("Borrador", "Enviar al auditor"), ("Borrador", "Hacer oficial"), ("Por confirmar", "Confirmar"),
+        ("Por confirmar", "Observar"), ("Por confirmar", "Hacer oficial"), ("Aprobado", "Distribuir"))),
+}
+
+
+def spec_parcial(nombre):
+    """El spec de un flujo con solo las transiciones de uno de sus modos (`PARCIALES`)."""
+    document_type, elegidas = PARCIALES[nombre]
+    spec = next(s for _, s in specs_de_workflows() if s["document_type"] == document_type)
+    transiciones = [t for t in spec["transitions"] if (t[0], t[1]) in elegidas]
+    if len(transiciones) != len(elegidas):
+        raise ValueError(f"{nombre}: hay transiciones que ya no existen en el flujo de {document_type}")
+    estados = {e for t in transiciones for e in (t[0], t[2])}
+    return {**spec, "states": [e for e in spec["states"] if e[0] in estados], "transitions": transiciones}
 
 
 # Orden en que se recorre el sistema. No es alfabético ni caprichoso: sigue las

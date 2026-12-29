@@ -12,7 +12,8 @@ ejecuta cada auditoría, se registran los hallazgos, se emite el informe y se ci
 :::tip[La regla de oro]
 **Nadie audita lo suyo ni aprueba lo suyo.** El equipo no puede incluir al responsable del proceso
 auditado, y el informe no lo aprueba quien lo emitió ni nadie del equipo. El sistema lo impide,
-no hace falta vigilarlo.
+no hace falta vigilarlo. Si su institución trabaja con el **informe directo**, nadie lo aprueba: lo confirma quien
+auditó (sección 6).
 :::
 
 ## 1. El área de Auditoría
@@ -71,12 +72,23 @@ busca, se filtra por periodo y estado, y las etiquetas **sin auditor** y **venci
 **Programar auditorías** sirve para una o para muchas:
 
 1. Elija el **programa de auditoría** y los **procedimientos** (se pueden acotar por tipo de proceso y macroproceso).
-2. Elija a quién se audita: **por programa** o **por sede**. Se crea una auditoría por cada combinación.
-3. Elija uno o varios **auditores**. Con varios, el sistema las reparte: siempre al que menos tiene en el periodo, y
+2. En **Qué se evalúa**, si no quiere evaluar toda la ficha, pulse **Elegir** en el procedimiento (ver abajo).
+3. Elija a quién se audita: **por programa** o **por sede**. Se crea una auditoría por cada combinación.
+4. Elija uno o varios **auditores**. Con varios, el sistema las reparte: siempre al que menos tiene en el periodo, y
    nunca a quien pertenece a la unidad auditada.
-4. Indique la **fecha de inicio** y la **fecha límite**. Si caen fuera del periodo, el sistema avisa pero deja seguir.
-5. **Ver qué se crea** enseña la lista completa, sin crear nada: qué auditorías, con qué auditor, cuáles ya estaban
+5. Indique la **fecha de inicio** y la **fecha límite**. Si caen fuera del periodo, el sistema avisa pero deja seguir.
+6. **Ver qué se crea** enseña la lista completa, sin crear nada: qué auditorías, con qué auditor, cuáles ya estaban
    programadas y cuáles nacerán sin lista de verificación. **Crear** las programa.
+
+**Qué se evalúa.** Por defecto, todo lo de la ficha (o de la plantilla). Al pulsar **Elegir** salen sus evidencias y sus
+indicadores:
+
+- **Quite** la marca de lo que no se va a evaluar: al auditor no le aparece.
+- Marque en cuáles la **evidencia es obligatoria**.
+- Cambie la **meta** de un indicador. Al lado queda lo que dice la ficha.
+
+Vale solo para las auditorías que está programando. **La ficha no cambia**, y lo que se dejó fuera y las metas distintas
+quedan en el historial de cada auditoría.
 
 **Extraordinaria** es la que se hace fuera del plan: puede repetir algo ya programado y exige su motivo.
 
@@ -84,6 +96,8 @@ En cada fila, mientras la auditoría no haya terminado:
 
 - **Asignar** o **Reasignar** el auditor. La lista dice cuántas auditorías tiene cada uno y a quién no se le puede
   asignar, y por qué. Las listas de verificación pasan al nuevo auditor.
+- **Qué se evalúa**: cambiar los puntos, la evidencia obligatoria o las metas de esa auditoría. Solo mientras no haya
+  empezado: al iniciarla, lo que se evalúa queda fijado.
 - **Fechas**: ampliar la fecha límite devuelve a su plazo una auditoría vencida (que nunca se bloquea).
 - **Anular**: deja de contar en el programa y en los resultados, pero no se borra.
 
@@ -108,12 +122,15 @@ escuela) se informa sin detener las demás.
 
 | Estado | Quién actúa | Botón | Qué exige |
 |---|---|---|---|
-| Planificada | Auditor interno | *Iniciar auditoria* | El **equipo auditor**, independiente, y los **criterios** de auditoría |
+| Planificada | Auditor interno | *Iniciar auditoria* | El **equipo auditor**, independiente, y los **criterios** de auditoría (si audita un procedimiento, su criterio es ese procedimiento y se pone solo) |
 | Planificada o En ejecución | Dirección de calidad | *Anular* | El **motivo** de la anulación |
 | En ejecución | Auditor interno | *Marcar ejecutada* | Las **listas de verificación completadas** |
 | Ejecutada | Dirección de calidad | *Verificar* o *Devolver al auditor* | Los **cinco puntos** de la verificación, o el **motivo** de la devolución |
 | Verificada | Auditor interno | *Emitir informe* | El **informe** vinculado, que sea de esta auditoría |
 | Informe emitido | Dirección de calidad | *Cerrar auditoria* o *Reabrir* | El informe **aprobado** |
+
+Con el **informe directo** (sección 6) el final es más corto: la dirección de calidad la revisa y la cierra en un paso, el
+informe se genera solo y quien auditó lo confirma.
 
 **El equipo tiene que ser independiente:** al menos un miembro debe ser ajeno al área auditada, el
 **responsable del proceso auditado no puede formar parte** del equipo y **nadie audita su propia
@@ -266,6 +283,17 @@ recorre cuatro pasos: **hallazgo → acción de mejora → evidencias → revisi
 
 ## 6. El informe de auditoría
 
+Hay dos formas de trabajar, y la institución elige una:
+
+- **Con aprobación:** lo redacta el equipo auditor y lo aprueba otra persona de la dirección de calidad.
+- **Informe directo:** lo genera la dirección de calidad al cerrar la auditoría, y lo confirma quien auditó. Es para
+  cuando no hay otra persona que lo apruebe.
+
+Se cambia en la configuración del sitio (`sgc_auditoria_aprobacion_informe`: 1, con aprobación, que es como viene; 0,
+directo). Pasar de una a otra no pierde nada: lo que ya se envió se termina.
+
+### Con aprobación
+
 Cuando la dirección de calidad verifica una auditoría, su informe aparece en **Informes de auditoría**, en **Por
 redactar**:
 
@@ -279,16 +307,42 @@ redactar**:
    **PDF**.
 5. **Cerrar auditoría**, desde aquí o desde **Verificación y cierre**.
 
-![Flujo del informe de auditoría: el auditor lo envía a revisión; la dirección de calidad lo devuelve o lo aprueba, y luego lo distribuye](../../../assets/bpmn/16-informe-auditoria.svg)
+![Flujo del informe de auditoría: el auditor lo envía a revisión; la dirección de calidad lo devuelve o lo aprueba, y luego lo distribuye](../../../assets/bpmn/informe-con-aprobacion.svg)
+
+- **No lo aprueba** quien lo emitió, quien lo creó ni nadie del equipo auditor de esa auditoría.
+
+### Informe directo
+
+1. **Cerrar** (dirección de calidad), en **Verificación y cierre**. Se revisan los cinco puntos y el informe se genera con
+   las cifras y las notas del auditor. Ofrece crear antes los **hallazgos** que falten, porque con la auditoría cerrada ya
+   no se puede.
+2. **Leer y confirmar** (quien auditó). Le llega un aviso y le sale en las **alertas** de su portada. Lee el informe y
+   pulsa **Confirmar el informe**: queda **oficial** y la auditoría se cierra. Si algo no está bien, marca **No estoy de
+   acuerdo con algo** y escribe qué.
+3. **Corregir** (dirección de calidad), si el auditor lo observó. Vuelve a **Por redactar** con la observación: corrija el
+   texto y pulse **Enviar al auditor**. Si hay que cambiar un resultado, **Reabrir** la auditoría.
+4. **Distribuir**, igual que con aprobación.
+
+![Flujo del informe directo: la dirección de calidad lo envía al auditor, que lo confirma o lo observa; si lo observa, vuelve a la dirección de calidad; ya oficial, se distribuye](../../../assets/bpmn/informe-directo.svg)
+
+- **Si la auditó quien la cierra,** no hay verificación ni confirmación: el informe queda oficial al cerrarla. El
+  historial de la auditoría y el informe lo dicen.
+- **Si el auditor no responde,** la dirección de calidad puede pulsar **Hacer oficial** y escribir el motivo, que sale en
+  el informe.
+- **Lo que el auditor confirma es lo que se le envió:** mientras lo tiene, nadie cambia el texto.
+- **¿Es válido?** ISO 19011 es una guía: pide revisar el informe antes de distribuirlo, pero no dice que tenga que hacerlo
+  otra persona de la misma oficina.
+
+### Lo común a los dos
 
 La DPGC ve todos los informes; el auditor, los de sus auditorías; los demás, los aprobados.
 
-- **No lo aprueba** quien lo emitió, quien lo creó ni nadie del equipo auditor de esa auditoría.
 - **Lo aprobado es lo que se distribuye:** al aprobarse, el resumen, las conclusiones, las
   recomendaciones, el adjunto y los contadores quedan **congelados**.
 - **El PDF** trae los datos de la auditoría, el resultado, cada registro e indicador con la nota del auditor, los
   hallazgos, las conclusiones, las recomendaciones y el **bloque de conformidad con dos firmas**: *Elaborado por* (quien lo envió a revisión) y *Aprobado por*
-  (quien lo aprobó), con la fecha que registró el sistema. Cada firma aparece solo cuando ese paso
+  (quien lo aprobó), con la fecha que registró el sistema. En el informe directo son *Emitido por* y *Confirmado por el
+  auditor*, o solo la primera si la auditó quien lo emite. Cada firma aparece solo cuando ese paso
   ocurrió en el sistema; antes sale «Pendiente en el sistema». La imagen es la **Firma digitalizada** de
   cada usuario (en su perfil, sección *Auditoría*). Mientras no esté aprobado dice «Borrador – no oficial», y de un
   punto con datos personales o sensibles sale el resultado, no la nota.
@@ -373,6 +427,8 @@ Es donde el auditor hace el trabajo de campo, punto por punto, sin pasar por el 
   lista de lo que falta con un enlace a cada punto. **Finalizar** completa las listas y deja la auditoría
   **Finalizada**, a la espera de la verificación de la DPGC.
 
+Con el informe directo, cuando la DPGC la cierra sale aquí el botón **Leer y confirmar**.
+
 Cuando la DPGC verifica la auditoría, su informe se redacta en **Informes de auditoría** (sección 6). Si solo hacen
 falta las conclusiones, también se puede enviar desde el bloque **Informe de auditoría** de esta pantalla.
 
@@ -396,6 +452,9 @@ Los días del aviso «por vencer» (3 por defecto) los fija la institución en `
    equipo y de quien lo emitió.
 3. **Cerrar.** Con el informe aprobado aparece **Cerrar auditoría**: queda en solo lectura y su resultado pasa a
    ser oficial. Mientras el informe está emitido se puede **Reabrir** con una justificación.
+
+**Con el informe directo**, los tres pasos son otros: **Cerrar** revisa los cinco puntos, genera el informe y se lo pasa al
+auditor; el auditor lo **confirma**; y queda **oficial**. La fila dice de quién se espera la confirmación. Ver la sección 6.
 
 **Revisar** abre el detalle de la auditoría con su cumplimiento (marcado *Preliminar* hasta que el informe se
 aprueba).

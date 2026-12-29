@@ -9,6 +9,10 @@ No reimplementa reglas: el alta es `Programa Auditoria.programar_auditorias`, la
 auditor obligatorio en un programa aprobado, motivo) lo decide el documento. A diferencia de su sistema, aquí una
 auditoría vencida no se bloquea: en vez de una «autorización extraordinaria» se amplía la fecha límite.
 
+1.28.0: **qué se evalúa**. Al programar, o después mientras la auditoría no empiece, se eligen los registros e
+indicadores que entran, en cuáles la evidencia es obligatoria y la meta de cada indicador. Es solo de esa auditoría:
+la ficha y la plantilla quedan como están (`sgc.auditoria_alcance`).
+
 Contrato (v1). Cambiar la forma de una respuesta exige una v2; añadir claves no.
 """
 
@@ -18,6 +22,8 @@ from frappe.desk.doctype.notification_log.notification_log import enqueue_create
 from frappe.model.workflow import apply_workflow, get_transitions
 from frappe.utils import cint, formatdate, getdate, today
 
+from sgc import auditoria_alcance
+from sgc import auditoria_puntaje as ap
 from sgc.api.v1.auditoria import (
 	ABIERTAS,
 	ESTADOS,
@@ -31,20 +37,30 @@ from sgc.api.v1.auditoria import (
 	_titulos,
 	dias_aviso,
 	perfiles,
+	registro,
 )
+from sgc.sgc_auditoria.doctype.auditoria.auditoria import acotar, anotar_alcance
 from sgc.sgc_auditoria.doctype.lista_verificacion.lista_verificacion import plantilla_de
-from sgc.sgc_auditoria.doctype.programa_auditoria.programa_auditoria import carga_de, impedimento
+from sgc.sgc_auditoria.doctype.programa_auditoria.programa_auditoria import (
+	carga_de,
+	impedimento,
+	puntos_por_evaluar,
+)
 
 ANULAR = "Anular"
 PROGRAMA_CERRADO = "Cerrado"
 MINIMO_MOTIVO = 10
+SIN_EMPEZAR = "Planificada"
+LISTA = "Lista Verificacion"
 
 
-def acciones_de(estado, con_equipo):
-	"""Lo que se puede hacer con una auditoría programada, según su estado: `asignar` o `reasignar`, `fechas`, `anular`."""
+def acciones_de(estado, con_equipo, con_lista=False):
+	"""Lo que se puede hacer con una auditoría programada, según su estado: `asignar` o `reasignar`, `alcance` (solo si
+	tiene lista y aún no empieza), `fechas`, `anular`."""
 	if estado not in ABIERTAS:
 		return []
-	return ["reasignar" if con_equipo else "asignar", "fechas", "anular"]
+	alcance = ["alcance"] if con_lista and estado == SIN_EMPEZAR else []
+	return ["reasignar" if con_equipo else "asignar", *alcance, "fechas", "anular"]
 
 
 @frappe.whitelist(methods=["GET"])
@@ -70,6 +86,8 @@ def programacion(periodo=None):
 	motivos = dict(frappe.get_all("Auditoria", as_list=True, limit=0, fields=["name", "motivo_extraordinaria"],
 								  filters={"name": ["in", [a.name for a in elegidas if a.extraordinaria] or [""]]}))
 	por_nombre = {a.name: a for a in elegidas}
+	con_lista = set(frappe.get_all(LISTA, pluck="auditoria", limit=0, filters={
+		"auditoria": ["in", [a.name for a in elegidas if a.estado == SIN_EMPEZAR] or [""]]})) if puede else set()
 	salida = []
 	for f in filas:
 		a = por_nombre[f["auditoria"]]
@@ -82,7 +100,7 @@ def programacion(periodo=None):
 			"extraordinaria": bool(a.extraordinaria),
 			"motivo_extraordinaria": motivos.get(a.name),
 			"equipo": equipo,
-			"acciones": acciones_de(a.estado, bool(equipo)) if puede else [],
+			"acciones": acciones_de(a.estado, bool(equipo), a.name in con_lista) if puede else [],
 		})
 	return {
 		"puede": puede,
@@ -168,11 +186,53 @@ def auditores(auditoria):
 			for a in _auditores_disponibles(aud.periodo_academico, [], []) if a["usuario"] not in ya]
 
 
+@frappe.whitelist(methods=["GET"])
+def alcance(procedimientos, por="programa"):
+	"""Qué se puede evaluar de cada procedimiento al programarlo por programa o por sede.
+
+	Respuesta: [{"id": procedimiento, "titulo", "origen": "plantilla" | "ficha" | None, "puntos": [punto]}]; cada
+	`punto`: {"clave", "tipo", "codigo", "nombre", "evalua": bool, "evidencia_obligatoria": bool, "valor_meta",
+	"sentido", "origen": {"evidencia_obligatoria", "valor_meta", "sentido"}}. `origen` es lo que dice la ficha o la
+	plantilla; los valores del punto, lo que rige en la auditoría.
+	"""
+	_exigir_coordinacion()
+	procedimientos = frappe.parse_json(procedimientos) if isinstance(procedimientos, str) else procedimientos
+	salida = []
+	for codigo in procedimientos:
+		proc = frappe.get_doc("Procedimiento", codigo)
+		proc.check_permission("read")
+		de = puntos_por_evaluar(codigo, "Sede" if por == "sede" else "Programa")
+		salida.append({"id": codigo, "titulo": f"{proc.codigo} · {proc.titulo}", "origen": de["origen"],
+					   "puntos": _puntos_de_alcance(de["puntos"], de["puntos"])})
+	return salida
+
+
+@frappe.whitelist(methods=["GET"])
+def alcance_de(auditoria):
+	"""Qué se evalúa en una auditoría que aún no empieza: como `alcance`, con un grupo por lista (`id` es la lista).
+
+	Trae los puntos de la ficha o la plantilla de la que salió la lista, con `evalua` falso en los que quedaron fuera.
+	"""
+	_exigir_coordinacion()
+	aud = frappe.get_doc("Auditoria", auditoria)
+	aud.check_permission("read")
+	salida = []
+	for nombre in frappe.get_all(LISTA, filters={"auditoria": aud.name}, order_by="creation asc", pluck="name", limit=0):
+		lista = frappe.get_doc(LISTA, nombre)
+		origen, fuente = _fuente(aud, lista)
+		salida.append({"id": lista.name, "titulo": lista.titulo, "origen": origen,
+					   "puntos": _puntos_de_alcance(fuente, lista.estructura())})
+	return salida
+
+
 # --------------------------------------------------------------------------------------------- escrituras
 @frappe.whitelist(methods=["POST"])
 def programar(programa_auditoria, procedimientos, programas_sede=None, sedes=None, auditores=None, fecha_inicio=None,
-			  fecha_limite=None, extraordinaria=0, motivo_extraordinaria=None, simular=1):
+			  fecha_limite=None, extraordinaria=0, motivo_extraordinaria=None, simular=1, alcance=None):
 	"""Programa una auditoría por procedimiento y ámbito. Con `simular`, solo dice qué se crearía.
+
+	`alcance` (1.28.0): `{procedimiento: [{"clave", "evalua", "evidencia_obligatoria", "valor_meta", "sentido"}]}`, qué
+	se evalúa en las auditorías que se crean; lo que no se menciona queda como en la ficha o la plantilla.
 
 	Con varios `auditores` las reparte entre ellos. Respuesta: la de `Programa Auditoria.programar_auditorias` y,
 	en cada fila, el nombre de su auditor; al simular, además, "avisos" (fechas fuera del periodo).
@@ -182,7 +242,7 @@ def programar(programa_auditoria, procedimientos, programas_sede=None, sedes=Non
 	r = prog.programar_auditorias(
 		procedimientos, programas_sede=programas_sede, sedes=sedes, auditores=auditores, fecha_inicio=fecha_inicio,
 		fecha_limite=fecha_limite, extraordinaria=extraordinaria, motivo_extraordinaria=motivo_extraordinaria,
-		simular=simular)
+		simular=simular, alcance=alcance)
 	filas = r.get("filas") or (r["creadas"] + r["omitidas"])
 	nombres = _nombres({f["auditor"] for f in filas if f["auditor"]})
 	for f in filas:
@@ -219,6 +279,34 @@ def asignar(auditoria, auditor, motivo=None):
 		if (motivo or "").strip():
 			aud.add_comment("Comment", _("Auditor asignado: {0}. {1}").format(auditor, motivo.strip()))
 	_avisar([auditor], aud.name, _("Se le asignó la auditoría {0}").format(aud.name))
+	return {"ok": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def cambiar_alcance(auditoria, alcance):
+	"""Cambia qué se evalúa en una auditoría que aún no empieza: `{lista: [punto]}`, como en `programar`.
+
+	Reescribe los puntos de sus listas desde la ficha o la plantilla de la que salieron, conservando los que alguien
+	añadió a mano. El cambio queda en el historial; la ficha no se toca.
+	"""
+	_exigir_coordinacion()
+	alcance = frappe.parse_json(alcance) if isinstance(alcance, str) else alcance
+	aud = frappe.get_doc("Auditoria", auditoria)
+	aud.check_permission("write")
+	if aud.estado != SIN_EMPEZAR:
+		frappe.throw(_("La auditoría {0} ya empezó: lo que se evalúa quedó fijado.").format(aud.name),
+					 title=_("Lista congelada"))
+	for nombre, pedido in alcance.items():
+		lista = frappe.get_doc(LISTA, nombre)
+		if lista.auditoria != aud.name:
+			frappe.throw(_("La lista {0} no es de esta auditoría.").format(nombre))
+		_origen, fuente = _fuente(aud, lista)
+		puntos, fuera, metas = acotar(fuente, pedido)
+		lista.set("items", [])
+		for n, p in enumerate(puntos, 1):
+			lista.append("items", {**p, "orden": p.get("orden") or n})
+		lista.save()
+		anotar_alcance(aud.name, len(fuente), fuera, metas)
 	return {"ok": True}
 
 
@@ -277,6 +365,42 @@ def _coordina():
 def _exigir_coordinacion():
 	if not _coordina():
 		frappe.throw(_("Programar las auditorías es de la dirección de calidad."), frappe.PermissionError)
+
+
+def _fuente(aud, lista):
+	"""(origen, puntos) entre los que se elige en una lista ya creada: los de su plantilla o ficha y, al final, los que
+	alguien añadió a mano en ella."""
+	actuales = lista.estructura()
+	origen, puntos = None, []
+	if lista.plantilla_origen and frappe.db.exists(LISTA, lista.plantilla_origen):
+		origen, puntos = "plantilla", frappe.get_doc(LISTA, lista.plantilla_origen).estructura()
+	elif lista.procedimiento:
+		de = puntos_por_evaluar(lista.procedimiento, aud._ambito())
+		if de["origen"] == "ficha":
+			origen, puntos = "ficha", de["puntos"]
+	conocidas = set(auditoria_alcance.claves(puntos))
+	return origen, puntos + [p for c, p in zip(auditoria_alcance.claves(actuales), actuales, strict=True)
+							 if c not in conocidas]
+
+
+def _puntos_de_alcance(fuente, actuales):
+	vigentes = dict(zip(auditoria_alcance.claves(actuales), actuales, strict=True))
+	salida = []
+	for clave, p in zip(auditoria_alcance.claves(fuente), fuente, strict=True):
+		rige = vigentes.get(clave)
+		es_indicador = p.get("tipo") == ap.INDICADOR
+
+		def valores(x, es_indicador=es_indicador):
+			return {"evidencia_obligatoria": bool(cint(x.get("evidencia_obligatoria"))),
+					"valor_meta": x.get("valor_meta") if es_indicador else None,
+					"sentido": x.get("sentido") if es_indicador else None}
+
+		datos = registro(p.get("pregunta"), p.get("orden"), p.get("codigo"))
+		salida.append({
+			"clave": clave, "tipo": p.get("tipo") or ap.PREGUNTA, "codigo": datos["codigo"],
+			"nombre": datos["nombre"].split(": ¿alcanza la meta", 1)[0], "evalua": bool(rige),
+			**valores(rige or p), "origen": valores(p)})
+	return salida
 
 
 def _exigir_motivo(motivo):

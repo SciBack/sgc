@@ -439,10 +439,23 @@ def _informes_publicados(auditorias):
 			for i in filas]
 
 
+def _por_confirmar(auditorias):
+	"""De esas auditorías, las que tienen un informe que espera la confirmación de quien llama."""
+	if not auditorias:
+		return []
+	return frappe.get_all("Informe Auditoria", limit=0, order_by="fecha_emision asc", pluck="auditoria", filters={
+		"auditoria": ["in", list(auditorias)], "estado": "Por confirmar", "emitido_por": ["!=", frappe.session.user]})
+
+
 def _alertas(filas, mias, mis_perfiles, aviso):
 	"""Lo que pide atención hoy, como las alertas del sistema de la DPGC; desaparece al atenderse."""
 	salida = []
 	dpgc = "dpgc" in mis_perfiles
+	por_nombre = {f["auditoria"]: f for f in filas}
+	for auditoria in _por_confirmar(mias):  # 1.28.0: el informe de una auditoría suya espera su confirmación
+		if auditoria in por_nombre:
+			salida.append({"tipo": "Por confirmar", "auditoria": auditoria,
+						   "texto": f"{auditoria} · {por_nombre[auditoria]['programa']}: confirme su informe"})
 	for f in sorted(filas, key=lambda f: (f["dias"] is None, f["dias"] or 0)):
 		if f["auditoria"] not in mias and not dpgc:
 			continue

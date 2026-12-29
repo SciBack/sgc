@@ -3,15 +3,18 @@
 // aprobar el informe, cerrar), pestañas Pendientes de verificación / Verificadas / Devueltas / Cerradas, una acción
 // principal por fila y un panel lateral para verificar (los cinco puntos), devolver (motivo y puntos a corregir),
 // revisar el informe y reabrir. Lo que cada fila ofrece lo decide el flujo del servidor (`acciones`).
+// 1.28.0: con el informe directo (`directo`) la DPGC revisa, cierra y genera el informe en un solo panel, y el auditor
+// lo confirma; si la auditó ella misma, queda oficial en el acto.
 import { ArrowDown2, Danger, Lock, Refresh, TickCircle } from "reicon-vue"
 import { computed, onMounted, reactive, ref } from "vue"
-import { useRoute } from "vue-router"
+import { useRoute, useRouter } from "vue-router"
 import { api, type Ejecucion, ErrorApi, type FilaVerificacion, type GrupoVerificacion, type Verificacion } from "../api"
-import { consultaDeVista, fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
+import { abrirVista, consultaDeVista, fechaCorta, usarAltoEnPortada } from "../auditoria/comun"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
 import PanelLateral from "../componentes/PanelLateral.vue"
 
 const ruta = useRoute()
+const router = useRouter()
 const incrustado = Boolean(ruta.meta.incrustado)
 const raiz = ref<HTMLElement | null>(null)
 usarAltoEnPortada(raiz, incrustado)
@@ -22,11 +25,25 @@ const PESTANAS: { valor: GrupoVerificacion; nombre: string }[] = [
 	{ valor: "devueltas", nombre: "Devueltas" },
 	{ valor: "cerradas", nombre: "Cerradas" },
 ]
+const PASOS_DIRECTO = [
+	{ n: 1, titulo: "Revisar y cerrar", texto: "Revise la auditoría finalizada y ciérrela: su informe se genera solo. O devuélvala al auditor." },
+	{ n: 2, titulo: "El auditor confirma", texto: "Confirma que son sus evidencias y sus resultados, o deja una observación. Lo que auditó usted no pasa por aquí." },
+	{ n: 3, titulo: "Informe oficial", texto: "Con la confirmación, el informe y el resultado de la auditoría quedan oficiales." },
+]
 const PASOS = [
 	{ n: 1, titulo: "Verificar", texto: "Revise cada auditoría finalizada con los cinco puntos, o devuélvala al auditor." },
 	{ n: 2, titulo: "Aprobar el informe", texto: "El auditor envía el informe de su auditoría verificada; apruébelo o devuélvalo." },
 	{ n: 3, titulo: "Cerrar", texto: "Con el informe aprobado, cierre la auditoría: su resultado pasa a ser oficial." },
 ]
+const PASO_DIRECTO: Record<string, string> = {
+	esperando_informe: "Falta cerrarla y generar el informe",
+	informe_devuelto: "Informe por corregir",
+	aprobar_informe: "El auditor envió su informe",
+}
+const textoPaso = (f: FilaVerificacion) => {
+	if (f.paso === "por_confirmar") return f.por_confirmar ? `Espera la confirmación de ${f.por_confirmar}` : "Espera la confirmación del auditor"
+	return (datos.value?.directo && PASO_DIRECTO[f.paso ?? ""]) || PASO[f.paso ?? ""]
+}
 const PASO: Record<string, string> = {
 	esperando_informe: "Esperando el informe del auditor",
 	informe_devuelto: "Informe devuelto al auditor",
@@ -63,6 +80,8 @@ type Panel =
 	| { tipo: "devolver"; f: FilaVerificacion; motivo: string; puntos: string[]; plazo: string; ejecucion: Ejecucion | null }
 	| { tipo: "informe"; f: FilaVerificacion; observaciones: string; devolviendo: boolean }
 	| { tipo: "cerrar"; f: FilaVerificacion }
+	| { tipo: "directo"; f: FilaVerificacion; marcados: string[]; comentario: string; hallazgos: boolean }
+	| { tipo: "oficial"; f: FilaVerificacion; motivo: string }
 	| { tipo: "reabrir"; f: FilaVerificacion; motivo: string }
 const panel = ref<Panel | null>(null)
 const TITULO: Record<Panel["tipo"], string> = {
@@ -70,6 +89,8 @@ const TITULO: Record<Panel["tipo"], string> = {
 	devolver: "Devolver para corrección",
 	informe: "Informe de auditoría",
 	cerrar: "Cerrar auditoría",
+	directo: "Cerrar y generar el informe",
+	oficial: "Hacer oficial sin la confirmación",
 	reabrir: "Reapertura excepcional",
 }
 async function abrirDevolver(f: FilaVerificacion) {
@@ -81,14 +102,16 @@ async function abrirDevolver(f: FilaVerificacion) {
 		/* sin la lista, se devuelve igual con el motivo */
 	}
 }
+const revisa = (f: FilaVerificacion) => f.estado === "Ejecutada" && !f.propia
+const irAInformes = (grupo: string) => abrirVista(router, "informes", { grupo }, incrustado)
 const etiquetaPunto = (campo: string) => datos.value?.puntos.find((p) => p.campo === campo)?.etiqueta ?? campo
 
-async function ejecutar(fn: () => Promise<unknown>, texto: string) {
+async function ejecutar<T>(fn: () => Promise<T>, texto: string | ((r: T) => string)) {
 	ocupado.value = true
 	aviso.value = null
 	try {
-		await fn()
-		aviso.value = { tono: "exito", texto }
+		const r = await fn()
+		aviso.value = { tono: "exito", texto: typeof texto === "string" ? texto : texto(r) }
 		panel.value = null
 		await cargar()
 	} catch (e) {
@@ -104,6 +127,15 @@ function confirmarPanel() {
 	if (p.tipo === "verificar") return ejecutar(() => api.verificar(n, p.marcados, p.comentario), `${n} verificada.`)
 	if (p.tipo === "devolver")
 		return ejecutar(() => api.devolver(n, p.motivo, p.puntos, p.plazo || null), `${n} devuelta al auditor.`)
+	if (p.tipo === "directo")
+		return ejecutar(
+			() => api.cerrarDirecto(n, p.marcados, p.comentario, p.hallazgos),
+			(r) => (r.confirma ? `Informe ${r.informe} generado. ${r.confirma} tiene que confirmarlo.` : `${n} cerrada: el informe ${r.informe} es oficial.`),
+		)
+	if (p.tipo === "oficial" && p.f.informe) {
+		const inf = p.f.informe.nombre
+		return ejecutar(() => api.hacerOficial(inf, p.motivo), `Informe ${inf} oficial y ${n} cerrada.`)
+	}
 	if (p.tipo === "cerrar") return ejecutar(() => api.cerrar(n), `${n} cerrada: su resultado es oficial.`)
 	if (p.tipo === "reabrir") return ejecutar(() => api.reabrir(n, p.motivo), `${n} reabierta.`)
 	if (p.tipo === "informe" && p.f.informe) {
@@ -117,7 +149,8 @@ const puedeConfirmar = computed(() => {
 	const p = panel.value
 	if (!p) return false
 	if (p.tipo === "verificar") return p.marcados.length === (datos.value?.puntos.length ?? 5)
-	if (p.tipo === "devolver") return p.motivo.trim().length >= 10
+	if (p.tipo === "directo") return !revisa(p.f) || p.marcados.length === (datos.value?.puntos.length ?? 5)
+	if (p.tipo === "devolver" || p.tipo === "oficial") return p.motivo.trim().length >= 10
 	if (p.tipo === "reabrir") return p.motivo.trim().length >= 10
 	if (p.tipo === "informe") return !p.devolviendo || p.observaciones.trim().length > 0
 	return true
@@ -152,11 +185,11 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 
 		<template v-else>
 			<p v-if="!datos.dpgc" class="m-0 rounded-panel border border-borde bg-superficie p-4 text-sm text-tinta-suave">
-				La verificación y el cierre son de la DPGC: aquí ve el estado de sus auditorías, sin acciones.
+				La verificación y el cierre son de la DPGC: aquí ve el estado de sus auditorías{{ datos.directo ? " y los informes que esperan su confirmación" : ", sin acciones" }}.
 			</p>
 
 			<ol class="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
-				<li v-for="p in PASOS" :key="p.n" class="rounded-panel border border-borde bg-superficie p-4">
+				<li v-for="p in datos.directo ? PASOS_DIRECTO : PASOS" :key="p.n" class="rounded-panel border border-borde bg-superficie p-4">
 					<div class="mb-1 flex items-center gap-2">
 						<span class="grid size-6 shrink-0 place-items-center rounded-full bg-accion text-xs font-bold text-tinta" aria-hidden="true">{{ p.n }}</span>
 						<span class="font-bold text-tinta">{{ p.titulo }}</span>
@@ -228,7 +261,8 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 							<td class="whitespace-nowrap px-4 py-3 text-tinta-suave">{{ fechaCorta(f.fecha_limite) }}</td>
 							<td class="px-4 py-3">
 								<EstadoAuditoria :estado="f.estado" :devuelta="f.devuelta" />
-								<span v-if="f.paso" class="mt-1 block text-xs text-tinta-suave">{{ PASO[f.paso] }}</span>
+								<span v-if="f.paso" class="mt-1 block text-xs text-tinta-suave">{{ textoPaso(f) }}</span>
+								<span v-if="f.paso === 'informe_devuelto' && f.informe?.observaciones" class="mt-1 block max-w-56 text-xs text-aviso">{{ f.informe.observaciones }}</span>
 								<span v-if="f.grupo === 'devueltas' && f.motivo_devolucion" class="mt-1 block max-w-56 text-xs text-tinta-tenue">{{ f.motivo_devolucion }}</span>
 								<span v-if="f.verificado_por && f.grupo !== 'pendientes'" class="mt-1 block text-xs text-tinta-tenue">Verificó: {{ f.verificado_por }}</span>
 							</td>
@@ -242,6 +276,17 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 									>
 										<template #leading><TickCircle :size="16" aria-hidden="true" /></template>
 									</UButton>
+									<UButton
+										v-if="f.acciones.includes('cerrar_directo') && f.paso !== 'informe_devuelto'"
+										size="sm"
+										:label="f.paso === 'aprobar_informe' ? 'Pasar al auditor' : 'Cerrar'"
+										@click="panel = { tipo: 'directo', f, marcados: [], comentario: '', hallazgos: f.por_hallar > 0 }"
+									>
+										<template #leading><TickCircle :size="16" aria-hidden="true" /></template>
+									</UButton>
+									<UButton v-if="f.acciones.includes('cerrar_directo') && f.paso === 'informe_devuelto'" size="sm" label="Corregir el informe" @click="irAInformes('redactar')" />
+									<UButton v-if="f.acciones.includes('confirmar')" size="sm" label="Leer y confirmar" @click="irAInformes('aprobar')" />
+									<UButton v-if="f.acciones.includes('hacer_oficial')" size="sm" color="neutral" variant="outline" label="Hacer oficial" @click="panel = { tipo: 'oficial', f, motivo: '' }" />
 									<UButton v-if="f.acciones.includes('devolver')" size="sm" color="neutral" variant="outline" label="Devolver" @click="abrirDevolver(f)" />
 									<UButton
 										v-if="f.acciones.includes('aprobar_informe')"
@@ -263,7 +308,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 		</template>
 
 		<!-- Panel lateral -->
-		<PanelLateral v-if="panel" :titulo="TITULO[panel.tipo]" :subtitulo="`${panel.f.auditoria} · ${panel.f.programa}`" :retener="ocupado" @cerrar="panel = null">
+		<PanelLateral v-if="panel" :titulo="panel.tipo === 'directo' && panel.f.paso === 'aprobar_informe' ? 'Pasar el informe al auditor' : TITULO[panel.tipo]" :subtitulo="`${panel.f.auditoria} · ${panel.f.programa}`" :retener="ocupado" @cerrar="panel = null">
 				<template v-if="panel.tipo === 'verificar'">
 					<p class="m-0 text-sm text-tinta-suave">Revise todos los puntos. Si alguno no es conforme, devuelva la auditoría.</p>
 					<label v-for="p in datos?.puntos ?? []" :key="p.campo" class="flex items-start gap-2 text-sm text-tinta">
@@ -275,6 +320,42 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 						<textarea v-model="panel.comentario" rows="3" class="rounded-control border border-borde bg-superficie px-3 py-2" />
 					</label>
 					<p class="m-0 text-xs text-tinta-tenue">{{ panel.marcados.length }} de {{ datos?.puntos.length }} puntos revisados</p>
+				</template>
+
+				<template v-else-if="panel.tipo === 'directo'">
+					<p class="m-0 text-sm text-tinta-suave">
+						<template v-if="panel.f.propia">La auditó usted: se cierra sin verificación y su informe queda oficial ahora.</template>
+						<template v-else>El informe se genera con las cifras y las notas del auditor, y le llega a {{ panel.f.lider ?? "quien la auditó" }} para que lo confirme.</template>
+						<template v-if="panel.f.estado === 'Verificada'"> Si quiere cambiar el texto antes, redáctelo en Informes.</template>
+					</p>
+					<fieldset v-if="revisa(panel.f)" class="m-0 grid gap-2 border-0 p-0">
+						<legend class="mb-1 text-sm font-semibold text-tinta">Revise todos los puntos <span class="font-normal text-tinta-tenue">{{ panel.marcados.length }} de {{ datos?.puntos.length }}</span></legend>
+						<label v-for="p in datos?.puntos ?? []" :key="p.campo" class="flex items-start gap-2 text-sm text-tinta">
+							<input v-model="panel.marcados" type="checkbox" :value="p.campo" class="mt-0.5" />
+							{{ p.etiqueta }}
+						</label>
+					</fieldset>
+					<label v-if="panel.f.por_hallar" class="flex items-start gap-2 rounded-control bg-superficie-2 p-3 text-sm text-tinta">
+						<input v-model="panel.hallazgos" type="checkbox" class="mt-0.5" />
+						<span>
+							Generar {{ panel.f.por_hallar === 1 ? "1 hallazgo" : `${panel.f.por_hallar} hallazgos` }} de lo que no cumple o tiene observación
+							<span class="block text-xs text-tinta-suave">Con la auditoría cerrada ya no se podrán generar. Son los que pasan a Seguimiento de acciones.</span>
+						</span>
+					</label>
+					<label v-if="!panel.f.propia" class="grid gap-1 text-sm">
+						<span class="font-semibold">Comentario (opcional)</span>
+						<textarea v-model="panel.comentario" rows="3" class="rounded-control border border-borde bg-superficie px-3 py-2" />
+					</label>
+				</template>
+
+				<template v-else-if="panel.tipo === 'oficial'">
+					<p class="m-0 text-sm text-tinta-suave">
+						El informe queda oficial y la auditoría, cerrada, sin que {{ panel.f.por_confirmar ?? "el auditor" }} lo confirme. El motivo sale en el informe.
+					</p>
+					<label class="grid gap-1 text-sm">
+						<span class="font-semibold">Motivo <span class="font-normal text-tinta-tenue">(mínimo 10 caracteres)</span></span>
+						<textarea v-model="panel.motivo" rows="3" class="rounded-control border border-borde bg-superficie px-3 py-2" />
+					</label>
 				</template>
 
 				<template v-else-if="panel.tipo === 'devolver'">
@@ -331,7 +412,7 @@ const opcionesPeriodo = computed(() => (datos.value?.periodos ?? []).map((p) => 
 					<UButton color="neutral" variant="ghost" label="Cancelar" @click="panel = null" />
 					<UButton
 						:color="panel.tipo === 'reabrir' ? 'warning' : 'primary'"
-						:label="panel.tipo === 'verificar' ? 'Marcar conforme' : panel.tipo === 'devolver' ? 'Devolver' : panel.tipo === 'cerrar' ? 'Confirmar cierre' : panel.tipo === 'reabrir' ? 'Reabrir' : panel.tipo === 'informe' && panel.devolviendo ? 'Devolver informe' : 'Aprobar informe'"
+						:label="panel.tipo === 'directo' ? (panel.f.propia ? 'Cerrar y hacer oficial' : 'Cerrar y pasar al auditor') : panel.tipo === 'oficial' ? 'Hacer oficial' : panel.tipo === 'verificar' ? 'Marcar conforme' : panel.tipo === 'devolver' ? 'Devolver' : panel.tipo === 'cerrar' ? 'Confirmar cierre' : panel.tipo === 'reabrir' ? 'Reabrir' : panel.tipo === 'informe' && panel.devolviendo ? 'Devolver informe' : 'Aprobar informe'"
 						:loading="ocupado"
 						:disabled="!puedeConfirmar"
 						@click="confirmarPanel"

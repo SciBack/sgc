@@ -24,6 +24,7 @@ from frappe.utils import flt
 
 from sgc import auditoria_puntaje as ap
 from sgc.api.v1.auditoria import registro
+from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import POR_CONFIRMAR, auditores_de
 
 LISTA = "Lista Verificacion"
 INICIAR = "Iniciar auditoria"
@@ -55,6 +56,7 @@ def ejecucion(auditoria):
 		 "pendientes": [{"lista", "fila", "codigo", "motivo"}],
 		 "informe": {"nombre", "estado", "conclusiones", "observaciones"} | None}
 
+	1.28.0: `puede.confirmar_informe` (con el informe directo, quien auditó lo confirma).
 	1.22.0: `puede.enviar_informe` y `informe` (el informe de la auditoría verificada que el auditor envía a la DPGC).
 
 	Cada `punto`: {"lista", "fila", "procedimiento", "orden", "tipo", "codigo", "nombre", "pregunta", "resultado",
@@ -83,6 +85,7 @@ def ejecucion(auditoria):
 			"editar": any(p["editable"] for p in puntos),
 			"finalizar": FINALIZAR in acciones,
 			"enviar_informe": _puede_enviar_informe(aud, acciones),
+			"confirmar_informe": _puede_confirmar_informe(aud),
 		},
 		"informe": _informe(aud.informe),
 		"nota_minima": ap.nota_minima(),
@@ -296,13 +299,23 @@ def _informe(nombre):
 
 
 def _puede_enviar_informe(aud, acciones):
-	"""Verificada (aún sin emitir) o con el informe devuelto a borrador, y con permiso de crear o editar el informe."""
+	"""Verificada (aún sin emitir) o con el informe devuelto a borrador, y con permiso de crear o editar el informe.
+	Con el informe directo (1.28.0) no lo envía el auditor: lo genera la dirección de calidad al cerrar."""
+	if ap.informe_directo():
+		return False
 	if aud.estado == "Verificada":
 		return EMITIR in acciones and frappe.has_permission("Informe Auditoria", "create")
 	if aud.estado == "Informe emitido" and aud.informe:
 		return frappe.db.get_value("Informe Auditoria", aud.informe, "estado") == "Borrador" and frappe.has_permission(
 			"Informe Auditoria", "write", aud.informe)
 	return False
+
+
+def _puede_confirmar_informe(aud):
+	"""1.28.0: el informe directo espera a quien auditó, y quien llama auditó y no lo emitió."""
+	informe = frappe.db.get_value("Informe Auditoria", aud.informe, ["estado", "emitido_por"], as_dict=True) if aud.informe else None
+	return bool(informe and informe.estado == POR_CONFIRMAR and informe.emitido_por != frappe.session.user
+				and frappe.session.user in auditores_de(aud.name))
 
 
 @frappe.whitelist(methods=["POST"])

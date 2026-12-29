@@ -4,23 +4,29 @@
     <bpmn:participant id="Participant_Informe_Auditoria" name="Informe Auditoria SGC" processRef="Process_Informe_Auditoria" />
   </bpmn:collaboration>
   <bpmn:process id="Process_Informe_Auditoria" isExecutable="false">
-    <bpmn:documentation>El informe de una auditoría interna. ISO 19011 §6.5 rige su preparación y distribución, y §6.5.1 exige revisarlo y aprobarlo antes de distribuirlo: por eso no lo aprueba quien lo emitió, quien lo creó ni nadie del equipo auditor, y lo aprobado queda congelado — se distribuye lo que se aprobó. Es además una entrada de la revisión por la dirección (ISO 9001:2015 §9.3). Que un hallazgo o la auditoría no se cierren sin el informe aprobado es regla de la casa, no de la norma.</bpmn:documentation>
+    <bpmn:documentation>El informe de una auditoría interna. ISO 19011 §6.5 rige su preparación y distribución, y §6.5.1 exige revisarlo y aprobarlo antes de distribuirlo: por eso no lo aprueba quien lo emitió, quien lo creó ni nadie del equipo auditor, y lo aprobado queda congelado — se distribuye lo que se aprobó. Es además una entrada de la revisión por la dirección (ISO 9001:2015 §9.3). Que un hallazgo o la auditoría no se cierren sin el informe aprobado es regla de la casa, no de la norma. ISO 19011 es una guía: la institución que no tiene quien lo apruebe puede apagar ese paso, y entonces lo emite la dirección de calidad y lo confirma, o lo observa, quien auditó.</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
       <bpmn:lane id="Lane_Auditor_Interno" name="Auditor Interno">
         <bpmn:flowNodeRef>Task_Borrador__Enviar_a_revision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Por_confirmar__Confirmar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Por_confirmar__Observar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Borrador</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Por_confirmar</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_DPGC" name="DPGC">
         <bpmn:flowNodeRef>Task_En_revision__Aprobar</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_En_revision__Devolver_a_borrador</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Aprobado__Distribuir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Borrador__Enviar_al_auditor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Por_confirmar__Hacer_oficial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Borrador__Hacer_oficial</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_En_revision</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Distribuido</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:userTask id="Task_Borrador__Enviar_a_revision" name="Enviar a revision">
-      <bpmn:incoming>Flow_inicio</bpmn:incoming>
-      <bpmn:incoming>Flow_En_revision_Devolver_a_borrador_hacia_Borrador</bpmn:incoming>
+      <bpmn:incoming>Flow_gw_Borrador_Enviar_a_revision</bpmn:incoming>
       <bpmn:outgoing>Flow_Borrador_Enviar_a_revision_hacia_En_revision</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Task_En_revision__Aprobar" name="Aprobar">
@@ -33,12 +39,49 @@
     </bpmn:userTask>
     <bpmn:userTask id="Task_Aprobado__Distribuir" name="Distribuir">
       <bpmn:incoming>Flow_En_revision_Aprobar_hacia_Aprobado</bpmn:incoming>
+      <bpmn:incoming>Flow_Por_confirmar_Confirmar_hacia_Aprobado</bpmn:incoming>
+      <bpmn:incoming>Flow_Por_confirmar_Hacer_oficial_hacia_Aprobado</bpmn:incoming>
+      <bpmn:incoming>Flow_Borrador_Hacer_oficial_hacia_Aprobado</bpmn:incoming>
       <bpmn:outgoing>Flow_Aprobado_Distribuir_hacia_Distribuido</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:userTask id="Task_Borrador__Enviar_al_auditor" name="Enviar al auditor">
+      <bpmn:incoming>Flow_gw_Borrador_Enviar_al_auditor</bpmn:incoming>
+      <bpmn:outgoing>Flow_Borrador_Enviar_al_auditor_hacia_Por_confirmar</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Por_confirmar__Confirmar" name="Confirmar">
+      <bpmn:incoming>Flow_gw_Por_confirmar_Confirmar</bpmn:incoming>
+      <bpmn:outgoing>Flow_Por_confirmar_Confirmar_hacia_Aprobado</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Por_confirmar__Observar" name="Observar">
+      <bpmn:incoming>Flow_gw_Por_confirmar_Observar</bpmn:incoming>
+      <bpmn:outgoing>Flow_Por_confirmar_Observar_hacia_Borrador</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Por_confirmar__Hacer_oficial" name="Hacer oficial">
+      <bpmn:incoming>Flow_gw_Por_confirmar_Hacer_oficial</bpmn:incoming>
+      <bpmn:outgoing>Flow_Por_confirmar_Hacer_oficial_hacia_Aprobado</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Borrador__Hacer_oficial" name="Hacer oficial">
+      <bpmn:incoming>Flow_gw_Borrador_Hacer_oficial</bpmn:incoming>
+      <bpmn:outgoing>Flow_Borrador_Hacer_oficial_hacia_Aprobado</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Borrador" name="Borrador">
+      <bpmn:incoming>Flow_inicio</bpmn:incoming>
+      <bpmn:incoming>Flow_En_revision_Devolver_a_borrador_hacia_Borrador</bpmn:incoming>
+      <bpmn:incoming>Flow_Por_confirmar_Observar_hacia_Borrador</bpmn:incoming>
+      <bpmn:outgoing>Flow_gw_Borrador_Enviar_a_revision</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Borrador_Enviar_al_auditor</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Borrador_Hacer_oficial</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="Gateway_En_revision" name="En revision">
       <bpmn:incoming>Flow_Borrador_Enviar_a_revision_hacia_En_revision</bpmn:incoming>
       <bpmn:outgoing>Flow_gw_En_revision_Aprobar</bpmn:outgoing>
       <bpmn:outgoing>Flow_gw_En_revision_Devolver_a_borrador</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_Por_confirmar" name="Por confirmar">
+      <bpmn:incoming>Flow_Borrador_Enviar_al_auditor_hacia_Por_confirmar</bpmn:incoming>
+      <bpmn:outgoing>Flow_gw_Por_confirmar_Confirmar</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Por_confirmar_Observar</bpmn:outgoing>
+      <bpmn:outgoing>Flow_gw_Por_confirmar_Hacer_oficial</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="End_Distribuido" name="Distribuido">
       <bpmn:incoming>Flow_Aprobado_Distribuir_hacia_Distribuido</bpmn:incoming>
@@ -46,7 +89,9 @@
     <bpmn:startEvent id="StartEvent_1" name="Inicio">
       <bpmn:outgoing>Flow_inicio</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:sequenceFlow id="Flow_inicio" sourceRef="StartEvent_1" targetRef="Task_Borrador__Enviar_a_revision">
+    <bpmn:sequenceFlow id="Flow_inicio" sourceRef="StartEvent_1" targetRef="Gateway_Borrador">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Borrador_Enviar_a_revision" sourceRef="Gateway_Borrador" targetRef="Task_Borrador__Enviar_a_revision">
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Borrador_Enviar_a_revision_hacia_En_revision" sourceRef="Task_Borrador__Enviar_a_revision" targetRef="Gateway_En_revision">
       <bpmn:extensionElements>
@@ -62,7 +107,7 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_gw_En_revision_Devolver_a_borrador" sourceRef="Gateway_En_revision" targetRef="Task_En_revision__Devolver_a_borrador">
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_En_revision_Devolver_a_borrador_hacia_Borrador" sourceRef="Task_En_revision__Devolver_a_borrador" targetRef="Task_Borrador__Enviar_a_revision">
+    <bpmn:sequenceFlow id="Flow_En_revision_Devolver_a_borrador_hacia_Borrador" sourceRef="Task_En_revision__Devolver_a_borrador" targetRef="Gateway_Borrador">
       <bpmn:extensionElements>
         <sgc:transicion rol="DPGC" autoaprobacion="1" />
       </bpmn:extensionElements>
@@ -72,35 +117,91 @@
         <sgc:transicion rol="DPGC" autoaprobacion="1" />
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Borrador_Enviar_al_auditor" sourceRef="Gateway_Borrador" targetRef="Task_Borrador__Enviar_al_auditor">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Borrador_Enviar_al_auditor_hacia_Por_confirmar" sourceRef="Task_Borrador__Enviar_al_auditor" targetRef="Gateway_Por_confirmar">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Por_confirmar_Confirmar" sourceRef="Gateway_Por_confirmar" targetRef="Task_Por_confirmar__Confirmar">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Por_confirmar_Confirmar_hacia_Aprobado" sourceRef="Task_Por_confirmar__Confirmar" targetRef="Task_Aprobado__Distribuir">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="Auditor Interno" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Por_confirmar_Observar" sourceRef="Gateway_Por_confirmar" targetRef="Task_Por_confirmar__Observar">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Por_confirmar_Observar_hacia_Borrador" sourceRef="Task_Por_confirmar__Observar" targetRef="Gateway_Borrador">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="Auditor Interno" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Por_confirmar_Hacer_oficial" sourceRef="Gateway_Por_confirmar" targetRef="Task_Por_confirmar__Hacer_oficial">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Por_confirmar_Hacer_oficial_hacia_Aprobado" sourceRef="Task_Por_confirmar__Hacer_oficial" targetRef="Task_Aprobado__Distribuir">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_gw_Borrador_Hacer_oficial" sourceRef="Gateway_Borrador" targetRef="Task_Borrador__Hacer_oficial">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Borrador_Hacer_oficial_hacia_Aprobado" sourceRef="Task_Borrador__Hacer_oficial" targetRef="Task_Aprobado__Distribuir">
+      <bpmn:extensionElements>
+        <sgc:transicion rol="DPGC" autoaprobacion="1" />
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Shape_Participant_Informe_Auditoria" bpmnElement="Participant_Informe_Auditoria" isHorizontal="true">
-        <dc:Bounds x="200" y="80" width="1346" height="320" />
+        <dc:Bounds x="200" y="80" width="1946" height="320" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Auditor_Interno" bpmnElement="Lane_Auditor_Interno" isHorizontal="true">
-        <dc:Bounds x="230" y="80" width="1316" height="160" />
+        <dc:Bounds x="230" y="80" width="1916" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_DPGC" bpmnElement="Lane_DPGC" isHorizontal="true">
-        <dc:Bounds x="230" y="240" width="1316" height="160" />
+        <dc:Bounds x="230" y="240" width="1916" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Borrador__Enviar_a_revision" bpmnElement="Task_Borrador__Enviar_a_revision">
-        <dc:Bounds x="430" y="120" width="120" height="80" />
+        <dc:Bounds x="630" y="120" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_En_revision__Aprobar" bpmnElement="Task_En_revision__Aprobar">
-        <dc:Bounds x="830" y="280" width="120" height="80" />
+        <dc:Bounds x="1430" y="280" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_En_revision__Devolver_a_borrador" bpmnElement="Task_En_revision__Devolver_a_borrador">
-        <dc:Bounds x="1030" y="280" width="120" height="80" />
+        <dc:Bounds x="1630" y="280" width="120" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Aprobado__Distribuir" bpmnElement="Task_Aprobado__Distribuir">
-        <dc:Bounds x="1230" y="280" width="120" height="80" />
+        <dc:Bounds x="1030" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Borrador__Enviar_al_auditor" bpmnElement="Task_Borrador__Enviar_al_auditor">
+        <dc:Bounds x="630" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Por_confirmar__Confirmar" bpmnElement="Task_Por_confirmar__Confirmar">
+        <dc:Bounds x="1030" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Por_confirmar__Observar" bpmnElement="Task_Por_confirmar__Observar">
+        <dc:Bounds x="1230" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Por_confirmar__Hacer_oficial" bpmnElement="Task_Por_confirmar__Hacer_oficial">
+        <dc:Bounds x="1830" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Borrador__Hacer_oficial" bpmnElement="Task_Borrador__Hacer_oficial">
+        <dc:Bounds x="830" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_Borrador" bpmnElement="Gateway_Borrador">
+        <dc:Bounds x="430" y="135" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Gateway_En_revision" bpmnElement="Gateway_En_revision">
-        <dc:Bounds x="630" y="295" width="50" height="50" />
+        <dc:Bounds x="1230" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_Por_confirmar" bpmnElement="Gateway_Por_confirmar">
+        <dc:Bounds x="830" y="135" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_End_Distribuido" bpmnElement="End_Distribuido">
-        <dc:Bounds x="1430" y="302" width="36" height="36" />
+        <dc:Bounds x="2030" y="302" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_StartEvent_1" bpmnElement="StartEvent_1">
         <dc:Bounds x="230" y="142" width="36" height="36" />
@@ -109,33 +210,89 @@
         <di:waypoint x="266" y="160" />
         <di:waypoint x="430" y="160" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Borrador_Enviar_a_revision" bpmnElement="Flow_gw_Borrador_Enviar_a_revision">
+        <di:waypoint x="480" y="160" />
+        <di:waypoint x="630" y="160" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Borrador_Enviar_a_revision_hacia_En_revision" bpmnElement="Flow_Borrador_Enviar_a_revision_hacia_En_revision">
-        <di:waypoint x="550" y="160" />
-        <di:waypoint x="550" y="295" />
-        <di:waypoint x="655" y="295" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_gw_En_revision_Aprobar" bpmnElement="Flow_gw_En_revision_Aprobar">
-        <di:waypoint x="680" y="320" />
-        <di:waypoint x="830" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_En_revision_Aprobar_hacia_Aprobado" bpmnElement="Flow_En_revision_Aprobar_hacia_Aprobado">
-        <di:waypoint x="890" y="280" />
-        <di:waypoint x="1230" y="280" />
+        <di:waypoint x="690" y="200" />
+        <di:waypoint x="1230" y="200" />
         <di:waypoint x="1230" y="320" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_En_revision_Aprobar" bpmnElement="Flow_gw_En_revision_Aprobar">
+        <di:waypoint x="1280" y="320" />
+        <di:waypoint x="1430" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_En_revision_Aprobar_hacia_Aprobado" bpmnElement="Flow_En_revision_Aprobar_hacia_Aprobado">
+        <di:waypoint x="1430" y="320" />
+        <di:waypoint x="1430" y="282" />
+        <di:waypoint x="1150" y="282" />
+        <di:waypoint x="1150" y="320" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_gw_En_revision_Devolver_a_borrador" bpmnElement="Flow_gw_En_revision_Devolver_a_borrador">
-        <di:waypoint x="655" y="295" />
-        <di:waypoint x="655" y="280" />
-        <di:waypoint x="1090" y="280" />
+        <di:waypoint x="1255" y="295" />
+        <di:waypoint x="1255" y="280" />
+        <di:waypoint x="1690" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_En_revision_Devolver_a_borrador_hacia_Borrador" bpmnElement="Flow_En_revision_Devolver_a_borrador_hacia_Borrador">
-        <di:waypoint x="1030" y="320" />
-        <di:waypoint x="1030" y="160" />
-        <di:waypoint x="550" y="160" />
+        <di:waypoint x="1630" y="320" />
+        <di:waypoint x="1630" y="205" />
+        <di:waypoint x="455" y="205" />
+        <di:waypoint x="455" y="185" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Aprobado_Distribuir_hacia_Distribuido" bpmnElement="Flow_Aprobado_Distribuir_hacia_Distribuido">
-        <di:waypoint x="1350" y="320" />
-        <di:waypoint x="1430" y="320" />
+        <di:waypoint x="1090" y="280" />
+        <di:waypoint x="2030" y="280" />
+        <di:waypoint x="2030" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Borrador_Enviar_al_auditor" bpmnElement="Flow_gw_Borrador_Enviar_al_auditor">
+        <di:waypoint x="455" y="185" />
+        <di:waypoint x="455" y="320" />
+        <di:waypoint x="630" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Borrador_Enviar_al_auditor_hacia_Por_confirmar" bpmnElement="Flow_Borrador_Enviar_al_auditor_hacia_Por_confirmar">
+        <di:waypoint x="750" y="320" />
+        <di:waypoint x="750" y="160" />
+        <di:waypoint x="830" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Por_confirmar_Confirmar" bpmnElement="Flow_gw_Por_confirmar_Confirmar">
+        <di:waypoint x="880" y="160" />
+        <di:waypoint x="1030" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Por_confirmar_Confirmar_hacia_Aprobado" bpmnElement="Flow_Por_confirmar_Confirmar_hacia_Aprobado">
+        <di:waypoint x="1090" y="200" />
+        <di:waypoint x="1090" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Por_confirmar_Observar" bpmnElement="Flow_gw_Por_confirmar_Observar">
+        <di:waypoint x="855" y="135" />
+        <di:waypoint x="855" y="120" />
+        <di:waypoint x="1290" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Por_confirmar_Observar_hacia_Borrador" bpmnElement="Flow_Por_confirmar_Observar_hacia_Borrador">
+        <di:waypoint x="1290" y="120" />
+        <di:waypoint x="455" y="120" />
+        <di:waypoint x="455" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Por_confirmar_Hacer_oficial" bpmnElement="Flow_gw_Por_confirmar_Hacer_oficial">
+        <di:waypoint x="855" y="185" />
+        <di:waypoint x="855" y="205" />
+        <di:waypoint x="1830" y="205" />
+        <di:waypoint x="1830" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Por_confirmar_Hacer_oficial_hacia_Aprobado" bpmnElement="Flow_Por_confirmar_Hacer_oficial_hacia_Aprobado">
+        <di:waypoint x="1830" y="320" />
+        <di:waypoint x="1830" y="280" />
+        <di:waypoint x="1090" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_gw_Borrador_Hacer_oficial" bpmnElement="Flow_gw_Borrador_Hacer_oficial">
+        <di:waypoint x="455" y="185" />
+        <di:waypoint x="455" y="205" />
+        <di:waypoint x="830" y="205" />
+        <di:waypoint x="830" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Borrador_Hacer_oficial_hacia_Aprobado" bpmnElement="Flow_Borrador_Hacer_oficial_hacia_Aprobado">
+        <di:waypoint x="950" y="320" />
+        <di:waypoint x="1030" y="320" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
