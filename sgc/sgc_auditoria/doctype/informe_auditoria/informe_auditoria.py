@@ -22,6 +22,16 @@ borrador». Reglas del controlador, porque `allow_self_approval` solo mira al ow
 4. Un informe aprobado no cambia: ni su contenido ni sus contadores. Lo que se
    distribuye es lo que se aprobó.
 
+Informe directo (1.28.0, `sgc_auditoria_aprobacion_informe: 0`): la institución apaga la
+aprobación de otra persona, sin perderla. Entonces lo emite la dirección de calidad y
+Borrador -> Por confirmar -> Aprobado:
+
+5. Lo confirma alguien del equipo auditor que no sea quien lo emite, o lo observa diciendo
+   qué no está bien y vuelve a borrador. Al confirmarlo queda oficial y la auditoría se cierra.
+6. Si la auditó quien emite el informe, no hay a quién pedirle confirmación: lo hace oficial.
+7. La dirección de calidad puede hacerlo oficial sin la confirmación, con su motivo.
+8. `aprobado_por` queda vacío: nadie independiente lo aprobó, y el informe lo dice así.
+
 Y lo que pide el pliego («enviar a aprobación antes de levantar los hallazgos»):
 un hallazgo no se cierra, ni la auditoría, sin el informe aprobado
 (`Hallazgo Auditoria` y `Auditoria`, ver `informe_aprobado`).
@@ -30,8 +40,10 @@ un hallazgo no se cierra, ni la auditoría, sin el informe aprobado
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.model.workflow import apply_workflow
 from frappe.utils import nowdate
 
+from sgc import auditoria_puntaje
 from sgc.naming import siguiente_correlativo
 
 # Mapa tipo de hallazgo -> campo contador del informe.
@@ -43,6 +55,8 @@ CONTADORES = {
 }
 
 APROBADOS = ("Aprobado", "Distribuido")
+POR_CONFIRMAR = "Por confirmar"
+COORDINACION = {"DPGC", "System Manager"}
 
 # Lo que un informe aprobado ya no puede cambiar.
 CONTENIDO = ("auditoria", "resumen_ejecutivo", "conclusiones", "recomendaciones", "pdf")
@@ -59,6 +73,15 @@ def informe_aprobado(auditoria):
 
 
 
+def auditores_de(auditoria):
+    """Quién hizo la auditoría: el líder, el resto del equipo y quien completó alguna de sus listas, sin repetir."""
+    equipo = frappe.get_all("Equipo Auditoria", filters={"parent": auditoria, "parenttype": "Auditoria"},
+                            fields=["usuario", "rol"], order_by="idx asc", limit=0)
+    lideres = [m.usuario for m in equipo if m.rol == "Auditor lider"]
+    completaron = frappe.get_all("Lista Verificacion", filters={"auditoria": auditoria}, pluck="completada_por", limit=0)
+    return list(dict.fromkeys(u for u in [*lideres, *(m.usuario for m in equipo), *completaron] if u))
+
+
 class InformeAuditoria(Document):
     def before_insert(self):
         # autoname es `field:codigo`: si no se indicó, se compone IAU-{anio}-NNNN.
@@ -70,6 +93,8 @@ class InformeAuditoria(Document):
         self._congelar_si_aprobado(anterior)
         if not (anterior and anterior.estado in APROBADOS):
             self._consolidar_hallazgos()
+        if self.estado in ("Borrador", "En revision"):
+            self.directo = int(auditoria_puntaje.informe_directo())
         if not self.fecha_emision:
             self.fecha_emision = nowdate()
         if not self.emitido_por:
@@ -81,8 +106,8 @@ class InformeAuditoria(Document):
         return self.estado == estado and (not anterior or anterior.estado != estado)
 
     def _congelar_si_aprobado(self, anterior):
-        """Lo aprobado es lo que se distribuye: no se reescribe después."""
-        if not anterior or anterior.estado not in APROBADOS:
+        """Lo aprobado es lo que se distribuye, y lo que se confirma es lo que se envió: no se reescribe después."""
+        if not anterior or anterior.estado not in (*APROBADOS, POR_CONFIRMAR):
             return
         cambiados = [c for c in CONTENIDO if self.get(c) != anterior.get(c)]
         if cambiados:
@@ -107,14 +132,23 @@ class InformeAuditoria(Document):
             self.emitido_por = usuario
             self.fecha_emision = nowdate()
 
-        if self.estado == "Borrador" and anterior.estado == "En revision":
+        if self._entra_en(POR_CONFIRMAR, anterior):
+            self._pedir_confirmacion(usuario)
+
+        if self.estado == "Borrador" and anterior.estado in ("En revision", POR_CONFIRMAR):
+            if anterior.estado == POR_CONFIRMAR:
+                self._exigir_auditor_que_confirma(usuario)
             if not (self.observaciones_revision or "").strip():
                 frappe.throw(_("Explique en las observaciones qué hay que corregir antes de "
                                "devolver el informe."), title=_("Devolución sin motivo"))
 
         if self._entra_en("Aprobado", anterior):
-            self._validar_aprobador_independiente(usuario)
-            self.aprobado_por = usuario
+            if anterior.estado == "En revision":
+                self._validar_aprobador_independiente(usuario)
+                self.aprobado_por = usuario
+            else:
+                self._hacer_oficial(usuario, anterior)
+                self.flags.concluir_auditoria = True
             self.fecha_aprobacion = nowdate()
 
         if self._entra_en("Distribuido", anterior):
@@ -123,6 +157,68 @@ class InformeAuditoria(Document):
                              title=_("Sin destinatarios"))
             self.distribuido_por = usuario
             self.fecha_distribucion = nowdate()
+
+    # ------------------------------------------------------- informe directo (1.28.0)
+    def _pedir_confirmacion(self, usuario):
+        """La dirección de calidad emite el informe y se lo pasa a quien auditó."""
+        if not auditoria_puntaje.informe_directo():
+            frappe.throw(_("La institución pide que otra persona de la dirección de calidad apruebe el informe: "
+                           "envíelo a revisión."), title=_("Informe con aprobación"))
+        self._exigir_contenido()
+        otros = [u for u in auditores_de(self.auditoria) if u != usuario]
+        if not otros:
+            frappe.throw(_("La auditó usted: no hay a quién pedirle la confirmación. Hágalo oficial."),
+                         title=_("Sin otro auditor"))
+        self.confirma = otros[0]
+        self.emitido_por = usuario
+        self.fecha_emision = nowdate()
+        self.observaciones_revision = None
+        self.motivo_sin_confirmar = None
+
+    def _exigir_auditor_que_confirma(self, usuario):
+        if usuario == self.emitido_por or usuario not in auditores_de(self.auditoria):
+            frappe.throw(_("Lo confirma o lo observa alguien del equipo auditor que no lo haya emitido."),
+                         title=_("No le toca confirmarlo"))
+
+    def _hacer_oficial(self, usuario, anterior):
+        """Cómo queda oficial sin aprobación de otra persona: confirmado, con un motivo, o de quien auditó y lo emite."""
+        auditores = auditores_de(self.auditoria)
+        if anterior.estado == POR_CONFIRMAR and usuario in auditores and usuario != self.emitido_por:
+            if frappe.db.get_value("Auditoria", self.auditoria, "estado") != "Informe emitido":
+                frappe.throw(_("La auditoría se reabrió: espere el informe nuevo."), title=_("Informe retirado"))
+            self.confirmado_por = usuario
+            self.fecha_confirmacion = nowdate()
+            self.motivo_sin_confirmar = None
+            return
+        if not set(frappe.get_roles(usuario)) & COORDINACION:
+            self._exigir_auditor_que_confirma(usuario)
+        if anterior.estado == POR_CONFIRMAR:
+            if not (self.motivo_sin_confirmar or "").strip():
+                frappe.throw(_("Escriba por qué queda oficial sin la confirmación del auditor."),
+                             title=_("Falta el motivo"))
+            return
+        if not auditoria_puntaje.informe_directo():
+            frappe.throw(_("El informe se envía a revisión y lo aprueba otra persona."), title=_("Informe con aprobación"))
+        if usuario not in auditores:
+            frappe.throw(_("La auditó otra persona: envíele el informe para que lo confirme."),
+                         title=_("Falta la confirmación"))
+        self._exigir_contenido()
+        self.confirma = None
+        self.emitido_por = usuario
+        self.fecha_emision = nowdate()
+
+    def _exigir_contenido(self):
+        if not ((self.conclusiones or "").strip() or (self.resumen_ejecutivo or "").strip()):
+            frappe.throw(_("Redacte el resumen ejecutivo o las conclusiones antes de emitir el informe."),
+                         title=_("Informe vacío"))
+
+    def _concluir_auditoria(self):
+        """Oficial el informe directo, la auditoría se cierra en el mismo acto, por su flujo."""
+        auditoria = frappe.get_doc("Auditoria", self.auditoria)
+        if auditoria.estado == "Verificada":
+            auditoria = apply_workflow(auditoria, "Emitir informe")
+        if auditoria.estado != "Cerrada":
+            apply_workflow(auditoria, "Cerrar auditoria")
 
     def _validar_aprobador_independiente(self, usuario):
         """Aprobar es revisar el trabajo de otro (ISO 19011 §6.5.1).
@@ -151,6 +247,9 @@ class InformeAuditoria(Document):
                     "Auditoria", self.auditoria, "informe", self.name,
                     update_modified=False,
                 )
+        if self.flags.concluir_auditoria:
+            self.flags.concluir_auditoria = False
+            self._concluir_auditoria()
 
     # ---------------------------------------------------------------- helpers
     def _generar_codigo(self) -> str:
@@ -199,6 +298,9 @@ class InformeAuditoria(Document):
         aprobó quien lo aprobó, ambos sellados por el sistema. Una firma solo se imprime si el acto ocurrió en el
         sistema: el informe sin aprobar sale con el espacio «Pendiente de aprobación», nunca con una firma.
         La imagen es la «Firma digitalizada» del usuario (`User.sgc_firma`).
+
+        1.28.0: `firmas` trae las que tocan según cómo salió el informe. El directo lleva la de quien lo emitió y la de
+        quien auditó y lo confirmó; `nota_firmas` dice cuándo quedó oficial sin esa confirmación.
         """
         self.check_permission("read")
         auditoria = frappe.get_doc("Auditoria", self.auditoria) if self.auditoria else None
@@ -224,8 +326,20 @@ class InformeAuditoria(Document):
         from sgc import auditoria_puntaje as ap
 
         registros, indicadores = self._puntos_impresion([l.name for l in listas], ap)
+        oficial = self.estado in APROBADOS
+        elaboro = firma(self.emitido_por, self.fecha_emision, self.estado != "Borrador")
+        aprobo = firma(self.aprobado_por, self.fecha_aprobacion, oficial)
+        firmas, nota = [(_("Elaborado por"), elaboro), (_("Aprobado por"), aprobo)], None
+        if self.directo and not self.aprobado_por:
+            firmas = [(_("Emitido por"), elaboro)]
+            if self.confirmado_por or not oficial:
+                firmas.append((_("Confirmado por el auditor"), firma(self.confirmado_por, self.fecha_confirmacion, oficial)))
+            elif self.motivo_sin_confirmar:
+                nota = _("Oficial sin la confirmación del equipo auditor: {0}").format(self.motivo_sin_confirmar)
+            else:
+                nota = _("Lo emite quien hizo la auditoría.")
         return {
-            "oficial": self.estado in APROBADOS,
+            "oficial": oficial,
             "registros": registros,
             "indicadores": indicadores,
             "auditoria": auditoria.as_dict() if auditoria else {},
@@ -236,8 +350,10 @@ class InformeAuditoria(Document):
             "indicadores_con_dato": sum(l.indicadores_con_dato or 0 for l in listas),
             "indicadores_en_meta": sum(l.indicadores_en_meta or 0 for l in listas),
             "hallazgos": hallazgos,
-            "elaboro": firma(self.emitido_por, self.fecha_emision, self.estado != "Borrador"),
-            "aprobo": firma(self.aprobado_por, self.fecha_aprobacion, self.estado in ("Aprobado", "Distribuido")),
+            "elaboro": elaboro,
+            "aprobo": aprobo,
+            "firmas": firmas,
+            "nota_firmas": nota,
         }
 
     def _puntos_impresion(self, listas, ap):

@@ -39,6 +39,13 @@
   "destinatarios",
   "distribuido_por",
   "fecha_distribucion",
+  "sec_confirmacion",
+  "directo",
+  "confirma",
+  "col_confirmacion",
+  "confirmado_por",
+  "fecha_confirmacion",
+  "motivo_sin_confirmar",
   "tab_conexiones"
  ],
  "fields": [
@@ -80,7 +87,7 @@
    "in_standard_filter": 1,
    "label": "Estado",
    "no_copy": 1,
-   "options": "Borrador\nEn revision\nAprobado\nDistribuido",
+   "options": "Borrador\nEn revision\nPor confirmar\nAprobado\nDistribuido",
    "read_only": 1
   },
   {
@@ -236,6 +243,54 @@
    "read_only": 1
   },
   {
+   "fieldname": "sec_confirmacion",
+   "fieldtype": "Section Break",
+   "label": "Confirmación del auditor",
+   "depends_on": "eval:doc.directo || doc.confirma"
+  },
+  {
+   "fieldname": "directo",
+   "fieldtype": "Check",
+   "label": "Informe directo",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1,
+   "description": "La institución no pide que otra persona de la dirección de calidad apruebe el informe: lo confirma quien auditó."
+  },
+  {
+   "fieldname": "confirma",
+   "fieldtype": "Link",
+   "label": "Auditor que confirma",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "col_confirmacion",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "confirmado_por",
+   "fieldtype": "Link",
+   "label": "Confirmado por",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fecha_confirmacion",
+   "fieldtype": "Date",
+   "label": "Fecha de confirmación",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "motivo_sin_confirmar",
+   "fieldtype": "Small Text",
+   "label": "Motivo para hacerlo oficial sin la confirmación",
+   "no_copy": 1
+  },
+  {
    "fieldname": "tab_conexiones",
    "fieldtype": "Tab Break",
    "label": "Conexiones",
@@ -251,7 +306,7 @@
    "link_fieldname": "informe"
   }
  ],
- "modified": "2026-12-22 15:00:00.000000",
+ "modified": "2026-12-29 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "Informe Auditoria",
@@ -261,7 +316,8 @@
    "export": 1,
    "read": 1,
    "role": "DPGC",
-   "write": 1
+   "write": 1,
+   "create": 1
   },
   {
    "export": 1,

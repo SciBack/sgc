@@ -47,8 +47,12 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import formatdate, getdate, nowdate
 
-from sgc import auditoria_puntaje, competencias, plazos, tareas
-from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import informe_aprobado
+from sgc import auditoria_alcance, auditoria_puntaje, competencias, plazos, tareas
+from sgc.sgc_auditoria.doctype.informe_auditoria.informe_auditoria import (
+    POR_CONFIRMAR,
+    auditores_de,
+    informe_aprobado,
+)
 
 # Orden del ciclo de vida (coincide con el Workflow "Auditoria SGC").
 ORDEN = {
@@ -69,6 +73,7 @@ PROGRAMA_EN_MARCHA = ("Aprobado", "En ejecucion")
 
 class Auditoria(Document):
     def validate(self):
+        self._criterio_del_procedimiento()
         self._validar_requisitos_por_estado()
         self._validar_transicion()
         self._validar_auditor_obligatorio()
@@ -81,6 +86,9 @@ class Auditoria(Document):
         self._sincronizar_tareas()
         if self.flags.get("devuelta"):
             self._reabrir_listas()
+        if self.flags.get("sin_verificacion"):
+            self.flags.sin_verificacion = False
+            self.add_comment("Comment", _("Cerrada sin verificación: la cierra quien la auditó."))
 
     # ------------------------------------------------ plan de actividades (#35)
     def _sellar_actividades(self):
@@ -144,6 +152,19 @@ class Auditoria(Document):
     def _estado_anterior(self):
         anterior = None if self.is_new() else self.get_doc_before_save()
         return anterior.estado if anterior else None
+
+    def _criterio_del_procedimiento(self):
+        """Quien audita un procedimiento lo audita contra ese procedimiento: es su criterio (ISO 19011 §3.7).
+
+        Sin esto, una auditoría programada en bloque nacía sin criterios y el auditor no podía iniciarla (1.28.0).
+        """
+        if self.criterios or not self.procedimiento or self.estado not in ("Planificada", "En ejecucion"):
+            return
+        proc = frappe.db.get_value("Procedimiento", self.procedimiento, ["codigo", "titulo", "version"], as_dict=True)
+        if proc:
+            version = _(", versión {0}").format(proc.version) if proc.version else ""
+            self.append("criterios", {"tipo_criterio": "Documento controlado",
+                                      "referencia": f"{proc.codigo} · {proc.titulo}"[:120] + version})
 
     def _validar_requisitos_por_estado(self):
         if self.estado == ANULADA:
@@ -258,8 +279,10 @@ class Auditoria(Document):
             self._validar_verificacion()
         elif antes == "Ejecutada" and self.estado == "En ejecucion":
             self._validar_devolucion()
-        elif antes == "Informe emitido" and self.estado == "Cerrada":
-            self._exigir_ajeno(_("la cierra"))
+        elif antes and self.estado == "Cerrada":
+            self._validar_quien_cierra(antes)
+        elif antes == "Informe emitido" and self.estado == "Ejecutada":
+            self._retirar_informe()
         elif self.estado == ANULADA:
             self._validar_anulacion()
 
@@ -287,6 +310,28 @@ class Auditoria(Document):
         self._exigir_ajeno(_("la verifica"))
         self.verificado_por = frappe.session.user
         self.fecha_verificacion = nowdate()
+
+    def _validar_quien_cierra(self, antes):
+        """La cierra quien no la auditó. Con el informe directo (1.28.0) también se cierra al confirmarlo su auditor, y
+        quien la auditó y emite su informe la cierra sin verificación: queda escrito en el historial."""
+        usuario = frappe.session.user
+        if self.informe and frappe.db.get_value("Informe Auditoria", self.informe, "confirmado_por") == usuario:
+            return
+        if not auditoria_puntaje.informe_directo():
+            if antes == "Ejecutada":
+                frappe.throw(_("Verifíquela antes de cerrarla."), title=_("Auditoría sin verificar"))
+            self._exigir_ajeno(_("la cierra"))
+        elif antes == "Ejecutada":
+            if usuario not in auditores_de(self.name):
+                frappe.throw(_("La auditó otra persona: verifíquela antes de cerrarla."),
+                             title=_("Auditoría sin verificar"))
+            self.flags.sin_verificacion = True
+
+    def _retirar_informe(self):
+        """Reabrir deja sin efecto el informe que esperaba la confirmación: sus resultados pueden cambiar."""
+        if self.informe and frappe.db.get_value("Informe Auditoria", self.informe, "estado") == POR_CONFIRMAR:
+            frappe.db.set_value("Informe Auditoria", self.informe, {
+                "estado": "Borrador", "observaciones_revision": _("La auditoría se reabrió antes de confirmarlo.")})
 
     def _exigir_ajeno(self, acto):
         """Verificar y cerrar lo hace quien no auditó: ni está en el equipo ni completó una de sus listas (sello del
@@ -423,21 +468,8 @@ class Auditoria(Document):
 
 
 
-def crear_lista_desde_ficha(aud):
-    """La lista de verificación de una auditoría desde la ficha de su procedimiento (sin comprobar permisos)."""
-    if not aud.procedimiento:
-        frappe.throw(_("Indique el procedimiento que se audita."), title=_("Falta el procedimiento"))
-    if aud.estado != "Planificada":
-        frappe.throw(_("La lista se genera antes de iniciar la auditoría: después queda congelada."))
-    proc = frappe.get_doc("Procedimiento", aud.procedimiento)
-    if proc.estado != "Publicado":
-        frappe.throw(_("La ficha del procedimiento {0} no está publicada ({1}): se audita la versión "
-                       "vigente.").format(proc.name, proc.estado), title=_("Ficha sin publicar"))
-    ya = frappe.db.exists("Lista Verificacion", {"auditoria": aud.name, "procedimiento": proc.name})
-    if ya:
-        frappe.throw(_("Esta auditoría ya tiene la lista {0} de ese procedimiento.").format(ya))
-
-    ambito = aud._ambito()
+def puntos_de_ficha(proc, ambito):
+    """Los registros e indicadores de la ficha de un procedimiento que tocan a ese ámbito, como puntos de lista."""
     items = []
     for r in proc.registros:
         if (r.nivel_aplicacion or "Programa") != ambito:
@@ -458,9 +490,46 @@ def crear_lista_desde_ficha(aud):
                       "indicador": i.indicador, "sentido": i.sentido, "valor_meta": i.valor_meta,
                       "calculo": i.calculo or auditoria_puntaje.VALOR_DIRECTO,
                       "variable_1": i.variable_1, "variable_2": i.variable_2})
-    if not items:
+    return items
+
+
+def acotar(puntos, alcance):
+    """`auditoria_alcance.aplicar` con el error dicho a quien programa."""
+    try:
+        return auditoria_alcance.aplicar(puntos, alcance)
+    except auditoria_alcance.AlcanceInvalido as e:
+        frappe.throw(_(str(e)), title=_("Qué se evalúa"))
+
+
+def anotar_alcance(auditoria, total, fuera, metas):
+    """Deja en el historial de la auditoría qué se dejó fuera y qué metas cambian solo en ella."""
+    texto = auditoria_alcance.resumen(total, fuera, metas)
+    if texto:
+        frappe.get_doc("Auditoria", auditoria).add_comment("Comment", texto)
+
+
+def crear_lista_desde_ficha(aud, alcance=None):
+    """La lista de verificación de una auditoría desde la ficha de su procedimiento (sin comprobar permisos).
+
+    `alcance` (1.28.0) deja fuera puntos o cambia su exigencia o su meta solo en esta auditoría."""
+    if not aud.procedimiento:
+        frappe.throw(_("Indique el procedimiento que se audita."), title=_("Falta el procedimiento"))
+    if aud.estado != "Planificada":
+        frappe.throw(_("La lista se genera antes de iniciar la auditoría: después queda congelada."))
+    proc = frappe.get_doc("Procedimiento", aud.procedimiento)
+    if proc.estado != "Publicado":
+        frappe.throw(_("La ficha del procedimiento {0} no está publicada ({1}): se audita la versión "
+                       "vigente.").format(proc.name, proc.estado), title=_("Ficha sin publicar"))
+    ya = frappe.db.exists("Lista Verificacion", {"auditoria": aud.name, "procedimiento": proc.name})
+    if ya:
+        frappe.throw(_("Esta auditoría ya tiene la lista {0} de ese procedimiento.").format(ya))
+
+    ambito = aud._ambito()
+    puntos = puntos_de_ficha(proc, ambito)
+    if not puntos:
         frappe.throw(_("La ficha de {0} no tiene registros de nivel «{1}» ni indicadores.").format(
             proc.name, ambito), title=_("Ficha vacía para este ámbito"))
+    items, fuera, metas = acotar(puntos, alcance)
     for n, item in enumerate(items, 1):
         item["orden"] = n
 
@@ -478,4 +547,5 @@ def crear_lista_desde_ficha(aud):
         "version_procedimiento": proc.version or "1",
         "items": items,
     }).insert()
+    anotar_alcance(aud.name, len(puntos), fuera, metas)
     return lista.name

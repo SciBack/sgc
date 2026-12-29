@@ -306,6 +306,7 @@ const conclusiones = ref("")
 const ESTADO_INFORME: Record<string, string> = {
 	Borrador: "Devuelto para corregir",
 	"En revision": "En revisión de la DPGC",
+	"Por confirmar": "Espera la confirmación del auditor",
 	Aprobado: "Aprobado",
 	Distribuido: "Aprobado y distribuido",
 }
@@ -444,7 +445,7 @@ const porcentaje = (v: number | null | undefined) =>
 				<div class="flex flex-wrap items-center gap-2">
 					<p class="m-0 font-bold text-tinta">Informe de auditoría</p>
 					<span v-if="datos.informe" class="rounded-full bg-superficie-3 px-2 py-0.5 text-xs font-semibold text-tinta-suave">
-						{{ ESTADO_INFORME[datos.informe.estado] ?? datos.informe.estado }}
+						{{ datos.informe.estado === "Borrador" && !datos.puede.enviar_informe ? "En preparación" : ESTADO_INFORME[datos.informe.estado] ?? datos.informe.estado }}
 					</span>
 					<a
 						v-if="datos.informe"
@@ -454,7 +455,7 @@ const porcentaje = (v: number | null | undefined) =>
 						class="font-mono text-xs text-accion underline"
 					>{{ datos.informe.nombre }}</a>
 				</div>
-				<p v-if="datos.informe?.observaciones && datos.informe.estado === 'Borrador'" class="m-0 mt-2 rounded-control bg-relleno-aviso/10 p-3 text-sm text-aviso">
+				<p v-if="datos.puede.enviar_informe && datos.informe?.observaciones && datos.informe.estado === 'Borrador'" class="m-0 mt-2 rounded-control bg-relleno-aviso/10 p-3 text-sm text-aviso">
 					La DPGC pide corregir: {{ datos.informe.observaciones }}
 				</p>
 				<template v-if="datos.puede.enviar_informe">
@@ -463,6 +464,10 @@ const porcentaje = (v: number | null | undefined) =>
 					</p>
 					<textarea v-model="conclusiones" rows="5" class="mt-3 w-full rounded-control border border-borde bg-superficie px-3 py-2 text-sm" aria-label="Conclusiones del informe" />
 					<UButton class="mt-3" label="Enviar el informe a la DPGC" :loading="ocupado" :disabled="!conclusiones.trim()" @click="enviarInforme" />
+				</template>
+				<template v-else-if="datos.informe?.estado === 'Por confirmar'">
+					<p class="m-0 mt-1 text-sm text-tinta-suave">La DPGC cerró la revisión. Quien auditó confirma el informe, o deja una observación.</p>
+					<UButton v-if="datos.puede.confirmar_informe" class="mt-3" label="Leer y confirmar" to="/sgc/auditoria/informes?grupo=aprobar" external />
 				</template>
 				<p v-else-if="datos.informe" class="m-0 mt-2 whitespace-pre-line text-sm text-tinta">{{ datos.informe.conclusiones }}</p>
 			</div>

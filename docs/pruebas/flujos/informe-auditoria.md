@@ -18,6 +18,18 @@ Una auditoría con su equipo auditor y sus hallazgos. Usa cuentas separadas: qui
 3. Como **DPGC** ajena al equipo auditor, ejecuta **Aprobar**. Resultado esperado: queda en **Aprobado** y el sistema sella **Aprobado por** y la fecha. A partir de aquí el contenido y los contadores ya no cambian.
 4. Indica los **Destinatarios** y ejecuta **Distribuir**. Resultado esperado: queda en **Distribuido**, con **Distribuido por** y la fecha.
 
+## Informe directo
+
+Con `sgc_auditoria_aprobacion_informe: 0` en `site_config` (1 o ausente: con aprobación, lo de arriba).
+
+1. Como **DPGC** ajena al equipo, en **Verificación y cierre**, ejecuta **Cerrar** sobre una auditoría finalizada y marca los cinco puntos. Resultado esperado: el informe se genera con texto y queda en **Por confirmar**; la auditoría, en **Informe emitido**; **Auditor que confirma** es el líder del equipo, que recibe el aviso.
+2. Como ese **Auditor Interno**, ejecuta **Confirmar**. Resultado esperado: informe **Aprobado** con **Confirmado por** y su fecha, **Aprobado por** vacío, y auditoría **Cerrada**.
+3. Repite el paso 1 y, como auditor, ejecuta **Observar** con su texto. Resultado esperado: vuelve a **Borrador** con la observación, y la DPGC lo reenvía con **Enviar al auditor**.
+4. Repite el paso 1 y, como **DPGC**, ejecuta **Hacer oficial** con un motivo. Resultado esperado: **Aprobado**, sin confirmación, y el motivo en el PDF.
+5. Como **DPGC** que además hizo la auditoría, ejecuta **Cerrar**. Resultado esperado: informe **Aprobado** y auditoría **Cerrada** en el acto; el historial dice que se cerró sin verificación.
+
+Casos negativos: confirmar u observar alguien ajeno al equipo; observar sin texto; hacer oficial sin motivo; cambiar las conclusiones mientras espera la confirmación; hacer oficial desde **Borrador** una auditoría que hizo otra persona; y, con el ajuste en 1, cualquiera de las acciones nuevas.
+
 ## Estados por los que pasa
 
 **Borrador** → **En revision** → **Aprobado** → **Distribuido**, con la devolución **En revision** → **Borrador**.
@@ -28,6 +40,11 @@ Una auditoría con su equipo auditor y sus hallazgos. Usa cuentas separadas: qui
 | En revision | Aprobar | Aprobado | DPGC |
 | En revision | Devolver a borrador | Borrador | DPGC |
 | Aprobado | Distribuir | Distribuido | DPGC |
+| Borrador | Enviar al auditor (directo) | Por confirmar | DPGC |
+| Borrador | Hacer oficial (directo) | Aprobado | DPGC, si hizo la auditoría |
+| Por confirmar | Confirmar | Aprobado | Auditor Interno del equipo |
+| Por confirmar | Observar | Borrador | Auditor Interno del equipo |
+| Por confirmar | Hacer oficial | Aprobado | DPGC, con motivo |
 
 ## Permisos
 

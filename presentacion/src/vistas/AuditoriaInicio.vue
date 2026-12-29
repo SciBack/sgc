@@ -53,11 +53,13 @@ function bandeja(grupo: Grupo | "todas", mias = false) {
 	abrirVista(router, "bandeja", query, incrustado)
 }
 const abrir = (f: FilaBandeja) => abrirAuditoria(f.auditoria, f.accion, incrustado)
-function verAuditoria(nombre: string) {
+function verAuditoria(nombre: string, tipo?: string) {
+	if (tipo === "Por confirmar") return abrirVista(router, "informes", { grupo: "aprobar" }, incrustado)
 	abrirAuditoria(nombre, "Ver", incrustado)
 }
 
 const TONO_ALERTA = {
+	"Por confirmar": "bg-relleno-aviso/25 text-aviso",
 	Vencida: "bg-relleno-peligro/20 text-peligro",
 	Devuelta: "bg-relleno-aviso/25 text-aviso",
 	"Por vencer": "bg-relleno-aviso/25 text-aviso",
@@ -128,7 +130,7 @@ const TONO_ALERTA = {
 						<button
 							type="button"
 							class="fila grid w-full grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-3 rounded-control px-2 py-1.5 text-left"
-							@click="verAuditoria(a.auditoria)"
+							@click="verAuditoria(a.auditoria, a.tipo)"
 						>
 							<span class="justify-self-start rounded-full px-2 py-0.5 text-xs font-semibold" :class="TONO_ALERTA[a.tipo]">{{ a.tipo }}</span>
 							<span class="min-w-0 truncate text-sm text-tinta">{{ a.texto }}</span>

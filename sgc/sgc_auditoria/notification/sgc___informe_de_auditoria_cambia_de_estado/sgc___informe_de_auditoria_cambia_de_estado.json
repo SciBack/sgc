@@ -12,10 +12,10 @@
  "event": "Value Change",
  "idx": 0,
  "is_standard": 1,
- "message": "{% set que_hacer = {\"En revision\": \"Revíselo: apruébelo o devuélvalo con observaciones.\", \"Borrador\": \"Se devolvió con observaciones: corríjalo y vuelva a enviarlo.\", \"Aprobado\": \"Está aprobado: ya se puede distribuir y levantar los hallazgos.\"} %}<p>El informe de auditoría <b>{{ doc.name }}</b> pasó al estado <b>{{ doc.estado }}</b>.</p>{% if que_hacer.get(doc.estado) %}<p>{{ que_hacer.get(doc.estado) }}</p>{% endif %}<p><a href=\"{{ frappe.utils.get_url_to_form(doc.doctype, doc.name) }}\">Abrir en el SGC</a></p>",
+ "message": "{% set que_hacer = {\"En revision\": \"Revíselo: apruébelo o devuélvalo con observaciones.\", \"Por confirmar\": \"Usted hizo esta auditoría: confirme que son sus evidencias y sus resultados, o deje una observación.\", \"Borrador\": \"Se devolvió con observaciones: corríjalo y vuelva a enviarlo.\", \"Aprobado\": \"Está aprobado: ya se puede distribuir y levantar los hallazgos.\"} %}<p>El informe de auditoría <b>{{ doc.name }}</b> pasó al estado <b>{{ doc.estado }}</b>.</p>{% if que_hacer.get(doc.estado) %}<p>{{ que_hacer.get(doc.estado) }}</p>{% endif %}<p><a href=\"{{ frappe.utils.get_url(\"/desk/sgc-auditoria-informes\") if doc.estado == \"Por confirmar\" else frappe.utils.get_url_to_form(doc.doctype, doc.name) }}\">Abrir en el SGC</a></p>",
  "message_type": "HTML",
  "minutes_offset": 0,
- "modified": "2026-10-14 13:00:00.000000",
+ "modified": "2026-12-29 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "SGC Auditoria",
  "name": "SGC - Informe de auditoria cambia de estado",
@@ -29,6 +29,10 @@
   {
    "condition": "doc.estado in (\"Borrador\", \"Aprobado\", \"Distribuido\")",
    "receiver_by_document_field": "emitido_por"
+  },
+  {
+   "condition": "doc.estado == \"Por confirmar\"",
+   "receiver_by_document_field": "confirma"
   }
  ],
  "send_system_notification": 1,

@@ -10,12 +10,15 @@ import {
 	type AuditorDisponible,
 	ErrorApi,
 	type FilaProgramacion,
+	type GrupoDeAlcance,
 	type OpcionesProgramacion,
 	type PedidoProgramacion,
 	type Programacion,
 	type VistaPrevia,
 } from "../api"
 import { fechaCorta, NOMBRE_ESTADO, plazoCorto, tonoPlazo, usarAltoEnPortada } from "../auditoria/comun"
+import { faltaEnAlcance, pedidoDeAlcance, resumenDeAlcance } from "../auditoria/alcance"
+import AlcanceAuditoria from "../componentes/AlcanceAuditoria.vue"
 import EstadoAuditoria from "../componentes/EstadoAuditoria.vue"
 import ListaMarcable from "../componentes/ListaMarcable.vue"
 import Paginas from "../componentes/Paginas.vue"
@@ -87,6 +90,7 @@ type Panel =
 	| { tipo: "auditor"; f: FilaProgramacion; auditor: string; motivo: string; lista: AuditorDisponible[] | null }
 	| { tipo: "fechas"; f: FilaProgramacion; inicio: string; limite: string; motivo: string }
 	| { tipo: "anular"; f: FilaProgramacion; motivo: string }
+	| { tipo: "alcance"; f: FilaProgramacion; motivo: string; grupos: GrupoDeAlcance[] | null }
 const panel = ref<Panel | null>(null)
 const MINIMO = 10
 const falla = ref<string | null>(null)
@@ -101,6 +105,16 @@ async function abrirAuditor(f: FilaProgramacion) {
 		falla.value = e instanceof ErrorApi ? e.message : "No se pudieron cargar los auditores."
 	}
 }
+async function abrirAlcance(f: FilaProgramacion) {
+	falla.value = null
+	const p = reactive({ tipo: "alcance" as const, f, motivo: "", grupos: null as GrupoDeAlcance[] | null })
+	panel.value = p
+	try {
+		p.grupos = await api.alcanceDe(f.auditoria)
+	} catch (e) {
+		falla.value = e instanceof ErrorApi ? e.message : "No se pudo cargar qué se evalúa."
+	}
+}
 function abrir(p: Panel) {
 	falla.value = null
 	panel.value = p
@@ -109,14 +123,16 @@ const tituloPanel = computed(() => {
 	const p = panel.value
 	if (!p) return ""
 	if (p.tipo === "auditor") return p.f.equipo.length ? "Reasignar el auditor" : "Asignar el auditor"
+	if (p.tipo === "alcance") return "Qué se evalúa"
 	return p.tipo === "fechas" ? "Cambiar las fechas" : "Anular la auditoría"
 })
-const exigeMotivo = computed(() => Boolean(panel.value && (panel.value.tipo !== "auditor" || panel.value.f.equipo.length)))
+const exigeMotivo = computed(() => Boolean(panel.value && panel.value.tipo !== "alcance" && (panel.value.tipo !== "auditor" || panel.value.f.equipo.length)))
 const puedeConfirmar = computed(() => {
 	const p = panel.value
 	if (!p) return false
 	if (exigeMotivo.value && p.motivo.trim().length < MINIMO) return false
 	if (p.tipo === "auditor") return Boolean(p.auditor)
+	if (p.tipo === "alcance") return Boolean(p.grupos) && !faltaEnAlcance(p.grupos ?? [])
 	if (p.tipo === "fechas") return Boolean(p.limite) && (!p.inicio || p.limite >= p.inicio)
 	return true
 })
@@ -129,8 +145,9 @@ async function confirmar() {
 	try {
 		if (p.tipo === "auditor") await api.asignarAuditor(n, p.auditor, p.motivo)
 		else if (p.tipo === "fechas") await api.cambiarFechas(n, p.motivo, p.f.estado === "Planificada" ? p.inicio || null : null, p.limite)
+		else if (p.tipo === "alcance") await api.cambiarAlcance(n, pedidoDeAlcance(p.grupos ?? [], true))
 		else await api.anularAuditoria(n, p.motivo)
-		const que = { auditor: "ya tiene a su auditor", fechas: "tiene fechas nuevas", anular: "quedó anulada" }[p.tipo]
+		const que = { auditor: "ya tiene a su auditor", fechas: "tiene fechas nuevas", anular: "quedó anulada", alcance: "ya evalúa lo que eligió" }[p.tipo]
 		aviso.value = { tono: "exito", texto: `${n} ${que}.` }
 		panel.value = null
 		await cargar()
@@ -158,8 +175,29 @@ const nuevo = ref<{
 	motivo: string
 	vista: VistaPrevia | null
 } | null>(null)
+// Qué se evalúa de cada procedimiento. Se pide al abrirlo: quien no lo toca programa con la ficha entera.
+const alcances = ref<Record<string, GrupoDeAlcance>>({})
+const abierto = ref<string | null>(null)
+const llave = (codigo: string) => `${nuevo.value?.por}:${codigo}`
+async function abrirPuntos(codigo: string) {
+	const k = llave(codigo)
+	abierto.value = abierto.value === k ? null : k
+	if (!abierto.value || alcances.value[k]) return
+	falla.value = null
+	try {
+		alcances.value[k] = await api.alcance(codigo, nuevo.value?.por ?? "programa")
+	} catch (e) {
+		abierto.value = null
+		falla.value = e instanceof ErrorApi ? e.message : "No se pudo cargar la ficha."
+	}
+}
+const conLista = computed(() => (nuevo.value?.op?.procedimientos ?? []).filter((p) => p.lista && nuevo.value?.procedimientos.includes(p.value)))
+const acotados = computed(() => conLista.value.map((p) => alcances.value[llave(p.value)]).filter((g): g is GrupoDeAlcance => Boolean(g)))
+const cambiados = computed(() => acotados.value.filter((g) => Object.keys(pedidoDeAlcance([g])).length))
 
 async function abrirNuevo() {
+	alcances.value = {}
+	abierto.value = null
 	falla.value = null
 	aviso.value = null
 	const programas = datos.value?.programas ?? []
@@ -244,6 +282,8 @@ const falta = computed(() => {
 	if (n.op.programa.auditor_obligatorio && !n.auditores.length) return "El programa ya está aprobado: elija el auditor."
 	if (!n.inicio || !n.limite) return "Indique la fecha de inicio y la fecha límite."
 	if (n.limite < n.inicio) return "La fecha límite no puede ser anterior a la de inicio."
+	const sinPuntos = faltaEnAlcance(acotados.value)
+	if (sinPuntos) return sinPuntos
 	if (n.extraordinaria && n.motivo.trim().length < MINIMO) return "Escriba el motivo de la auditoría extraordinaria."
 	return null
 })
@@ -259,6 +299,7 @@ const pedido = (): PedidoProgramacion => {
 		fecha_limite: n.limite || null,
 		extraordinaria: n.extraordinaria ? 1 : 0,
 		motivo_extraordinaria: n.extraordinaria ? n.motivo.trim() : null,
+		alcance: pedidoDeAlcance(acotados.value),
 	}
 }
 async function programar() {
@@ -413,6 +454,7 @@ async function programar() {
 								<div class="flex flex-wrap justify-end gap-1">
 									<UButton v-if="f.acciones.includes('asignar')" size="sm" label="Asignar" @click="abrirAuditor(f)" />
 									<UButton v-if="f.acciones.includes('reasignar')" size="sm" color="neutral" variant="outline" label="Reasignar" @click="abrirAuditor(f)" />
+									<UButton v-if="f.acciones.includes('alcance')" size="sm" color="neutral" variant="outline" label="Qué se evalúa" @click="abrirAlcance(f)" />
 									<UButton
 										v-if="f.acciones.includes('fechas')"
 										size="sm"
@@ -432,7 +474,7 @@ async function programar() {
 		</template>
 
 		<!-- Una fila: auditor, fechas o anulación -->
-		<PanelLateral v-if="panel" :titulo="tituloPanel" :subtitulo="`${panel.f.auditoria} · ${panel.f.programa}`" :retener="ocupado" @cerrar="panel = null">
+		<PanelLateral v-if="panel" :titulo="tituloPanel" :subtitulo="`${panel.f.auditoria} · ${panel.f.programa}`" :ancho="panel.tipo === 'alcance' ? 'amplio' : 'normal'" :retener="ocupado || panel.tipo === 'alcance'" @cerrar="panel = null">
 			<template v-if="panel.tipo === 'auditor'">
 				<p v-if="panel.f.equipo.length" class="m-0 text-sm text-tinta-suave">
 					Ahora la tiene <strong class="text-tinta">{{ panel.f.lider }}</strong>. Sus listas de verificación pasan al nuevo auditor.
@@ -475,11 +517,19 @@ async function programar() {
 				<p class="m-0 text-sm text-tinta-suave">Una auditoría vencida no se bloquea: ampliar la fecha límite la devuelve a su plazo.</p>
 			</template>
 
+			<template v-else-if="panel.tipo === 'alcance'">
+				<div v-if="!panel.grupos && !falla" aria-busy="true"><USkeleton class="h-64 w-full" /></div>
+				<template v-for="(g, i) in panel.grupos ?? []" :key="g.id">
+					<p v-if="(panel.grupos ?? []).length > 1" class="m-0 text-sm font-semibold text-tinta">{{ g.titulo }}</p>
+					<AlcanceAuditoria v-model="panel.grupos![i]!" />
+				</template>
+			</template>
+
 			<p v-else class="m-0 text-sm text-tinta-suave">
 				La auditoría deja de contar en el programa y en los resultados. No se borra: queda como anulada, con su motivo.
 			</p>
 
-			<label class="grid gap-1 text-sm">
+			<label v-if="panel.tipo !== 'alcance'" class="grid gap-1 text-sm">
 				<span class="font-semibold">Motivo <span class="font-normal text-tinta-tenue">{{ exigeMotivo ? "(mínimo 10 caracteres)" : "(opcional)" }}</span></span>
 				<textarea v-model="panel.motivo" rows="3" class="rounded-control border border-borde bg-superficie px-3 py-2" />
 			</label>
@@ -489,7 +539,7 @@ async function programar() {
 				<UButton color="neutral" variant="ghost" label="Cancelar" @click="panel = null" />
 				<UButton
 					:color="panel.tipo === 'anular' ? 'error' : 'primary'"
-					:label="panel.tipo === 'anular' ? 'Anular la auditoría' : panel.tipo === 'fechas' ? 'Guardar las fechas' : panel.f.equipo.length ? 'Reasignar' : 'Asignar'"
+					:label="panel.tipo === 'alcance' ? 'Guardar' : panel.tipo === 'anular' ? 'Anular la auditoría' : panel.tipo === 'fechas' ? 'Guardar las fechas' : panel.f.equipo.length ? 'Reasignar' : 'Asignar'"
 					:loading="ocupado"
 					:disabled="!puedeConfirmar"
 					@click="confirmar"
@@ -529,6 +579,26 @@ async function programar() {
 							<UButton v-if="nuevo.tipo || nuevo.macro" size="sm" color="neutral" variant="ghost" label="Ver todos" @click="nuevo.tipo = nuevo.macro = undefined" />
 						</div>
 						<ListaMarcable v-model="nuevo.procedimientos" titulo="Procedimientos" buscar="Buscar por código o nombre" :opciones="marcables.procedimientos" />
+					</div>
+
+					<div v-if="conLista.length" class="grid gap-2">
+						<p class="m-0 text-sm font-semibold text-tinta">Qué se evalúa <span class="font-normal text-tinta-tenue">solo en estas auditorías; si no lo cambia, toda la ficha</span></p>
+						<div v-for="p in conLista" :key="llave(p.value)" class="rounded-control border border-borde">
+							<button type="button" class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-superficie-2" :aria-expanded="abierto === llave(p.value)" @click="abrirPuntos(p.value)">
+								<span class="min-w-0">
+									<span class="block truncate text-tinta">{{ p.codigo }} · {{ p.titulo }}</span>
+									<span v-if="abierto !== llave(p.value)" class="block text-xs text-tinta-suave">{{ alcances[llave(p.value)] ? resumenDeAlcance(alcances[llave(p.value)]!) : p.lista === "plantilla" ? "Toda la plantilla" : "Toda la ficha" }}</span>
+								</span>
+								<span class="flex shrink-0 items-center gap-1 text-xs font-semibold text-accion-texto">
+									{{ abierto === llave(p.value) ? "Listo" : "Elegir" }}
+									<ArrowDown2 :size="16" aria-hidden="true" class="transition-transform duration-150" :class="abierto === llave(p.value) ? 'rotate-180' : ''" />
+								</span>
+							</button>
+							<div v-if="abierto === llave(p.value)" class="border-t border-borde p-3">
+								<AlcanceAuditoria v-if="alcances[llave(p.value)]" v-model="alcances[llave(p.value)]!" />
+								<USkeleton v-else class="h-40 w-full" />
+							</div>
+						</div>
 					</div>
 
 					<div class="grid gap-2">
@@ -589,6 +659,7 @@ async function programar() {
 					{{ segun(nuevo.vista.nuevas, "Se creará 1 auditoría", `Se crearán ${nuevo.vista.nuevas} auditorías`, "No hay ninguna auditoría nueva que crear") }},
 					del {{ fechaCorta(nuevo.inicio) }} al {{ fechaCorta(nuevo.limite) }}{{ nuevo.vista.filas.length > nuevo.vista.nuevas ? `. ${nuevo.vista.filas.length - nuevo.vista.nuevas} no se crearán` : "" }}.
 				</p>
+				<p v-for="g in cambiados" :key="g.id" class="m-0 rounded-control bg-superficie-2 px-3 py-2 text-sm text-tinta">{{ g.titulo }}: {{ resumenDeAlcance(g) }}.</p>
 				<p v-for="a in nuevo.vista.avisos" :key="a" class="m-0 rounded-control bg-relleno-aviso/15 px-3 py-2 text-sm text-aviso">{{ a }}</p>
 				<p v-if="nuevo.vista.sin_ficha.length" class="m-0 rounded-control bg-relleno-aviso/15 px-3 py-2 text-sm text-aviso">
 					Nacerán sin lista de verificación (su ficha no está publicada): {{ nuevo.vista.sin_ficha.join(", ") }}.

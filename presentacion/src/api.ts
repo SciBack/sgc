@@ -358,7 +358,7 @@ export interface InicioAuditoria {
 	hoy: string
 	dias_aviso: number
 	umbrales: UmbralesAuditoria
-	alertas: { tipo: "Devuelta" | "Vencida" | "Por vencer" | "Finalizada"; auditoria: string; texto: string }[]
+	alertas: { tipo: "Por confirmar" | "Devuelta" | "Vencida" | "Por vencer" | "Finalizada"; auditoria: string; texto: string }[]
 	dpgc: {
 		por_estado: Record<EstadoAuditoria, number>
 		vencidas: number
@@ -431,7 +431,7 @@ export interface Ejecucion {
 		motivo_devolucion: string | null
 		equipo: { nombre: string; rol: string }[]
 	}
-	puede: { iniciar: boolean; editar: boolean; finalizar: boolean; enviar_informe: boolean }
+	puede: { iniciar: boolean; editar: boolean; finalizar: boolean; enviar_informe: boolean; confirmar_informe: boolean }
 	nota_minima: number
 	umbrales: UmbralesAuditoria
 	puntos: PuntoEjecucion[]
@@ -452,15 +452,30 @@ export interface Ejecucion {
 
 // ---- Verificación y cierre (1.22.0): sgc.api.v1.verificacion ----
 export type GrupoVerificacion = "pendientes" | "verificadas" | "devueltas" | "cerradas"
-export type AccionVerificacion = "verificar" | "devolver" | "aprobar_informe" | "devolver_informe" | "cerrar" | "reabrir"
+/** 1.28.0, con el informe directo: `cerrar_directo` en lugar de verificar; `confirmar` y `observar`, de quien auditó. */
+export type AccionDirecta = "cerrar_directo" | "confirmar" | "observar" | "hacer_oficial"
+export type AccionVerificacion = "verificar" | "devolver" | "aprobar_informe" | "devolver_informe" | "cerrar" | "reabrir" | AccionDirecta
 export interface FilaVerificacion extends AuditoriaFila {
 	grupo: GrupoVerificacion
-	paso: "esperando_informe" | "informe_devuelto" | "aprobar_informe" | "cerrar" | null
+	paso: "esperando_informe" | "informe_devuelto" | "aprobar_informe" | "por_confirmar" | "cerrar" | null
+	/** Si la auditó quien mira. */
+	propia: boolean
+	/** Quién tiene que confirmar el informe. */
+	por_confirmar: string | null
+	/** Puntos que aún no tienen su hallazgo y lo generarían al cerrar. */
+	por_hallar: number
 	verificado_por: string | null
 	informe: { nombre: string; estado: string; conclusiones: string | null; resumen: string | null; observaciones: string | null } | null
 	acciones: AccionVerificacion[]
 }
+export interface CierreDirecto {
+	informe: string
+	estado: string
+	confirma: string | null
+}
 export interface Verificacion {
+	/** La institución no pide que otra persona apruebe el informe: lo confirma quien auditó. */
+	directo: boolean
 	dpgc: boolean
 	puntos: { campo: string; etiqueta: string }[]
 	periodos: string[]
@@ -530,27 +545,34 @@ export interface Carga {
 
 // 1.25.0: informes individuales (uno por auditoría verificada) y consolidado.
 export type GrupoInforme = "redactar" | "aprobar" | "aprobados"
-export type AccionInforme = "redactar" | "aprobar_informe" | "devolver_informe" | "distribuir" | "cerrar"
+export type AccionInforme = "redactar" | "aprobar_informe" | "devolver_informe" | "distribuir" | "cerrar" | "confirmar" | "observar" | "hacer_oficial"
 export type NivelAuditoria = "Alto" | "Medio" | "Bajo"
 export interface FilaInforme extends Omit<AuditoriaFila, "por_registro"> {
 	grupo: GrupoInforme
 	nivel: NivelAuditoria | null
 	informe: {
 		nombre: string
-		estado: "Borrador" | "En revision" | "Aprobado" | "Distribuido"
+		estado: "Borrador" | "En revision" | "Por confirmar" | "Aprobado" | "Distribuido"
 		emitido_por: string | null
 		fecha: string | null
 		aprobado_por: string | null
 		fecha_aprobacion: string | null
 		observaciones: string | null
 		destinatarios: string | null
+		confirma: string | null
+		confirmado_por: string | null
+		fecha_confirmacion: string | null
+		/** El motivo, si quedó oficial sin la confirmación del auditor. */
+		sin_confirmar: string | null
 	} | null
+	propia: boolean
 	acciones: AccionInforme[]
 	/** Por qué quien mira no puede aprobar un informe que está en revisión. */
 	sin_aprobar: string | null
 }
 export interface Informes {
 	dpgc: boolean
+	directo: boolean
 	periodos: string[]
 	procesos: { value: string; label: string }[]
 	informes: FilaInforme[]
@@ -618,7 +640,31 @@ export interface Consolidado {
 }
 
 // ---- 1.26.0: programación, seguimiento de acciones e historial
-export type AccionProgramacion = "asignar" | "reasignar" | "fechas" | "anular"
+export type AccionProgramacion = "asignar" | "reasignar" | "alcance" | "fechas" | "anular"
+// 1.28.0: qué se evalúa en cada auditoría, sin tocar la ficha ni la plantilla.
+export type SentidoMeta = "Mayor o igual" | "Menor o igual" | "Igual"
+interface ValoresDePunto {
+	evidencia_obligatoria: boolean
+	valor_meta: number | null
+	sentido: SentidoMeta | null
+}
+export interface PuntoDeAlcance extends ValoresDePunto {
+	clave: string
+	tipo: "Registro" | "Indicador" | "Pregunta"
+	codigo: string
+	nombre: string
+	evalua: boolean
+	/** Lo que dice la ficha o la plantilla. */
+	origen: ValoresDePunto
+}
+/** Los puntos de un procedimiento (al programar) o de una lista (en una auditoría ya programada). */
+export interface GrupoDeAlcance {
+	id: string
+	titulo: string
+	origen: "plantilla" | "ficha" | null
+	puntos: PuntoDeAlcance[]
+}
+export type PedidoDeAlcance = Record<string, (Partial<ValoresDePunto> & { clave: string; evalua: boolean })[]>
 export interface FilaProgramacion extends FilaAuditoriaSuelta {
 	fecha_inicio: string | null
 	programa_auditoria: string | null
@@ -675,6 +721,7 @@ export interface PedidoProgramacion {
 	fecha_limite: string | null
 	extraordinaria: 0 | 1
 	motivo_extraordinaria: string | null
+	alcance: PedidoDeAlcance
 }
 export interface FilaPorProgramar {
 	titulo: string
@@ -996,6 +1043,12 @@ export const api = {
 	aprobarInforme: (informe: string) => escribir<{ ok: boolean }>("verificacion.aprobar_informe", { informe }),
 	devolverInforme: (informe: string, observaciones: string) =>
 		escribir<{ ok: boolean }>("verificacion.devolver_informe", { informe, observaciones }),
+	cerrarDirecto: (auditoria: string, puntos: string[], comentario: string, hallazgos: boolean) =>
+		escribir<CierreDirecto>("verificacion.cerrar_directo", { auditoria, puntos, comentario, hallazgos: hallazgos ? 1 : 0 }),
+	confirmarInforme: (informe: string) => escribir<{ ok: boolean }>("verificacion.confirmar_informe", { informe }),
+	observarInforme: (informe: string, observaciones: string) =>
+		escribir<{ ok: boolean }>("verificacion.observar_informe", { informe, observaciones }),
+	hacerOficial: (informe: string, motivo: string) => escribir<{ ok: boolean }>("verificacion.hacer_oficial", { informe, motivo }),
 	cerrar: (auditoria: string) => escribir<{ ok: boolean }>("verificacion.cerrar", { auditoria }),
 	reabrir: (auditoria: string, motivo: string) => escribir<{ ok: boolean }>("verificacion.reabrir", { auditoria, motivo }),
 	resultadosPorProceso: (proceso?: string, periodo?: string) =>
@@ -1013,6 +1066,11 @@ export const api = {
 	opcionesProgramacion: (programa: string) =>
 		leer<OpcionesProgramacion>("programacion.opciones", { programa_auditoria: programa }),
 	auditoresDisponibles: (auditoria: string) => leer<AuditorDisponible[]>("programacion.auditores", { auditoria }),
+	alcance: (procedimiento: string, por: "programa" | "sede") =>
+		leer<GrupoDeAlcance[]>("programacion.alcance", { procedimientos: JSON.stringify([procedimiento]), por }).then((g) => g[0]),
+	alcanceDe: (auditoria: string) => leer<GrupoDeAlcance[]>("programacion.alcance_de", { auditoria }),
+	cambiarAlcance: (auditoria: string, alcance: PedidoDeAlcance) =>
+		escribir<{ ok: boolean }>("programacion.cambiar_alcance", { auditoria, alcance }),
 	simularProgramacion: (pedido: PedidoProgramacion) =>
 		escribir<VistaPrevia>("programacion.programar", { ...pedido, simular: 1 }),
 	programar: (pedido: PedidoProgramacion) => escribir<Programadas>("programacion.programar", { ...pedido, simular: 0 }),

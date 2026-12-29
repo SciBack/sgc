@@ -78,7 +78,7 @@ Auditoría](../auditoria/).
 | Programa de auditoría | *Iniciar ejecucion* |
 | Auditoría | *Iniciar auditoria*, *Marcar ejecutada*, *Emitir informe*, *Devolver a ejecucion* |
 | Hallazgo de auditoría | *Escalar a NC* |
-| Informe de auditoría | *Enviar a revision* |
+| Informe de auditoría | *Enviar a revision*; con el informe directo, *Confirmar* u *Observar* |
 
 ## Rectorado / Vicerrectorados
 

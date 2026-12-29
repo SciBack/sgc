@@ -149,7 +149,8 @@ generas los hallazgos, escalas a no conformidad los que lo requieren y redactas 
 [manual de Auditoría](../auditoria/).
 
 **Dónde termina tu parte:** al enviar el informe a revisión. La aprobación del informe y el cierre
-son de la dirección de calidad.
+son de la dirección de calidad. Si su institución trabaja con el informe directo, su parte termina al
+**confirmar** el informe que le llega.
 
 ## Soy quien administra los datos (Data Steward)
 

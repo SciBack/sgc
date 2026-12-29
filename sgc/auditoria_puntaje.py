@@ -127,6 +127,18 @@ def valor_de_cociente(calculo, v1, v2):
 	return round(100 * float(v1 or 0) / float(v2), 2)
 
 
+def informe_directo():
+	"""Si el informe de una auditoría sale sin que lo apruebe otra persona de la dirección de calidad (1.28.0).
+
+	`sgc_auditoria_aprobacion_informe` en site_config: 1 (o ausente) pide la aprobación independiente; 0 la apaga y
+	el informe lo confirma quien auditó. La regla no desaparece: volver a 1 la recupera.
+	"""
+	import frappe
+
+	valor = (frappe.conf or {}).get("sgc_auditoria_aprobacion_informe")
+	return valor is not None and not int(valor)
+
+
 def nota_minima():
 	"""Caracteres mínimos de la nota del auditor en un punto parcial, no conforme o que no aplica.
 

@@ -457,5 +457,14 @@
   "name": "Anulada",
   "style": "",
   "workflow_state_name": "Anulada"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-29 11:00:00.000000",
+  "name": "Por confirmar",
+  "style": "Warning",
+  "workflow_state_name": "Por confirmar"
  }
 ]

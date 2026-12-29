@@ -148,7 +148,7 @@ class ProgramaAuditoria(Document):
     @frappe.whitelist()
     def programar_auditorias(self, procedimientos, programas_sede=None, sedes=None, auditor=None,
                              fecha_limite=None, simular=1, fecha_inicio=None, auditores=None,
-                             extraordinaria=0, motivo_extraordinaria=None):
+                             extraordinaria=0, motivo_extraordinaria=None, alcance=None):
         """Alta masiva: una auditoría por procedimiento por programa-sede (o por sede), con su lista.
 
         Como la programación masiva de la DPGC: cada auditoría nace en «Planificada» con el procedimiento,
@@ -159,6 +159,9 @@ class ProgramaAuditoria(Document):
         1.26.0: `fecha_inicio`; `auditores` reparte las auditorías entre varios, siempre a quien menos lleva en el
         periodo y puede auditar ese ámbito; y `extraordinaria`, con su motivo, que sí puede repetir lo programado.
         Cada fila trae su `auditor` y, si ninguno de los elegidos puede auditarla, su `error`.
+
+        1.28.0: `alcance`, `{procedimiento: [punto]}` (`sgc.auditoria_alcance`), es qué se evalúa de cada procedimiento
+        en las auditorías que se crean ahora. La ficha y la plantilla no cambian.
         """
         self.check_permission("write")
         frappe.has_permission("Auditoria", "create", throw=True)
@@ -168,6 +171,7 @@ class ProgramaAuditoria(Document):
         programas_sede = _lista(programas_sede)
         sedes = _lista(sedes)
         auditores = _lista(auditores) or ([auditor] if auditor else [])
+        alcance = (frappe.parse_json(alcance) if isinstance(alcance, str) else alcance) or {}
         extraordinaria = frappe.utils.cint(extraordinaria)
         if not procedimientos or not (programas_sede or sedes):
             frappe.throw(_("Elija al menos un procedimiento y un programa-sede o una sede."))
@@ -175,7 +179,7 @@ class ProgramaAuditoria(Document):
             frappe.throw(_("La fecha límite no puede ser anterior a la fecha de inicio."))
         if extraordinaria and not (motivo_extraordinaria or "").strip():
             frappe.throw(_("Escriba el motivo de la auditoría extraordinaria."), title=_("Falta el motivo"))
-        from sgc.sgc_auditoria.doctype.auditoria.auditoria import crear_lista_desde_ficha
+        from sgc.sgc_auditoria.doctype.auditoria.auditoria import acotar, crear_lista_desde_ficha
         from sgc.sgc_auditoria.doctype.lista_verificacion.lista_verificacion import plantilla_de
 
         ambitos = [("programa_sede", ps) for ps in programas_sede] + [("unidad_organica", s) for s in sedes]
@@ -204,6 +208,8 @@ class ProgramaAuditoria(Document):
                         fila["error"] = impedimento(auditores[0], campo, valor, proc.proceso) if len(
                             auditores) == 1 else _("Ninguno de los auditores elegidos puede auditarla.")
                 filas.append(fila)
+        for codigo, pedido in alcance.items():  # un alcance que ya no vale se dice antes de crear nada
+            acotar(puntos_por_evaluar(codigo, "Programa" if programas_sede else "Sede")["puntos"], pedido)
         if frappe.utils.cint(simular):
             return {"filas": filas, "nuevas": sum(1 for f in filas if not f["ya"] and not f["error"]),
                     "sin_ficha": sorted({f["procedimiento"] for f in filas if not (f["publicado"] or f["plantilla"])}),
@@ -229,9 +235,10 @@ class ProgramaAuditoria(Document):
                     if f["auditor"] else [],
                 }).insert()
                 if f["plantilla"]:
-                    lista = frappe.get_doc("Lista Verificacion", f["plantilla"]).usar_en_auditoria(aud.name)
+                    lista = frappe.get_doc("Lista Verificacion", f["plantilla"]).usar_en_auditoria(
+                        aud.name, alcance.get(f["procedimiento"]))
                 else:
-                    lista = crear_lista_desde_ficha(aud) if f["publicado"] else None
+                    lista = crear_lista_desde_ficha(aud, alcance.get(f["procedimiento"])) if f["publicado"] else None
                 creadas.append({"auditoria": aud.name, "lista": lista, **f})
             except frappe.ValidationError as e:
                 frappe.db.rollback(save_point="sgc_programar")
@@ -307,6 +314,20 @@ def _lista(valor):
     if not valor:
         return []
     return frappe.parse_json(valor) if isinstance(valor, str) else list(valor)
+
+
+def puntos_por_evaluar(procedimiento, ambito):
+    """{"origen": «plantilla», «ficha» o None, "puntos"}: con qué se auditará ese procedimiento en ese ámbito."""
+    from sgc.sgc_auditoria.doctype.auditoria.auditoria import puntos_de_ficha
+    from sgc.sgc_auditoria.doctype.lista_verificacion.lista_verificacion import plantilla_de
+
+    plantilla = plantilla_de(procedimiento)
+    if plantilla:
+        return {"origen": "plantilla", "puntos": frappe.get_doc("Lista Verificacion", plantilla).estructura()}
+    proc = frappe.get_doc("Procedimiento", procedimiento)
+    if proc.estado != "Publicado":
+        return {"origen": None, "puntos": []}
+    return {"origen": "ficha", "puntos": puntos_de_ficha(proc, ambito)}
 
 
 def _nombre_ambito(campo, valor):
