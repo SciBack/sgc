@@ -31,15 +31,18 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | Entrada | Qué es |
 |---|---|
 | **Portada del área** | Acuerdos y acuerdos vencidos, objetivos, encuestas en campo y revisiones abiertas |
-| **Política de calidad** | La política vigente y sus versiones |
-| **Objetivos de calidad** | Lo que la institución se propone, con su meta y responsable |
-| **Revisión por la dirección** | La revisión periódica del sistema de calidad |
-| **Implantación del SGC** | Si el sistema se está usando de verdad |
-| **Comités** | Los comités de calidad y sus miembros |
-| **Reuniones** | Las sesiones de cada comité, con su acta |
-| **Comunicados** | Avisos por correo a los usuarios del sistema |
-| **Grupos de interés** | Estudiantes, egresados, empleadores y demás partes interesadas |
-| **Instrumentos (encuestas)** | Las encuestas, focus group y entrevistas |
+| **Planificación y revisión** | |
+| Política de calidad | La política vigente y sus versiones |
+| Objetivos de calidad | Lo que la institución se propone, con su meta y responsable |
+| Revisión por la dirección | La revisión periódica del sistema de calidad |
+| Implantación del SGC | Si el sistema se está usando de verdad |
+| **Comités y comunicación** | |
+| Comités | Los comités de calidad y sus miembros |
+| Reuniones | Las sesiones de cada comité, con su acta |
+| Comunicados | Avisos por correo a los usuarios del sistema |
+| **Partes interesadas** | |
+| Grupos de interés | Estudiantes, egresados, empleadores y demás partes interesadas |
+| Instrumentos (encuestas) | Las encuestas, focus group y entrevistas |
 
 Lo que vive dentro de otro registro se abre desde él: los **acuerdos**, desde su reunión; las
 **aplicaciones** de una encuesta, desde su instrumento; y los **resultados**, desde cada aplicación.

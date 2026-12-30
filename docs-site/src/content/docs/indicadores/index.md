@@ -31,13 +31,15 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | Entrada | Qué es |
 |---|---|
 | **Portada del área** | Lo que toca medir, las alertas abiertas y las mediciones en rojo |
-| **Indicadores** | El catálogo: qué se mide |
-| **Fichas de indicador** | Cómo se mide cada uno: fórmula, meta, frecuencia y responsable |
-| **Mediciones** | Cada valor registrado, por periodo |
-| **Tableros de indicadores** | Grupos de indicadores pensados para un público concreto |
-| **Alertas de indicador** | Avisos sobre mediciones que necesitan atención |
-| **Indicadores de acreditación** | Los indicadores de un marco normativo y su cumplimiento |
-| **Indicadores agrupados** | El estado agrupado por categoría, marco o proceso |
+| **Medición** | |
+| Indicadores | El catálogo: qué se mide |
+| Fichas de indicador | Cómo se mide cada uno: fórmula, meta, frecuencia y responsable |
+| Mediciones | Cada valor registrado, por periodo |
+| Alertas de indicador | Avisos sobre mediciones que necesitan atención |
+| **Tableros y reportes** | |
+| Tableros de indicadores | Grupos de indicadores pensados para un público concreto |
+| Indicadores de acreditación | Los indicadores de un marco normativo y su cumplimiento |
+| Indicadores agrupados | El estado agrupado por categoría, marco o proceso |
 
 ## 2. El indicador
 
