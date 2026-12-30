@@ -9,7 +9,11 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+## [1.28.1] - 2026-12-30
+
 **Requiere migrar:** sí (menús).
+
+Menús agrupados por tema en cuatro áreas.
 
 ### Cambiado
 - Los menús de **Mejora continua, Indicadores, Dirección y partes interesadas y Configuración** agrupan sus entradas por
