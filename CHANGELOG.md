@@ -9,6 +9,12 @@ avisos que trae la app, y saltársela deja la instancia a medias aunque el sitio
 
 ## [Sin publicar]
 
+**Requiere migrar:** sí (menús).
+
+### Cambiado
+- Los menús de **Mejora continua, Indicadores, Dirección y partes interesadas y Configuración** agrupan sus entradas por
+  tema, como ya lo hacía Auditoría. Son las mismas entradas y llevan a las mismas pantallas; cada grupo se abre y se cierra.
+
 ## [1.28.0] - 2026-12-29
 
 **Requiere migrar:** sí (el flujo del informe y de la auditoría, y campos nuevos en el informe).

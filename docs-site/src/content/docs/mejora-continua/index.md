@@ -30,14 +30,18 @@ Se abre la portada del área, y el menú de la izquierda muestra sus entradas:
 | Entrada | Qué es |
 |---|---|
 | **Portada del área** | Lo abierto, lo vencido y lo que espera verificación, con sus cifras |
-| **Hallazgos** | Lo que encontró una autoevaluación o una supervisión |
-| **No conformidades** | Los incumplimientos del sistema de gestión, con su análisis de causa |
-| **Salidas no conformes** | Un servicio o producto concreto que se entregó mal |
-| **Valoraciones de la atención** | Lo que respondieron quienes reclamaron cuando se cerró su reclamo |
-| **Planes de mejora** | El conjunto de acciones para resolver uno o varios problemas |
-| **Acciones de mejora** | Cada tarea concreta del plan, con responsable y fecha |
-| **Mejoramiento continuo** | El estado de toda la cadena |
-| **Resumen de salidas no conformes** | Las salidas registradas y cómo se trataron |
+| **Hallazgos y no conformidades** | |
+| Hallazgos | Lo que encontró una autoevaluación o una supervisión |
+| No conformidades | Los incumplimientos del sistema de gestión, con su análisis de causa |
+| Salidas no conformes | Un servicio o producto concreto que se entregó mal |
+| Valoraciones de la atención | Lo que respondieron quienes reclamaron cuando se cerró su reclamo |
+| **Planes y acciones** | |
+| Planes de mejora | El conjunto de acciones para resolver uno o varios problemas |
+| Acciones de mejora | Cada tarea concreta del plan, con responsable y fecha |
+| **Reportes** | |
+| Mejoramiento continuo | El estado de toda la cadena |
+| Tiempos de tratamiento | Cuántos días pasa cada caso en cada estado y hasta cerrarse |
+| Resumen de salidas no conformes | Las salidas registradas y cómo se trataron |
 
 ## 2. Qué registrar en cada caso
 
